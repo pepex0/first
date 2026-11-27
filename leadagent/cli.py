@@ -62,7 +62,8 @@ def do_discover(settings, cfg, db, branche, stadt, limit, backend=None, source="
         _fail(str(e))
 
 
-def do_audit(settings, cfg, db, branche=None, stadt=None, force=False, limit=None, psi=None, use_psi=True) -> dict:
+def do_audit(settings, cfg, db, branche=None, stadt=None, force=False, limit=None, psi=None, use_psi=True,
+             segments=None) -> dict:
     from leadagent.audit.runner import AuditRunner
 
     if psi is None and use_psi:
@@ -71,7 +72,7 @@ def do_audit(settings, cfg, db, branche=None, stadt=None, force=False, limit=Non
 
     async def go():
         try:
-            return await runner.run(branche, stadt, force, limit)
+            return await runner.run(branche, stadt, force, limit, segments)
         finally:
             if psi is not None and hasattr(psi, "aclose"):
                 await psi.aclose()
@@ -102,10 +103,12 @@ def audit(
     force: bool = typer.Option(False, "--force", help="Auch bereits auditierte Websites neu prüfen"),
     limit: Optional[int] = typer.Option(None, "--limit"),
     no_psi: bool = typer.Option(False, "--no-psi", help="PageSpeed Insights überspringen"),
+    segment: Optional[str] = typer.Option(None, "--segment", help="nur Leads dieser Segmente (z. B. A,B) – mit --force zum Nachprüfen"),
 ):
     """Websites auditieren: Playwright (Screenshots, DOM, Cookies), Unterseiten, PageSpeed."""
     settings, cfg, db = _ctx()
-    stats = do_audit(settings, cfg, db, branche, stadt, force, limit, use_psi=not no_psi)
+    segs = [s.strip().upper() for s in segment.split(",")] if segment else None
+    stats = do_audit(settings, cfg, db, branche, stadt, force, limit, use_psi=not no_psi, segments=segs)
     typer.echo(f"Audit: {stats}")
 
 

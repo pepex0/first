@@ -20,6 +20,12 @@ can_pay:
     social_media: 3
     hiring: 4
 
+  # Neutrale Annahme für unbekannte Kern-Signale (z. B. OSM ohne Google-Bewertungen).
+  # Ohne diese würde ein einzelnes vorhandenes Signal den Score allein bestimmen.
+  unknown_priors:
+    reviews: 0.5
+    rating: 0.5
+
   # Stützpunkte für stückweise lineare Normierung: [wert, signal 0..1]
   reviews_curve: [[0, 0.0], [10, 0.15], [30, 0.4], [80, 0.8], [200, 1.0]]
   rating_curve: [[3.5, 0.0], [4.0, 0.5], [4.6, 1.0]]

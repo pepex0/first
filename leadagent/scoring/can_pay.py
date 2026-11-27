@@ -54,17 +54,22 @@ def signal_values(biz: dict, site_signals: dict | None, industry: dict, city: di
     return v
 
 
-def can_pay_score(values: dict, weights: dict, bonus: dict | None = None) -> tuple[float, float]:
+def can_pay_score(values: dict, weights: dict, bonus: dict | None = None,
+                  priors: dict | None = None) -> tuple[float, float]:
     """(score 0..100, confidence 0..1).
 
     Kern-Signale werden auf die bekannten Gewichte normiert; Bonus-Signale (Website) addieren
     Punkte, wenn vorhanden. Confidence = Anteil der bekannten Kern- und Bonus-Gewichte.
     """
     bonus = bonus or {}
+    priors = priors or {}
     known_w = sum(w for k, w in weights.items() if w and values.get(k) is not None)
     if known_w == 0:
         return 0.0, 0.0
-    core = 100 * sum(w * values[k] for k, w in weights.items() if w and values.get(k) is not None) / known_w
+    # Unbekannte Signale mit neutraler Annahme fließen in den Score ein, nicht in die Confidence
+    eff = {k: (values[k] if values.get(k) is not None else priors.get(k)) for k in weights}
+    eff_w = sum(w for k, w in weights.items() if w and eff.get(k) is not None)
+    core = 100 * sum(w * eff[k] for k, w in weights.items() if w and eff.get(k) is not None) / eff_w
     extra = sum(w * values[k] for k, w in bonus.items() if w and values.get(k) is not None)
     all_w = sum(w for w in list(weights.values()) + list(bonus.values()) if w)
     known_all = known_w + sum(w for k, w in bonus.items() if w and values.get(k) is not None)

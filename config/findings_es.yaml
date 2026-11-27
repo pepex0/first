@@ -97,6 +97,17 @@ outdated_copyright:
   cost_es: "Una web que parece desatendida genera dudas: ¿seguirán abiertos?, ¿estarán actualizados los precios?"
   hook_es: "en el pie de página todavía aparece el año {evidence}, lo que puede dar la impresión de que la web no se actualiza"
 
+seo_spam:
+  weight: 18
+  category: trust
+  sales_value: 3
+  screenshot: desktop
+  upsell: maintenance_plus
+  title_es: "Su web parece hackeada: enlaces de spam"
+  explain_es: "En su página de inicio hay enlaces ocultos a productos que no tienen nada que ver con su negocio ({evidence}), típico de una web hackeada."
+  cost_es: "Google puede marcar la web como peligrosa o hundirla en los resultados, y daña mucho la imagen ante los pacientes."
+  hook_es: "en su página de inicio aparecen enlaces de spam ({evidence}) que suelen indicar que la web ha sido hackeada"
+
 free_subdomain:
   weight: 10
   category: trust

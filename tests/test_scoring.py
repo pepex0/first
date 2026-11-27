@@ -175,3 +175,12 @@ def test_upsell_sin_web():
     tags = upsell_tags({"rating": 4.8, "review_count": 300}, [], None,
                        {"customer_value": 0.5, "booking_relevant": True}, "none", UP)
     assert tags == ["booking", "seo"]
+
+
+def test_unknown_priors_dampen_single_signal():
+    w = {"reviews": 20, "industry": 15, "multi": 12}
+    vals = {"reviews": None, "industry": 1.0, "multi": 1.0}
+    assert can_pay_score(vals, w)[0] == 100.0
+    damped, conf = can_pay_score(vals, w, priors={"reviews": 0.5})
+    assert damped == round(100 * (10 + 15 + 12) / 47, 1)
+    assert conf == round(27 / 47, 2)

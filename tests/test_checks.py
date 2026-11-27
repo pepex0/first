@@ -171,3 +171,29 @@ def test_weekly_hours():
     assert weekly_hours(overnight) == (6.0, True)
     assert weekly_hours({"periods": [{"open": {"day": 0, "hour": 0, "minute": 0}}]}) == (168.0, True)
     assert weekly_hours(None) == (None, False)
+
+
+def test_legal_combined_pages(cfg):
+    site = ParsedSite("", BASE)
+    snap = {"legal": {"aviso": None,
+                      "privacy": {"ok": True, "status": 200, "has_tax_id": True, "mentions_aviso": True,
+                                  "mentions_privacy": True, "mentions_cookie_policy": True},
+                      "cookies": None},
+            "banner": {"visible": True}}
+    assert check_legal(snap, site, ctx(cfg)) == []
+
+
+def test_legal_links_must_be_own_pages():
+    html = '<a href="https://wordpress.org/plugins/gdpr-cookie-compliance/">GDPR Cookie</a>' \
+           '<a href="/terminos-legales">Términos legales</a><a href="/lopd/">LOPD</a>'
+    s = ParsedSite(html, BASE)
+    assert s.find_legal_link("cookies") is None
+    assert s.find_legal_link("aviso") == BASE + "terminos-legales"
+    assert s.find_legal_link("privacy") == BASE + "lopd/"
+
+
+def test_seo_spam_detected(cfg):
+    from leadagent.checks.site_checks import check_seo_spam
+    s = ParsedSite('<a href="/x">Comprar tadalafil sin receta</a><a href="/y">Implantes</a>', BASE)
+    assert check_seo_spam({}, s, ctx(cfg)) == [("seo_spam", "tadalafil")]
+    assert check_seo_spam({}, ParsedSite('<a href="/y">Implantes</a>', BASE), ctx(cfg)) == []

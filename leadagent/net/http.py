@@ -33,8 +33,13 @@ class DomainRateLimiter:
             self._last[domain] = time.monotonic()
 
 
+class RobotsUnavailable(RuntimeError):
+    """robots.txt (und damit vermutlich die ganze Website) gerade nicht erreichbar -> später erneut versuchen."""
+
+
 class RobotsCache:
-    """robots.txt pro Origin. 4xx = alles erlaubt, 5xx/Netzwerkfehler = nichts erlaubt (konservativ)."""
+    """robots.txt pro Origin. 4xx = alles erlaubt, 5xx = nichts erlaubt (konservativ).
+    Netzwerkfehler -> RobotsUnavailable (nicht als "gesperrt" werten, später erneut versuchen)."""
 
     def __init__(self, client: httpx.AsyncClient, limiter: DomainRateLimiter, user_agent: str):
         self.client = client
@@ -54,17 +59,25 @@ class RobotsCache:
             if origin not in self._cache:
                 self._cache[origin] = await self._load(origin)
         entry = self._cache[origin]
+        if entry is None:
+            del self._cache[origin]
+            raise RobotsUnavailable(f"robots.txt von {origin} nicht erreichbar")
         if isinstance(entry, bool):
             return entry
         return entry.can_fetch(self.user_agent, url)
 
-    async def _load(self, origin: str) -> RobotFileParser | bool:
-        await self.limiter.wait(origin)
-        try:
-            r = await self.client.get(f"{origin}/robots.txt")
-        except httpx.HTTPError as e:
-            log.info("robots.txt nicht erreichbar (%s): %s -> behandle als gesperrt", origin, e)
-            return False
+    async def _load(self, origin: str) -> RobotFileParser | bool | None:
+        r = None
+        for attempt in range(2):
+            await self.limiter.wait(origin)
+            try:
+                r = await self.client.get(f"{origin}/robots.txt")
+                break
+            except httpx.HTTPError as e:
+                log.info("robots.txt nicht erreichbar (%s): %s", origin, e)
+                await asyncio.sleep(3)
+        if r is None:
+            return None
         if r.status_code >= 500:
             return False
         if r.status_code >= 400:

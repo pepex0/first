@@ -103,6 +103,15 @@ FREE_HOSTS = ("wixsite.com", "wordpress.com", "blogspot.com", "blogspot.es", "we
               "strikingly.com", "wix.com", "negocio.site", "ueniweb.com", "webador.es", "squarespace.com")
 
 
+SPAM = re.compile(r"\b(viagra|cialis|tadalafil|sildenafil|levitra|casino online|apuestas online|replica watches|"
+                  r"payday loan|pr[eé]stamos? r[aá]pidos? sin|comprar seguidores|porn|xxx|escort)\b")
+
+
+def check_seo_spam(snap: dict, site: ParsedSite, ctx: CheckContext) -> list[Hit]:
+    hits = sorted({m.group(1) for l in site.home_links for m in [SPAM.search(l.text + " " + l.href.lower())] if m})
+    return [("seo_spam", ", ".join(hits[:3]))] if hits else []
+
+
 def check_free_subdomain(snap: dict, site: ParsedSite, ctx: CheckContext) -> list[Hit]:
     host = (site.domain or "").split(":")[0]
     for h in FREE_HOSTS:
@@ -325,14 +334,20 @@ def check_legal(snap: dict, site: ParsedSite, ctx: CheckContext) -> list[Hit]:
         e = legal.get(kind)
         return bool(e and e.get("ok"))
 
-    if not present("aviso"):
+    pages = [e for e in legal.values() if e and e.get("ok")]
+
+    def covered(flag: str) -> bool:  # Inhalt steht auf einer anderen (kombinierten) Rechtsseite
+        return any(e.get(flag) for e in pages)
+
+    if not (present("aviso") or covered("mentions_aviso")):
         hits.append(("no_aviso_legal", ""))
-    elif legal["aviso"].get("has_tax_id") is False and legal["aviso"].get("status") != "robots":
+    elif not any(e.get("has_tax_id") for e in pages) and not any(e.get("status") == "robots" for e in pages) \
+            and any(e.get("has_tax_id") is False for e in pages):
         hits.append(("aviso_legal_incomplete", ""))
-    if not present("privacy"):
+    if not (present("privacy") or covered("mentions_privacy")):
         hits.append(("no_privacy_policy", ""))
     privacy_covers_cookies = bool(legal.get("privacy") and legal["privacy"].get("mentions_cookies"))
-    if not present("cookies") and not privacy_covers_cookies:
+    if not present("cookies") and not privacy_covers_cookies and not covered("mentions_cookie_policy"):
         hits.append(("no_cookie_policy", ""))
     banner = snap.get("banner") or {}
     if not banner.get("visible") and not banner.get("vendors"):
@@ -368,7 +383,7 @@ def check_i18n(snap: dict, site: ParsedSite, ctx: CheckContext) -> list[Hit]:
 
 
 ALL_CHECKS: list[Callable[[dict, ParsedSite, CheckContext], list[Hit]]] = [
-    check_https, check_free_subdomain, check_mobile, check_psi, check_weight, check_tech, check_copyright,
+    check_https, check_seo_spam, check_free_subdomain, check_mobile, check_psi, check_weight, check_tech, check_copyright,
     check_broken_links, check_conversion, check_seo, check_legal, check_i18n,
 ]
 

@@ -39,6 +39,16 @@ def has_tax_id(text: str) -> bool:
     return bool(TAX_ID_RE.search(t))
 
 
+def legal_mentions(text: str) -> dict:
+    """Deckt eine Rechtsseite auch andere Pflichtinhalte ab? (kombinierte Seiten sind üblich)"""
+    t = text.lower()
+    return {
+        "mentions_aviso": bool(re.search(r"aviso legal|ley 34/2002|lssi|datos identificativos|titular del (sitio|dominio|web)", t)),
+        "mentions_privacy": bool(re.search(r"protecci[oó]n de datos|rgpd|2016/679|responsable del tratamiento", t)),
+        "mentions_cookie_policy": bool(re.search(r"pol[ií]tica de cookies|uso de cookies|qu[eé] son las cookies", t)),
+    }
+
+
 def _swap_scheme(url: str, scheme: str) -> str:
     p = urlsplit(url)
     return urlunsplit((scheme, p.netloc, p.path or "/", p.query, ""))
@@ -156,8 +166,9 @@ class AuditRunner:
                 snap["legal"][kind] = {
                     "url": page["url"], "status": page["status"],
                     "ok": page["status"] == "robots" or (isinstance(page["status"], int) and page["status"] < 400),
-                    "has_tax_id": has_tax_id(text) if kind == "aviso" else None,
+                    "has_tax_id": has_tax_id(text),
                     "mentions_cookies": ("cookie" in text.lower()) if kind == "privacy" else None,
+                    **legal_mentions(text),
                     "text_len": len(text),
                     # Nur allgemeine Firmenadressen behalten – persönliche werden gar nicht gespeichert
                     "emails": [e for e in collect_page_emails(page["html"])
@@ -202,8 +213,12 @@ class AuditRunner:
             self.db.update_business(biz["id"], fields)
             return fields["audit_status"]
 
-    def pending(self, branche: str | None, stadt: str | None, force: bool) -> list[dict]:
+    def pending(self, branche: str | None, stadt: str | None, force: bool,
+                segments: list[str] | None = None) -> list[dict]:
         where, params = search_filter(branche, stadt)
+        if segments:
+            where += f" AND segment IN ({','.join('?' * len(segments))})"
+            params += segments
         where += " AND website_kind IN ('own','broken') AND website IS NOT NULL"
         if not force:
             where += " AND (audit_status='pending' OR (audit_status='error' AND audit_attempts < ?))"
@@ -211,8 +226,8 @@ class AuditRunner:
         return self.db.query(where, params)
 
     async def run(self, branche: str | None = None, stadt: str | None = None, force: bool = False,
-                  limit: int | None = None) -> dict:
-        todo = self.pending(branche, stadt, force)
+                  limit: int | None = None, segments: list[str] | None = None) -> dict:
+        todo = self.pending(branche, stadt, force, segments)
         if limit:
             todo = todo[:limit]
         stats: dict[str, int] = {}

@@ -20,11 +20,17 @@ class Link:
 
 
 LEGAL_PATTERNS = {
-    "aviso": re.compile(r"aviso[\s_-]*legal|nota[\s_-]*legal|legal[\s_-]*notice|informacion[\s_-]*legal|^legal$|/legal/?$"),
-    "privacy": re.compile(r"privacidad|privacy|proteccion[\s_-]*de[\s_-]*datos|rgpd|gdpr"),
+    "aviso": re.compile(r"aviso[\s_-]*legal|nota[\s_-]*legal|legal[\s_-]*notice|informacion[\s_-]*legal|"
+                        r"terminos[\s_-]*legales|condiciones[\s_-]*(legales|de[\s_-]*uso|generales)|"
+                        r"terminos[\s_-]*y[\s_-]*condiciones|^legal$|/legal/?$"),
+    "privacy": re.compile(r"privacidad|privacy|proteccion[\s_-]*de[\s_-]*datos|rgpd|gdpr|lopd"),
     "cookies": re.compile(r"cookie"),
     "contact": re.compile(r"contact|^donde estamos|localizacion|como llegar"),
 }
+
+
+# Externe Anbieter, bei denen Firmen ihre Rechtstexte hosten (sonst zählen nur eigene Seiten)
+LEGAL_PROVIDERS = ("iubenda.com", "termly.io", "cookiebot.com", "legalinfo.es", "aviso-legal.info")
 
 
 def _soup(html: str) -> BeautifulSoup:
@@ -92,7 +98,8 @@ class ParsedSite:
             if pattern.search(link.text) or pattern.search(path):
                 if link.raw_href.lower().startswith(("mailto:", "tel:", "javascript:", "#")):
                     continue
-                if kind == "contact" and not self.is_internal(link.href):
+                host = (urlsplit(link.href).hostname or "").lower()
+                if not self.is_internal(link.href) and (kind == "contact" or not any(host.endswith(h) for h in LEGAL_PROVIDERS)):
                     continue
                 return link.href
         return None

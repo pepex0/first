@@ -65,6 +65,23 @@ def test_robots_404_allows_and_500_blocks():
     assert run(go()) == (True, False)
 
 
+@respx.mock
+def test_robots_network_error_is_retryable_not_blocked():
+    import pytest
+    from leadagent.net.http import RobotsUnavailable
+    respx.get("https://e.es/robots.txt").mock(side_effect=httpx.ConnectError("down"))
+
+    async def go():
+        f = Fetcher(UA)
+        try:
+            await f.robots.allowed("https://e.es/")
+        finally:
+            await f.aclose()
+
+    with pytest.raises(RobotsUnavailable):
+        run(go())
+
+
 def test_rate_limiter_spaces_requests_per_domain():
     async def go():
         lim = DomainRateLimiter(0.3)

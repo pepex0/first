@@ -66,7 +66,8 @@ def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: Revenu
     rev = revenue.revenue_signal(biz) if revenue else None
     values = signal_values(biz, site_signals, industry, city, weekly_hours(biz.get("opening_hours")),
                            sc["can_pay"], rev)
-    cp, conf = can_pay_score(values, sc["can_pay"]["weights"], sc["can_pay"].get("bonus"))
+    cp, conf = can_pay_score(values, sc["can_pay"]["weights"], sc["can_pay"].get("bonus"),
+                             sc["can_pay"].get("unknown_priors"))
     weak = weakness_score(findings, sc["weakness"]["cap"], sc["weakness"].get("saturation", 0)) if (kind == "own" and audited) else None
     opp = opportunity_score(cp, weak, kind, sc["opportunity"])
     seg, reason = segment(cp, weak, kind, sc["segments"], audited=audited, confidence=conf)
