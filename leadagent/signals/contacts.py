@@ -18,7 +18,8 @@ from leadagent.discovery.dedupe import normalize_domain, normalize_phone
 from leadagent.util import norm
 
 EMAIL_RE = re.compile(r"[a-z0-9][a-z0-9._%+-]{0,63}@[a-z0-9.-]+\.[a-z]{2,}", re.I)
-PHONE_TEXT_RE = re.compile(r"(?<![\d+])(?:\+34[\s.-]?)?([6789]\d{2}[\s.-]?\d{2,3}[\s.-]?\d{2,3}[\s.-]?\d{0,3})(?!\d)")
+# 9 Ziffern, beginnend mit 6-9, beliebig mit Leerzeichen/Punkt/Bindestrich gruppiert (963 12 34 56, 96 155 11 11, 961551111)
+PHONE_TEXT_RE = re.compile(r"(?<![\d+.,])(?:\+34[\s.-]?)?([6789](?:[ .-]?\d){8})(?![\d.,]?\d)")
 ROLE_LOCAL_PARTS = {
     "info", "informacion", "contacto", "contact", "contacta", "hola", "hello", "admin", "administracion",
     "recepcion", "citas", "cita", "citaprevia", "clinica", "consulta", "consultas", "reservas", "reserva",

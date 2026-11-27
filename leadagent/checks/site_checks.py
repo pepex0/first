@@ -134,7 +134,8 @@ def check_broken_links(snap: dict, site: ParsedSite, ctx: CheckContext) -> list[
 def check_mobile(snap: dict, site: ParsedSite, ctx: CheckContext) -> list[Hit]:
     hits: list[Hit] = []
     vp = site.home.find("meta", attrs={"name": re.compile("^viewport$", re.I)})
-    if not vp or "width" not in (vp.get("content") or "").lower():
+    content = (vp.get("content") or "").lower().replace(" ", "") if vp else ""
+    if not vp or not ("width=device-width" in content or "initial-scale=1" in content):
         hits.append(("no_viewport", ""))
     m = snap.get("mobile") or {}
     if m and not hits and m.get("scrollWidth", 0) > m.get("innerWidth", 0) + 10:

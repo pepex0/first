@@ -29,7 +29,8 @@ def conversation_hook(biz: dict, findings: list[dict], industry: dict, website_k
     elif rating and rating >= 4.0 and reviews >= 15:
         first = f"He visto las buenas opiniones que tiene {name} en Google."
     else:
-        first = f"Me he fijado en {name} al buscar {industry.get('label', 'negocios').lower()} en {biz.get('stadt') or biz.get('city') or 'la zona'}."
+        label = industry.get("label", "negocios").split("/")[0].strip().lower()
+        first = f"Me he fijado en {name} al buscar {label} en {biz.get('stadt') or biz.get('city') or 'la zona'}."
 
     if website_kind == "none":
         second = f"Sin embargo, no he encontrado una web propia, y hoy muchos {noun} comparan en Google antes de llamar."

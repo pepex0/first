@@ -46,3 +46,21 @@ def test_extract_contacts_from_html():
 def test_whatsapp_api_link():
     c = extract_contacts(ParsedSite('<a href="https://api.whatsapp.com/send?phone=34600112233&text=hola">wa</a>', BASE))
     assert c["whatsapp"] == "+34600112233"
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Tel. 96 155 11 11", ["+34961551111"]),
+    ("Llámanos al 963 12 34 56 o 600-11-22-33", ["+34963123456", "+34600112233"]),
+    ("Precio 1.234.567,89 € y 0,9444444444", []),
+])
+def test_phone_formats_in_text(text, expected):
+    assert extract_contacts(ParsedSite(f"<p>{text}</p>", BASE))["phones"] == expected
+
+
+def test_viewport_initial_scale_counts_as_mobile(cfg):
+    from leadagent.checks.site_checks import CheckContext, check_mobile
+    ctx = CheckContext(thresholds={}, industry={}, city=None)
+    ok = ParsedSite('<meta name="viewport" content="initial-scale=1, maximum-scale=5">', BASE)
+    assert check_mobile({}, ok, ctx) == []
+    bad = ParsedSite('<meta name="viewport" content="user-scalable=no">', BASE)
+    assert check_mobile({}, bad, ctx) == [("no_viewport", "")]
