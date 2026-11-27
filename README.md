@@ -54,6 +54,7 @@ Weitere Befehle:
 python -m leadagent status                     # Stand der Pipeline und Segmente
 python -m leadagent mark 12 --channel phone --note "volver a llamar en enero"
 python -m leadagent mark 12 --opt-out          # dauerhaft ausschließen
+python -m leadagent mark 12 --email-consent    # Firma hat E-Mail-Kontakt erlaubt (LSSI Art. 21)
 python -m leadagent refresh --older-than-days 30   # Places-Daten auffrischen
 python -m leadagent audit --force --no-psi     # Websites neu auditieren
 ```
@@ -65,7 +66,7 @@ python -m leadagent audit --force --no-psi     # Websites neu auditieren
 | Datei | Inhalt |
 |---|---|
 | `data/leads.db` | SQLite, ein Datensatz pro Firma |
-| `data/leads.csv` | Semikolon-getrennt, UTF-8 mit BOM (öffnet direkt in Excel) |
+| `data/leads.csv` | Semikolon-getrennt, UTF-8 mit BOM (öffnet direkt in Excel), inkl. Kontaktdaten: alle Telefonnummern, WhatsApp, Firmen-E-Mail (nur mit Einwilligung nutzen), Kontaktseite, Buchungslink, Facebook/Instagram/LinkedIn, Google-Maps-Link |
 | `data/reports/dashboard.html` | sortier- und filterbar, mit Screenshot-Thumbnails |
 | `data/reports/audits/*.html/.pdf` | Mini-Audits auf Spanisch, eine A4-Seite |
 | `data/screenshots/`, `data/snapshots/` | Rohdaten des Audits |

@@ -61,6 +61,8 @@
   ul.f { margin: 6px 0 0; padding-left: 16px; max-width: 420px; }
   a { color: var(--focus); }
   .empty { padding: 40px; text-align: center; color: var(--muted); }
+  .contacts { font-size: 12px; margin-top: 3px; max-width: 340px; line-height: 1.6; }
+  .warn { color: var(--a); font-size: 11px; }
   @media (max-width: 720px) {
     header, .kpis, .filters, .wrap { padding-left: 16px; padding-right: 16px; }
     .hide-sm { display: none; }
@@ -132,6 +134,20 @@ function kpis() {
 
 function bar(v) { return v == null ? '' : `<div class="bar"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></div>`; }
 
+function contacts(l) {
+  const parts = [];
+  (l.phones || []).slice(0, 2).forEach(p => parts.push(`<a href="tel:${esc(p)}">☎ ${esc(p)}</a>`));
+  if (l.whatsapp) parts.push(`<a href="https://wa.me/${esc(l.whatsapp.replace('+', ''))}" target="_blank" rel="noopener">WhatsApp</a>`);
+  (l.emails || []).slice(0, 1).forEach(e => parts.push(l.email_consent
+    ? `<a href="mailto:${esc(e)}">✉ ${esc(e)}</a>`
+    : `<span title="LSSI Art. 21: E-Mail erst nach Einwilligung (z. B. am Telefon) nutzen">✉ ${esc(e)} <span class="warn">(nur mit Einwilligung)</span></span>`));
+  if (l.contact_page) parts.push(`<a href="${esc(l.contact_page)}" target="_blank" rel="noopener">Kontaktseite</a>`);
+  if (l.booking_url) parts.push(`<a href="${esc(l.booking_url)}" target="_blank" rel="noopener">Buchung</a>`);
+  Object.entries(l.social || {}).forEach(([k, u]) => parts.push(`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`));
+  if (l.maps_url) parts.push(`<a href="${esc(l.maps_url)}" target="_blank" rel="noopener">Maps</a>`);
+  return parts.length ? `<div class="contacts">${parts.join(' · ')}</div>` : '';
+}
+
 function row(l) {
   const thumb = l.thumb ? `<img class="thumb" loading="lazy" src="${esc(l.thumb)}" alt="">`
     : `<div class="thumb none">${l.website_kind === 'own' ? 'kein Bild' : 'sin web'}</div>`;
@@ -141,7 +157,8 @@ function row(l) {
   return `<tr>
     <td class="hide-sm">${l.screenshot_full ? `<a href="${esc(l.screenshot_full)}" target="_blank">${thumb}</a>` : thumb}</td>
     <td><div class="name">${esc(l.name)}</div><div class="muted">${esc(l.branche)} · ${esc(l.stadt)}</div>
-        <div class="muted">${web}${l.phone ? ' · ' + esc(l.phone) : ''}</div>
+        <div class="muted">${web}</div>
+        ${contacts(l)}
         <div class="muted">#${l.id}${l.rating ? ' · ★ ' + String(l.rating).replace('.', ',') : ''}${l.likely_sole_trader ? ' · ⚠︎ evtl. autónomo' : ''}</div></td>
     <td><span class="seg ${esc(l.segment)}">${esc(SEG_LABEL[l.segment] || l.segment || '–')}</span><div class="muted" style="max-width:180px">${esc(l.segment_reason)}</div></td>
     <td class="num"><b>${fmt(l.opportunity)}</b>${bar(l.opportunity)}</td>
@@ -160,7 +177,7 @@ function render() {
   const q = $('f-q').value.trim().toLowerCase();
   let rows = LEADS.filter(l => (!seg || l.segment === seg) && (!br || l.branche === br) && (!st || l.stadt === st)
     && (!tag || (l.upsell_tags || []).includes(tag))
-    && (!q || [l.name, l.domain, l.address, ...(l.findings || []).map(f => f.title_es)].join(' ').toLowerCase().includes(q)));
+    && (!q || [l.name, l.domain, l.address, ...(l.phones || []), ...(l.emails || []), ...(l.findings || []).map(f => f.title_es)].join(' ').toLowerCase().includes(q)));
   rows.sort((a, b) => {
     let x = a[sortKey], y = b[sortKey];
     if (sortKey === 'segment') { x = SEG_ORDER[x] ?? 9; y = SEG_ORDER[y] ?? 9; }

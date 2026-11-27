@@ -60,12 +60,11 @@ class PageSpeedClient:
     async def run(self, url: str, strategy: str) -> dict | None:
         params: list[tuple[str, str]] = [("url", url), ("strategy", strategy), ("locale", "es")]
         params += [("category", c) for c in CATEGORIES]
-        if self.api_key:
-            params.append(("key", self.api_key))
+        headers = {"X-Goog-Api-Key": self.api_key} if self.api_key else {}
         async with self.sem:
             for attempt in range(3):
                 try:
-                    r = await self.client.get(PSI_URL, params=params)
+                    r = await self.client.get(PSI_URL, params=params, headers=headers)
                 except httpx.HTTPError as e:
                     log.warning("PSI %s (%s) Netzwerkfehler: %s", url, strategy, e)
                     await asyncio.sleep(5 * (attempt + 1))

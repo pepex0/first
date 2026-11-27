@@ -14,6 +14,7 @@ from leadagent.report.hooks import conversation_hook
 from leadagent.scoring.can_pay import can_pay_score, signal_values
 from leadagent.scoring.segments import opportunity_score, segment, upsell_tags
 from leadagent.scoring.weakness import build_findings, weakness_score
+from leadagent.signals.contacts import extract_contacts
 from leadagent.signals.einforma import RevenueProvider
 from leadagent.signals.hours import weekly_hours
 from leadagent.signals.website import extract_site_signals
@@ -36,10 +37,14 @@ def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: Revenu
     audited = bool(snap and snap.get("robots_allowed", True) and not snap.get("unreachable") and snap.get("home_html"))
 
     site_signals, findings = None, []
+    contacts = {"phones": [], "whatsapp": None, "emails": [], "contact_page": None, "booking_url": None, "social": {}}
     if kind == "own" and audited:
         site = ParsedSite(snap["home_html"], snap.get("final_url") or biz["website"],
                           {"contact": ((snap.get("pages") or {}).get("contact") or {}).get("html", "")})
         site_signals = extract_site_signals(site)
+        legal = snap.get("legal") or {}
+        extra = [e for entry in legal.values() if entry for e in entry.get("emails", [])]
+        contacts = extract_contacts(site, biz.get("name"), extra, (legal.get("contact") or {}).get("url"))
         ctx = CheckContext(thresholds=sc["weakness"]["thresholds"], industry=industry, city=city)
         findings = build_findings(run_checks(snap, site, ctx), cfg.findings)
 
@@ -51,7 +56,17 @@ def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: Revenu
     opp = opportunity_score(cp, weak, kind, sc["opportunity"])
     seg, reason = segment(cp, weak, kind, sc["segments"], audited=audited)
     tags = upsell_tags(biz, findings, site_signals, industry, kind, sc["upsell"])
+    if kind in ("social", "directory") and biz.get("website"):
+        from leadagent.discovery.dedupe import normalize_domain
+        contacts["social"] = {(normalize_domain(biz["website"]) or "web").split(".")[0]: biz["website"]}
+    phones = [p for p in [biz.get("phone_e164")] + contacts["phones"] if p]
     return {
+        "contact_phones": list(dict.fromkeys(phones)),
+        "contact_emails": contacts["emails"],
+        "contact_whatsapp": contacts["whatsapp"],
+        "contact_page_url": contacts["contact_page"],
+        "booking_url": contacts["booking_url"],
+        "social_links": contacts["social"],
         "can_pay": cp,
         "can_pay_confidence": conf,
         "can_pay_signals": {"values": values, "site": site_signals, "industry": industry["key"]},

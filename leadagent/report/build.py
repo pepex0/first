@@ -25,7 +25,10 @@ CATEGORY_ES = {"conversion": "Captación de clientes", "seo": "Google / SEO", "l
                "tech": "Técnico", "trust": "Confianza", "mobile": "Móvil"}
 CSV_COLUMNS = [
     "id", "segment", "opportunity", "can_pay", "weakness", "name", "branche", "stadt", "address", "phone",
-    "website", "website_kind", "rating", "review_count", "locations_count", "top_findings", "upsell_tags",
+    "website", "website_kind", "rating", "review_count", "locations_count",
+    "all_phones", "whatsapp", "email_solo_con_consentimiento", "email_consent", "contact_page_url", "booking_url",
+    "facebook", "instagram", "linkedin", "maps_url",
+    "top_findings", "upsell_tags",
     "hook_es", "contact_channel", "opt_out", "likely_sole_trader", "legal_basis_note", "audit_html", "audit_pdf",
     "segment_reason", "place_id",
 ]
@@ -111,6 +114,12 @@ def write_csv(rows: list[dict], path: Path) -> None:
                 **b,
                 "top_findings": " | ".join(f["title_es"] for f in top_findings(b.get("findings") or [], 3)),
                 "upsell_tags": ", ".join(b.get("upsell_tags") or []),
+                "all_phones": ", ".join(b.get("contact_phones") or []),
+                "whatsapp": b.get("contact_whatsapp") or "",
+                "email_solo_con_consentimiento": ", ".join(b.get("contact_emails") or []),
+                "facebook": (b.get("social_links") or {}).get("facebook", ""),
+                "instagram": (b.get("social_links") or {}).get("instagram", ""),
+                "linkedin": (b.get("social_links") or {}).get("linkedin", ""),
                 "audit_html": b.get("report_path") or "",
                 "audit_pdf": (str(Path(b["report_path"]).with_suffix(".pdf"))
                               if b.get("report_path") and Path(b["report_path"]).with_suffix(".pdf").exists() else ""),
@@ -132,6 +141,10 @@ def write_dashboard(rows: list[dict], path: Path) -> None:
             "website_kind": b.get("website_kind"), "rating": b.get("rating"), "review_count": b.get("review_count"),
             "likely_sole_trader": b.get("likely_sole_trader"),
             "upsell_tags": b.get("upsell_tags") or [], "hook_es": b.get("hook_es"),
+            "phones": b.get("contact_phones") or [], "whatsapp": b.get("contact_whatsapp"),
+            "emails": b.get("contact_emails") or [], "email_consent": b.get("email_consent"),
+            "contact_page": b.get("contact_page_url"), "booking_url": b.get("booking_url"),
+            "social": b.get("social_links") or {}, "maps_url": b.get("maps_url"),
             "findings": [{"title_es": f["title_es"], "id": f["id"]} for f in (b.get("findings") or [])],
             "thumb": _rel(shot, base), "screenshot_full": _rel(shot, base),
             "report_html": _rel(report, base), "report_pdf": _rel(pdf, base) if pdf and pdf.exists() else None,

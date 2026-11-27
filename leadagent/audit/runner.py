@@ -21,6 +21,7 @@ from leadagent.checks.parse import ParsedSite, _visible_text
 from leadagent.config import AppConfig, Settings
 from leadagent.db import DB, now_iso, search_filter
 from leadagent.net.http import Fetcher
+from leadagent.signals.contacts import collect_page_emails, is_business_email
 from leadagent.util import slugify
 
 log = logging.getLogger(__name__)
@@ -158,6 +159,9 @@ class AuditRunner:
                     "has_tax_id": has_tax_id(text) if kind == "aviso" else None,
                     "mentions_cookies": ("cookie" in text.lower()) if kind == "privacy" else None,
                     "text_len": len(text),
+                    # Nur allgemeine Firmenadressen behalten – persönliche werden gar nicht gespeichert
+                    "emails": [e for e in collect_page_emails(page["html"])
+                               if is_business_email(e, parsed.domain, biz.get("name"))],
                 }
             max_links = int(self.cfg.scoring["weakness"]["thresholds"]["broken_links_max_checked"])
             snap["broken_links"] = await check_links(self.fetcher, parsed.internal_links()[:max_links])

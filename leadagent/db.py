@@ -58,8 +58,17 @@ BUSINESS_COLUMNS: dict[str, str] = {
     "hook_es": "TEXT",
     "scored_at": "TEXT",
     "report_path": "TEXT",
+    # --- Kontaktdaten der Firma (aus Website + Places) ---
+    "contact_phones": "TEXT",                  # JSON, E.164
+    "contact_emails": "TEXT",                  # JSON, nur allgemeine Firmenadressen (info@ …)
+    "contact_whatsapp": "TEXT",
+    "contact_page_url": "TEXT",
+    "booking_url": "TEXT",
+    "social_links": "TEXT",                    # JSON {netz: url}
     # --- Kontakt & Compliance ---
-    "contact_channel": "TEXT",                 # phone | visit | post | linkedin
+    "contact_channel": "TEXT",                 # phone | visit | post | linkedin | email (nur mit Einwilligung)
+    "email_consent": "INTEGER DEFAULT 0",      # LSSI Art. 21: Einwilligung für E-Mails liegt vor
+    "email_consent_at": "TEXT",
     "opt_out": "INTEGER DEFAULT 0",
     "opt_out_at": "TEXT",
     "legal_basis_note": "TEXT",
@@ -67,7 +76,8 @@ BUSINESS_COLUMNS: dict[str, str] = {
     "notes": "TEXT",
 }
 
-JSON_COLUMNS = {"place_ids", "types", "opening_hours", "can_pay_signals", "findings", "upsell_tags"}
+JSON_COLUMNS = {"place_ids", "types", "opening_hours", "can_pay_signals", "findings", "upsell_tags",
+                "contact_phones", "contact_emails", "social_links"}
 
 
 def now_iso() -> str:

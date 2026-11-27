@@ -8,9 +8,11 @@
 
 | Erlaubt (Firmendaten, öffentlich) | Nicht erlaubt / wird nicht gespeichert |
 |---|---|
-| Firmenname, Geschäftsadresse, Geschäftstelefon, Website, Branche | private Telefonnummern, private Adressen |
+| Firmenname, Geschäftsadresse, Geschäftstelefon(e), WhatsApp-Business-Nummer, Website, Branche | private Telefonnummern, private Adressen |
+| **allgemeine** Firmen-E-Mails (info@, citas@, recepcion@, firmenname@gmail.com) | persönliche E-Mails (maria.garcia@…, dpo.juan@…): werden schon beim Audit verworfen |
+| Kontaktseite, Buchungslink, Firmenprofile auf Facebook/Instagram/LinkedIn | private Social-Media-Profile von Personen |
 | Google-Rating, Anzahl Reviews, Öffnungszeiten, Place-ID | Inhalte einzelner Reviews, Namen von Rezensenten |
-| technische Website-Merkmale (HTML, Screenshots der Startseite) | E-Mail-Adressen (werden **nicht** extrahiert) |
+| technische Website-Merkmale (HTML, Screenshots der Startseite) | |
 | ob ein NIF/CIF im Aviso Legal steht (nur ja/nein) | den NIF/CIF-Wert selbst |
 | Namen der Cookies, die eine Seite setzt | Cookie-**Werte** |
 | | Namen von Mitarbeitenden, Ärzt:innen, Anwält:innen usw. |
@@ -37,7 +39,7 @@ des RGPD. Das Tool markiert vermutliche Einzelunternehmer mit `likely_sole_trade
 
 | Kanal | Regel |
 |---|---|
-| **E-Mail / SMS / WhatsApp** | ❌ **Kein Erstkontakt.** LSSI Art. 21 verbietet kommerzielle elektronische Nachrichten ohne vorherige Einwilligung, und zwar auch B2B. Die AEPD verhängt dafür regelmäßig Bußgelder. Das Tool **versendet keine E-Mails** und extrahiert auch keine Adressen. |
+| **E-Mail / SMS / WhatsApp** | ❌ **Kein Erstkontakt.** LSSI Art. 21 verbietet kommerzielle elektronische Nachrichten ohne vorherige Einwilligung, und zwar auch B2B. Die AEPD verhängt dafür regelmäßig Bußgelder. Das Tool **versendet keine E-Mails**. Die gespeicherten Firmen-E-Mails sind in CSV und Dashboard als „nur mit Einwilligung“ markiert. Erst wenn die Firma zugestimmt hat (z. B. am Telefon: „¿Le envío el informe por email?“ → „Sí“), `mark <id> --email-consent` setzen. Erst danach akzeptiert das Tool `--channel email`. |
 | **Telefon** | ✅ an die Geschäftsnummer, freundlich, kurz, mit Möglichkeit zum Widerspruch. Bei `likely_sole_trader = 1` gilt: Seit 2023 (Art. 66.1.b Ley 11/2022 General de Telecomunicaciones) sind Werbeanrufe an natürliche Personen nur mit Einwilligung oder anderer Rechtsgrundlage zulässig. Deshalb vorher die **Lista Robinson** prüfen und im Zweifel Post oder einen Besuch wählen. |
 | **Persönlicher Besuch** | ✅ ideal: Mini-Audit ausgedruckt mitbringen. |
 | **Post** | ✅ Mini-Audit (PDF) als persönlicher Brief an die Firma. |
@@ -49,7 +51,11 @@ Den Kanal pro Lead dokumentieren:
 python -m leadagent mark 12 --channel phone --note "Llamada 27/11, interesada, volver a llamar en enero"
 ```
 
-E-Mail wird vom Tool als Kanal abgelehnt.
+`--channel email` wird ohne vorher gesetzte Einwilligung abgelehnt:
+
+```
+python -m leadagent mark 12 --email-consent --channel email --note "Aceptó recibir el informe por email (llamada 27/11)"
+```
 
 ## 4. Widerspruch / Opt-out
 

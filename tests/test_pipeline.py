@@ -84,3 +84,17 @@ def test_db_migration_adds_missing_columns(tmp_path):
     db = DB(path)
     cols = {r["name"] for r in db.conn.execute("PRAGMA table_info(businesses)")}
     assert {"opt_out", "contact_channel", "legal_basis_note", "segment"} <= cols
+
+
+def test_score_business_collects_contacts(cfg, site_html):
+    snap = snapshot(site_html)
+    snap["legal"]["aviso"]["emails"] = ["info@sonrisaturia.example"]
+    res = score_business(base_biz(phone_e164="+34963123456", name="Clínica Dental Sonrisa Turia"), snap, cfg)
+    assert res["contact_phones"][0] == "+34963123456"
+    assert "info@sonrisaturia.example" in res["contact_emails"]
+    assert set(res["social_links"]) == {"facebook", "instagram"}
+
+
+def test_social_only_business_keeps_profile_link(cfg):
+    res = score_business(base_biz(website="https://www.facebook.com/x", website_kind="social"), None, cfg)
+    assert res["social_links"] == {"facebook": "https://www.facebook.com/x"}

@@ -35,3 +35,5 @@ def test_demo_end_to_end(tmp_path):
     assert res["audits"] >= 2 and res["pdfs"] == res["audits"]
     sonrisa = next(b for b in db.query() if b["name"] == "Clínica Dental Sonrisa Turia")
     assert {"cookies_before_consent", "broken_links", "no_click_to_call"} <= {f["id"] for f in sonrisa["findings"]}
+    assert sonrisa["contact_emails"] == ["info@sonrisaturia.example"]  # persönliche DPO-Adresse verworfen
+    assert "+34963123456" in sonrisa["contact_phones"]

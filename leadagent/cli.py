@@ -163,7 +163,9 @@ def status(
 @app.command()
 def mark(
     lead_id: int = typer.Argument(..., help="Lead-ID (siehe Dashboard/CSV)"),
-    channel: Optional[str] = typer.Option(None, "--channel", help="phone | visit | post | linkedin"),
+    channel: Optional[str] = typer.Option(None, "--channel", help="phone | visit | post | linkedin | email*"),
+    email_consent: bool = typer.Option(False, "--email-consent",
+                                       help="Firma hat E-Mail-Kontakt ausdrücklich erlaubt (z. B. am Telefon)"),
     opt_out: bool = typer.Option(False, "--opt-out", help="Firma will keinen Kontakt – dauerhaft ausschließen"),
     note: Optional[str] = typer.Option(None, "--note"),
 ):
@@ -173,9 +175,15 @@ def mark(
     if not biz:
         raise typer.BadParameter(f"Lead #{lead_id} nicht gefunden")
     fields: dict = {}
+    if email_consent:
+        fields.update(email_consent=1, email_consent_at=now_iso())
     if channel:
-        if channel not in ("phone", "visit", "post", "linkedin"):
-            raise typer.BadParameter("Erlaubt: phone, visit, post, linkedin (kein E-Mail-Erstkontakt, LSSI Art. 21)")
+        allowed = ("phone", "visit", "post", "linkedin")
+        if channel == "email" and not (email_consent or biz.get("email_consent")):
+            raise typer.BadParameter("E-Mail nur mit Einwilligung (LSSI Art. 21): erst --email-consent setzen, "
+                                     "z. B. nachdem die Firma am Telefon zugestimmt hat.")
+        if channel not in allowed + ("email",):
+            raise typer.BadParameter("Erlaubt: phone, visit, post, linkedin, email (nur mit Einwilligung)")
         fields["contact_channel"] = channel
     if opt_out:
         fields.update(opt_out=1, opt_out_at=now_iso())
