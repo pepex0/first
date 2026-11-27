@@ -17,9 +17,11 @@ def opportunity_score(can_pay: float, weakness: float | None, website_kind: str,
 
 
 def segment(can_pay: float, weakness: float | None, website_kind: str, cfg: dict,
-            audited: bool = True) -> tuple[str, str]:
+            audited: bool = True, confidence: float = 1.0) -> tuple[str, str]:
     """Rückgabe: (segment, begründung)."""
     a, b, sw, d = cfg["A"], cfg["B"], cfg["sin_web"], cfg["discard"]
+    if confidence < cfg.get("min_confidence", 0):
+        return DISCARD, f"datos insuficientes para estimar la capacidad de pago (confianza {confidence:.0%})"
     if website_kind in NO_OWN_WEBSITE:
         label = {"none": "sin web", "social": "solo redes sociales", "directory": "solo directorio",
                  "broken": "la web no carga"}[website_kind]

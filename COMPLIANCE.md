@@ -94,7 +94,17 @@ python -m leadagent mark 12 --opt-out --note "No desea contacto"
   - Leads nur intern nutzen, nicht veröffentlichen oder weiterverkaufen.
 - Werden Places-Daten irgendwo angezeigt, die Google-Attribution beachten.
 
-## 7. Aufbewahrung
+## 7. OpenStreetMap (`discover --source osm`)
+
+- Daten © OpenStreetMap-Mitwirkende, Lizenz **ODbL**. Bei Weitergabe der Daten die Quelle nennen;
+  im Dashboard steht der Hinweis.
+- Nominatim (Geokodierung): max. 1 Request/s, eigener User-Agent, nur eine Abfrage pro Suche.
+- Overpass: eine Abfrage pro Branche. Bei Fehlern rotiert das Tool über mehrere öffentliche
+  Server, mit Pausen dazwischen.
+- OSM enthält keine Bewertungen. Can Pay ist deshalb „vorläufig“; der Hinweis steht in der
+  Segment-Begründung. Mit Places-Key lassen sich die Daten später anreichern.
+
+## 8. Aufbewahrung
 
 - Leads ohne Interesse nach spätestens **12 Monaten** löschen (außer Sperrliste).
 - Screenshots und Snapshots (`data/`) sind interne Arbeitsdaten. Sie landen nicht im Git-Repo

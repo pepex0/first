@@ -35,6 +35,7 @@ BUSINESS_COLUMNS: dict[str, str] = {
     "stadt": "TEXT",                           # Suchstadt
     "locations_count": "INTEGER DEFAULT 1",
     "places_fetched_at": "TEXT",
+    "source": "TEXT DEFAULT 'google_places'",  # google_places | osm
     "created_at": "TEXT",
     # --- Audit ---
     "audit_status": "TEXT DEFAULT 'pending'",  # pending | done | error | skipped_robots | not_needed

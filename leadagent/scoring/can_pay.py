@@ -11,10 +11,11 @@ WEBSITE_SIGNALS = ("ad_budget", "booking_tool", "social_media", "hiring")
 def signal_values(biz: dict, site_signals: dict | None, industry: dict, city: dict | None,
                   hours: tuple[float | None, bool], cfg: dict, revenue: float | None = None) -> dict:
     """Rohdaten -> Signale je 0..1 (None = unbekannt)."""
+    reviews_known = biz.get("review_count") is not None   # OSM-Quelle: keine Bewertungen bekannt
     reviews = biz.get("review_count") or 0
     rating = biz.get("rating")
     v: dict[str, float | None] = {}
-    v["reviews"] = interp(cfg["reviews_curve"], reviews)
+    v["reviews"] = interp(cfg["reviews_curve"], reviews) if reviews_known else None
     if rating is None or reviews == 0:
         v["rating"] = None
     else:

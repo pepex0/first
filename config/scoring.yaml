@@ -77,6 +77,9 @@ segments:
     near_weakness_high: 95
   sin_web:
     can_pay_min: 60
+  # Unter dieser Datenbasis (Anteil bekannter Signal-Gewichte) wird nicht segmentiert,
+  # z. B. OSM-Eintrag ohne Website und ohne Bewertungen.
+  min_confidence: 0.5
   discard:
     weakness_below: 30
     can_pay_below: 60

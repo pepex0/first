@@ -5,6 +5,7 @@
 #   booking_relevant: Online-Termin/Reserva ist hier ein echter Umsatzhebel
 #   international:    in Touristengebieten sind Fremdsprachen besonders relevant
 #   client_noun:      wie die Kunden im Gesprächsaufhänger heißen
+#   osm_selectors:    Overpass-Selektoren für discover --source osm
 
 clinica_dental:
   label: Clínica dental
@@ -14,6 +15,9 @@ clinica_dental:
   booking_relevant: true
   international: true
   client_noun: pacientes
+  osm_selectors:
+    - 'nwr["amenity"="dentist"]'
+    - 'nwr["healthcare"="dentist"]'
 
 clinica_estetica:
   label: Clínica estética
@@ -23,6 +27,9 @@ clinica_estetica:
   booking_relevant: true
   international: true
   client_noun: pacientes
+  osm_selectors:
+    - 'nwr["shop"="beauty"]'
+    - 'nwr["amenity"="clinic"]["healthcare:speciality"~"plastic|aesthetic|cosmetic|dermatology"]'
 
 fisioterapia:
   label: Fisioterapia
@@ -32,6 +39,8 @@ fisioterapia:
   booking_relevant: true
   international: false
   client_noun: pacientes
+  osm_selectors:
+    - 'nwr["healthcare"="physiotherapist"]'
 
 abogados:
   label: Abogados
@@ -41,6 +50,8 @@ abogados:
   booking_relevant: false
   international: true
   client_noun: clientes
+  osm_selectors:
+    - 'nwr["office"="lawyer"]'
 
 gestoria:
   label: Gestoría / Asesoría
@@ -50,6 +61,8 @@ gestoria:
   booking_relevant: false
   international: false
   client_noun: clientes
+  osm_selectors:
+    - 'nwr["office"~"^(accountant|tax_advisor)$"]'
 
 inmobiliaria:
   label: Inmobiliaria
@@ -59,6 +72,9 @@ inmobiliaria:
   booking_relevant: false
   international: true
   client_noun: clientes
+  osm_selectors:
+    - 'nwr["office"="estate_agent"]'
+    - 'nwr["shop"="estate_agent"]'
 
 reformas:
   label: Reformas / Construcción
@@ -68,6 +84,9 @@ reformas:
   booking_relevant: false
   international: true
   client_noun: clientes
+  osm_selectors:
+    - 'nwr["craft"="builder"]'
+    - 'nwr["office"="construction_company"]'
 
 taller:
   label: Taller mecánico
@@ -77,6 +96,8 @@ taller:
   booking_relevant: true
   international: false
   client_noun: clientes
+  osm_selectors:
+    - 'nwr["shop"="car_repair"]'
 
 hotel:
   label: Hotel boutique
@@ -86,6 +107,9 @@ hotel:
   booking_relevant: true
   international: true
   client_noun: huéspedes
+  osm_selectors:
+    - 'nwr["tourism"="hotel"]'
+    - 'nwr["tourism"="guest_house"]'
 
 restaurante:
   label: Restaurante
@@ -95,6 +119,8 @@ restaurante:
   booking_relevant: true
   international: true
   client_noun: clientes
+  osm_selectors:
+    - 'nwr["amenity"="restaurant"]'
 
 academia:
   label: Academia
@@ -104,6 +130,8 @@ academia:
   booking_relevant: false
   international: false
   client_noun: alumnos
+  osm_selectors:
+    - 'nwr["amenity"~"^(language_school|driving_school|prep_school)$"]'
 
 default:
   label: Otro

@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     audit_concurrency: int = 3
     psi_concurrency: int = 4
     psi_enabled: bool = True
+    # api = PageSpeed Insights API, lighthouse = lokales Lighthouse (npm i -g lighthouse),
+    # auto = API wenn Key vorhanden, sonst lokales Lighthouse falls installiert
+    psi_backend: str = "auto"
+    lighthouse_cmd: str = "lighthouse"
     chromium_executable_path: str = ""
     data_dir: Path = Path("data")
     config_dir: Path = PROJECT_ROOT / "config"

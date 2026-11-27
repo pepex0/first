@@ -87,3 +87,62 @@ async def run_both(backend: PSIBackend | None, url: str) -> dict:
         return {"mobile": None, "desktop": None}
     mobile, desktop = await asyncio.gather(backend.run(url, "mobile"), backend.run(url, "desktop"))
     return {"mobile": mobile, "desktop": desktop}
+
+
+class LighthouseLocal:
+    """Ersatz für die PSI-API: führt Lighthouse lokal aus (gleiche Kennzahlen wie PageSpeed Insights,
+    aber ohne Felddaten echter Nutzer). Benötigt Node + `npm i -g lighthouse`."""
+
+    def __init__(self, cmd: str = "lighthouse", chrome_path: str = "", concurrency: int = 2,
+                 timeout: float = 150.0, strategies: tuple[str, ...] = ("mobile", "desktop")):
+        self.cmd = cmd
+        self.chrome_path = chrome_path
+        self.sem = asyncio.Semaphore(concurrency)
+        self.timeout = timeout
+        self.strategies = strategies
+
+    async def run(self, url: str, strategy: str) -> dict | None:
+        import json
+        import os
+        import tempfile
+
+        if strategy not in self.strategies:
+            return None
+        args = [*self.cmd.split(), url, "--quiet", "--output=json", "--locale=es",
+                "--only-categories=performance,seo,accessibility,best-practices",
+                "--chrome-flags=--headless=new --no-sandbox --disable-dev-shm-usage"]
+        if strategy == "desktop":
+            args.append("--preset=desktop")
+        env = dict(os.environ)
+        if self.chrome_path:
+            env["CHROME_PATH"] = self.chrome_path
+        async with self.sem:
+            with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as fh:
+                out_path = fh.name
+            try:
+                proc = await asyncio.create_subprocess_exec(
+                    *args, f"--output-path={out_path}", env=env,
+                    stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.PIPE)
+                try:
+                    _, err = await asyncio.wait_for(proc.communicate(), self.timeout)
+                except asyncio.TimeoutError:
+                    proc.kill()
+                    log.warning("Lighthouse %s (%s): Timeout", url, strategy)
+                    return None
+                if proc.returncode != 0:
+                    log.warning("Lighthouse %s (%s) fehlgeschlagen: %s", url, strategy, (err or b"")[-300:].decode(errors="ignore"))
+                    return None
+                with open(out_path, encoding="utf-8") as fh:
+                    lhr = json.load(fh)
+                if lhr.get("runtimeError"):
+                    log.warning("Lighthouse %s (%s): %s", url, strategy, lhr["runtimeError"].get("message"))
+                    return None
+                return parse_psi({"lighthouseResult": lhr})
+            except (OSError, ValueError) as e:
+                log.warning("Lighthouse %s (%s) nicht ausführbar: %s", url, strategy, e)
+                return None
+            finally:
+                try:
+                    os.unlink(out_path)
+                except OSError:
+                    pass

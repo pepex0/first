@@ -54,7 +54,9 @@ def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: Revenu
     cp, conf = can_pay_score(values, sc["can_pay"]["weights"], sc["can_pay"].get("bonus"))
     weak = weakness_score(findings, sc["weakness"]["cap"], sc["weakness"].get("saturation", 0)) if (kind == "own" and audited) else None
     opp = opportunity_score(cp, weak, kind, sc["opportunity"])
-    seg, reason = segment(cp, weak, kind, sc["segments"], audited=audited)
+    seg, reason = segment(cp, weak, kind, sc["segments"], audited=audited, confidence=conf)
+    if biz.get("review_count") is None and seg != "DESCARTADO":
+        reason += " · sin reseñas de Google (fuente OSM)"
     tags = upsell_tags(biz, findings, site_signals, industry, kind, sc["upsell"])
     if kind in ("social", "directory") and biz.get("website"):
         from leadagent.discovery.dedupe import normalize_domain

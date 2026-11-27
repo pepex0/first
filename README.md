@@ -24,7 +24,16 @@ Benötigte Keys (Google Cloud Console, jeweils API aktivieren):
 | `GOOGLE_PLACES_API_KEY` | Places API (New) |
 | `PAGESPEED_API_KEY` | PageSpeed Insights API |
 
-Ohne PageSpeed-Key läuft alles, nur die PSI-Checks entfallen (alternativ `--no-psi`).
+**Ohne Google-Keys** geht es auch:
+- **Firmensuche:** `--source osm` sucht über OpenStreetMap (kostenlos, ODbL). Dort fehlen die
+  Google-Bewertungen, der Can Pay ist also weniger sicher.
+- **Performance:** Ist Lighthouse lokal installiert (`npm i -g lighthouse`), misst das Tool damit
+  statt mit PageSpeed Insights (`PSI_BACKEND=auto|api|lighthouse`, `LIGHTHOUSE_CMD`).
+- Ohne beides entfallen nur die Performance-Checks (alternativ `--no-psi`).
+
+```bash
+python -m leadagent run-all --source osm --branche "clínica dental" --stadt "Valencia" --radius-km 15 --only-with-website --limit 80
+```
 Eigene Agenturdaten und den Vorschlagssatz trägst du in `config/agency.yaml` ein.
 
 ## Probelauf ohne Keys

@@ -28,19 +28,33 @@ def _ctx() -> tuple[Settings, AppConfig, DB]:
 
 
 def _psi_backend(settings: Settings):
-    from leadagent.audit.pagespeed import PageSpeedClient
+    import shutil
+
+    from leadagent.audit.pagespeed import LighthouseLocal, PageSpeedClient
 
     if not settings.psi_enabled:
         return None
-    if not settings.pagespeed_api_key:
-        log.warning("PAGESPEED_API_KEY fehlt – PSI wird übersprungen (ohne Key gibt Google fast nur HTTP 429).")
-        return None
-    return PageSpeedClient(settings.pagespeed_api_key, settings.psi_concurrency)
+    mode = settings.psi_backend.lower()
+    if mode == "api" or (mode == "auto" and settings.pagespeed_api_key):
+        return PageSpeedClient(settings.pagespeed_api_key, settings.psi_concurrency)
+    if mode in ("lighthouse", "auto") and shutil.which(settings.lighthouse_cmd.split()[0]):
+        log.info("Performance-Messung mit lokalem Lighthouse (%s).", settings.lighthouse_cmd)
+        return LighthouseLocal(settings.lighthouse_cmd, settings.chromium_executable_path)
+    log.warning("Weder PAGESPEED_API_KEY noch lokales Lighthouse – Performance-Checks entfallen.")
+    return None
 
 
-def do_discover(settings, cfg, db, branche, stadt, limit, backend=None) -> dict:
+def do_discover(settings, cfg, db, branche, stadt, limit, backend=None, source="google",
+                radius_km=None, only_with_website=False) -> dict:
     from leadagent.discovery.places import PlacesClient, PlacesError, discover
 
+    if source == "osm":
+        from leadagent.discovery.osm import OSMClient, OSMError, discover_osm
+        try:
+            return discover_osm(db, cfg, OSMClient(settings.user_agent), branche, stadt, limit,
+                                radius_km, only_with_website)
+        except OSMError as e:
+            _fail(str(e))
     try:
         backend = backend or PlacesClient(settings.google_places_api_key, settings.request_timeout_seconds)
         return discover(db, cfg, backend, branche, stadt, limit)
@@ -70,10 +84,14 @@ def discover(
     branche: str = typer.Option(..., "--branche", help='z. B. "clínica dental"'),
     stadt: str = typer.Option(..., "--stadt", help='z. B. "Valencia"'),
     limit: int = typer.Option(50, "--limit", min=1, max=500),
+    source: str = typer.Option("google", "--source", help="google (Places API) | osm (OpenStreetMap, ohne Key)"),
+    radius_km: Optional[float] = typer.Option(None, "--radius-km", help="nur osm: Umkreis statt Stadtgrenze"),
+    only_with_website: bool = typer.Option(False, "--only-with-website", help="nur osm: nur Einträge mit Website"),
 ):
-    """Firmen über die Google Places API finden (resume-fähig, mit Dedupe)."""
+    """Firmen finden: Google Places API oder OpenStreetMap (resume-fähig, mit Dedupe)."""
     settings, cfg, db = _ctx()
-    stats = do_discover(settings, cfg, db, branche, stadt, limit)
+    stats = do_discover(settings, cfg, db, branche, stadt, limit, source=source, radius_km=radius_km,
+                        only_with_website=only_with_website)
     typer.echo(f"Discovery: {stats}")
 
 
@@ -126,13 +144,16 @@ def run_all(
     limit: int = typer.Option(50, "--limit", min=1, max=500),
     no_psi: bool = typer.Option(False, "--no-psi"),
     no_pdf: bool = typer.Option(False, "--no-pdf"),
+    source: str = typer.Option("google", "--source", help="google (Places API) | osm (OpenStreetMap, ohne Key)"),
+    radius_km: Optional[float] = typer.Option(None, "--radius-km", help="nur osm: Umkreis statt Stadtgrenze"),
+    only_with_website: bool = typer.Option(False, "--only-with-website", help="nur osm: nur Einträge mit Website"),
 ):
     """discover -> audit -> score -> report für eine Branche + Stadt."""
     from leadagent.report.build import run_report
     from leadagent.scoring.pipeline import run_scoring
 
     settings, cfg, db = _ctx()
-    typer.echo(f"1/4 Discovery: {do_discover(settings, cfg, db, branche, stadt, limit)}")
+    typer.echo(f"1/4 Discovery: {do_discover(settings, cfg, db, branche, stadt, limit, source=source, radius_km=radius_km, only_with_website=only_with_website)}")
     typer.echo(f"2/4 Audit:     {do_audit(settings, cfg, db, branche, stadt, use_psi=not no_psi)}")
     typer.echo(f"3/4 Scoring:   {run_scoring(db, cfg, settings, branche, stadt)}")
     res = run_report(db, cfg, settings, None, branche, stadt, pdf=not no_pdf)
