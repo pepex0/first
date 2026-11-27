@@ -28,6 +28,21 @@ def load_snapshot(path: str | None) -> dict | None:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def exclusion_reason(biz: dict, cfg: AppConfig) -> str | None:
+    """Ketten/Franchises und Unterseiten größerer Organisationen sind keine Zielkunden."""
+    from urllib.parse import urlsplit
+
+    ex = cfg.scoring.get("exclude") or {}
+    url = biz.get("website") or ""
+    domain = (biz.get("domain") or "").lower()
+    if any(c in domain for c in ex.get("chain_domains", [])):
+        return f"cadena o franquicia ({domain}): la web la gestiona la central"
+    depth = len([p for p in urlsplit(url).path.split("/") if p])
+    if biz.get("website_kind") == "own" and depth > ex.get("max_path_depth", 99):
+        return f"la ficha apunta a una subpágina de otra organización ({domain})"
+    return None
+
+
 def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: RevenueProvider | None = None) -> dict:
     """Reine Bewertung eines Leads. Rückgabe: Felder für die DB."""
     sc = cfg.scoring
@@ -55,6 +70,9 @@ def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: Revenu
     weak = weakness_score(findings, sc["weakness"]["cap"], sc["weakness"].get("saturation", 0)) if (kind == "own" and audited) else None
     opp = opportunity_score(cp, weak, kind, sc["opportunity"])
     seg, reason = segment(cp, weak, kind, sc["segments"], audited=audited, confidence=conf)
+    excluded = exclusion_reason(biz, cfg)
+    if excluded:
+        seg, reason = "DESCARTADO", excluded
     if biz.get("review_count") is None and seg != "DESCARTADO":
         reason += " · sin reseñas de Google (fuente OSM)"
     tags = upsell_tags(biz, findings, site_signals, industry, kind, sc["upsell"])

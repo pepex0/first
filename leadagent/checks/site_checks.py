@@ -98,6 +98,19 @@ def check_copyright(snap: dict, site: ParsedSite, ctx: CheckContext) -> list[Hit
     return []
 
 
+FREE_HOSTS = ("wixsite.com", "wordpress.com", "blogspot.com", "blogspot.es", "webnode.es", "webnode.com",
+              "jimdosite.com", "jimdofree.com", "site123.me", "weebly.com", "godaddysites.com", "mozello.com",
+              "strikingly.com", "wix.com", "negocio.site", "ueniweb.com", "webador.es", "squarespace.com")
+
+
+def check_free_subdomain(snap: dict, site: ParsedSite, ctx: CheckContext) -> list[Hit]:
+    host = (site.domain or "").split(":")[0]
+    for h in FREE_HOSTS:
+        if host == h or host.endswith("." + h):
+            return [("free_subdomain", host)]
+    return []
+
+
 def check_broken_links(snap: dict, site: ParsedSite, ctx: CheckContext) -> list[Hit]:
     bl = snap.get("broken_links") or {}
     broken = bl.get("broken") or []
@@ -355,7 +368,7 @@ def check_i18n(snap: dict, site: ParsedSite, ctx: CheckContext) -> list[Hit]:
 
 
 ALL_CHECKS: list[Callable[[dict, ParsedSite, CheckContext], list[Hit]]] = [
-    check_https, check_mobile, check_psi, check_weight, check_tech, check_copyright,
+    check_https, check_free_subdomain, check_mobile, check_psi, check_weight, check_tech, check_copyright,
     check_broken_links, check_conversion, check_seo, check_legal, check_i18n,
 ]
 

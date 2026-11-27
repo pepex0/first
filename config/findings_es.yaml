@@ -97,6 +97,17 @@ outdated_copyright:
   cost_es: "Una web que parece desatendida genera dudas: ¿seguirán abiertos?, ¿estarán actualizados los precios?"
   hook_es: "en el pie de página todavía aparece el año {evidence}, lo que puede dar la impresión de que la web no se actualiza"
 
+free_subdomain:
+  weight: 10
+  category: trust
+  sales_value: 3
+  screenshot: desktop
+  upsell: null
+  title_es: "La web está en un dominio gratuito"
+  explain_es: "Su web funciona en una dirección gratuita ({evidence}) en lugar de un dominio propio."
+  cost_es: "Transmite poca profesionalidad, Google la posiciona peor y no tienen el control de la dirección."
+  hook_es: "la web está en una dirección gratuita ({evidence}) en lugar de un dominio propio"
+
 old_jquery:
   weight: 4
   category: tech

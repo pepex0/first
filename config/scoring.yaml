@@ -87,3 +87,13 @@ segments:
 upsell:
   reviews_management_rating_below: 4.3
   reviews_management_reviews_below: 30
+
+exclude:
+  # Ketten/Franchises: die lokale Filiale kauft keine eigene Website (Domain-Teilstrings)
+  chain_domains: [adeslas, asisa, dentix, vitaldent, sanitas, dkv.es, caser, unidental, dentalcompany,
+                  vivanta, idental, mapfre, quironsalud, vithas, hospital, tecnocasa, redpiso, remax,
+                  century21, engelvoelkers, donpiso, gilmar, solvia, alfainmobiliaria, opencel, depilhair,
+                  centrosaludmapfre, fisiofocus, upv.es, odsolidaria, gva.es, comercioscomunitatvalenciana,
+                  quiropracticos.com.es, percentservicios]
+  # Website-URL mit so vielen Pfadsegmenten = Unterseite einer größeren Organisation
+  max_path_depth: 1

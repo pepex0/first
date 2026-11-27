@@ -98,3 +98,22 @@ def test_score_business_collects_contacts(cfg, site_html):
 def test_social_only_business_keeps_profile_link(cfg):
     res = score_business(base_biz(website="https://www.facebook.com/x", website_kind="social"), None, cfg)
     assert res["social_links"] == {"facebook": "https://www.facebook.com/x"}
+
+
+def test_chains_and_org_subpages_are_excluded(cfg, site_html):
+    res = score_business(base_biz(website="https://www.adeslasdental.es/", domain="adeslasdental.es"), snapshot(site_html), cfg)
+    assert res["segment"] == "DESCARTADO" and "cadena" in res["segment_reason"]
+    res = score_business(base_biz(website="https://odsolidaria.org/clinicas/valencia/", domain="odsolidaria.org"), snapshot(site_html), cfg)
+    assert res["segment"] == "DESCARTADO"
+    res = score_business(base_biz(website="https://www.otra-org.es/centros/valencia/", domain="otra-org.es"), snapshot(site_html), cfg)
+    assert "subpágina" in res["segment_reason"]
+    res = score_business(base_biz(website="https://dentistasgrau.com/contacto", domain="dentistasgrau.com"), snapshot(site_html), cfg)
+    assert res["segment"] == "A"
+
+
+def test_free_subdomain_finding(cfg):
+    from leadagent.checks.parse import ParsedSite
+    from leadagent.checks.site_checks import CheckContext, check_free_subdomain
+    ctx = CheckContext(thresholds={}, industry={}, city=None)
+    assert check_free_subdomain({}, ParsedSite("", "https://moltoabogados.wixsite.com/x"), ctx) == [("free_subdomain", "moltoabogados.wixsite.com")]
+    assert check_free_subdomain({}, ParsedSite("", "https://bufete.es/"), ctx) == []
