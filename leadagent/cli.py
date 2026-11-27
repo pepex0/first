@@ -237,3 +237,25 @@ def demo(no_pdf: bool = typer.Option(False, "--no-pdf")):
 
     res = run_demo(pdf=not no_pdf)
     typer.echo(f"Demo fertig. Dashboard: {res['dashboard']}")
+
+
+@app.command()
+def top(
+    n: int = typer.Option(10, "--n", min=1, max=200),
+    branche: Optional[str] = typer.Option(None, "--branche"),
+    stadt: Optional[str] = typer.Option(None, "--stadt"),
+):
+    """Die besten N Leads (erst A, dann B, nach Opportunity) als Anrufliste: data/top<N>.csv."""
+    from leadagent.report.build import write_csv
+    from leadagent.scoring.weakness import top_findings
+
+    settings, _, db = _ctx()
+    where, params = search_filter(branche, stadt)
+    rows = db.query(where + " AND segment IN ('A','B') AND score_status='done'", params,
+                    order="CASE segment WHEN 'A' THEN 0 ELSE 1 END, opportunity DESC")[:n]
+    path = settings.data_dir / f"top{n}.csv"
+    write_csv(rows, path)
+    for i, b in enumerate(rows, 1):
+        fs = " | ".join(f["title_es"] for f in top_findings(b.get("findings") or [], 3))
+        typer.echo(f"{i:2}. [{b['segment']}] {b['name']} – {b.get('domain')} – {', '.join(b.get('contact_phones') or [])}\n    {fs}")
+    typer.echo(f"\n{len(rows)} Leads -> {path}")
