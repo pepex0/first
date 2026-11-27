@@ -1,0 +1,207 @@
+"""CLI: python -m leadagent <befehl>."""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+from typing import Optional
+
+import typer
+
+from leadagent.config import AppConfig, Settings, setup_logging
+from leadagent.db import DB, now_iso, search_filter
+
+app = typer.Typer(add_completion=False, no_args_is_help=True,
+                  help="Lead-Agent 'Webs Mejorables' – spanische KMU mit Budget, aber schwacher Website.")
+log = logging.getLogger("leadagent")
+
+
+def _fail(msg: str) -> None:
+    typer.secho(f"Fehler: {msg}", fg=typer.colors.RED, err=True)
+    raise typer.Exit(1)
+
+
+def _ctx() -> tuple[Settings, AppConfig, DB]:
+    settings = Settings()
+    setup_logging(settings)
+    return settings, AppConfig(settings.config_dir), DB(settings.db_path)
+
+
+def _psi_backend(settings: Settings):
+    from leadagent.audit.pagespeed import PageSpeedClient
+
+    if not settings.psi_enabled:
+        return None
+    if not settings.pagespeed_api_key:
+        log.warning("PAGESPEED_API_KEY fehlt – PSI wird übersprungen (ohne Key gibt Google fast nur HTTP 429).")
+        return None
+    return PageSpeedClient(settings.pagespeed_api_key, settings.psi_concurrency)
+
+
+def do_discover(settings, cfg, db, branche, stadt, limit, backend=None) -> dict:
+    from leadagent.discovery.places import PlacesClient, PlacesError, discover
+
+    try:
+        backend = backend or PlacesClient(settings.google_places_api_key, settings.request_timeout_seconds)
+        return discover(db, cfg, backend, branche, stadt, limit)
+    except PlacesError as e:
+        _fail(str(e))
+
+
+def do_audit(settings, cfg, db, branche=None, stadt=None, force=False, limit=None, psi=None, use_psi=True) -> dict:
+    from leadagent.audit.runner import AuditRunner
+
+    if psi is None and use_psi:
+        psi = _psi_backend(settings)
+    runner = AuditRunner(db, cfg, settings, psi)
+
+    async def go():
+        try:
+            return await runner.run(branche, stadt, force, limit)
+        finally:
+            if psi is not None and hasattr(psi, "aclose"):
+                await psi.aclose()
+
+    return asyncio.run(go())
+
+
+@app.command()
+def discover(
+    branche: str = typer.Option(..., "--branche", help='z. B. "clínica dental"'),
+    stadt: str = typer.Option(..., "--stadt", help='z. B. "Valencia"'),
+    limit: int = typer.Option(50, "--limit", min=1, max=500),
+):
+    """Firmen über die Google Places API finden (resume-fähig, mit Dedupe)."""
+    settings, cfg, db = _ctx()
+    stats = do_discover(settings, cfg, db, branche, stadt, limit)
+    typer.echo(f"Discovery: {stats}")
+
+
+@app.command()
+def audit(
+    branche: Optional[str] = typer.Option(None, "--branche"),
+    stadt: Optional[str] = typer.Option(None, "--stadt"),
+    force: bool = typer.Option(False, "--force", help="Auch bereits auditierte Websites neu prüfen"),
+    limit: Optional[int] = typer.Option(None, "--limit"),
+    no_psi: bool = typer.Option(False, "--no-psi", help="PageSpeed Insights überspringen"),
+):
+    """Websites auditieren: Playwright (Screenshots, DOM, Cookies), Unterseiten, PageSpeed."""
+    settings, cfg, db = _ctx()
+    stats = do_audit(settings, cfg, db, branche, stadt, force, limit, use_psi=not no_psi)
+    typer.echo(f"Audit: {stats}")
+
+
+@app.command()
+def score(
+    branche: Optional[str] = typer.Option(None, "--branche"),
+    stadt: Optional[str] = typer.Option(None, "--stadt"),
+):
+    """Can Pay, Weakness, Opportunity, Segment, Upsell-Tags und Gesprächsaufhänger berechnen."""
+    from leadagent.scoring.pipeline import run_scoring
+
+    settings, cfg, db = _ctx()
+    typer.echo(f"Scoring: {run_scoring(db, cfg, settings, branche, stadt)}")
+
+
+@app.command()
+def report(
+    segment: Optional[str] = typer.Option(None, "--segment", help="z. B. A oder A,B oder SIN_WEB"),
+    branche: Optional[str] = typer.Option(None, "--branche"),
+    stadt: Optional[str] = typer.Option(None, "--stadt"),
+    no_pdf: bool = typer.Option(False, "--no-pdf", help="Nur HTML-Mini-Audits, kein PDF"),
+):
+    """leads.csv, dashboard.html und Mini-Audits (HTML/PDF) für A/B-Leads erzeugen."""
+    from leadagent.report.build import run_report
+
+    settings, cfg, db = _ctx()
+    segs = [s.strip() for s in segment.split(",")] if segment else None
+    res = run_report(db, cfg, settings, segs, branche, stadt, pdf=not no_pdf)
+    typer.echo(f"CSV:       {res['csv']}\nDashboard: {res['dashboard']}\nMini-Audits: {res['audits']} (PDF: {res['pdfs']})")
+
+
+@app.command("run-all")
+def run_all(
+    branche: str = typer.Option(..., "--branche"),
+    stadt: str = typer.Option(..., "--stadt"),
+    limit: int = typer.Option(50, "--limit", min=1, max=500),
+    no_psi: bool = typer.Option(False, "--no-psi"),
+    no_pdf: bool = typer.Option(False, "--no-pdf"),
+):
+    """discover -> audit -> score -> report für eine Branche + Stadt."""
+    from leadagent.report.build import run_report
+    from leadagent.scoring.pipeline import run_scoring
+
+    settings, cfg, db = _ctx()
+    typer.echo(f"1/4 Discovery: {do_discover(settings, cfg, db, branche, stadt, limit)}")
+    typer.echo(f"2/4 Audit:     {do_audit(settings, cfg, db, branche, stadt, use_psi=not no_psi)}")
+    typer.echo(f"3/4 Scoring:   {run_scoring(db, cfg, settings, branche, stadt)}")
+    res = run_report(db, cfg, settings, None, branche, stadt, pdf=not no_pdf)
+    typer.echo(f"4/4 Report:    {res['dashboard']} · {res['csv']} · {res['audits']} Mini-Audits")
+
+
+@app.command()
+def status(
+    branche: Optional[str] = typer.Option(None, "--branche"),
+    stadt: Optional[str] = typer.Option(None, "--stadt"),
+):
+    """Überblick: Stand der Pipeline und Segmente."""
+    _, _, db = _ctx()
+    where, params = search_filter(branche, stadt, include_opt_out=True)
+    rows = db.query(where, params)
+    def count(key):
+        out: dict = {}
+        for r in rows:
+            out[r.get(key) or "-"] = out.get(r.get(key) or "-", 0) + 1
+        return out
+    typer.echo(f"Firmen gesamt: {len(rows)}  (Opt-out: {sum(1 for r in rows if r['opt_out'])})")
+    typer.echo(f"Website:  {count('website_kind')}")
+    typer.echo(f"Audit:    {count('audit_status')}")
+    typer.echo(f"Score:    {count('score_status')}")
+    typer.echo(f"Segmente: {count('segment')}")
+
+
+@app.command()
+def mark(
+    lead_id: int = typer.Argument(..., help="Lead-ID (siehe Dashboard/CSV)"),
+    channel: Optional[str] = typer.Option(None, "--channel", help="phone | visit | post | linkedin"),
+    opt_out: bool = typer.Option(False, "--opt-out", help="Firma will keinen Kontakt – dauerhaft ausschließen"),
+    note: Optional[str] = typer.Option(None, "--note"),
+):
+    """Kontaktkanal, Notiz oder Opt-out für einen Lead setzen."""
+    _, _, db = _ctx()
+    biz = db.get(lead_id)
+    if not biz:
+        raise typer.BadParameter(f"Lead #{lead_id} nicht gefunden")
+    fields: dict = {}
+    if channel:
+        if channel not in ("phone", "visit", "post", "linkedin"):
+            raise typer.BadParameter("Erlaubt: phone, visit, post, linkedin (kein E-Mail-Erstkontakt, LSSI Art. 21)")
+        fields["contact_channel"] = channel
+    if opt_out:
+        fields.update(opt_out=1, opt_out_at=now_iso())
+    if note:
+        fields["notes"] = note
+    db.update_business(lead_id, fields)
+    typer.echo(f"#{lead_id} {biz['name']}: {fields}")
+
+
+@app.command()
+def refresh(older_than_days: int = typer.Option(30, "--older-than-days")):
+    """Places-Daten aktualisieren, die älter als N Tage sind (Google-Caching-Regeln)."""
+    from leadagent.discovery.places import PlacesClient, PlacesError, refresh_places
+
+    settings, cfg, db = _ctx()
+    try:
+        n = refresh_places(db, PlacesClient(settings.google_places_api_key), older_than_days)
+    except PlacesError as e:
+        _fail(str(e))
+    typer.echo(f"{n} Leads aktualisiert.")
+
+
+@app.command()
+def demo(no_pdf: bool = typer.Option(False, "--no-pdf")):
+    """Probelauf ohne API-Keys: Fixture-Firmen + lokale Beispiel-Websites (Daten in data/demo/)."""
+    from leadagent.demo.run import run_demo
+
+    res = run_demo(pdf=not no_pdf)
+    typer.echo(f"Demo fertig. Dashboard: {res['dashboard']}")

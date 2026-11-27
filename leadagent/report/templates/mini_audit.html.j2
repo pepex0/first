@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mini-auditoría web · {{ biz.name }}</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #1d2433; --muted: #5d6677; --line: #e3e6ec; --accent: #0f6e5a; --accent-soft: #e7f4f0;
+    --warn: #b4441c; --warn-soft: #fbeee8; --paper: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #eef0f3; color: var(--ink);
+    font: 10.5pt/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .page { width: 210mm; min-height: 297mm; margin: 0 auto; background: var(--paper);
+    padding: 14mm 15mm 12mm; display: flex; flex-direction: column; gap: 5mm; }
+  @media print { html, body { background: #fff; } .page { margin: 0; } }
+  header { display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 2px solid var(--ink); padding-bottom: 3mm; }
+  header .kicker { font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  header h1 { margin: 1mm 0 0; font-size: 19pt; line-height: 1.15; }
+  header .meta { text-align: right; font-size: 8.5pt; color: var(--muted); }
+  .intro { margin: 0; color: var(--ink); }
+  .shots { display: grid; grid-template-columns: 1fr 34mm; gap: 4mm; align-items: start; }
+  .shot { border: 1px solid var(--line); border-radius: 2mm; overflow: hidden; background: #f6f7f9; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .shot.desktop { height: 52mm; } .shot.mobile { height: 52mm; border-radius: 3mm; }
+  .shot-label { font-size: 7.5pt; color: var(--muted); margin-top: 1mm; }
+  .stats { display: flex; gap: 3mm; }
+  .stat { flex: 1; border: 1px solid var(--line); border-radius: 2mm; padding: 2mm 3mm; }
+  .stat b { display: block; font-size: 14pt; }
+  .stat span { font-size: 8pt; color: var(--muted); }
+  .findings { display: flex; flex-direction: column; gap: 3mm; }
+  .finding { display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; padding: 3mm 3.5mm;
+    border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 2mm; }
+  .finding .n { width: 8mm; height: 8mm; border-radius: 50%; background: var(--warn-soft); color: var(--warn);
+    font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .finding h2 { margin: 0 0 1mm; font-size: 11.5pt; }
+  .finding p { margin: 0; }
+  .finding .cost { margin-top: 1.2mm; color: var(--warn); font-size: 9.5pt; }
+  .finding .where { font-size: 7.5pt; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .proposal { background: var(--accent-soft); border-radius: 2mm; padding: 3.5mm 4mm; }
+  .proposal h3 { margin: 0 0 1mm; color: var(--accent); font-size: 11pt; }
+  .proposal p { margin: 0; }
+  footer { margin-top: auto; display: flex; justify-content: space-between; gap: 6mm; font-size: 8pt;
+    color: var(--muted); border-top: 1px solid var(--line); padding-top: 2mm; }
+  footer span:last-child { text-align: right; max-width: 105mm; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="kicker">Mini-auditoría web gratuita</div>
+      <h1>{{ biz.name }}</h1>
+    </div>
+    <div class="meta">{{ domain }}<br>{{ date }}</div>
+  </header>
+
+  <p class="intro">Hemos revisado su web como lo haría un cliente, desde el móvil y desde el ordenador.
+  {% if strengths %}Lo primero: {{ strengths }}. {% endif %}Estas son las tres mejoras que más impacto tendrían en sus {{ client_noun }}:</p>
+
+  {% if shot_desktop or shot_mobile %}
+  <div class="shots">
+    {% if shot_desktop %}<div><div class="shot desktop"><img src="{{ shot_desktop }}" alt="Captura ordenador"></div><div class="shot-label">Así ven su web en un ordenador</div></div>{% endif %}
+    {% if shot_mobile %}<div><div class="shot mobile"><img src="{{ shot_mobile }}" alt="Captura móvil"></div><div class="shot-label">… y en el móvil</div></div>{% endif %}
+  </div>
+  {% endif %}
+
+  <div class="stats">
+    <div class="stat"><b>{{ n_findings }}</b><span>puntos de mejora detectados</span></div>
+    {% if psi_mobile is not none %}<div class="stat"><b>{{ psi_mobile }}/100</b><span>velocidad en móvil (Google)</span></div>{% endif %}
+    {% if n_legal %}<div class="stat"><b>{{ n_legal }}</b><span>aspectos legales (LSSI/RGPD) a revisar</span></div>{% endif %}
+  </div>
+
+  <div class="findings">
+    {% for f in top %}
+    <div class="finding">
+      <div class="n">{{ loop.index }}</div>
+      <div>
+        <div class="where">{{ categories.get(f.category, f.category) }} · captura {{ 'móvil' if f.screenshot == 'mobile' else 'ordenador' }}</div>
+        <h2>{{ f.title_es }}</h2>
+        <p>{{ f.explain_es }}</p>
+        <p class="cost">Qué le cuesta: {{ f.cost_es }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="proposal">
+    <h3>Nuestra propuesta</h3>
+    <p>{{ proposal }}</p>
+  </div>
+
+  <footer>
+    <span>{{ agency.name }} · {{ agency.contact_line }}</span>
+    <span>Informe sin compromiso elaborado con datos públicos de su empresa (Google y su web).
+      Si prefiere que no le contactemos, díganoslo y no volveremos a hacerlo.</span>
+  </footer>
+</div>
+</body>
+</html>

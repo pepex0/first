@@ -1,0 +1,86 @@
+# Alle Gewichte und Schwellen des Scorings. Änderungen wirken beim nächsten
+# `python -m leadagent score` – es muss nicht neu gecrawlt werden.
+
+can_pay:
+  # Kern-Signale: gewichtete Summe (je 0..1), normiert auf die Summe der Gewichte
+  # der *bekannten* Signale -> 0..100.
+  weights:
+    reviews: 20
+    rating: 8
+    industry_value: 15
+    multi_location: 12
+    full_time: 7
+    location: 5
+    revenue: 0        # eInforma/Axesor – nur wirksam, wenn das Modul aktiv ist
+  # Bonus-Signale von der Website: Vorhandensein gibt Punkte obendrauf, Fehlen
+  # kostet nichts. (Sonst würden gerade schwache Websites systematisch abgewertet.)
+  bonus:
+    ad_budget: 8
+    booking_tool: 5
+    social_media: 3
+    hiring: 4
+
+  # Stützpunkte für stückweise lineare Normierung: [wert, signal 0..1]
+  reviews_curve: [[0, 0.0], [10, 0.15], [30, 0.4], [80, 0.8], [200, 1.0]]
+  rating_curve: [[3.5, 0.0], [4.0, 0.5], [4.6, 1.0]]
+  # Unter so vielen Reviews ist das Rating wenig aussagekräftig (wird anteilig gedämpft)
+  rating_min_reviews: 10
+  weekly_hours_curve: [[0, 0.0], [20, 0.2], [40, 0.7], [50, 1.0]]
+  saturday_bonus: 0.1
+  city_tier_values: {1: 1.0, 2: 0.75, 3: 0.5}
+  city_unknown_value: 0.5
+  ad_signal_values:
+    google_ads: 1.0
+    meta_pixel: 0.7
+    tag_manager_only: 0.3
+  social_full_at: 2   # so viele verschiedene Netzwerke = volles Signal
+
+weakness:
+  cap: 100
+  # Sättigung: weakness = cap * (1 - exp(-summe / saturation)). Viele Kleinmängel
+  # treiben den Wert nicht sofort auf 100; die Reihenfolge bleibt erhalten.
+  # Richtwerte: Summe 30 -> 39, 50 -> 57, 80 -> 74, 100 -> 81, 150 -> 92.
+  # 0 = lineare Summe, bei cap gekappt.
+  saturation: 60
+  thresholds:
+    psi_mobile_slow: 50          # Performance mobil < 50
+    psi_mobile_mediocre: 70      # 50..69
+    psi_desktop_slow: 50
+    psi_seo_low: 80
+    psi_accessibility_low: 70
+    copyright_outdated_years: 5  # Jahr <= aktuelles Jahr - 5  (2026 -> <= 2021)
+    page_weight_mb: 4.0
+    image_kb: 500
+    heavy_images_min_count: 2
+    broken_links_max_checked: 15
+    jquery_min_major: 3
+    cms_min_versions: {wordpress: 6.0, joomla: 4.0, drupal: 9.0}
+
+opportunity:
+  # fit(weakness): Sweet Spot mittlere bis hohe Schwäche. Katastrophale Webs
+  # bekommen leicht weniger (Inhaber kümmert sich evtl. gar nicht um Online).
+  fit_curve: [[0, 0.0], [25, 0.0], [45, 1.0], [75, 1.0], [95, 0.6], [100, 0.5]]
+  sin_web_factor: 0.85
+
+segments:
+  A:
+    can_pay_min: 70
+    weakness_min: 40
+    weakness_max: 85
+  B:
+    # Variante 1: Can Pay knapp unter A
+    near_can_pay_min: 60
+    near_weakness_min: 35
+    near_weakness_max: 90
+    # Variante 2: Can Pay passt, Weakness knapp außerhalb des A-Fensters
+    near_weakness_low: 30
+    near_weakness_high: 95
+  sin_web:
+    can_pay_min: 60
+  discard:
+    weakness_below: 30
+    can_pay_below: 60
+
+upsell:
+  reviews_management_rating_below: 4.3
+  reviews_management_reviews_below: 30

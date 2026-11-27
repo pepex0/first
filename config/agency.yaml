@@ -1,0 +1,13 @@
+# Eure Daten für Mini-Audits und Gesprächsaufhänger – bitte anpassen.
+name: "Tu Agencia Web"
+contact_line: "Tu Nombre · 600 000 000 · www.tu-agencia.es"
+city: "Valencia"
+# Unser Vorschlag in einem Satz (Mini-Audit)
+proposal_es: >-
+  Le proponemos una web nueva, rápida, adaptada al móvil y a la normativa, con
+  mantenimiento incluido por una cuota mensual fija y sin inversión inicial.
+# Standardtext Rechtsgrundlage pro Lead (DB-Feld legal_basis_note)
+legal_basis_note: >-
+  Interés legítimo (art. 6.1.f RGPD): datos públicos de empresa (Google Places y
+  web propia) para una primera toma de contacto comercial B2B por teléfono, visita
+  o correo postal. Sin email comercial sin consentimiento previo (LSSI art. 21).

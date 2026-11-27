@@ -1,0 +1,1703 @@
+{
+ "places": [
+  {
+   "id": "demo_sonrisa",
+   "displayName": {
+    "text": "Clínica Dental Sonrisa Turia",
+    "languageCode": "es"
+   },
+   "formattedAddress": "C/ de Sueca, 21, 46006 València, Valencia, España",
+   "addressComponents": [
+    {
+     "longText": "Valencia",
+     "types": [
+      "locality"
+     ]
+    },
+    {
+     "longText": "46006",
+     "types": [
+      "postal_code"
+     ]
+    }
+   ],
+   "nationalPhoneNumber": "963 12 34 56",
+   "internationalPhoneNumber": "+34 963 12 34 56",
+   "rating": 4.7,
+   "userRatingCount": 213,
+   "primaryType": "dentist",
+   "types": [
+    "dentist",
+    "health"
+   ],
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 1,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 1,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 6,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 6,
+       "hour": 14,
+       "minute": 0
+      }
+     }
+    ]
+   },
+   "businessStatus": "OPERATIONAL",
+   "googleMapsUri": "https://maps.google.com/?cid=demo_sonrisa",
+   "websiteUri": "{site:sonrisa}"
+  },
+  {
+   "id": "demo_ruzafa",
+   "displayName": {
+    "text": "Clínica Dental Ruzafa",
+    "languageCode": "es"
+   },
+   "formattedAddress": "C/ de Cadis, 50, 46006 València, Valencia, España",
+   "addressComponents": [
+    {
+     "longText": "Valencia",
+     "types": [
+      "locality"
+     ]
+    },
+    {
+     "longText": "46006",
+     "types": [
+      "postal_code"
+     ]
+    }
+   ],
+   "nationalPhoneNumber": "963 98 76 54",
+   "internationalPhoneNumber": "+34 963 98 76 54",
+   "rating": 4.4,
+   "userRatingCount": 96,
+   "primaryType": "dentist",
+   "types": [
+    "dentist",
+    "health"
+   ],
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 1,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 1,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 6,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 6,
+       "hour": 14,
+       "minute": 0
+      }
+     }
+    ]
+   },
+   "businessStatus": "OPERATIONAL",
+   "googleMapsUri": "https://maps.google.com/?cid=demo_ruzafa",
+   "websiteUri": "{site:ruzafa}"
+  },
+  {
+   "id": "demo_dentalplus",
+   "displayName": {
+    "text": "Dental Plus Valencia",
+    "languageCode": "es"
+   },
+   "formattedAddress": "Carrer de Colón, 10, 46004 València, Valencia, España",
+   "addressComponents": [
+    {
+     "longText": "Valencia",
+     "types": [
+      "locality"
+     ]
+    },
+    {
+     "longText": "46004",
+     "types": [
+      "postal_code"
+     ]
+    }
+   ],
+   "nationalPhoneNumber": "961 11 22 33",
+   "internationalPhoneNumber": "+34 961 11 22 33",
+   "rating": 4.8,
+   "userRatingCount": 340,
+   "primaryType": "dentist",
+   "types": [
+    "dentist",
+    "health"
+   ],
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 1,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 1,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 6,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 6,
+       "hour": 14,
+       "minute": 0
+      }
+     }
+    ]
+   },
+   "businessStatus": "OPERATIONAL",
+   "googleMapsUri": "https://maps.google.com/?cid=demo_dentalplus",
+   "websiteUri": "{site:dentalplus}"
+  },
+  {
+   "id": "demo_marazul_1",
+   "displayName": {
+    "text": "Clínicas Dentales Mar Azul Benimaclet",
+    "languageCode": "es"
+   },
+   "formattedAddress": "Carrer d'Emili Baró, 12, 46020 València, Valencia, España",
+   "addressComponents": [
+    {
+     "longText": "Valencia",
+     "types": [
+      "locality"
+     ]
+    },
+    {
+     "longText": "46020",
+     "types": [
+      "postal_code"
+     ]
+    }
+   ],
+   "nationalPhoneNumber": "963 33 44 55",
+   "internationalPhoneNumber": "+34 963 33 44 55",
+   "rating": 4.6,
+   "userRatingCount": 128,
+   "primaryType": "dentist",
+   "types": [
+    "dentist",
+    "health"
+   ],
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 1,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 1,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 6,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 6,
+       "hour": 14,
+       "minute": 0
+      }
+     }
+    ]
+   },
+   "businessStatus": "OPERATIONAL",
+   "googleMapsUri": "https://maps.google.com/?cid=demo_marazul_1",
+   "websiteUri": "{site:clinicamar}"
+  },
+  {
+   "id": "demo_marazul_2",
+   "displayName": {
+    "text": "Clínicas Dentales Mar Azul Campanar",
+    "languageCode": "es"
+   },
+   "formattedAddress": "Av. de Pius XII, 40, 46015 València, Valencia, España",
+   "addressComponents": [
+    {
+     "longText": "Valencia",
+     "types": [
+      "locality"
+     ]
+    },
+    {
+     "longText": "46015",
+     "types": [
+      "postal_code"
+     ]
+    }
+   ],
+   "nationalPhoneNumber": "963 33 44 66",
+   "internationalPhoneNumber": "+34 963 33 44 66",
+   "rating": 4.5,
+   "userRatingCount": 74,
+   "primaryType": "dentist",
+   "types": [
+    "dentist",
+    "health"
+   ],
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 1,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 1,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 6,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 6,
+       "hour": 14,
+       "minute": 0
+      }
+     }
+    ]
+   },
+   "businessStatus": "OPERATIONAL",
+   "googleMapsUri": "https://maps.google.com/?cid=demo_marazul_2",
+   "websiteUri": "{site:clinicamar}"
+  },
+  {
+   "id": "demo_lopez",
+   "displayName": {
+    "text": "Dr. Javier López",
+    "languageCode": "es"
+   },
+   "formattedAddress": "Carrer de Pere Bonfill, 5, 46018 València, Valencia, España",
+   "addressComponents": [
+    {
+     "longText": "Valencia",
+     "types": [
+      "locality"
+     ]
+    },
+    {
+     "longText": "46018",
+     "types": [
+      "postal_code"
+     ]
+    }
+   ],
+   "nationalPhoneNumber": "963 55 66 77",
+   "internationalPhoneNumber": "+34 963 55 66 77",
+   "rating": 3.9,
+   "userRatingCount": 12,
+   "primaryType": "dentist",
+   "types": [
+    "dentist",
+    "health"
+   ],
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 1,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 14,
+       "minute": 0
+      }
+     }
+    ]
+   },
+   "businessStatus": "OPERATIONAL",
+   "googleMapsUri": "https://maps.google.com/?cid=demo_lopez",
+   "websiteUri": "{site:pequeno}"
+  },
+  {
+   "id": "demo_privado",
+   "displayName": {
+    "text": "Clínica Privada Campanar",
+    "languageCode": "es"
+   },
+   "formattedAddress": "Carrer de Campanar, 3, 46015 València, Valencia, España",
+   "addressComponents": [
+    {
+     "longText": "Valencia",
+     "types": [
+      "locality"
+     ]
+    },
+    {
+     "longText": "46015",
+     "types": [
+      "postal_code"
+     ]
+    }
+   ],
+   "nationalPhoneNumber": "963 77 88 99",
+   "internationalPhoneNumber": "+34 963 77 88 99",
+   "rating": 4.6,
+   "userRatingCount": 150,
+   "primaryType": "dentist",
+   "types": [
+    "dentist",
+    "health"
+   ],
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 1,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 1,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 6,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 6,
+       "hour": 14,
+       "minute": 0
+      }
+     }
+    ]
+   },
+   "businessStatus": "OPERATIONAL",
+   "googleMapsUri": "https://maps.google.com/?cid=demo_privado",
+   "websiteUri": "{site:privado}"
+  },
+  {
+   "id": "demo_facebook",
+   "displayName": {
+    "text": "Clínica Dental Benimaclet Sonríe",
+    "languageCode": "es"
+   },
+   "formattedAddress": "Carrer de Barón de San Petrillo, 8, 46020 València, Valencia, España",
+   "addressComponents": [
+    {
+     "longText": "Valencia",
+     "types": [
+      "locality"
+     ]
+    },
+    {
+     "longText": "46020",
+     "types": [
+      "postal_code"
+     ]
+    }
+   ],
+   "nationalPhoneNumber": "963 22 11 00",
+   "internationalPhoneNumber": "+34 963 22 11 00",
+   "rating": 4.8,
+   "userRatingCount": 142,
+   "primaryType": "dentist",
+   "types": [
+    "dentist",
+    "health"
+   ],
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 1,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 1,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 6,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 6,
+       "hour": 14,
+       "minute": 0
+      }
+     }
+    ]
+   },
+   "businessStatus": "OPERATIONAL",
+   "googleMapsUri": "https://maps.google.com/?cid=demo_facebook",
+   "websiteUri": "https://www.facebook.com/benimacletsonrie"
+  },
+  {
+   "id": "demo_sinweb",
+   "displayName": {
+    "text": "Centro Odontológico Patraix",
+    "languageCode": "es"
+   },
+   "formattedAddress": "Carrer de Patraix, 30, 46018 València, Valencia, España",
+   "addressComponents": [
+    {
+     "longText": "Valencia",
+     "types": [
+      "locality"
+     ]
+    },
+    {
+     "longText": "46018",
+     "types": [
+      "postal_code"
+     ]
+    }
+   ],
+   "nationalPhoneNumber": "963 44 00 11",
+   "internationalPhoneNumber": "+34 963 44 00 11",
+   "rating": 4.6,
+   "userRatingCount": 88,
+   "primaryType": "dentist",
+   "types": [
+    "dentist",
+    "health"
+   ],
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 1,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 1,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 6,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 6,
+       "hour": 14,
+       "minute": 0
+      }
+     }
+    ]
+   },
+   "businessStatus": "OPERATIONAL",
+   "googleMapsUri": "https://maps.google.com/?cid=demo_sinweb"
+  },
+  {
+   "id": "demo_sonrisa_dup",
+   "displayName": {
+    "text": "Sonrisa Turia Dental",
+    "languageCode": "es"
+   },
+   "formattedAddress": "C/ de Sueca, 21, 46006 València, Valencia, España",
+   "addressComponents": [
+    {
+     "longText": "Valencia",
+     "types": [
+      "locality"
+     ]
+    },
+    {
+     "longText": "46006",
+     "types": [
+      "postal_code"
+     ]
+    }
+   ],
+   "nationalPhoneNumber": "963 12 34 56",
+   "internationalPhoneNumber": "+34 963 12 34 56",
+   "rating": 4.5,
+   "userRatingCount": 20,
+   "primaryType": "dentist",
+   "types": [
+    "dentist",
+    "health"
+   ],
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 1,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 1,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 16,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 20,
+       "minute": 30
+      }
+     },
+     {
+      "open": {
+       "day": 6,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 6,
+       "hour": 14,
+       "minute": 0
+      }
+     }
+    ]
+   },
+   "businessStatus": "OPERATIONAL",
+   "googleMapsUri": "https://maps.google.com/?cid=demo_sonrisa_dup"
+  },
+  {
+   "id": "demo_closed",
+   "displayName": {
+    "text": "Clínica Cerrada",
+    "languageCode": "es"
+   },
+   "formattedAddress": "C/ Falsa 1, 46001 València",
+   "addressComponents": [
+    {
+     "longText": "Valencia",
+     "types": [
+      "locality"
+     ]
+    },
+    {
+     "longText": "46001",
+     "types": [
+      "postal_code"
+     ]
+    }
+   ],
+   "nationalPhoneNumber": "960 00 00 00",
+   "internationalPhoneNumber": "+34 960 00 00 00",
+   "rating": 4.0,
+   "userRatingCount": 5,
+   "primaryType": "dentist",
+   "types": [
+    "dentist",
+    "health"
+   ],
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 1,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 2,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 14,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 10,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 14,
+       "minute": 0
+      }
+     }
+    ]
+   },
+   "businessStatus": "CLOSED_PERMANENTLY",
+   "googleMapsUri": "https://maps.google.com/?cid=demo_closed"
+  }
+ ]
+}

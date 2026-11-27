@@ -1,0 +1,146 @@
+{
+ "sonrisa": {
+  "mobile": {
+   "performance": 58,
+   "seo": 83,
+   "accessibility": 78,
+   "best_practices": 80,
+   "lcp_ms": 3100,
+   "cls": 0.1,
+   "tbt_ms": 436,
+   "fcp_ms": 2500,
+   "field_lcp_ms": null,
+   "field_inp_ms": null,
+   "field_cls": null
+  },
+  "desktop": {
+   "performance": 81,
+   "seo": 83,
+   "accessibility": 80,
+   "best_practices": 80,
+   "lcp_ms": 1950,
+   "cls": 0.1,
+   "tbt_ms": 252,
+   "fcp_ms": 2500,
+   "field_lcp_ms": null,
+   "field_inp_ms": null,
+   "field_cls": null
+  }
+ },
+ "ruzafa": {
+  "mobile": {
+   "performance": 31,
+   "seo": 62,
+   "accessibility": 55,
+   "best_practices": 80,
+   "lcp_ms": 4450,
+   "cls": 0.1,
+   "tbt_ms": 652,
+   "fcp_ms": 2500,
+   "field_lcp_ms": null,
+   "field_inp_ms": null,
+   "field_cls": null
+  },
+  "desktop": {
+   "performance": 47,
+   "seo": 62,
+   "accessibility": 58,
+   "best_practices": 80,
+   "lcp_ms": 3650,
+   "cls": 0.1,
+   "tbt_ms": 524,
+   "fcp_ms": 2500,
+   "field_lcp_ms": null,
+   "field_inp_ms": null,
+   "field_cls": null
+  }
+ },
+ "dentalplus": {
+  "mobile": {
+   "performance": 91,
+   "seo": 100,
+   "accessibility": 95,
+   "best_practices": 80,
+   "lcp_ms": 1450,
+   "cls": 0.1,
+   "tbt_ms": 172,
+   "fcp_ms": 2500,
+   "field_lcp_ms": null,
+   "field_inp_ms": null,
+   "field_cls": null
+  },
+  "desktop": {
+   "performance": 98,
+   "seo": 100,
+   "accessibility": 96,
+   "best_practices": 80,
+   "lcp_ms": 1100,
+   "cls": 0.1,
+   "tbt_ms": 116,
+   "fcp_ms": 2500,
+   "field_lcp_ms": null,
+   "field_inp_ms": null,
+   "field_cls": null
+  }
+ },
+ "clinicamar": {
+  "mobile": {
+   "performance": 64,
+   "seo": 92,
+   "accessibility": 88,
+   "best_practices": 80,
+   "lcp_ms": 2800,
+   "cls": 0.1,
+   "tbt_ms": 388,
+   "fcp_ms": 2500,
+   "field_lcp_ms": null,
+   "field_inp_ms": null,
+   "field_cls": null
+  },
+  "desktop": {
+   "performance": 88,
+   "seo": 92,
+   "accessibility": 90,
+   "best_practices": 80,
+   "lcp_ms": 1600,
+   "cls": 0.1,
+   "tbt_ms": 196,
+   "fcp_ms": 2500,
+   "field_lcp_ms": null,
+   "field_inp_ms": null,
+   "field_cls": null
+  }
+ },
+ "pequeno": {
+  "mobile": {
+   "performance": 72,
+   "seo": 70,
+   "accessibility": 65,
+   "best_practices": 80,
+   "lcp_ms": 2400,
+   "cls": 0.1,
+   "tbt_ms": 324,
+   "fcp_ms": 2500,
+   "field_lcp_ms": null,
+   "field_inp_ms": null,
+   "field_cls": null
+  },
+  "desktop": {
+   "performance": 90,
+   "seo": 70,
+   "accessibility": 66,
+   "best_practices": 80,
+   "lcp_ms": 1500,
+   "cls": 0.1,
+   "tbt_ms": 180,
+   "fcp_ms": 2500,
+   "field_lcp_ms": null,
+   "field_inp_ms": null,
+   "field_cls": null
+  }
+ },
+ "privado": {
+  "mobile": null,
+  "desktop": null
+ }
+}

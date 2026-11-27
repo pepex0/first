@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webs Mejorables – Leads</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --panel: #ffffff; --ink: #1c2230; --muted: #667085; --line: #e4e7ec;
+    --a: #c2410c; --a-soft: #fff1e8; --b: #15803d; --b-soft: #eaf7ee; --sw: #1d4ed8; --sw-soft: #eaf0ff;
+    --x: #6b7280; --x-soft: #f1f2f4; --chip: #eef1f5; --focus: #2563eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151b; --panel: #1a1f27; --ink: #e6e9ef; --muted: #98a2b3; --line: #2a313c;
+      --a: #fb923c; --a-soft: #3a2418; --b: #4ade80; --b-soft: #183024; --sw: #7aa2ff; --sw-soft: #1b2645;
+      --x: #9aa1ad; --x-soft: #242a33; --chip: #252c36; --focus: #7aa2ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 20px 24px 8px; }
+  h1 { margin: 0; font-size: 20px; }
+  .sub { color: var(--muted); margin-top: 2px; }
+  .kpis { display: flex; gap: 10px; flex-wrap: wrap; padding: 8px 24px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 120px; cursor: pointer; }
+  .kpi b { font-size: 22px; display: block; font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--muted); font-size: 12px; }
+  .kpi.active { outline: 2px solid var(--focus); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; padding: 8px 24px 12px; align-items: center; }
+  select, input[type=search] { background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 8px; padding: 7px 10px; font: inherit; }
+  input[type=search] { min-width: 220px; flex: 1; max-width: 360px; }
+  .count { color: var(--muted); margin-left: auto; }
+  .wrap { padding: 0 24px 32px; overflow-x: auto; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--panel); position: sticky; top: 0;
+    cursor: pointer; user-select: none; white-space: nowrap; }
+  th[data-key]:hover { color: var(--ink); }
+  th .arrow { opacity: .6; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .thumb { width: 96px; height: 60px; object-fit: cover; object-position: top; border-radius: 6px;
+    border: 1px solid var(--line); display: block; background: var(--chip); }
+  .thumb.none { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 11px; }
+  .name { font-weight: 600; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .seg { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .seg.A { color: var(--a); background: var(--a-soft); }
+  .seg.B { color: var(--b); background: var(--b-soft); }
+  .seg.SIN_WEB { color: var(--sw); background: var(--sw-soft); }
+  .seg.DESCARTADO { color: var(--x); background: var(--x-soft); }
+  .chip { display: inline-block; background: var(--chip); border-radius: 6px; padding: 1px 6px; margin: 0 4px 4px 0; font-size: 11.5px; }
+  .bar { height: 5px; background: var(--chip); border-radius: 3px; margin-top: 4px; width: 64px; margin-left: auto; }
+  .bar i { display: block; height: 100%; border-radius: 3px; background: var(--muted); }
+  details summary { cursor: pointer; color: var(--focus); font-size: 12px; }
+  details p { margin: 6px 0 0; max-width: 420px; }
+  ul.f { margin: 6px 0 0; padding-left: 16px; max-width: 420px; }
+  a { color: var(--focus); }
+  .empty { padding: 40px; text-align: center; color: var(--muted); }
+  @media (max-width: 720px) {
+    header, .kpis, .filters, .wrap { padding-left: 16px; padding-right: 16px; }
+    .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Webs Mejorables – Leads</h1>
+  <div class="sub">Erzeugt am {{ generated }} · {{ total }} Firmen · nur öffentliche Firmendaten · kein automatischer E-Mail-Versand</div>
+</header>
+<div class="kpis" id="kpis"></div>
+<div class="filters">
+  <select id="f-seg"><option value="">Alle Segmente</option></select>
+  <select id="f-branche"><option value="">Alle Branchen</option></select>
+  <select id="f-stadt"><option value="">Alle Städte</option></select>
+  <select id="f-tag"><option value="">Alle Upsell-Tags</option></select>
+  <input type="search" id="f-q" placeholder="Suche nach Name, Domain, Mangel …">
+  <span class="count" id="count"></span>
+</div>
+<div class="wrap">
+  <table>
+    <thead><tr>
+      <th class="hide-sm">Web</th>
+      <th data-key="name">Firma</th>
+      <th data-key="segment">Segment</th>
+      <th data-key="opportunity" class="num">Opportunity</th>
+      <th data-key="can_pay" class="num">Can Pay</th>
+      <th data-key="weakness" class="num">Weakness</th>
+      <th data-key="review_count" class="num hide-sm">Reviews</th>
+      <th>Mängel &amp; Aufhänger</th>
+      <th class="hide-sm">Upsell</th>
+      <th>Audit</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden>Keine Leads für diese Filter.</div>
+</div>
+<script id="data" type="application/json">{{ leads_json | safe }}</script>
+<script>
+const LEADS = JSON.parse(document.getElementById('data').textContent);
+const SEG_LABEL = {A: '🔥 A-Lead', B: '✅ B-Lead', SIN_WEB: '🆕 Sin web', DESCARTADO: '❌ Aussortiert'};
+const SEG_ORDER = {A: 0, B: 1, SIN_WEB: 2, DESCARTADO: 3};
+let sortKey = 'opportunity', sortDir = -1;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = v => v == null ? '–' : Math.round(v);
+
+function fillSelect(id, values, labeler) {
+  const sel = $(id);
+  [...new Set(values.filter(Boolean))].sort().forEach(v => {
+    const o = document.createElement('option'); o.value = v; o.textContent = labeler ? labeler(v) : v; sel.appendChild(o);
+  });
+}
+fillSelect('f-seg', LEADS.map(l => l.segment), v => SEG_LABEL[v] || v);
+fillSelect('f-branche', LEADS.map(l => l.branche));
+fillSelect('f-stadt', LEADS.map(l => l.stadt));
+fillSelect('f-tag', LEADS.flatMap(l => l.upsell_tags || []));
+
+function kpis() {
+  const counts = {};
+  LEADS.forEach(l => counts[l.segment] = (counts[l.segment] || 0) + 1);
+  $('kpis').innerHTML = ['A', 'B', 'SIN_WEB', 'DESCARTADO'].map(s =>
+    `<div class="kpi" data-seg="${s}"><b>${counts[s] || 0}</b><span>${SEG_LABEL[s]}</span></div>`).join('');
+  document.querySelectorAll('.kpi').forEach(k => k.onclick = () => {
+    $('f-seg').value = $('f-seg').value === k.dataset.seg ? '' : k.dataset.seg; render();
+  });
+}
+
+function bar(v) { return v == null ? '' : `<div class="bar"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></div>`; }
+
+function row(l) {
+  const thumb = l.thumb ? `<img class="thumb" loading="lazy" src="${esc(l.thumb)}" alt="">`
+    : `<div class="thumb none">${l.website_kind === 'own' ? 'kein Bild' : 'sin web'}</div>`;
+  const web = l.website ? `<a href="${esc(l.website)}" target="_blank" rel="noopener">${esc(l.domain || l.website)}</a>` : '<span class="muted">keine Website</span>';
+  const findings = (l.findings || []).slice(0, 6).map(f => `<li>${esc(f.title_es)}</li>`).join('');
+  const audit = l.report_html ? `<a href="${esc(l.report_html)}" target="_blank">HTML</a>${l.report_pdf ? ` · <a href="${esc(l.report_pdf)}" target="_blank">PDF</a>` : ''}` : '<span class="muted">–</span>';
+  return `<tr>
+    <td class="hide-sm">${l.screenshot_full ? `<a href="${esc(l.screenshot_full)}" target="_blank">${thumb}</a>` : thumb}</td>
+    <td><div class="name">${esc(l.name)}</div><div class="muted">${esc(l.branche)} · ${esc(l.stadt)}</div>
+        <div class="muted">${web}${l.phone ? ' · ' + esc(l.phone) : ''}</div>
+        <div class="muted">#${l.id}${l.rating ? ' · ★ ' + String(l.rating).replace('.', ',') : ''}${l.likely_sole_trader ? ' · ⚠︎ evtl. autónomo' : ''}</div></td>
+    <td><span class="seg ${esc(l.segment)}">${esc(SEG_LABEL[l.segment] || l.segment || '–')}</span><div class="muted" style="max-width:180px">${esc(l.segment_reason)}</div></td>
+    <td class="num"><b>${fmt(l.opportunity)}</b>${bar(l.opportunity)}</td>
+    <td class="num">${fmt(l.can_pay)}${bar(l.can_pay)}</td>
+    <td class="num">${fmt(l.weakness)}${bar(l.weakness)}</td>
+    <td class="num hide-sm">${l.review_count ?? '–'}</td>
+    <td><details><summary>${(l.findings || []).length} Mängel · Aufhänger</summary>
+        ${findings ? `<ul class="f">${findings}</ul>` : ''}<p><i>${esc(l.hook_es)}</i></p></details></td>
+    <td class="hide-sm">${(l.upsell_tags || []).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</td>
+    <td>${audit}</td>
+  </tr>`;
+}
+
+function render() {
+  const seg = $('f-seg').value, br = $('f-branche').value, st = $('f-stadt').value, tag = $('f-tag').value;
+  const q = $('f-q').value.trim().toLowerCase();
+  let rows = LEADS.filter(l => (!seg || l.segment === seg) && (!br || l.branche === br) && (!st || l.stadt === st)
+    && (!tag || (l.upsell_tags || []).includes(tag))
+    && (!q || [l.name, l.domain, l.address, ...(l.findings || []).map(f => f.title_es)].join(' ').toLowerCase().includes(q)));
+  rows.sort((a, b) => {
+    let x = a[sortKey], y = b[sortKey];
+    if (sortKey === 'segment') { x = SEG_ORDER[x] ?? 9; y = SEG_ORDER[y] ?? 9; }
+    if (x == null) return 1; if (y == null) return -1;
+    return (typeof x === 'string' ? x.localeCompare(y, 'es') : x - y) * sortDir;
+  });
+  $('rows').innerHTML = rows.map(row).join('');
+  $('empty').hidden = rows.length > 0;
+  $('count').textContent = `${rows.length} von ${LEADS.length}`;
+  document.querySelectorAll('.kpi').forEach(k => k.classList.toggle('active', k.dataset.seg === seg));
+  document.querySelectorAll('th[data-key]').forEach(th => {
+    th.querySelector('.arrow')?.remove();
+    if (th.dataset.key === sortKey) th.insertAdjacentHTML('beforeend', `<span class="arrow"> ${sortDir < 0 ? '▼' : '▲'}</span>`);
+  });
+}
+document.querySelectorAll('th[data-key]').forEach(th => th.onclick = () => {
+  const k = th.dataset.key;
+  if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = ['name', 'segment'].includes(k) ? 1 : -1; }
+  render();
+});
+['f-seg', 'f-branche', 'f-stadt', 'f-tag'].forEach(id => $(id).onchange = render);
+$('f-q').oninput = render;
+kpis(); render();
+</script>
+</body>
+</html>

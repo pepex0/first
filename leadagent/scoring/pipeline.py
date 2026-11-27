@@ -1,0 +1,85 @@
+"""Score-Stufe: Snapshot -> Checks -> Signale -> Scores -> Segment -> Upsell -> Gesprächsaufhänger."""
+
+from __future__ import annotations
+
+import json
+import logging
+from pathlib import Path
+
+from leadagent.checks.parse import ParsedSite
+from leadagent.checks.site_checks import CheckContext, run_checks
+from leadagent.config import AppConfig, Settings
+from leadagent.db import DB, now_iso, search_filter
+from leadagent.report.hooks import conversation_hook
+from leadagent.scoring.can_pay import can_pay_score, signal_values
+from leadagent.scoring.segments import opportunity_score, segment, upsell_tags
+from leadagent.scoring.weakness import build_findings, weakness_score
+from leadagent.signals.einforma import RevenueProvider
+from leadagent.signals.hours import weekly_hours
+from leadagent.signals.website import extract_site_signals
+
+log = logging.getLogger(__name__)
+
+
+def load_snapshot(path: str | None) -> dict | None:
+    if not path or not Path(path).exists():
+        return None
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: RevenueProvider | None = None) -> dict:
+    """Reine Bewertung eines Leads. Rückgabe: Felder für die DB."""
+    sc = cfg.scoring
+    industry = cfg.industry(biz.get("branche"), biz.get("primary_type"), biz.get("types"))
+    city = cfg.city(biz.get("stadt")) or cfg.city(biz.get("city"))
+    kind = biz.get("website_kind") or "none"
+    audited = bool(snap and snap.get("robots_allowed", True) and not snap.get("unreachable") and snap.get("home_html"))
+
+    site_signals, findings = None, []
+    if kind == "own" and audited:
+        site = ParsedSite(snap["home_html"], snap.get("final_url") or biz["website"],
+                          {"contact": ((snap.get("pages") or {}).get("contact") or {}).get("html", "")})
+        site_signals = extract_site_signals(site)
+        ctx = CheckContext(thresholds=sc["weakness"]["thresholds"], industry=industry, city=city)
+        findings = build_findings(run_checks(snap, site, ctx), cfg.findings)
+
+    rev = revenue.revenue_signal(biz) if revenue else None
+    values = signal_values(biz, site_signals, industry, city, weekly_hours(biz.get("opening_hours")),
+                           sc["can_pay"], rev)
+    cp, conf = can_pay_score(values, sc["can_pay"]["weights"], sc["can_pay"].get("bonus"))
+    weak = weakness_score(findings, sc["weakness"]["cap"], sc["weakness"].get("saturation", 0)) if (kind == "own" and audited) else None
+    opp = opportunity_score(cp, weak, kind, sc["opportunity"])
+    seg, reason = segment(cp, weak, kind, sc["segments"], audited=audited)
+    tags = upsell_tags(biz, findings, site_signals, industry, kind, sc["upsell"])
+    return {
+        "can_pay": cp,
+        "can_pay_confidence": conf,
+        "can_pay_signals": {"values": values, "site": site_signals, "industry": industry["key"]},
+        "weakness": weak,
+        "opportunity": opp,
+        "segment": seg,
+        "segment_reason": reason,
+        "findings": findings,
+        "upsell_tags": tags,
+        "hook_es": conversation_hook(biz, findings, industry, kind, audited=audited),
+        "score_status": "done",
+        "scored_at": now_iso(),
+    }
+
+
+def run_scoring(db: DB, cfg: AppConfig, settings: Settings, branche: str | None = None,
+                stadt: str | None = None) -> dict:
+    where, params = search_filter(branche, stadt)
+    # Leads mit Website erst nach abgeschlossenem Audit bewerten
+    where += " AND (website_kind NOT IN ('own') OR audit_status IN ('done','skipped_robots'))"
+    revenue = RevenueProvider(settings.einforma_enabled, settings.einforma_api_key)
+    stats: dict[str, int] = {}
+    for biz in db.query(where, params):
+        fields = score_business(biz, load_snapshot(biz.get("snapshot_path")), cfg, revenue)
+        db.update_business(biz["id"], fields)
+        stats[fields["segment"]] = stats.get(fields["segment"], 0) + 1
+    pending = db.query("opt_out=0 AND website_kind='own' AND audit_status IN ('pending','error')")
+    if pending:
+        log.info("%s Leads warten noch auf das Audit und wurden nicht bewertet.", len(pending))
+    log.info("Scoring fertig: %s", stats)
+    return stats

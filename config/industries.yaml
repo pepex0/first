@@ -1,0 +1,115 @@
+# Branchen-Tabelle.
+#   aliases:          Suchbegriffe (ohne Akzente, klein) – Treffer im --branche-Text
+#   places_types:     Google-Places-Typen als Fallback
+#   customer_value:   0..1, wie viel ein Neukunde wert ist (Signal für Zahlungsfähigkeit)
+#   booking_relevant: Online-Termin/Reserva ist hier ein echter Umsatzhebel
+#   international:    in Touristengebieten sind Fremdsprachen besonders relevant
+#   client_noun:      wie die Kunden im Gesprächsaufhänger heißen
+
+clinica_dental:
+  label: Clínica dental
+  aliases: [clinica dental, dentista, odontolog, ortodonc, implant]
+  places_types: [dentist, dental_clinic]
+  customer_value: 1.0
+  booking_relevant: true
+  international: true
+  client_noun: pacientes
+
+clinica_estetica:
+  label: Clínica estética
+  aliases: [clinica estetica, medicina estetica, estetica, cirugia estetica, depilacion laser]
+  places_types: [beauty_salon, skin_care_clinic, medical_spa]
+  customer_value: 0.95
+  booking_relevant: true
+  international: true
+  client_noun: pacientes
+
+fisioterapia:
+  label: Fisioterapia
+  aliases: [fisioterap, fisio, osteopat, quiromasaj]
+  places_types: [physiotherapist]
+  customer_value: 0.7
+  booking_relevant: true
+  international: false
+  client_noun: pacientes
+
+abogados:
+  label: Abogados
+  aliases: [abogad, bufete, despacho de abogados, lawyer]
+  places_types: [lawyer]
+  customer_value: 0.9
+  booking_relevant: false
+  international: true
+  client_noun: clientes
+
+gestoria:
+  label: Gestoría / Asesoría
+  aliases: [gestoria, asesoria, asesor fiscal, contable]
+  places_types: [accounting]
+  customer_value: 0.75
+  booking_relevant: false
+  international: false
+  client_noun: clientes
+
+inmobiliaria:
+  label: Inmobiliaria
+  aliases: [inmobiliari, agencia inmobiliaria, real estate]
+  places_types: [real_estate_agency]
+  customer_value: 0.9
+  booking_relevant: false
+  international: true
+  client_noun: clientes
+
+reformas:
+  label: Reformas / Construcción
+  aliases: [reforma, construcc, constructora, albanil, interiorismo]
+  places_types: [general_contractor, home_improvement_store]
+  customer_value: 0.85
+  booking_relevant: false
+  international: true
+  client_noun: clientes
+
+taller:
+  label: Taller mecánico
+  aliases: [taller, mecanic, chapa y pintura, neumatic]
+  places_types: [car_repair]
+  customer_value: 0.6
+  booking_relevant: true
+  international: false
+  client_noun: clientes
+
+hotel:
+  label: Hotel boutique
+  aliases: [hotel, hostal, boutique hotel, apartamentos turisticos]
+  places_types: [hotel, lodging]
+  customer_value: 0.85
+  booking_relevant: true
+  international: true
+  client_noun: huéspedes
+
+restaurante:
+  label: Restaurante
+  aliases: [restaurante, asador, marisqueria, arroceria, gastrobar]
+  places_types: [restaurant]
+  customer_value: 0.55
+  booking_relevant: true
+  international: true
+  client_noun: clientes
+
+academia:
+  label: Academia
+  aliases: [academia, autoescuela, escuela de idiomas, centro de formacion]
+  places_types: [school, driving_school]
+  customer_value: 0.65
+  booking_relevant: false
+  international: false
+  client_noun: alumnos
+
+default:
+  label: Otro
+  aliases: []
+  places_types: []
+  customer_value: 0.5
+  booking_relevant: false
+  international: false
+  client_noun: clientes

@@ -1,0 +1,69 @@
+# Städte: tier 1 = Großstadt/hohe Kaufkraft, 2 = mittel, 3 = klein.
+#   tourist:   nur Spanisch auf der Website ist hier ein Mangel (Upsell: EN/DE/FR)
+#   districts: für --limit > 60 wird zusätzlich pro Stadtteil gesucht
+#              (Places Text Search liefert max. 60 Treffer pro Suchanfrage)
+
+madrid:
+  tier: 1
+  tourist: true
+  districts: [Salamanca, Chamberí, Retiro, Chamartín, Centro, Moncloa, Arganzuela, Tetuán, Pozuelo de Alarcón, Las Rozas]
+barcelona:
+  tier: 1
+  tourist: true
+  districts: [Eixample, Gràcia, Sarrià-Sant Gervasi, Les Corts, Sant Martí, Ciutat Vella, Sants-Montjuïc, Horta-Guinardó]
+valencia:
+  tier: 1
+  tourist: true
+  districts: [Ruzafa, Ensanche, Benimaclet, Campanar, El Carmen, Patraix, Algirós, Malvarrosa, Ciutat Vella, Jesús]
+malaga:
+  tier: 1
+  tourist: true
+  districts: [Centro, Teatinos, El Palo, Carretera de Cádiz, Cruz de Humilladero, Pedregalejo, Churriana, Ciudad Jardín]
+sevilla:
+  tier: 1
+  tourist: true
+  districts: [Nervión, Triana, Los Remedios, Casco Antiguo, Macarena, Sevilla Este, Bellavista]
+bilbao:
+  tier: 1
+  tourist: false
+  districts: [Abando, Indautxu, Deusto, Santutxu, Casco Viejo]
+zaragoza:
+  tier: 2
+  tourist: false
+  districts: [Centro, Delicias, Universidad, Actur, Casablanca, Torrero]
+alicante:
+  tier: 2
+  tourist: true
+  districts: [Centro, Playa de San Juan, Benalúa, Carolinas, Albufereta]
+palma:
+  tier: 2
+  tourist: true
+  districts: [Centro, Santa Catalina, Son Espanyolet, El Molinar, Portixol]
+marbella:
+  tier: 1
+  tourist: true
+  districts: [Nueva Andalucía, Puerto Banús, San Pedro de Alcántara, Golden Mile, Centro]
+benidorm:
+  tier: 2
+  tourist: true
+  districts: []
+murcia:
+  tier: 2
+  tourist: false
+  districts: [Centro, El Carmen, Santa María de Gracia, Espinardo]
+granada:
+  tier: 2
+  tourist: true
+  districts: [Centro, Albaicín, Zaidín, Ronda, Chana]
+ibiza:
+  tier: 2
+  tourist: true
+  districts: []
+torremolinos:
+  tier: 2
+  tourist: true
+  districts: []
+san sebastian:
+  tier: 1
+  tourist: true
+  districts: [Centro, Gros, Amara, Antiguo]

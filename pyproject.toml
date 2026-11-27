@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leadagent"
+version = "0.1.0"
+description = "Lead-Agent 'Webs Mejorables': spanische KMU mit Budget, aber schwacher Website finden"
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27",
+  "typer>=0.12",
+  "jinja2>=3.1",
+  "pyyaml>=6.0",
+  "pydantic-settings>=2.2",
+  "beautifulsoup4>=4.12",
+  "playwright>=1.44",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "respx>=0.21"]
+
+[tool.setuptools.packages.find]
+include = ["leadagent*"]
+
+[tool.setuptools.package-data]
+leadagent = ["report/templates/*", "demo/*.json", "demo/sites/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["browser: Tests, die einen Chromium-Browser brauchen"]

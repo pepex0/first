@@ -1,0 +1,64 @@
+"""Opportunity Score, Segmentierung und Upsell-Tags."""
+
+from __future__ import annotations
+
+from leadagent.util import interp
+
+A, B, SIN_WEB, DISCARD = "A", "B", "SIN_WEB", "DESCARTADO"
+NO_OWN_WEBSITE = ("none", "social", "directory", "broken")
+
+
+def opportunity_score(can_pay: float, weakness: float | None, website_kind: str, cfg: dict) -> float:
+    if website_kind in NO_OWN_WEBSITE:
+        return round(can_pay * cfg["sin_web_factor"], 1)
+    if weakness is None:
+        return 0.0
+    return round(can_pay * interp(cfg["fit_curve"], weakness), 1)
+
+
+def segment(can_pay: float, weakness: float | None, website_kind: str, cfg: dict,
+            audited: bool = True) -> tuple[str, str]:
+    """Rückgabe: (segment, begründung)."""
+    a, b, sw, d = cfg["A"], cfg["B"], cfg["sin_web"], cfg["discard"]
+    if website_kind in NO_OWN_WEBSITE:
+        label = {"none": "sin web", "social": "solo redes sociales", "directory": "solo directorio",
+                 "broken": "la web no carga"}[website_kind]
+        if can_pay >= sw["can_pay_min"]:
+            return SIN_WEB, f"{label}, Can Pay {can_pay:.0f}"
+        return DISCARD, f"{label}, pocas señales de pago (Can Pay {can_pay:.0f})"
+    if not audited or weakness is None:
+        return DISCARD, "web no auditada (robots.txt o error)"
+    if a["weakness_min"] <= weakness <= a["weakness_max"] and can_pay >= a["can_pay_min"]:
+        return A, f"Can Pay {can_pay:.0f} ≥ {a['can_pay_min']}, Weakness {weakness:.0f} en rango"
+    if can_pay >= a["can_pay_min"] and (
+        b["near_weakness_low"] <= weakness < a["weakness_min"] or a["weakness_max"] < weakness <= b["near_weakness_high"]
+    ):
+        return B, f"Can Pay {can_pay:.0f} alto, Weakness {weakness:.0f} cerca del rango A"
+    if b["near_can_pay_min"] <= can_pay < a["can_pay_min"] and b["near_weakness_min"] <= weakness <= b["near_weakness_max"]:
+        return B, f"Can Pay {can_pay:.0f} cerca de A, Weakness {weakness:.0f}"
+    if weakness < d["weakness_below"]:
+        return DISCARD, f"la web ya está bien (Weakness {weakness:.0f})"
+    if can_pay < d["can_pay_below"]:
+        return DISCARD, f"pocas señales de pago (Can Pay {can_pay:.0f})"
+    return DISCARD, f"fuera de rango (Can Pay {can_pay:.0f}, Weakness {weakness:.0f})"
+
+
+def upsell_tags(biz: dict, findings: list[dict], site_signals: dict | None, industry: dict,
+                website_kind: str, cfg: dict) -> list[str]:
+    tags = {f["upsell"] for f in findings if f.get("upsell")}
+    has_site = website_kind not in NO_OWN_WEBSITE
+    if not has_site:
+        tags.add("seo")
+        if industry.get("booking_relevant"):
+            tags.add("booking")
+    ads = (site_signals or {}).get("ads") or []
+    if "google_ads" not in ads and industry.get("customer_value", 0) >= 0.7:
+        tags.add("google_ads")
+    if has_site and industry.get("booking_relevant") and not (site_signals or {}).get("booking_tools") \
+            and any(f["id"] == "no_booking" for f in findings):
+        tags.add("booking")
+    rating, reviews = biz.get("rating"), biz.get("review_count") or 0
+    if (rating is not None and rating < cfg["reviews_management_rating_below"]) or \
+            reviews < cfg["reviews_management_reviews_below"]:
+        tags.add("reviews_management")
+    return sorted(tags)

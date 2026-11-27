@@ -1,0 +1,384 @@
+# Mängel-Katalog. Jeder Check liefert nur eine ID; alles andere kommt von hier.
+#   weight:      Beitrag zum Weakness Score (Summe wird bei 100 gekappt)
+#   category:    conversion | seo | legal | tech | trust | mobile
+#   sales_value: 1..3 – wie gut sich der Mangel im Mini-Audit/Gespräch zeigen lässt
+#   screenshot:  mobile | desktop – welcher Screenshot im Mini-Audit dazu passt
+#   upsell:      Upsell-Tag, der durch diesen Mangel ausgelöst wird (null = gehört zum Basis-Abo: neue Website)
+#   title_es:    Überschrift im Mini-Audit
+#   explain_es:  eine Zeile, die ein Laie versteht
+#   cost_es:     was es den Kunden kostet
+#   hook_es:     Satzbaustein für den Gesprächsaufhänger (nach "Al revisar su web vi que ...")
+
+no_https:
+  weight: 12
+  category: trust
+  sales_value: 3
+  screenshot: desktop
+  upsell: maintenance_plus
+  title_es: "Su web aparece como «No segura»"
+  explain_es: "La web no usa conexión cifrada (HTTPS) y el navegador avisa a sus visitantes de que no es segura."
+  cost_es: "Muchos visitantes se van al ver el aviso y Google posiciona peor las webs sin HTTPS."
+  hook_es: "el navegador muestra el aviso «No seguro» al entrar en su web, algo que asusta a bastantes visitantes"
+
+ssl_invalid:
+  weight: 15
+  category: trust
+  sales_value: 3
+  screenshot: desktop
+  upsell: maintenance_plus
+  title_es: "El certificado de seguridad no es válido"
+  explain_es: "El certificado de seguridad está caducado o mal configurado; algunos navegadores bloquean la web con una pantalla de alerta."
+  cost_es: "Quien ve la alerta casi nunca continúa: son clientes que se pierden antes de ver nada."
+  hook_es: "al entrar por la versión segura (https) el navegador muestra una alerta de certificado"
+
+no_viewport:
+  weight: 15
+  category: mobile
+  sales_value: 3
+  screenshot: mobile
+  upsell: null
+  title_es: "La web no está adaptada al móvil"
+  explain_es: "En el móvil la página se ve en miniatura y hay que hacer zoom para leer o pulsar algo."
+  cost_es: "Más del 70 % de las búsquedas de negocios locales se hacen desde el móvil; si cuesta leer, el cliente se va a la competencia."
+  hook_es: "desde el móvil la web se ve en pequeño y hay que hacer zoom para leerla"
+
+horizontal_scroll:
+  weight: 8
+  category: mobile
+  sales_value: 2
+  screenshot: mobile
+  upsell: null
+  title_es: "En el móvil la página se sale de la pantalla"
+  explain_es: "Parte del contenido queda fuera de la pantalla del móvil y hay que desplazarse hacia los lados."
+  cost_es: "Da sensación de web descuidada y hace que se abandone la página antes de contactar."
+  hook_es: "en el móvil parte de la página se sale de la pantalla y hay que moverla hacia los lados"
+
+psi_mobile_slow:
+  weight: 12
+  category: mobile
+  sales_value: 3
+  screenshot: mobile
+  upsell: null
+  title_es: "La web es muy lenta en el móvil"
+  explain_es: "Google mide la velocidad de su web en el móvil y la puntúa muy baja: tarda demasiado en mostrarse."
+  cost_es: "Más de la mitad de las visitas abandona si la página tarda más de 3 segundos, y Google la posiciona peor."
+  hook_es: "la web tarda bastante en cargar en el móvil (Google le da una nota baja de velocidad)"
+
+psi_mobile_mediocre:
+  weight: 6
+  category: mobile
+  sales_value: 2
+  screenshot: mobile
+  upsell: null
+  title_es: "La velocidad en el móvil es mejorable"
+  explain_es: "Su web carga a una velocidad regular en el móvil según la herramienta oficial de Google."
+  cost_es: "Cada segundo extra de carga reduce las peticiones de contacto y empeora el posicionamiento."
+  hook_es: "la velocidad en el móvil es mejorable según la herramienta de Google"
+
+psi_desktop_slow:
+  weight: 4
+  category: tech
+  sales_value: 1
+  screenshot: desktop
+  upsell: null
+  title_es: "La web también es lenta en ordenador"
+  explain_es: "Incluso en ordenador la página tarda en cargar según Google."
+  cost_es: "Los visitantes impacientes se marchan antes de ver sus servicios."
+  hook_es: "incluso en ordenador la web tarda en cargar"
+
+outdated_copyright:
+  weight: 6
+  category: trust
+  sales_value: 2
+  screenshot: desktop
+  upsell: maintenance_plus
+  title_es: "La web parece abandonada"
+  explain_es: "En el pie de página aparece un año antiguo ({evidence}), lo que da la impresión de que nadie la actualiza."
+  cost_es: "Una web que parece desatendida genera dudas: ¿seguirán abiertos?, ¿estarán actualizados los precios?"
+  hook_es: "en el pie de página todavía aparece el año {evidence}, lo que puede dar la impresión de que la web no se actualiza"
+
+old_jquery:
+  weight: 4
+  category: tech
+  sales_value: 1
+  screenshot: desktop
+  upsell: maintenance_plus
+  title_es: "Usa componentes técnicos antiguos"
+  explain_es: "La web utiliza una librería antigua ({evidence}) con fallos de seguridad conocidos."
+  cost_es: "Aumenta el riesgo de que la web sea hackeada o deje de funcionar en navegadores nuevos."
+  hook_es: "la web usa componentes técnicos bastante antiguos"
+
+flash:
+  weight: 15
+  category: tech
+  sales_value: 3
+  screenshot: desktop
+  upsell: null
+  title_es: "Contenido en Flash que ya no se ve"
+  explain_es: "Parte de la web usa Flash, una tecnología que ningún navegador muestra desde 2021."
+  cost_es: "Sus visitantes ven huecos vacíos o errores en lugar de su contenido."
+  hook_es: "una parte de la web usa Flash, que los navegadores ya no muestran"
+
+table_layout:
+  weight: 10
+  category: tech
+  sales_value: 2
+  screenshot: desktop
+  upsell: null
+  title_es: "Diseño construido con técnicas de hace 20 años"
+  explain_es: "La página está maquetada con tablas, una técnica antigua que no se adapta a móviles."
+  cost_es: "Es difícil de mantener y casi imposible que se vea bien en el móvil."
+  hook_es: "la web está construida con una técnica antigua que no se adapta bien al móvil"
+
+old_cms:
+  weight: 6
+  category: tech
+  sales_value: 2
+  screenshot: desktop
+  upsell: maintenance_plus
+  title_es: "El gestor de la web está sin actualizar"
+  explain_es: "La web funciona con una versión antigua de su gestor de contenidos ({evidence})."
+  cost_es: "Las versiones antiguas son la puerta de entrada más común de los hackeos y del spam."
+  hook_es: "el gestor de contenidos de la web ({evidence}) lleva tiempo sin actualizarse"
+
+heavy_page:
+  weight: 5
+  category: tech
+  sales_value: 1
+  screenshot: mobile
+  upsell: null
+  title_es: "La página pesa demasiado"
+  explain_es: "La página de inicio descarga {evidence}, demasiado para una conexión móvil."
+  cost_es: "Gasta datos de sus clientes y hace que la web tarde en mostrarse."
+  hook_es: "la página de inicio pesa bastante ({evidence}) y tarda en cargar con datos móviles"
+
+unoptimized_images:
+  weight: 4
+  category: tech
+  sales_value: 1
+  screenshot: desktop
+  upsell: null
+  title_es: "Imágenes sin optimizar"
+  explain_es: "Hay imágenes muy pesadas ({evidence}) que podrían ocupar diez veces menos sin perder calidad."
+  cost_es: "Ralentizan la web, sobre todo en el móvil."
+  hook_es: "algunas imágenes son muy pesadas y ralentizan la página"
+
+broken_links:
+  weight: 5
+  category: trust
+  sales_value: 2
+  screenshot: desktop
+  upsell: maintenance_plus
+  title_es: "Enlaces que no funcionan"
+  explain_es: "Algunos enlaces de su web llevan a páginas de error ({evidence})."
+  cost_es: "El visitante que encuentra un error pierde confianza y Google lo interpreta como web descuidada."
+  hook_es: "algunos enlaces de la web llevan a páginas de error"
+
+no_click_to_call:
+  weight: 8
+  category: conversion
+  sales_value: 3
+  screenshot: mobile
+  upsell: null
+  title_es: "No se puede llamar con un toque"
+  explain_es: "El teléfono no es un botón: desde el móvil hay que copiarlo y marcarlo a mano."
+  cost_es: "Cada paso extra hace que se pierdan llamadas, sobre todo de quien busca desde la calle."
+  hook_es: "desde el móvil no se puede llamar con un toque: el teléfono hay que copiarlo a mano"
+
+no_whatsapp:
+  weight: 3
+  category: conversion
+  sales_value: 2
+  screenshot: mobile
+  upsell: whatsapp_chatbot
+  title_es: "Sin botón de WhatsApp"
+  explain_es: "No hay forma de escribirles por WhatsApp directamente desde la web."
+  cost_es: "Muchos clientes prefieren escribir antes que llamar; sin WhatsApp esas consultas no llegan."
+  hook_es: "no hay botón de WhatsApp, que hoy es la forma preferida de contactar de muchos clientes"
+
+no_booking:
+  weight: 6
+  category: conversion
+  sales_value: 3
+  screenshot: mobile
+  upsell: booking
+  title_es: "No se puede pedir cita o reservar online"
+  explain_es: "No hay forma de reservar o pedir cita desde la web; solo llamando en horario de apertura."
+  cost_es: "Quien busca por la noche o en fin de semana reserva en otro sitio que sí lo permite."
+  hook_es: "no se puede pedir cita ni reservar online, así que las personas que buscan fuera de horario no pueden reservar"
+
+no_clear_cta:
+  weight: 6
+  category: conversion
+  sales_value: 2
+  screenshot: desktop
+  upsell: null
+  title_es: "No queda claro qué hacer para contactar"
+  explain_es: "La página no tiene un botón claro del tipo «Pide cita» o «Solicita presupuesto»."
+  cost_es: "Sin una llamada a la acción visible, muchos visitantes miran y se van sin contactar."
+  hook_es: "no hay un botón claro para pedir cita o presupuesto en la página principal"
+
+no_contact_form:
+  weight: 5
+  category: conversion
+  sales_value: 2
+  screenshot: desktop
+  upsell: null
+  title_es: "Sin formulario de contacto"
+  explain_es: "No hay un formulario para dejar una consulta; solo un teléfono o un email."
+  cost_es: "Las consultas fuera de horario o de quien no quiere llamar se pierden."
+  hook_es: "no hay formulario de contacto para dejar una consulta"
+
+no_map:
+  weight: 3
+  category: conversion
+  sales_value: 1
+  screenshot: desktop
+  upsell: seo
+  title_es: "Sin mapa de ubicación"
+  explain_es: "La web no muestra un mapa para llegar hasta ustedes."
+  cost_es: "Complica la visita y desaprovecha una señal de cercanía para Google."
+  hook_es: "no aparece un mapa para llegar hasta ustedes"
+
+missing_title:
+  weight: 6
+  category: seo
+  sales_value: 2
+  screenshot: desktop
+  upsell: seo
+  title_es: "La página no tiene título para Google"
+  explain_es: "Falta o es genérico el título que Google muestra en los resultados de búsqueda ({evidence})."
+  cost_es: "Google no entiende bien qué ofrecen y en los resultados el anuncio de su web resulta poco atractivo."
+  hook_es: "el título que Google muestra de su web no describe sus servicios"
+
+missing_meta_description:
+  weight: 4
+  category: seo
+  sales_value: 2
+  screenshot: desktop
+  upsell: seo
+  title_es: "Sin descripción para los resultados de Google"
+  explain_es: "La web no tiene el texto corto que Google muestra bajo el título en los resultados."
+  cost_es: "Google pone un texto al azar y menos gente hace clic en su resultado."
+  hook_es: "en Google su web aparece sin una descripción propia"
+
+missing_h1:
+  weight: 4
+  category: seo
+  sales_value: 1
+  screenshot: desktop
+  upsell: seo
+  title_es: "Sin titular principal"
+  explain_es: "La página no tiene un titular principal que diga claramente qué hacen y dónde."
+  cost_es: "Google y los visitantes tardan más en entender qué ofrecen."
+  hook_es: "la página de inicio no tiene un titular que diga claramente qué hacen y dónde"
+
+no_schema_localbusiness:
+  weight: 3
+  category: seo
+  sales_value: 1
+  screenshot: desktop
+  upsell: seo
+  title_es: "Google no reconoce los datos del negocio"
+  explain_es: "Faltan los datos estructurados (dirección, horario, teléfono) que Google lee automáticamente."
+  cost_es: "Pierde visibilidad en búsquedas locales del tipo «cerca de mí»."
+  hook_es: "la web no le da a Google sus datos de negocio de forma estructurada"
+
+psi_seo_low:
+  weight: 5
+  category: seo
+  sales_value: 2
+  screenshot: desktop
+  upsell: seo
+  title_es: "Nota baja de Google en posicionamiento básico"
+  explain_es: "La herramienta oficial de Google da a su web {evidence} puntos de 100 en SEO básico."
+  cost_es: "Aparece por detrás de la competencia cuando alguien busca sus servicios en su zona."
+  hook_es: "la herramienta de Google le da una nota baja de SEO básico ({evidence}/100)"
+
+psi_accessibility_low:
+  weight: 3
+  category: tech
+  sales_value: 1
+  screenshot: desktop
+  upsell: null
+  title_es: "Difícil de usar para personas mayores o con dificultades visuales"
+  explain_es: "Textos con poco contraste o botones sin descripción ({evidence}/100 en accesibilidad según Google)."
+  cost_es: "Parte de sus clientes, especialmente los mayores, tiene problemas para leer y usar la web."
+  hook_es: "la web tiene textos con poco contraste que cuestan de leer"
+
+no_aviso_legal:
+  weight: 8
+  category: legal
+  sales_value: 3
+  screenshot: desktop
+  upsell: legal_compliance
+  title_es: "Falta el Aviso Legal obligatorio"
+  explain_es: "La ley española (LSSI) obliga a mostrar un Aviso Legal con los datos de la empresa y no lo hemos encontrado."
+  cost_es: "Es un incumplimiento que puede sancionarse y resta confianza a quien busca saber quién está detrás."
+  hook_es: "no encontramos el Aviso Legal que exige la LSSI"
+
+aviso_legal_incomplete:
+  weight: 4
+  category: legal
+  sales_value: 2
+  screenshot: desktop
+  upsell: legal_compliance
+  title_es: "El Aviso Legal está incompleto"
+  explain_es: "El Aviso Legal no muestra el NIF/CIF de la empresa, uno de los datos que exige la LSSI."
+  cost_es: "Un Aviso Legal incompleto es un incumplimiento fácil de detectar."
+  hook_es: "el Aviso Legal no incluye el NIF/CIF que pide la LSSI"
+
+no_privacy_policy:
+  weight: 8
+  category: legal
+  sales_value: 3
+  screenshot: desktop
+  upsell: legal_compliance
+  title_es: "Falta la Política de Privacidad"
+  explain_es: "La web recoge datos (formulario, teléfono, email) pero no tiene una Política de Privacidad visible."
+  cost_es: "El RGPD la exige; la AEPD sanciona su ausencia y es motivo frecuente de denuncias."
+  hook_es: "no encontramos la Política de Privacidad que exige el RGPD"
+
+no_cookie_policy:
+  weight: 5
+  category: legal
+  sales_value: 2
+  screenshot: desktop
+  upsell: legal_compliance
+  title_es: "Falta la Política de Cookies"
+  explain_es: "No hay una página que explique qué cookies usa la web, como pide la ley."
+  cost_es: "Es uno de los incumplimientos que más revisa la AEPD."
+  hook_es: "no hay Política de Cookies"
+
+no_cookie_banner:
+  weight: 7
+  category: legal
+  sales_value: 3
+  screenshot: desktop
+  upsell: legal_compliance
+  title_es: "Sin aviso de cookies conforme al RGPD"
+  explain_es: "La web no pide permiso para las cookies con un aviso que permita aceptar o rechazar."
+  cost_es: "La AEPD ha multado a pequeñas empresas por esto; además da mala imagen ante clientes informados."
+  hook_es: "la web no muestra el aviso de cookies que exige la normativa"
+
+cookies_before_consent:
+  weight: 6
+  category: legal
+  sales_value: 3
+  screenshot: desktop
+  upsell: legal_compliance
+  title_es: "Instala cookies de seguimiento sin permiso"
+  explain_es: "Nada más entrar, la web instala cookies de seguimiento ({evidence}) antes de que el visitante acepte."
+  cost_es: "Es exactamente lo que sanciona la AEPD; hay multas a pymes de varios miles de euros."
+  hook_es: "nada más entrar la web instala cookies de seguimiento antes de que el visitante dé su permiso"
+
+spanish_only_tourist:
+  weight: 4
+  category: conversion
+  sales_value: 2
+  screenshot: desktop
+  upsell: multilingual
+  title_es: "Solo en español en una zona con mucho cliente extranjero"
+  explain_es: "La web solo está en español, aunque en su zona hay muchos residentes y turistas extranjeros."
+  cost_es: "Los clientes que no hablan español eligen a quien les atiende en su idioma desde la web."
+  hook_es: "la web solo está en español, y en su zona hay mucho cliente internacional"
