@@ -109,7 +109,8 @@ leadagent/
   signals/               Website-Signale (Ads-Pixel, Buchungstools, Social, Jobs), Öffnungszeiten, eInforma-Stub
   scoring/               Can Pay, Weakness, Opportunity, Segmente, Upsell
   report/                CSV, Dashboard, Mini-Audit, Gesprächsaufhänger
-config/                  scoring.yaml · industries.yaml · cities.yaml · findings_es.yaml · agency.yaml
+  social/                Agent 3: Reddit/X/Instagram, Einstufung, Verkaufspfad, Antwortentwürfe, Claude (optional)
+config/                  scoring.yaml · industries.yaml · cities.yaml · findings_es.yaml · agency.yaml · social.yaml
 ```
 
 ## Scoring
@@ -170,6 +171,77 @@ Die Checks decken ab:
 
 - **Upsell-Tags:** `seo`, `google_ads`, `booking`, `multilingual`, `legal_compliance`,
   `reviews_management`, `whatsapp_chatbot`, `maintenance_plus`.
+
+## Agent 3 „Buscadores“: Anfragen auf Social Media
+
+Agent 1 und 2 suchen Firmen und prüfen ihre Website. Agent 3 dreht es um: Er sucht Leute, die **öffentlich
+nach genau unseren Leistungen fragen**, z. B. „busco diseñador web para mi clínica“, „¿me recomendáis una
+agencia SEO?“ oder „me han hackeado la web“. Er schaut auf Reddit, X und Instagram. Wer schon fragt, ist
+kaufbereit. Deshalb plant der Agent zu jedem Lead gleich einen **Verkaufspfad**: Einstieg ist das, wonach
+gefragt wurde, danach kommen die Upsells.
+
+```bash
+python -m leadagent social demo                  # Probelauf ohne Keys -> data/demo/social/
+python -m leadagent social run                   # scan -> score -> report (täglich laufen lassen)
+python -m leadagent social run --source reddit --days 3
+python -m leadagent social top --n 10            # beste offene Leads mit Antwortentwurf
+python -m leadagent social mark 12 --status replied --note "contestado en r/valencia"
+python -m leadagent social mark 12 --opt-out     # Person sperren, ihre Posts löschen
+python -m leadagent social import gefunden.csv   # von Hand gefundene Posts (Facebook-Gruppen, Foren …)
+python -m leadagent social purge                 # Posts ohne Kontakt nach 30 Tagen löschen
+```
+
+Einzelschritte: `social scan`, `social score [--rescore] [--llm]`, `social report [--all]`, `social status`.
+
+**Quellen** (nur offizielle APIs, Zugangsdaten in `.env`, siehe `.env.example`):
+
+| Quelle | Zugang | Hinweis |
+|---|---|---|
+| Reddit | App vom Typ „script“ (kostenlos) | Suche pro Subreddit + global, max. 100 Requests/Minute |
+| X | API v2 *recent search* (kostenpflichtig) | nur die letzten 7 Tage; Queries und Seiten in `social.yaml` klein halten |
+| Instagram | Graph API, Business-/Creator-Konto + Meta-App | Hashtag-Suche, max. 30 Hashtags pro 7 Tage (das Tool zählt mit), nur Beiträge der letzten 24 h |
+| Import | CSV/JSON mit `url;text[;platform;author]` | für alles ohne API: Facebook-Gruppen, LinkedIn, Foren |
+
+Ohne Zugangsdaten wird die jeweilige Quelle übersprungen, der Rest läuft weiter.
+
+**Einstufung** (`config/social.yaml`, alle Wörter und Punkte anpassbar):
+- **Leistung:** Web nueva, Rediseño, Tienda online und die Upsells aus `upsells.yaml` (SEO, Google Ads,
+  Reservas, Chatbot, Reseñas, RGPD, Multidioma, Mantenimiento)
+- **Kaufabsicht:** Anfrage („busco“) > Bitte um Empfehlung oder Preis > geschildertes Problem > Neueröffnung
+- **Plus:** Unternehmer:in, erkannte Branche, Budget genannt, Spanien-Bezug, Einladung zur DM, eigene Website
+  verlinkt (dann lässt sie sich mit Agent 1 auditieren)
+- **Aussortiert:** Freelancer, die sich selbst anbieten; Jobsuche; Gratis-Anfragen; Lateinamerika; kein
+  Spanien-Bezug bei englischen Posts; keine unserer Leistungen; älter als 30 Tage
+- **Alter:** Der Score sinkt mit dem Alter des Posts (nach 3 Tagen ×0,85, nach 7 Tagen ×0,6).
+- **Segmente:** 🔥 CALIENTE ab 70 (heute antworten), ✅ TIBIO ab 50 (diese Woche), sonst DESCARTADO mit Begründung
+
+**Verkaufspfad (Upscale):**
+- Wer nach dem **Hauptprodukt** fragt (Website, Shop, Relaunch), bekommt danach die passenden Upsells für
+  Monat 2–3. Online-Termine gibt es z. B. nur in Branchen, in denen Buchungen zählen.
+- Wer nur nach einer **Zusatzleistung** fragt (SEO, Ads, Wartung), bekommt als zweiten Schritt das Website-Abo
+  bzw. den Relaunch, weil SEO und Ads auf einer schwachen Website verpuffen.
+- Pro Lead zeigt das Dashboard den geschätzten Monatswert, wenn der ganze Pfad verkauft wird.
+
+**Antwortentwürfe** (Spanisch): erst ein konkreter Tipp zur Frage, dann ein kurzes Angebot und der offene
+Hinweis, dass wir eine Agentur sind. Erlaubt ein Subreddit keine Eigenwerbung (`allow_offers: false`), enthält
+der Entwurf nur den Tipp. Einen DM-Entwurf gibt es nur, wenn die Person ausdrücklich um Nachrichten bittet.
+**Gepostet wird immer von Hand** – das Tool schreibt nichts auf die Plattformen.
+
+**Optional mit Claude** (`SOCIAL_LLM=claude`, `pip install -e ".[llm]"`, `ANTHROPIC_API_KEY`):
+- Posts ab `SOCIAL_LLM_MIN_SCORE` prüft Claude ein zweites Mal: Ist das wirklich eine Kaufanfrage oder Ironie,
+  eine Umfrage, ein verkappter Freelancer?
+- Claude schreibt außerdem einen natürlicheren Antwortentwurf.
+- Der Score ist dann der Mittelwert aus Regel-Score und Claude-Score.
+- Klar aussortierte Posts gehen nicht an Claude, das spart Kosten.
+- Standardmodell ist `claude-opus-5-5` mit Effort `low`. Lehnt das Modell ab, springt serverseitig ein Ersatzmodell
+  ein (`fallbacks: "default"`). Fällt die API aus, gilt nur der Regel-Score.
+
+**Ergebnisse** unter `data/social/`: `social.db` (SQLite), `social_leads.csv`, `reports/social_dashboard.html`.
+Das Dashboard ist filterbar nach Segment, Plattform, Leistung und Status. Jeder Entwurf hat einen
+Kopieren-Button und einen Link zum Post.
+
+> ⚖️ Hier geht es um Posts von **Privatpersonen**. Bitte vorher Abschnitt 9 in
+> [COMPLIANCE.md](COMPLIANCE.md) lesen.
 
 ## Tests
 

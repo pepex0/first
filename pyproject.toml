@@ -19,12 +19,14 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "respx>=0.21"]
+# Agent 3: optionale Einstufung mit Claude (SOCIAL_LLM=claude)
+llm = ["anthropic>=2.14"]
 
 [tool.setuptools.packages.find]
 include = ["leadagent*"]
 
 [tool.setuptools.package-data]
-leadagent = ["report/templates/*", "demo/*.json", "demo/sites/**/*"]
+leadagent = ["report/templates/*", "demo/*.json", "demo/sites/**/*", "social/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

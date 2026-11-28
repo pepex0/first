@@ -1,0 +1,289 @@
+# Agent 3 "Buscadores": Leute auf Reddit, X und Instagram, die öffentlich nach genau
+# unseren Leistungen fragen ("busco diseñador web", "¿alguien me recomienda a alguien para SEO?").
+# Alle Texte werden vor dem Vergleich normalisiert (klein, ohne Akzente) – Keywords also ohne Akzente.
+
+# --------------------------------------------------------------------------------------------
+# Markt: nur Spanien. Posts mit klaren Hinweisen auf Lateinamerika werden aussortiert.
+# --------------------------------------------------------------------------------------------
+market:
+  # Zusätzlich zu den Städten aus cities.yaml
+  spain_markers: [espana, spain, peninsula, comunidad valenciana, andalucia, cataluna, catalunya, madrid,
+                  barcelona, valencia, malaga, sevilla, bilbao, zaragoza, alicante, murcia, granada, palma,
+                  mallorca, ibiza, tenerife, gran canaria, canarias, galicia, vigo, coruna, asturias, oviedo,
+                  gijon, santander, pamplona, navarra, valladolid, salamanca, cordoba, cadiz, almeria, huelva,
+                  jaen, castellon, tarragona, girona, lleida, cartagena, elche, benidorm, marbella, donostia,
+                  san sebastian, vitoria, logrono, burgos, leon, caceres, badajoz, toledo, albacete,
+                  "autonomo", "autonomos", "hacienda", "seguridad social", "cif", "nif", "s.l."]
+  # Starke Hinweise auf andere spanischsprachige Märkte -> aussortieren
+  foreign_markers: [mexico, cdmx, monterrey, guadalajara, argentina, buenos aires, cordoba argentina, colombia,
+                    bogota, medellin, chile, santiago de chile, peru, lima, venezuela, ecuador, uruguay,
+                    montevideo, paraguay, bolivia, guatemala, costa rica, panama, honduras, el salvador,
+                    nicaragua, republica dominicana, puerto rico, "pesos", "mxn", "ars", "clp", "cop", "usd",
+                    "dolares"]
+  # Subreddits, die eindeutig spanisch sind (zählt als Spanien-Hinweis)
+  spain_communities: [spain, askspain, es, esconversacion, emprendedores, goingtospain, valencia, madrid,
+                      barcelona, malaga, sevilla, bilbao, zaragoza, alicante, mallorca, canarias, granada, murcia,
+                      spainfire, autonomos_es]
+
+# --------------------------------------------------------------------------------------------
+# Quellen
+# --------------------------------------------------------------------------------------------
+sources:
+  reddit:
+    # Pro Subreddit eigene Suche (restrict_sr) + eine globale Suche mit den Queries.
+    # allow_offers: Erlaubt der Subreddit Angebote/Eigenwerbung in Kommentaren?
+    #   false -> Antwortentwurf ohne Angebot, nur Hilfe; Angebot erst, wenn die Person nachfragt.
+    #   VOR dem ersten Kommentar die Regeln des Subreddits lesen und hier eintragen!
+    subreddits:
+      spain: {allow_offers: false}
+      askspain: {allow_offers: false}
+      es: {allow_offers: false}
+      esconversacion: {allow_offers: false}
+      emprendedores: {allow_offers: false}
+      goingtospain: {allow_offers: false}
+      valencia: {allow_offers: false}
+      madrid: {allow_offers: false}
+      barcelona: {allow_offers: false}
+      malaga: {allow_offers: false}
+      sevilla: {allow_offers: false}
+      forhire: {allow_offers: true}       # [Hiring]-Posts sind ausdrücklich Anfragen
+      smallbusiness: {allow_offers: false}
+    global_search: true
+    queries:
+      - busco diseñador web
+      - busco desarrollador web
+      - necesito una pagina web
+      - recomendacion diseño web
+      - quien me hace una web
+      - presupuesto pagina web
+      - cuanto cuesta una pagina web
+      - tienda online para mi negocio
+      - posicionamiento seo recomendacion
+      - agencia seo recomendacion
+      - google ads para mi negocio
+      - sistema de reservas online
+      - web designer spain
+      - website for my business spain
+    # Maximal so viele Treffer pro Query (Reddit liefert max. 100 pro Seite)
+    limit_per_query: 100
+  x:
+    # X API v2 "recent search" (letzte 7 Tage). Kostenpflichtig – Anzahl Queries/Seiten bewusst klein halten.
+    # Syntax: https://docs.x.com/x-api/posts/search/integrate/build-a-query
+    queries:
+      - '("busco" OR "necesito" OR "recomendáis" OR "recomiendan") ("diseñador web" OR "diseñadora web" OR "página web" OR "pagina web") lang:es -is:retweet'
+      - '("busco" OR "necesito" OR "recomendáis") ("seo" OR "posicionamiento web" OR "salir en google") lang:es -is:retweet'
+      - '("busco" OR "necesito" OR "recomendáis") ("tienda online" OR "ecommerce" OR "shopify" OR "woocommerce") lang:es -is:retweet'
+      - '("busco" OR "necesito") ("google ads" OR "campaña en google" OR "reservas online" OR "chatbot") lang:es -is:retweet'
+    max_results: 100          # 10–100 pro Seite
+    max_pages_per_query: 1
+  instagram:
+    # Instagram Graph API, Hashtag-Suche (nur mit Business-/Creator-Konto + Meta-App).
+    # Limit von Meta: max. 30 verschiedene Hashtags pro 7 Tage – das Tool zählt mit.
+    # recent_media liefert nur Beiträge der letzten 24 Stunden -> täglich laufen lassen.
+    hashtags:
+      - buscodisenadorweb
+      - necesitounaweb
+      - proximaapertura
+      - abrimospronto
+      - nuevonegocio
+      - emprendedoresvalencia
+      - emprendedoresmadrid
+      - emprendedoresbarcelona
+      - pymesespana
+    limit_per_hashtag: 50
+    weekly_hashtag_budget: 30
+
+# --------------------------------------------------------------------------------------------
+# Leistungen: woran wir erkennen, wonach gefragt wird.
+#   kind: core   = Hauptprodukt (Website im Abo), Angebot steht unten in core_offers
+#         upsell = Schlüssel aus upsells.yaml
+#   label_es: so heißt die Leistung in Antwortentwürfen ("Nosotros hacemos justo esto (…)")
+# --------------------------------------------------------------------------------------------
+services:
+  web_nueva:
+    kind: core
+    label_es: "webs profesionales"
+    keywords: [pagina web, paginas web, una web, web para mi, web para el negocio, hacer una web, hacerme una web,
+               crear una web, montar una web, disenador web, disenadora web, desarrollador web, desarrolladora web,
+               diseno web, programador web, landing page, wordpress, web corporativa, website, web designer,
+               web developer, sitio web]
+  rediseno:
+    kind: core
+    label_es: "rediseños web"
+    keywords: [renovar la web, renovar mi web, redisenar, rediseno, web antigua, web anticuada, web desfasada,
+               actualizar la web, actualizar mi web, mi web es lenta, web lenta, cambiar la web, modernizar la web,
+               redesign]
+  ecommerce:
+    kind: core
+    label_es: "tiendas online"
+    keywords: [tienda online, tienda on line, ecommerce, e-commerce, comercio electronico, shopify, woocommerce,
+               prestashop, vender online, vender por internet, online shop, online store]
+  seo:
+    kind: upsell
+    label_es: "SEO local"
+    keywords: [seo, posicionamiento, salir en google, aparecer en google, salir el primero en google,
+               google my business, perfil de empresa de google, ficha de google, google maps, rank on google]
+  google_ads:
+    kind: upsell
+    label_es: "campañas de Google Ads"
+    keywords: [google ads, adwords, campana en google, campanas de google, publicidad en google,
+               anuncios en google, ppc]
+  booking:
+    kind: upsell
+    label_es: "sistemas de reservas online"
+    keywords: [reservas online, reserva online, citas online, cita online, sistema de reservas, agenda online,
+               pedir cita por internet, booking system, online booking]
+  whatsapp_chatbot:
+    kind: upsell
+    label_es: "WhatsApp Business y chatbots"
+    keywords: [chatbot, chat bot, bot de whatsapp, whatsapp business, respuestas automaticas, atencion automatica]
+  reviews_management:
+    kind: upsell
+    label_es: "gestión de reseñas en Google"
+    keywords: [resenas en google, resenas de google, opiniones en google, valoraciones en google, mas resenas,
+               conseguir resenas, google reviews]
+  legal_compliance:
+    kind: upsell
+    label_es: "adaptación legal de webs (RGPD y cookies)"
+    keywords: [rgpd, lopd, banner de cookies, politica de cookies, aviso legal, politica de privacidad,
+               multa de la aepd, aepd]
+  multilingual:
+    kind: upsell
+    label_es: "webs multidioma"
+    keywords: [web en ingles, web en varios idiomas, web multidioma, traducir la web, traducir mi web,
+               multilingual website, bilingue, bilingual, en ingles y espanol, in english and spanish,
+               english and spanish]
+  maintenance_plus:
+    kind: upsell
+    label_es: "mantenimiento web"
+    keywords: [mantenimiento web, mantenimiento de la web, mantenimiento de wordpress, me han hackeado,
+               web hackeada, web caida, se me ha caido la web, hosting, dominio caducado]
+
+# Kernangebote (Hauptprodukt). Preise pro Monat, wie im Abo-Modell von Agent 1.
+core_offers:
+  web_nueva:
+    name: "Website im Abo"
+    what: "Neue, schnelle, mobile Website inkl. Hosting, Rechtstexten und Wartung – ohne Anfangsinvestition"
+    pitch_es: "Web profesional por cuota mensual fija: diseño, hosting, textos legales y mantenimiento incluidos, sin pagar miles de euros de golpe."
+    price: "80–300 €/Monat"
+  rediseno:
+    name: "Relaunch im Abo"
+    what: "Bestehende Website neu: Design, Geschwindigkeit, Mobil, SEO-Basis, Umzug der Inhalte"
+    pitch_es: "Renovamos su web sin perder lo que ya tiene: más rápida, adaptada al móvil y lista para captar clientes."
+    price: "80–300 €/Monat"
+  ecommerce:
+    name: "Online-Shop im Abo"
+    what: "Shop inkl. Zahlungen, Versandregeln, Rechtstexte, Wartung"
+    pitch_es: "Su tienda online lista para vender, con pagos, envíos y textos legales, por una cuota mensual."
+    price: "150–400 €/Monat"
+
+# --------------------------------------------------------------------------------------------
+# Signale
+# --------------------------------------------------------------------------------------------
+signals:
+  # Ausdrückliche Anfrage
+  request: [busco, buscamos, necesito, necesitamos, quiero contratar, queremos contratar, me gustaria contratar,
+            alguien que me, alguien que nos, alguien me hace, quien me hace, quien me puede hacer,
+            "[hiring]", hiring, looking for, i need, we need, need someone]
+  # Bitte um Empfehlung / Preisfrage
+  recommendation: [recomendais, recomiendan, recomiendas, recomendacion, recomendaciones,
+                   conoceis a, conoceis alguna, conoceis algun, alguien conoce, me podeis recomendar,
+                   cuanto cuesta, cuanto cobra, cuanto me costaria, precio de una, presupuesto para,
+                   que agencia, que empresa, any recommendations, recommend, how much does, how much would]
+  # Schmerz/Problem, ohne direkte Anfrage
+  pain: [no me llaman, no aparezco, no salgo en google, no tengo web, no tengo pagina web, mi web no,
+         nadie me encuentra, he perdido clientes, me han hackeado, la web no funciona, la web va lenta]
+  # Neueröffnung (v. a. Instagram)
+  opening: [proxima apertura, abrimos pronto, inauguracion, inauguramos, nuevo local, acabamos de abrir,
+            voy a abrir, vamos a abrir, abriremos, gran apertura]
+  # Person ist Unternehmer:in
+  business_owner: [mi negocio, mi empresa, mi tienda, mi local, mi restaurante, mi bar, mi clinica, mi consulta,
+                   mi despacho, mi academia, mi taller, mi peluqueria, mi centro, mi marca, mi hotel,
+                   mi inmobiliaria, nuestro negocio, nuestra empresa, nuestra tienda, nuestro restaurante,
+                   soy autonomo, soy autonoma, como autonomo, pyme, emprendedor, emprendedora, emprendimiento,
+                   my business, my company, my shop, my restaurant, small business]
+  # Lädt ausdrücklich zu Nachrichten ein (erst dann ist eine DM ok)
+  dm_invite: [mandadme un privado, mandadme privado, por privado, por md, mandame md, enviadme un mensaje,
+              escribidme, escribeme, contactadme, dm me, dms open, send me a dm, pm me, mp por favor]
+  # Budget
+  budget_words: [presupuesto, dispuesto a pagar, cuota mensual, al mes, mensual, budget, per month]
+  free: [gratis, gratuito, sin coste, sin pagar, a cambio de visibilidad, por amor al arte, voluntario, for free,
+         unpaid, exposure]
+  # Harte Ausschlüsse
+  # Bietet selbst an (Konkurrenz/Freelancer) -> immer aussortieren
+  offering: ["[for hire]", for hire, hago paginas web, hago webs, hacemos paginas web, hacemos webs,
+             soy disenador web, soy disenadora web, soy desarrollador web, soy desarrolladora web,
+             soy programador web, mi portfolio, mi portafolio, nuestros servicios, i am a web designer,
+             i'm a web designer, my portfolio]
+  # Werbesprache -> nur aussortieren, wenn KEINE Anfrage im Post steht ("busco web, ofrezco 500 €" bleibt)
+  offering_weak: [ofrezco, ofrecemos, presupuesto sin compromiso, contacta conmigo, contactanos, descuento,
+                  oferta especial, promocion]
+  job_seeker: [busco trabajo, busco empleo, busco practicas, mi curriculum, mi cv, oferta de empleo,
+               trabajar como disenador, trabajar como desarrollador, looking for a job, looking for work,
+               job hunting]
+  diy: [aprender a hacer, como hago una web, como hacer una web, como puedo hacer, tutorial, curso de, que plantilla,
+        wix o, wordpress o, yo mismo, yo misma, hacerla yo, by myself, diy]
+  employee_hiring: [contrato indefinido, jornada completa, media jornada, salario, sueldo, incorporacion inmediata,
+                    full time, part time, salary]
+
+# --------------------------------------------------------------------------------------------
+# Scoring (0–100). Punkte addieren, dann mit dem Alters-Faktor multiplizieren.
+# --------------------------------------------------------------------------------------------
+scoring:
+  points:
+    request: 45
+    recommendation: 40
+    pain: 25
+    opening: 25
+    first_service: 20
+    extra_service: 5          # pro weiterer Leistung
+    extra_service_max: 10
+    business_owner: 10
+    industry_match: 5          # Branche aus industries.yaml erkannt
+    budget_ok: 10              # Betrag >= budget_ok_eur oder Budget-Wort mit Monatsbezug
+    budget_low: -15            # genannter Betrag < budget_low_eur
+    free: -35                  # zusätzlich hart aussortiert (siehe classify.py)
+    spain: 10
+    dm_invite: 5
+    diy: -15
+    employee_hiring: -10
+    website_mentioned: 5       # eigene Website verlinkt -> mit Agent 1 auditierbar
+  budget_ok_eur: 300
+  budget_low_eur: 150
+  # Alter des Posts in Stunden -> Faktor
+  recency_curve: [[0, 1.0], [24, 1.0], [72, 0.85], [168, 0.6], [336, 0.3], [720, 0.0]]
+  segments:
+    CALIENTE: 70               # sofort antworten (heute)
+    TIBIO: 50                  # diese Woche
+  # Ohne erkannte Leistung oder ohne Anfrage-/Schmerz-Signal: immer DESCARTADO
+  require_service: true
+  require_intent: true
+
+# --------------------------------------------------------------------------------------------
+# Antwortentwürfe (Spanisch). Werden NIE automatisch gepostet – ihr postet von Hand.
+#   Platzhalter: {hola} {tip} {offer} {agency} {disclosure}
+# --------------------------------------------------------------------------------------------
+replies:
+  tips:
+    web_nueva: "Antes de pedir presupuestos, apunta qué quieres que haga la web (que te llamen, reservas, vender…) y pide que el hosting, el mantenimiento y los textos legales (aviso legal, cookies) estén incluidos: es donde suelen aparecer los costes ocultos."
+    rediseno: "Si ya tienes web, guarda una lista de las páginas que más visitas reciben y pide que mantengan las mismas URLs o hagan redirecciones 301: así no pierdes lo que ya tienes en Google."
+    ecommerce: "Calcula antes las comisiones de la pasarela de pago y los costes de envío; y que la tienda tenga condiciones de venta y política de devoluciones, que en España son obligatorias."
+    seo: "Lo que más rápido suele dar resultado en local es tener la ficha de Google (Perfil de Empresa) completa, con fotos, horarios y reseñas, y una página por cada servicio en la web."
+    google_ads: "Empieza con un presupuesto pequeño solo en búsquedas (no en display), por palabras muy concretas de tu servicio y tu zona, y mide las llamadas: si no se mide, no se puede optimizar."
+    booking: "Mira que el sistema de reservas mande recordatorios automáticos: reduce mucho las citas a las que la gente no se presenta."
+    whatsapp_chatbot: "Con WhatsApp Business ya puedes configurar respuestas rápidas y un mensaje de ausencia gratis; un chatbot compensa cuando recibes muchas preguntas repetidas."
+    reviews_management: "Lo que mejor funciona es pedir la reseña justo después del servicio, con un enlace directo a tu ficha de Google (por QR o WhatsApp)."
+    legal_compliance: "Revisa que el banner de cookies permita rechazar con la misma facilidad que aceptar y que no se carguen cookies de analítica antes de aceptar: es lo que más multa la AEPD."
+    multilingual: "Mejor traducciones revisadas por una persona y una URL por idioma (/en/, /de/…) que un traductor automático: Google no indexa bien lo automático."
+    maintenance_plus: "Lo primero: copias de seguridad diarias fuera del servidor y actualizar plugins y WordPress; la mayoría de hackeos entran por plugins sin actualizar."
+  offer: "Nosotros hacemos justo esto ({offer}). Si te sirve, te preparo una propuesta sin compromiso."
+  disclosure: "(Transparencia: trabajo en {agency}.)"
+  templates:
+    reddit: "{hola}\n\n{tip}\n\n{offer} {disclosure}"
+    reddit_no_offer: "{hola}\n\n{tip}\n\nSi quieres te doy más detalles por aquí."
+    x: "{tip_short} {offer_short} {disclosure}"
+    instagram: "{hola} {tip_short} {offer_short}"
+    dm: "Hola, he visto tu publicación ({url}). Nos dedicamos a {service_label} y creo que te podemos ayudar con lo que buscas; si te sirve, te preparo una propuesta sin compromiso. Te escribo porque pedías que te contactaran por privado; si prefieres que no, dímelo y no vuelvo a escribirte."
+
+# Aufbewahrung: Posts ohne Kontakt nach N Tagen löschen (RGPD, Datenminimierung)
+retention_days: 30

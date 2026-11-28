@@ -308,3 +308,9 @@ def verify_web():
     settings, _, db = _ctx()
     stats = _asyncio.run(verify_no_website(db, settings.user_agent, settings.request_interval_seconds))
     typer.echo(f"Geprüft: {stats['checked']}, doch mit Website: {stats['found']}")
+
+
+# Agent 3 "Buscadores" (Social Listening): python -m leadagent social ...
+from leadagent.social.cli import social_app  # noqa: E402
+
+app.add_typer(social_app, name="social")

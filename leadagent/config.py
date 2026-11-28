@@ -42,6 +42,22 @@ class Settings(BaseSettings):
     snapshot_cache_days: int = 30
     einforma_enabled: bool = False
     einforma_api_key: str = ""
+    # --- Agent 3: Social Listening ---
+    reddit_client_id: str = ""
+    reddit_client_secret: str = ""
+    reddit_user_agent: str = "script:webs-mejorables-buscadores:0.1 (by /u/CHANGE_ME)"
+    x_bearer_token: str = ""
+    instagram_access_token: str = ""
+    instagram_user_id: str = ""
+    instagram_graph_version: str = "v23.0"
+    social_llm: str = "off"                       # off | claude (ANTHROPIC_API_KEY oder `ant auth login`)
+    social_llm_model: str = "claude-opus-5-5"
+    social_llm_effort: str = "low"                # low | medium | high
+    social_llm_min_score: float = 30.0            # nur Posts ab diesem Regel-Score an Claude geben
+
+    @property
+    def social_dir(self) -> Path:
+        return self.data_dir / "social"
 
     def model_post_init(self, __context: Any) -> None:
         # Compliance: niemals schneller als 1 Request/Sekunde pro Domain.
@@ -101,6 +117,8 @@ class AppConfig:
         self.agency: dict = _load_yaml(self.config_dir / "agency.yaml")
         self.design_systems: dict = _load_yaml(self.config_dir / "design_systems.yaml")
         self.upsells: dict = _load_yaml(self.config_dir / "upsells.yaml")
+        social = self.config_dir / "social.yaml"            # Agent 3 (Social Listening)
+        self.social: dict = _load_yaml(social) if social.exists() else {}
 
     # --- Branchen ---------------------------------------------------------
     def industry_key(self, branche: str | None, primary_type: str | None = None,

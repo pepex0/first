@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscadores – Social Leads</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --panel: #ffffff; --ink: #1c2230; --muted: #667085; --line: #e4e7ec;
+    --hot: #c2410c; --hot-soft: #fff1e8; --warm: #a16207; --warm-soft: #fef7e0; --x: #6b7280; --x-soft: #f1f2f4;
+    --chip: #eef1f5; --focus: #2563eb; --ok: #15803d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151b; --panel: #1a1f27; --ink: #e6e9ef; --muted: #98a2b3; --line: #2a313c;
+      --hot: #fb923c; --hot-soft: #3a2418; --warm: #facc15; --warm-soft: #332b12; --x: #9aa1ad; --x-soft: #242a33;
+      --chip: #252c36; --focus: #7aa2ff; --ok: #4ade80;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 20px 24px 6px; }
+  h1 { margin: 0; font-size: 20px; }
+  .sub { color: var(--muted); margin-top: 2px; }
+  .kpis { display: flex; gap: 10px; flex-wrap: wrap; padding: 10px 24px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 120px; cursor: pointer; }
+  .kpi b { font-size: 22px; display: block; font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--muted); font-size: 12px; }
+  .kpi.active { outline: 2px solid var(--focus); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; padding: 4px 24px 14px; align-items: center; }
+  select, input[type=search] { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font: inherit; }
+  input[type=search] { flex: 1; min-width: 200px; max-width: 360px; }
+  .count { color: var(--muted); margin-left: auto; }
+  main { padding: 0 24px 40px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .seg { padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .seg.CALIENTE { color: var(--hot); background: var(--hot-soft); }
+  .seg.TIBIO { color: var(--warm); background: var(--warm-soft); }
+  .seg.DESCARTADO { color: var(--x); background: var(--x-soft); }
+  .score { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .meta { color: var(--muted); font-size: 12px; }
+  .grow { flex: 1; }
+  .title { font-weight: 600; overflow-wrap: anywhere; }
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); max-height: 7.5em; overflow: hidden; position: relative; }
+  .text.open { max-height: none; }
+  .more { background: none; border: 0; color: var(--focus); padding: 0; font: inherit; font-size: 12px; cursor: pointer; align-self: flex-start; }
+  .chip { display: inline-block; background: var(--chip); border-radius: 6px; padding: 1px 7px; margin: 0 4px 4px 0; font-size: 12px; }
+  .path { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .path li { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: baseline; font-size: 13px; }
+  .path .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .path .why { color: var(--muted); font-size: 12px; display: block; }
+  .path .price { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .value { font-size: 12px; color: var(--ok); font-weight: 600; }
+  textarea { width: 100%; min-height: 150px; resize: vertical; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn { background: var(--chip); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; text-decoration: none; }
+  .btn:hover { border-color: var(--focus); }
+  .btn.primary { background: var(--focus); color: #fff; border-color: var(--focus); }
+  .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+  details p { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  code { background: var(--chip); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .warn { font-size: 12px; color: var(--warm); }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; grid-column: 1 / -1; }
+  footer { color: var(--muted); font-size: 12px; padding: 0 24px 24px; }
+  @media (max-width: 600px) { header, .kpis, .filters, main, footer { padding-left: 16px; padding-right: 16px; }
+    .kpi { flex: 1 1 calc(50% - 5px); min-width: 0; } .filters select { flex: 1 1 45%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Buscadores – Leute, die genau nach unseren Leistungen fragen</h1>
+  <div class="sub">Stand {{ generated }} · {{ total }} eingestufte Posts · Antworten immer von Hand posten (keine Automatik)</div>
+</header>
+<div class="kpis" id="kpis"></div>
+<div class="filters">
+  <select id="f-platform"><option value="">Alle Plattformen</option></select>
+  <select id="f-service"><option value="">Alle Leistungen</option></select>
+  <select id="f-status"><option value="">Jeder Status</option></select>
+  <input type="search" id="f-q" placeholder="Suche in Text, Community, Autor …">
+  <span class="count" id="count"></span>
+</div>
+<main id="list"></main>
+<footer>Datenquelle: öffentliche Posts über die offiziellen APIs von Reddit, X und Instagram. Personenbezogene Daten:
+  nur für die Antwort auf die konkrete Anfrage verwenden, keine Profile bilden, nach {{ retention }} Tagen ohne Kontakt löschen
+  (<code>social purge</code>). Widerspruch: <code>social mark &lt;id&gt; --opt-out</code>.</footer>
+<script id="data" type="application/json">{{ posts_json | safe }}</script>
+<script id="labels" type="application/json">{{ labels_json | safe }}</script>
+<script>
+(function () {
+  const posts = JSON.parse(document.getElementById('data').textContent);
+  const labels = JSON.parse(document.getElementById('labels').textContent);
+  const SEGS = [['CALIENTE', '🔥 Heute antworten'], ['TIBIO', '✅ Diese Woche'], ['DESCARTADO', 'Aussortiert']];
+  const PLATFORM = {reddit: 'Reddit', x: 'X', instagram: 'Instagram', manual: 'Import'};
+  const state = {seg: posts.some(p => p.segment !== 'DESCARTADO') ? 'LEADS' : '', platform: '', service: '', status: '', q: ''};
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const age = iso => {
+    if (!iso) return 'Alter unbekannt';
+    const h = (Date.now() - new Date(iso).getTime()) / 36e5;
+    return h < 1 ? 'vor < 1 h' : h < 48 ? `vor ${Math.round(h)} h` : `vor ${Math.round(h / 24)} Tagen`;
+  };
+  const eur = v => v == null ? '' : Math.round(v).toLocaleString('de-DE') + ' €';
+
+  function kpis() {
+    const box = document.getElementById('kpis'); box.textContent = '';
+    const leads = posts.filter(p => p.segment !== 'DESCARTADO');
+    const items = [['LEADS', leads.length, 'Leads gesamt'], ...SEGS.map(([k, l]) => [k, posts.filter(p => p.segment === k).length, l]),
+                   ['', posts.length, 'alle Posts']];
+    for (const [key, n, label] of items) {
+      const k = el('div', 'kpi' + (state.seg === key ? ' active' : ''));
+      k.append(el('b', null, n), el('span', null, label));
+      k.onclick = () => { state.seg = key; render(); };
+      box.append(k);
+    }
+    const pot = leads.reduce((a, p) => a + (p.value_min || 0), 0);
+    const k = el('div', 'kpi'); k.style.cursor = 'default';
+    k.append(el('b', null, eur(pot)), el('span', null, 'Potenzial/Monat (Minimum, alle Leads)'));
+    box.append(k);
+  }
+
+  function fillSelect(id, values, fmt) {
+    const s = document.getElementById(id);
+    [...new Set(values)].filter(Boolean).sort().forEach(v => { const o = el('option', null, fmt ? fmt(v) : v); o.value = v; s.append(o); });
+    s.onchange = () => { state[id.slice(2)] = s.value; render(); };
+  }
+
+  function card(p) {
+    const c = el('article', 'card');
+    const top = el('div', 'top');
+    top.append(el('span', 'seg ' + p.segment, p.segment), el('span', 'score', Math.round(p.score || 0)));
+    const meta = [PLATFORM[p.platform] || p.platform, p.community ? (p.platform === 'reddit' ? 'r/' + p.community : p.community) : null,
+                  p.author ? (p.platform === 'reddit' ? 'u/' : '@') + p.author : null, age(p.created_at)].filter(Boolean).join(' · ');
+    top.append(el('span', 'meta grow', meta), el('span', 'meta', '#' + p.id));
+    c.append(top);
+    if (p.title) c.append(el('div', 'title', p.title));
+    if (p.text) {
+      const t = el('div', 'text', p.text); c.append(t);
+      if (p.text.length > 320) { const b = el('button', 'more', 'mehr anzeigen'); b.onclick = () => { t.classList.toggle('open'); b.textContent = t.classList.contains('open') ? 'weniger' : 'mehr anzeigen'; }; c.append(b); }
+    }
+    const chips = el('div');
+    (p.services || []).forEach(s => chips.append(el('span', 'chip', labels[s] || s)));
+    if (p.industry) chips.append(el('span', 'chip', 'Branche: ' + p.industry));
+    if (p.website) chips.append(el('span', 'chip', 'Website: ' + p.website));
+    if (p.llm_used) chips.append(el('span', 'chip', 'von Claude geprüft'));
+    if (p.contact_status && p.contact_status !== 'new') chips.append(el('span', 'chip', 'Status: ' + p.contact_status));
+    c.append(chips);
+    if ((p.upsell_path || []).length) {
+      c.append(el('div', 'label', 'Verkaufspfad (Einstieg → Upsell)'));
+      const ol = el('ol', 'path');
+      p.upsell_path.forEach(s => {
+        const li = el('li'); const mid = el('span', null, s.name); mid.append(el('span', 'why', s.why_de));
+        li.append(el('span', 'n', s.step + '.'), mid, el('span', 'price', s.price)); ol.append(li);
+      });
+      c.append(ol);
+      if (p.value_min) c.append(el('div', 'value', `Wert, wenn alles verkauft: ${eur(p.value_min)}–${eur(p.value_max)} pro Monat`));
+    }
+    const drafts = [['Antwortentwurf (öffentlich)', p.reply_es], ['DM-Entwurf (Person hat dazu eingeladen)', p.dm_es]];
+    for (const [label, text] of drafts) {
+      if (!text) continue;
+      c.append(el('div', 'label', label));
+      const ta = el('textarea'); ta.value = text; c.append(ta);
+      const row = el('div', 'row');
+      const copy = el('button', 'btn', 'Kopieren');
+      copy.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); copy.textContent = 'Kopiert ✓'; } catch (e) { ta.select(); document.execCommand('copy'); copy.textContent = 'Kopiert ✓'; } setTimeout(() => copy.textContent = 'Kopieren', 1500); };
+      row.append(copy);
+      if (p.platform === 'x') row.append(el('span', 'meta', ta.value.length + '/280 Zeichen'));
+      c.append(row);
+    }
+    if (p.platform === 'reddit' && !p.allow_offers && p.segment !== 'DESCARTADO')
+      c.append(el('div', 'warn', 'Subreddit erlaubt keine Eigenwerbung: erst helfen, Angebot nur auf Nachfrage.'));
+    const actions = el('div', 'row');
+    if (p.url) { const a = el('a', 'btn primary', 'Post öffnen ↗'); a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; actions.append(a); }
+    actions.append(el('span', 'meta', `Danach: python -m leadagent social mark ${p.id} --status replied`));
+    c.append(actions);
+    const d = el('details'); d.append(el('summary', null, 'Warum dieser Score?'), el('p', null, p.reason || '')); c.append(d);
+    return c;
+  }
+
+  function render() {
+    kpis();
+    const q = state.q.toLowerCase();
+    const list = posts.filter(p =>
+      (state.seg === '' || (state.seg === 'LEADS' ? p.segment !== 'DESCARTADO' : p.segment === state.seg)) &&
+      (!state.platform || p.platform === state.platform) &&
+      (!state.service || (p.services || []).includes(state.service)) &&
+      (!state.status || p.contact_status === state.status) &&
+      (!q || [p.title, p.text, p.community, p.author].join(' ').toLowerCase().includes(q)));
+    const box = document.getElementById('list'); box.textContent = '';
+    list.forEach(p => box.append(card(p)));
+    if (!list.length) box.append(el('div', 'empty', 'Keine Posts für diese Filter.'));
+    document.getElementById('count').textContent = `${list.length} von ${posts.length}`;
+  }
+
+  fillSelect('f-platform', posts.map(p => p.platform), v => PLATFORM[v] || v);
+  fillSelect('f-service', posts.flatMap(p => p.services || []), v => labels[v] || v);
+  fillSelect('f-status', posts.map(p => p.contact_status));
+  document.getElementById('f-q').oninput = e => { state.q = e.target.value; render(); };
+  render();
+})();
+</script>
+</body>
+</html>

@@ -110,3 +110,47 @@ python -m leadagent mark 12 --opt-out --note "No desea contacto"
 - Screenshots und Snapshots (`data/`) sind interne Arbeitsdaten. Sie landen nicht im Git-Repo
   (`.gitignore`) und werden nicht weitergegeben.
 - `.env` mit den API-Keys niemals committen.
+
+## 9. Agent 3 „Buscadores“ (Social Media)
+
+Agent 3 verarbeitet Posts von **natürlichen Personen**: Handle, Post-Text, Zeitpunkt. Das sind
+personenbezogene Daten im Sinne der RGPD. Deshalb gelten strengere Regeln als bei Firmendaten.
+
+**Rechtsgrundlage:** berechtigtes Interesse (Art. 6.1.f RGPD), und nur in einem engen Fall: Die Person fragt
+**öffentlich selbst** nach einer Leistung, die wir anbieten. Eine Antwort darauf ist erwartbar, so funktionieren
+diese Threads. Ohne eine solche Anfrage gibt es keinen Lead: Ohne erkennbare Anfrage, erkennbares Problem oder
+Neueröffnung sortiert das Tool den Post aus.
+
+**Was das Tool technisch durchsetzt:**
+- **Nur offizielle APIs** (Reddit OAuth, X API v2, Instagram Graph API). Kein Scraping, keine Logins mit
+  Personenkonten.
+- **Datenminimierung:**
+  - Gespeichert werden nur der Post selbst, das Handle (nötig für die Antwort) und bei X die Ortsangabe aus
+    dem Profil.
+  - Keine weiteren Posts der Person, keine Follower, keine Profilbildung.
+  - Gelöschte und NSFW-Posts von Reddit werden verworfen.
+- **Kein automatisches Posten:**
+  - Das Tool antwortet, kommentiert und schreibt keine DMs selbst.
+  - Die X-Automatisierungsregeln verbieten automatisierte, unaufgeforderte Antworten und Erwähnungen.
+  - Auf Reddit gelten zusätzlich die Regeln jedes Subreddits.
+- **Aufbewahrung:**
+  - `social run` und `social purge` löschen Posts ohne laufenden Kontakt nach `retention_days` (30 Tage).
+  - Posts mit Status `replied`, `dm`, `talking` oder `won` bleiben, bis der Kontakt erledigt ist; danach auf
+    `lost` oder `ignored` setzen.
+- **Widerspruch:** `social mark <id> --opt-out`
+  - löscht alle Posts der Person und sperrt sie für künftige Scans;
+  - die Sperrliste speichert nur einen Hash aus Plattform und Handle, nicht das Handle selbst.
+
+**Woran wir uns beim Antworten halten:**
+
+| Kanal | Regel |
+|---|---|
+| **Öffentliche Antwort im Thread** | ✅ Erst helfen (konkreter Tipp), dann kurz das Angebot. Immer offenlegen, dass wir eine Agentur sind (steht im Entwurf). Eine Antwort pro Post, kein Nachhaken. |
+| **Subreddits ohne Eigenwerbung** | Nur der Tipp, kein Angebot. Angebot erst, wenn die Person nachfragt. `allow_offers` in `social.yaml` pro Subreddit nach Lektüre der Regeln pflegen. |
+| **DM / Privatnachricht** | ❌ **Nicht ungefragt.** Eine werbliche DM ist eine kommerzielle elektronische Nachricht (LSSI Art. 21) und verstößt ohne Einwilligung auch gegen die Plattformregeln. ✅ Nur wenn die Person ausdrücklich darum bittet („mandadme un privado“, „DMs open“). Nur dann erzeugt das Tool einen DM-Entwurf, und `mark --status dm` warnt sonst. |
+| **Erste Nachricht** | Sagen, woher wir den Kontakt haben (Link zum Post), und dass die Person jederzeit Nein sagen kann (Art. 14 RGPD). Steht im DM-Entwurf. |
+| **Andere Kanäle** | Keine Recherche nach Telefon oder E-Mail der Person. Gibt sie selbst eine Firmen-Website an, darf Agent 1 die Firma wie gewohnt prüfen (Firmendaten, siehe Abschnitt 1–3). |
+
+**Claude (optional):** Wenn `SOCIAL_LLM=claude` gesetzt ist, gehen Post-Text, Community, Zeitpunkt und
+Profil-Ort zur Einstufung an die Anthropic API. Handle und URL werden nicht übergeben. Das vor dem Einsatz im
+Verarbeitungsverzeichnis (Auftragsverarbeiter) vermerken.
