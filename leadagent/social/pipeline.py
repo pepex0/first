@@ -6,7 +6,7 @@ import csv
 import json
 import logging
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Iterable
 
@@ -18,7 +18,7 @@ from leadagent.social.store import SocialDB
 
 log = logging.getLogger(__name__)
 _OWN_WEB = re.compile(r"\b(mi|nuestra|tenemos|tengo) (pagina )?web\b|\bla web de (mi|nuestr)")
-HARD_REJECTS = ("bietet selbst an", "Werbung", "sucht Arbeit", "anderer Markt", "nicht Spanisch")
+HARD_REJECTS = ("bietet selbst an", "Werbung", "sucht Arbeit", "Stellenanzeige", "will es gratis", "anderer Markt", "nicht Spanisch")
 
 
 def social_db(settings: Settings) -> SocialDB:
@@ -56,6 +56,9 @@ def scan(db: SocialDB, cfg: AppConfig, settings: Settings, sources: list[str], d
             elif name == "x":
                 client = src.XClient(settings.x_bearer_token)
                 gen = src.scan_x(client, cfg.social, days)
+            elif name == "bluesky":
+                client = src.BlueskyClient(settings.user_agent)
+                gen = src.scan_bluesky(client, cfg.social, days)
             elif name == "instagram":
                 client = src.InstagramClient(settings.instagram_access_token, settings.instagram_user_id,
                                              settings.instagram_graph_version)
@@ -167,14 +170,24 @@ def write_dashboard(rows: list[dict], cfg: AppConfig, path: Path) -> None:
     path.write_text(html, encoding="utf-8")
 
 
-def run_report(db: SocialDB, cfg: AppConfig, settings: Settings, include_discarded: bool = False) -> dict:
+def since_clause(hours: float | None) -> tuple[str, list]:
+    """Filter auf Posts, die höchstens N Stunden alt sind."""
+    if not hours:
+        return "", []
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).replace(microsecond=0).isoformat()
+    return " AND created_at >= ?", [cutoff]
+
+
+def run_report(db: SocialDB, cfg: AppConfig, settings: Settings, include_discarded: bool = False,
+               hours: float | None = None) -> dict:
     order = "CASE segment WHEN 'CALIENTE' THEN 0 WHEN 'TIBIO' THEN 1 ELSE 2 END, score DESC"
-    where = "score_status='done'" + ("" if include_discarded else " AND segment != 'DESCARTADO'")
-    rows = db.query(where, order=order)
+    age, age_params = since_clause(hours)
+    where = "score_status='done'" + age + ("" if include_discarded else " AND segment != 'DESCARTADO'")
+    rows = db.query(where, age_params, order=order)
     out_dir = settings.social_dir
     csv_path = out_dir / "social_leads.csv"
     write_csv([r for r in rows if r["segment"] != "DESCARTADO"], csv_path)
     dash = out_dir / "reports" / "social_dashboard.html"
-    write_dashboard(db.query("score_status='done'", order=order), cfg, dash)
+    write_dashboard(db.query("score_status='done'" + age, age_params, order=order), cfg, dash)
     return {"csv": str(csv_path), "dashboard": str(dash),
             "leads": sum(1 for r in rows if r["segment"] != "DESCARTADO")}

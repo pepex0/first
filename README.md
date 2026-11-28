@@ -174,7 +174,7 @@ Die Checks decken ab:
 
 ## Agent 3 „Buscadores“: Anfragen auf Social Media
 
-Agent 1 und 2 suchen Firmen und prüfen ihre Website. Agent 3 dreht es um: Er sucht Leute, die **öffentlich
+Agent 1 und 2 suchen Firmen und prüfen ihre Website. Agent 3 dreht es um: Er sucht Firmen und Privatpersonen, die **öffentlich
 nach genau unseren Leistungen fragen**, z. B. „busco diseñador web para mi clínica“, „¿me recomendáis una
 agencia SEO?“ oder „me han hackeado la web“. Er schaut auf Reddit, X und Instagram. Wer schon fragt, ist
 kaufbereit. Deshalb plant der Agent zu jedem Lead gleich einen **Verkaufspfad**: Einstieg ist das, wonach
@@ -184,6 +184,7 @@ gefragt wurde, danach kommen die Upsells.
 python -m leadagent social demo                  # Probelauf ohne Keys -> data/demo/social/
 python -m leadagent social run                   # scan -> score -> report (täglich laufen lassen)
 python -m leadagent social run --source reddit --days 3
+python -m leadagent social run --hours 72        # nur Anfragen der letzten 72 Stunden (Scan + Liste)
 python -m leadagent social top --n 10            # beste offene Leads mit Antwortentwurf
 python -m leadagent social mark 12 --status replied --note "contestado en r/valencia"
 python -m leadagent social mark 12 --opt-out     # Person sperren, ihre Posts löschen
@@ -191,7 +192,8 @@ python -m leadagent social import gefunden.csv   # von Hand gefundene Posts (Fac
 python -m leadagent social purge                 # Posts ohne Kontakt nach 30 Tagen löschen
 ```
 
-Einzelschritte: `social scan`, `social score [--rescore] [--llm]`, `social report [--all]`, `social status`.
+Einzelschritte: `social scan [--hours N]`, `social score [--rescore] [--llm]`, `social report [--all] [--hours N]`,
+`social top [--hours N]`, `social status`.
 
 **Quellen** (nur offizielle APIs, Zugangsdaten in `.env`, siehe `.env.example`):
 
@@ -200,6 +202,7 @@ Einzelschritte: `social scan`, `social score [--rescore] [--llm]`, `social repor
 | Reddit | App vom Typ „script“ (kostenlos) | Suche pro Subreddit + global, max. 100 Requests/Minute |
 | X | API v2 *recent search* (kostenpflichtig) | nur die letzten 7 Tage; Queries und Seiten in `social.yaml` klein halten |
 | Instagram | Graph API, Business-/Creator-Konto + Meta-App | Hashtag-Suche, max. 30 Hashtags pro 7 Tage (das Tool zählt mit), nur Beiträge der letzten 24 h |
+| Bluesky | keiner nötig (öffentliche Such-API) | kostenlos; ohne Login nur die erste Ergebnisseite (100 Treffer) pro Suche |
 | Import | CSV/JSON mit `url;text[;platform;author]` | für alles ohne API: Facebook-Gruppen, LinkedIn, Foren |
 
 Ohne Zugangsdaten wird die jeweilige Quelle übersprungen, der Rest läuft weiter.

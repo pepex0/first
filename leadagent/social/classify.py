@@ -111,6 +111,10 @@ def classify(post: dict, cfg: AppConfig, now: datetime | None = None) -> dict:
     market = social.get("market", {})
     loc_text = text + " " + norm(post.get("author_location"))
     spain_hits = find(loc_text, list(market.get("spain_markers", [])) + list(cfg.cities.keys()))
+    handle = (post.get("author") or "").lower()
+    suffix = next((x for x in market.get("spain_handle_suffixes", []) if handle.endswith(x)), None)
+    if suffix:
+        spain_hits.append(f"Handle {suffix}")
     community = norm(post.get("community")).lstrip("#")
     if community and community in [norm(c) for c in market.get("spain_communities", [])]:
         spain_hits.append(f"r/{community}")
@@ -141,6 +145,8 @@ def classify(post: dict, cfg: AppConfig, now: datetime | None = None) -> dict:
         extra = min(len(services) - 1, int(pts.get("extra_service_max", 10) // max(pts.get("extra_service", 5), 1)))
         if extra > 0:
             add("extra_service", f"+{extra} weitere Leistung(en)", extra)
+    if signals.get("private_person") and not signals.get("business_owner"):
+        parts.append(f"Privatperson („{signals['private_person'][0]}“)")
     if signals.get("business_owner"):
         add("business_owner", "Unternehmer:in")
     if industry:
@@ -174,6 +180,8 @@ def classify(post: dict, cfg: AppConfig, now: datetime | None = None) -> dict:
         reject = f"Werbung („{signals['offering_weak'][0]}“)"
     elif signals.get("free"):
         reject = f"will es gratis („{signals['free'][0]}“)"
+    elif signals.get("job_posting"):
+        reject = f"Stellenanzeige („{signals['job_posting'][0]}“)"
     elif signals.get("job_seeker"):
         reject = f"sucht Arbeit („{signals['job_seeker'][0]}“)"
     elif foreign_hits and not spain_hits:

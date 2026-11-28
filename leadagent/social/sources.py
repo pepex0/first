@@ -3,6 +3,7 @@
 - Reddit:    OAuth "application only" (client_credentials), Suche in Subreddits + global
 - X:         API v2 recent search (Bearer-Token, kostenpflichtig)
 - Instagram: Graph API Hashtag-Suche (Business-/Creator-Konto, max. 30 Hashtags / 7 Tage)
+- Bluesky:   öffentliche Such-API (api.bsky.app), kostenlos und ohne Login
 - Import:    CSV/JSON mit Posts, die ihr von Hand gefunden habt (Facebook-Gruppen, Foren, LinkedIn …)
 
 Jede Quelle liefert Dicts im Format von ``store.POST_COLUMNS`` (platform, post_id, url, author, …).
@@ -248,6 +249,80 @@ def scan_x(client: XClient, cfg: dict, days: int = 7) -> Iterator[dict]:
                 yield parse_x(t, users, q)
             token = (data.get("meta") or {}).get("next_token")
             if not token:
+                break
+
+
+# =============================================================================
+# Bluesky (öffentliche AppView-API, ohne Login)
+# =============================================================================
+class BlueskyClient:
+    API = "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts"
+
+    def __init__(self, user_agent: str, interval: float = 1.0, transport: httpx.BaseTransport | None = None):
+        self.http = httpx.Client(headers={"User-Agent": user_agent}, timeout=20, transport=transport)
+        self.interval = interval
+        self._last = 0.0
+
+    def search(self, query: str, since: datetime, limit: int = 100, cursor: str | None = None) -> dict:
+        params = {"q": query, "since": since.strftime("%Y-%m-%dT%H:%M:%SZ"), "limit": min(limit, 100),
+                  "sort": "latest"}
+        if cursor:
+            params["cursor"] = cursor
+        for _ in range(3):
+            wait = self._last + self.interval - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            self._last = time.monotonic()
+            r = self.http.get(self.API, params=params)
+            if r.status_code == 429:
+                time.sleep(min(float(r.headers.get("retry-after", 10)), 60))
+                continue
+            if r.status_code >= 400:
+                raise SourceError(f"Bluesky: HTTP {r.status_code}")
+            return r.json()
+        raise SourceError("Bluesky: Rate-Limit")
+
+    def close(self) -> None:
+        self.http.close()
+
+
+def parse_bluesky(p: dict, query: str) -> dict | None:
+    rec = p.get("record") or {}
+    uri = p.get("uri") or ""
+    handle = (p.get("author") or {}).get("handle")
+    if not uri or not handle or rec.get("reply"):          # Antworten in fremden Threads überspringen
+        return None
+    rkey = uri.rsplit("/", 1)[-1]
+    text = rec.get("text") or ""
+    links = " ".join(f.get("uri", "") for facet in rec.get("facets") or [] for f in facet.get("features") or []
+                     if f.get("$type", "").endswith("#link"))
+    return {
+        "platform": "bluesky", "post_id": uri, "url": f"https://bsky.app/profile/{handle}/post/{rkey}",
+        "author": handle, "author_url": f"https://bsky.app/profile/{handle}", "community": None, "title": None,
+        "text": text, "lang": (rec.get("langs") or [None])[0], "created_at": _iso(rec.get("createdAt")),
+        "query": query, "website": extract_website(links) or extract_website(text), "allow_offers": 1,
+    }
+
+
+def scan_bluesky(client: BlueskyClient, cfg: dict, days: float = 3) -> Iterator[dict]:
+    src = cfg.get("sources", {}).get("bluesky", {})
+    since = datetime.now(timezone.utc) - timedelta(days=days)
+    seen: set[str] = set()
+    for q in src.get("queries", []):
+        cursor = None
+        for _ in range(int(src.get("max_pages_per_query", 1))):
+            try:
+                data = client.search(q, since, int(src.get("limit_per_query", 100)), cursor)
+            except SourceError as e:
+                log.warning("%s", e)
+                break
+            for p in data.get("posts") or []:
+                rec = parse_bluesky(p, q)
+                if rec and rec["post_id"] not in seen:
+                    seen.add(rec["post_id"])
+                    yield rec
+            cursor = data.get("cursor")
+            if not cursor:
                 break
 
 

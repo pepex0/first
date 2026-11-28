@@ -274,3 +274,59 @@ def test_demo_end_to_end(tmp_path):
 def test_settings_defaults():
     s = Settings(_env_file=None)
     assert s.social_llm == "off" and s.social_llm_model == "claude-opus-5-5"
+
+
+# --- Bluesky, Stellenanzeigen, Privatpersonen, "busco" als Verb ------------------------------------------
+def test_busco_as_plain_verb_is_no_request(cfg):
+    r = classify(post("Llego a casa y las busco en la página web: el precio era otro"), cfg, NOW)
+    assert r["intent"] == "none" and r["segment"] == "DESCARTADO"
+
+
+def test_job_posting_rejected(cfg):
+    r = classify(post("🚀 New Remote Job Alert! Position: Performance Marketing. Skills: Google Ads. Location: Spain"),
+                 cfg, NOW)
+    assert "Stellenanzeige" in r["reason"]
+
+
+def test_private_person_is_a_lead_and_labelled(cfg):
+    r = classify(post("Necesito una página web para mi boda en Sevilla, ¿me recomendáis a alguien?"), cfg, NOW)
+    assert r["segment"] != "DESCARTADO" and "Privatperson" in r["reason"]
+
+
+def test_spanish_handle_counts_as_spain(cfg):
+    r = classify(post("Necesito una página web para mi negocio", platform="bluesky", author="panaderia.es"), cfg, NOW)
+    assert any("Handle" in h for h in r["signals"]["spain"])
+
+
+def test_bluesky_scan_parses_and_skips_replies():
+    now = datetime.now(timezone.utc).isoformat()
+
+    def handler(req):
+        assert req.url.params["sort"] == "latest" and "since" in req.url.params
+        base = {"author": {"handle": "lola.bsky.social"}, "record": {"text": "Necesito una web", "createdAt": now,
+                "langs": ["es"], "facets": [{"features": [{"$type": "app.bsky.richtext.facet#link",
+                                                           "uri": "https://mitienda-ejemplo.es"}]}]}}
+        reply = {"uri": "at://did:plc:x/app.bsky.feed.post/2", "author": {"handle": "b"},
+                 "record": {"text": "re", "createdAt": now, "reply": {"parent": {}}}}
+        return httpx.Response(200, json={"posts": [{"uri": "at://did:plc:x/app.bsky.feed.post/abc", **base}, reply]})
+
+    client = src.BlueskyClient("ua", interval=0, transport=httpx.MockTransport(handler))
+    posts = list(src.scan_bluesky(client, {"sources": {"bluesky": {"queries": ["web", "otra"]}}}, days=3))
+    assert len(posts) == 1                                           # Antwort übersprungen, Duplikat entfernt
+    p = posts[0]
+    assert p["url"] == "https://bsky.app/profile/lola.bsky.social/post/abc"
+    assert p["website"] == "https://mitienda-ejemplo.es" and p["lang"] == "es"
+
+
+def test_report_hours_filter(tmp_path, cfg):
+    from leadagent.social.pipeline import run_report, run_scoring
+
+    settings = Settings(_env_file=None, data_dir=tmp_path)
+    db = SocialDB(tmp_path / "social" / "social.db")
+    text = "Busco diseñador web para mi clínica en Valencia, presupuesto 1.500 €"
+    store_posts(db, [{**post(text, post_id="new"), "created_at": datetime.now(timezone.utc).isoformat()},
+                     {**post(text, post_id="old"),
+                      "created_at": (datetime.now(timezone.utc) - timedelta(hours=100)).isoformat()}])
+    run_scoring(db, cfg, settings, use_llm=False)
+    assert run_report(db, cfg, settings)["leads"] == 2
+    assert run_report(db, cfg, settings, hours=72)["leads"] == 1

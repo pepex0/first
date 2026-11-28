@@ -19,7 +19,10 @@ market:
                     bogota, medellin, chile, santiago de chile, peru, lima, venezuela, ecuador, uruguay,
                     montevideo, paraguay, bolivia, guatemala, costa rica, panama, honduras, el salvador,
                     nicaragua, republica dominicana, puerto rico, "pesos", "mxn", "ars", "clp", "cop", "usd",
-                    "dolares"]
+                    "dolares", "mil pesos", celular, computadora, ahorita, chamba, chido, padrisimo, boludo, parcero,
+                    chevere, platica]
+  # Handles/Domains mit spanischer Endung zählen als Spanien-Hinweis (z. B. Bluesky-Handle "tienda.es")
+  spain_handle_suffixes: [".es", ".cat", ".eus", ".gal"]
   # Subreddits, die eindeutig spanisch sind (zählt als Spanien-Hinweis)
   spain_communities: [spain, askspain, es, esconversacion, emprendedores, goingtospain, valencia, madrid,
                       barcelona, malaga, sevilla, bilbao, zaragoza, alicante, mallorca, canarias, granada, murcia,
@@ -75,6 +78,20 @@ sources:
       - '("busco" OR "necesito" OR "recomendáis") ("tienda online" OR "ecommerce" OR "shopify" OR "woocommerce") lang:es -is:retweet'
       - '("busco" OR "necesito") ("google ads" OR "campaña en google" OR "reservas online" OR "chatbot") lang:es -is:retweet'
     max_results: 100          # 10–100 pro Seite
+    max_pages_per_query: 1
+  bluesky:
+    # Öffentliche Bluesky-Suche (api.bsky.app), kostenlos, ohne Login. Viele Nutzer:innen in Spanien.
+    # Suche ist Stichwort-basiert -> breite Begriffe, die Einstufung filtert danach.
+    # Ohne Login liefert Bluesky nur die erste Seite (max. 100 Treffer) -> lieber mehr gezielte Suchen.
+    queries: [diseñador web, diseñadora web, desarrollador web, programador web, página web, pagina web,
+              una web, tienda online, posicionamiento seo, agencia seo, google ads, wordpress, shopify,
+              reservas online, chatbot whatsapp, mantenimiento web, hacer una web, web para mi negocio,
+              busco diseñador, busco web, necesito web, necesito página web, necesito tienda online,
+              recomendáis web, recomendáis diseñador, recomendáis seo, presupuesto web, presupuesto página web,
+              quién hace webs, alguien hace webs, me hagan una web, hacerme una web, busco programador,
+              busco agencia, necesito seo, web nueva negocio, web para mi tienda, web para mi restaurante,
+              web para mi clínica, web para mi boda]
+    limit_per_query: 100
     max_pages_per_query: 1
   instagram:
     # Instagram Graph API, Hashtag-Suche (nur mit Business-/Creator-Konto + Meta-App).
@@ -182,9 +199,17 @@ core_offers:
 # --------------------------------------------------------------------------------------------
 signals:
   # Ausdrückliche Anfrage
-  request: [busco, buscamos, necesito, necesitamos, quiero contratar, queremos contratar, me gustaria contratar,
+  # "busco" allein ist zu weit ("las busco en la web") -> nur mit Objekt danach
+  request: [busco a, busco un, busco una, busco alguien, busco disenador, busco disenadora, busco desarrollador,
+            busco desarrolladora, busco programador, busco agencia, busco empresa, busco freelance,
+            buscamos a, buscamos un, buscamos una, buscamos alguien, buscamos disenador, buscamos desarrollador,
+            buscamos programador, buscamos agencia, buscamos empresa, buscamos freelance,
+            necesito un, necesito una, necesito alguien, necesito que, necesitamos un, necesitamos una,
+            necesitamos alguien, necesitamos que, me hace falta una, nos hace falta una,
+            quiero una web, quiero una pagina web, quiero hacer una web, quiero hacerme una web, quiero montar una,
+            quiero crear una web, quiero contratar, queremos contratar, me gustaria contratar,
             alguien que me, alguien que nos, alguien me hace, quien me hace, quien me puede hacer,
-            "[hiring]", hiring, looking for, i need, we need, need someone]
+            "[hiring]", hiring a, looking for a, looking for someone, i need a, we need a, need someone]
   # Bitte um Empfehlung / Preisfrage
   recommendation: [recomendais, recomiendan, recomiendas, recomendacion, recomendaciones,
                    conoceis a, conoceis alguna, conoceis algun, alguien conoce, me podeis recomendar,
@@ -213,14 +238,21 @@ signals:
   # Bietet selbst an (Konkurrenz/Freelancer) -> immer aussortieren
   offering: ["[for hire]", for hire, hago paginas web, hago webs, hacemos paginas web, hacemos webs,
              soy disenador web, soy disenadora web, soy desarrollador web, soy desarrolladora web,
-             soy programador web, mi portfolio, mi portafolio, nuestros servicios, i am a web designer,
-             i'm a web designer, my portfolio]
+             soy programador web, nuestros servicios, i am a web designer, i'm a web designer]
   # Werbesprache -> nur aussortieren, wenn KEINE Anfrage im Post steht ("busco web, ofrezco 500 €" bleibt)
   offering_weak: [ofrezco, ofrecemos, presupuesto sin compromiso, contacta conmigo, contactanos, descuento,
-                  oferta especial, promocion]
+                  oferta especial, promocion, mi portfolio, mi portafolio, my portfolio, check my portfolio]
   job_seeker: [busco trabajo, busco empleo, busco practicas, mi curriculum, mi cv, oferta de empleo,
                trabajar como disenador, trabajar como desarrollador, looking for a job, looking for work,
                job hunting]
+  # Stellenanzeigen/Job-Bots -> immer aussortieren
+  job_posting: [job alert, new job, remote job, "position:", apply now, apply here, we are hiring, we're hiring,
+                estamos contratando, oferta de empleo, oferta de trabajo, vacante, se busca personal,
+                "#empleo", "#job", "#hiring"]
+  # Privatperson (kein Ausschluss, nur Kennzeichnung – Privatpersonen sind auch Kunden)
+  private_person: [mi boda, nuestra boda, mi portfolio personal, web personal, pagina personal, mi blog,
+                   para mi proyecto personal, como particular, soy particular, mi curriculum online,
+                   mi asociacion, nuestra asociacion, mi club, nuestro club, mi comunidad de vecinos]
   diy: [aprender a hacer, como hago una web, como hacer una web, como puedo hacer, tutorial, curso de, que plantilla,
         wix o, wordpress o, yo mismo, yo misma, hacerla yo, by myself, diy]
   employee_hiring: [contrato indefinido, jornada completa, media jornada, salario, sueldo, incorporacion inmediata,

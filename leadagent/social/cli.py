@@ -12,7 +12,7 @@ from leadagent.db import now_iso
 
 social_app = typer.Typer(no_args_is_help=True, help="Agent 3 'Buscadores': Leute auf Reddit, X und Instagram, "
                                                      "die öffentlich nach unseren Leistungen fragen.")
-ALL_SOURCES = "reddit,x,instagram"
+ALL_SOURCES = "reddit,x,instagram,bluesky"
 
 
 def _ctx():
@@ -32,14 +32,15 @@ def _sources(value: str) -> list[str]:
 
 @social_app.command()
 def scan(
-    source: str = typer.Option(ALL_SOURCES, "--source", help="reddit,x,instagram (Komma-getrennt)"),
+    source: str = typer.Option(ALL_SOURCES, "--source", help="reddit,x,instagram,bluesky (Komma-getrennt)"),
     days: int = typer.Option(7, "--days", min=1, max=30, help="nur Posts der letzten N Tage"),
+    hours: Optional[float] = typer.Option(None, "--hours", help="statt --days: nur Posts der letzten N Stunden"),
 ):
     """Neue Posts über die offiziellen APIs holen (bekannte und gesperrte werden übersprungen)."""
     from leadagent.social.pipeline import scan as do_scan
 
     settings, cfg, db = _ctx()
-    for name, res in do_scan(db, cfg, settings, _sources(source), days).items():
+    for name, res in do_scan(db, cfg, settings, _sources(source), hours / 24 if hours else days).items():
         typer.echo(f"{name:10} {res}")
 
 
@@ -66,12 +67,15 @@ def score(
 
 
 @social_app.command()
-def report(all_posts: bool = typer.Option(False, "--all", help="CSV auch mit aussortierten Posts")):
+def report(
+    all_posts: bool = typer.Option(False, "--all", help="CSV auch mit aussortierten Posts"),
+    hours: Optional[float] = typer.Option(None, "--hours", help="nur Posts der letzten N Stunden (z. B. 72)"),
+):
     """social_leads.csv und social_dashboard.html erzeugen."""
     from leadagent.social.pipeline import run_report
 
     settings, cfg, db = _ctx()
-    res = run_report(db, cfg, settings, all_posts)
+    res = run_report(db, cfg, settings, all_posts, hours)
     typer.echo(f"Leads: {res['leads']}\nCSV:       {res['csv']}\nDashboard: {res['dashboard']}")
 
 
@@ -79,6 +83,7 @@ def report(all_posts: bool = typer.Option(False, "--all", help="CSV auch mit aus
 def run(
     source: str = typer.Option(ALL_SOURCES, "--source"),
     days: int = typer.Option(7, "--days", min=1, max=30),
+    hours: Optional[float] = typer.Option(None, "--hours", help="statt --days: nur die letzten N Stunden (z. B. 72)"),
     llm: Optional[bool] = typer.Option(None, "--llm/--no-llm"),
 ):
     """scan -> score -> report. Ideal täglich (Instagram liefert nur die letzten 24 h)."""
@@ -87,17 +92,24 @@ def run(
 
     settings, cfg, db = _ctx()
     purged = db.purge(int(cfg.social.get("retention_days", 30)))
-    typer.echo(f"1/3 Scan:    {do_scan(db, cfg, settings, _sources(source), days)}" + (f" (gelöscht: {purged} alte Posts)" if purged else ""))
+    span = hours / 24 if hours else days
+    typer.echo(f"1/3 Scan:    {do_scan(db, cfg, settings, _sources(source), span)}" + (f" (gelöscht: {purged} alte Posts)" if purged else ""))
     typer.echo(f"2/3 Scoring: {run_scoring(db, cfg, settings, False, llm)}")
-    res = run_report(db, cfg, settings)
+    res = run_report(db, cfg, settings, hours=hours or days * 24)
     typer.echo(f"3/3 Report:  {res['leads']} Leads · {res['dashboard']} · {res['csv']}")
 
 
 @social_app.command()
-def top(n: int = typer.Option(10, "--n", min=1, max=100)):
+def top(
+    n: int = typer.Option(10, "--n", min=1, max=100),
+    hours: Optional[float] = typer.Option(None, "--hours", help="nur Posts der letzten N Stunden"),
+):
     """Die besten offenen Leads mit Antwortentwurf in der Konsole."""
+    from leadagent.social.pipeline import since_clause
+
     _, _, db = _ctx()
-    rows = db.query("segment IN ('CALIENTE','TIBIO') AND contact_status='new'",
+    age, params = since_clause(hours)
+    rows = db.query("segment IN ('CALIENTE','TIBIO') AND contact_status='new'" + age, params,
                     order="CASE segment WHEN 'CALIENTE' THEN 0 ELSE 1 END, score DESC")[:n]
     for p in rows:
         path = " → ".join(s["name"] for s in p.get("upsell_path") or [])
