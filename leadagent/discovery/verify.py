@@ -99,7 +99,8 @@ async def verify_no_website(db: DB, user_agent: str, interval: float = 1.0, conc
                 stats["found"] += 1
                 log.info("Website gefunden für %s: %s (%s)", b["name"], url, ev)
                 db.update_business(b["id"], {"website": url, "domain": normalize_domain(url), "website_kind": "own",
-                                             "audit_status": "pending", "score_status": "pending",
+                                             "audit_status": "pending", "score_status": "pending", "segment": None,
+                                             "segment_reason": "Website gefunden, Audit ausstehend",
                                              "notes": note + f" (gefunden: {ev})"})
             else:
                 db.update_business(b["id"], {"notes": note})

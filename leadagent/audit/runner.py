@@ -20,7 +20,7 @@ from leadagent.audit.pagespeed import PSIBackend, run_both
 from leadagent.checks.parse import ParsedSite, _visible_text
 from leadagent.config import AppConfig, Settings
 from leadagent.db import DB, now_iso, search_filter
-from leadagent.net.http import Fetcher
+from leadagent.net.http import Fetcher, RobotsUnavailable
 from leadagent.signals.contacts import collect_page_emails, is_business_email
 from leadagent.util import slugify
 
@@ -76,7 +76,7 @@ async def check_tls(fetcher: Fetcher, url: str) -> dict:
 async def fetch_page(fetcher: Fetcher, url: str) -> dict:
     try:
         r = await fetcher.request(url)
-    except httpx.HTTPError as e:
+    except (httpx.HTTPError, RobotsUnavailable) as e:
         return {"url": url, "status": None, "error": str(e)[:200], "html": ""}
     if r is None:
         return {"url": url, "status": "robots", "html": ""}
@@ -93,6 +93,8 @@ async def check_links(fetcher: Fetcher, urls: list[str]) -> dict:
             r = await fetcher.request(url, "HEAD")
             if r is not None and r.status_code in (403, 405, 501):
                 r = await fetcher.request(url, "GET")
+        except RobotsUnavailable:
+            continue  # Unterseite gerade nicht erreichbar -> nicht als kaputter Link werten
         except httpx.HTTPError:
             broken.append({"url": url, "status": "error"})
             checked += 1

@@ -164,3 +164,14 @@ def test_legacy_hunter_obsolete_site(site_html):
     res = score_business(base_biz(phone_e164="+34963123456"), snap, cfg2)
     assert res["segment"] == "OBSOLETA", res["segment_reason"]
     assert "flash" in res["segment_reason"] or "no_viewport" in res["segment_reason"]
+
+
+def test_chain_detected_by_name_and_unverified_sin_web(cfg):
+    from leadagent.config import PROJECT_ROOT, AppConfig
+    cfg2 = AppConfig(PROJECT_ROOT / "config", "sin_web_obsoletas")
+    dentix = base_biz(name="Dentix", website=None, website_kind="none", phone_e164="+34965000000")
+    assert "cadena" in score_business(dentix, None, cfg2)["segment_reason"]
+    osm = base_biz(name="Clínica Dental Sol", website=None, website_kind="none", phone_e164="+34965000000", source="osm")
+    assert "comprobar si tiene web" in score_business(osm, None, cfg2)["segment_reason"]
+    osm["notes"] = "web-check"
+    assert score_business(osm, None, cfg2)["segment"] == "SIN_WEB"

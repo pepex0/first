@@ -86,3 +86,10 @@ def test_nail_studios_excluded(cfg):
            "website": None, "website_kind": "none", "rating": None, "review_count": None, "phone_e164": "+34961956344"}
     res = score_business(biz, None, cfg)
     assert res["segment"] == "DESCARTADO" and "fuera de objetivo" in res["segment_reason"]
+
+
+def test_osm_email_generic_domain_rejected():
+    e = {"type": "node", "id": 8, "tags": {"amenity": "dentist", "name": "Clínica Dental Nerea Fulgueiras", "email": "info@clinicadental.com"}}
+    assert parse_osm_element(e, "Valencia")["source_email"] is None
+    e["tags"]["email"] = "info@clinicafulgueiras.es"
+    assert parse_osm_element(e, "Valencia")["source_email"] == "info@clinicafulgueiras.es"

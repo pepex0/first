@@ -43,8 +43,11 @@ def exclusion_reason(biz: dict, cfg: AppConfig) -> str | None:
         return "fuera de objetivo (uñas / pestañas / peluquería)"
     url = biz.get("website") or ""
     domain = (biz.get("domain") or "").lower()
-    if any(c in domain for c in ex.get("chain_domains", [])):
-        return f"cadena o franquicia ({domain}): la web la gestiona la central"
+    name_c = re.sub(r"[^a-z0-9]", "", norm(biz.get("name") or ""))
+    chain = next((c for c in ex.get("chain_domains", [])
+                  if c in domain or (len(c.split(".")[0]) >= 5 and c.split(".")[0] in name_c)), None)
+    if chain:
+        return f"cadena o franquicia ({chain}): la web la gestiona la central"
     depth = len([p for p in urlsplit(url).path.split("/") if p])
     if biz.get("website_kind") == "own" and depth > ex.get("max_path_depth", 99):
         return f"la ficha apunta a una subpágina de otra organización ({domain})"
@@ -85,6 +88,9 @@ def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: Revenu
     else:
         seg, reason = segment(cp, weak, kind, sc["segments"], audited=audited, confidence=conf)
     excluded = exclusion_reason(biz, cfg)
+    if (not excluded and kind == "none" and biz.get("source") == "osm" and sc.get("require_web_check")
+            and "web-check" not in (biz.get("notes") or "")):
+        excluded = "pendiente: comprobar si tiene web (verify-web)"
     ex = sc.get("exclude") or {}
     phones_found = [p for p in [biz.get("phone_e164")] + contacts["phones"] if p]
     if not excluded and seg != "DESCARTADO":  # bestehende Ausschlussgründe nicht überschreiben

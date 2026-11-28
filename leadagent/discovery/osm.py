@@ -138,8 +138,22 @@ def _osm_email(tags: dict, name: str | None, website: str | None) -> str | None:
     e = (tags.get("email") or tags.get("contact:email") or "").split(";")[0].strip().lower()
     if not e or "@" not in e:
         return None
-    # Persönliche Adressen nur ausschließen, wenn sie eindeutig nicht nach Firma aussehen
-    return e if is_business_email(e, normalize_domain(website) or e.split("@")[1], name) else None
+    from leadagent.discovery.verify import GENERIC
+    from leadagent.util import norm as _norm
+
+    dom = e.split("@")[1]
+    label = dom.rsplit(".", 1)[0]
+    name_tokens = {t for t in re.sub(r"[^a-z0-9 ]", " ", _norm(name or "")).split() if t not in GENERIC and len(t) >= 3}
+    site_dom = normalize_domain(website)
+    # Domain muss zur Firma passen (eigene Website-Domain oder Namensbestandteil) – Allerweltsdomains
+    # wie clinicadental.com gehören meist jemand anderem.
+    related = (site_dom and site_dom.split(":")[0].endswith(dom)) or any(t in label for t in name_tokens)
+    from leadagent.signals.contacts import FREEMAIL
+    if dom in FREEMAIL:
+        related = any(t in e.split("@")[0] for t in name_tokens)
+    if not related:
+        return None
+    return e if is_business_email(e, site_dom or dom, name) else None
 
 
 class OSMClient:

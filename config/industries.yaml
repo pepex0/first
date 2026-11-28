@@ -29,7 +29,7 @@ clinica_estetica:
   international: true
   client_noun: pacientes
   # Nicht unsere Zielgruppe (Nagel-/Wimpern-/Friseurstudios), per Name ausgeschlossen
-  exclude_name: "nail|unas|manicur|pedicur|lash|pestan|cejas|brow|peluquer|barber|hair|estilist"
+  exclude_name: "nail|unas|manicur|pedicur|lash|pestan|cejas|brow|peluquer|barber|hair|estilist|salon"
   osm_selectors:
     - 'nwr["shop"="beauty"]'
     - 'nwr["amenity"="clinic"]["healthcare:speciality"~"plastic|aesthetic|cosmetic|dermatology"]'
@@ -110,6 +110,7 @@ hotel:
   booking_relevant: true
   international: true
   client_noun: huéspedes
+  exclude_name: "pension|hostal|hostel|albergue|apartamento|apartments|camping"
   osm_selectors:
     - 'nwr["tourism"="hotel"]'
     - 'nwr["tourism"="guest_house"]'
