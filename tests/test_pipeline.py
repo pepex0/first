@@ -138,3 +138,29 @@ def test_excluded_industry_and_required_contacts(cfg, site_html):
     snap_no_mail["pages"]["contact"]["html"] = ""
     res = score_business(base_biz(phone_e164="+34963123456"), snap_no_mail, cfg)
     assert res["segment"] == "DESCARTADO" and res["segment_reason"] == "sin email de empresa"
+
+
+def test_legacy_hunter_profile(site_html):
+    from leadagent.config import PROJECT_ROOT, AppConfig
+    cfg2 = AppConfig(PROJECT_ROOT / "config", "sin_web_obsoletas")
+    assert cfg2.scoring["lead_segments"] == ["OBSOLETA", "SIN_WEB"]
+    assert cfg2.scoring["exclude"]["industries"] == ["abogados"]  # Basis bleibt erhalten
+    # Ohne Website, aber mit Telefon -> SIN_WEB (E-Mail nicht Pflicht)
+    res = score_business(base_biz(website=None, website_kind="none", phone_e164="+34963123456"), None, cfg2)
+    assert res["segment"] == "SIN_WEB", res["segment_reason"]
+    # Ohne Telefon -> raus
+    res = score_business(base_biz(website=None, website_kind="none"), None, cfg2)
+    assert res["segment"] == "DESCARTADO"
+    # Mittelmäßige Website (Sonrisa) ist für Agent 2 nicht alt genug
+    res = score_business(base_biz(phone_e164="+34963123456"), snapshot(site_html), cfg2)
+    assert res["segment"] in ("OBSOLETA", "DESCARTADO")
+
+
+def test_legacy_hunter_obsolete_site(site_html):
+    from leadagent.config import PROJECT_ROOT, AppConfig
+    cfg2 = AppConfig(PROJECT_ROOT / "config", "sin_web_obsoletas")
+    snap = snapshot(site_html)
+    snap["home_html"] = site_html("ruzafa")
+    res = score_business(base_biz(phone_e164="+34963123456"), snap, cfg2)
+    assert res["segment"] == "OBSOLETA", res["segment_reason"]
+    assert "flash" in res["segment_reason"] or "no_viewport" in res["segment_reason"]

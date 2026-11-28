@@ -24,7 +24,7 @@ def _fail(msg: str) -> None:
 def _ctx() -> tuple[Settings, AppConfig, DB]:
     settings = Settings()
     setup_logging(settings)
-    return settings, AppConfig(settings.config_dir), DB(settings.db_path)
+    return settings, AppConfig(settings.config_dir, settings.profile), DB(settings.db_path)
 
 
 def _psi_backend(settings: Settings):
@@ -252,8 +252,11 @@ def top(
 
     settings, _, db = _ctx()
     where, params = search_filter(branche, stadt)
-    rows = db.query(where + " AND segment IN ('A','B') AND score_status='done'", params,
-                    order="CASE segment WHEN 'A' THEN 0 ELSE 1 END, opportunity DESC")[:n]
+    settings_, cfg_ = settings, AppConfig(settings.config_dir, settings.profile)
+    segs = cfg_.scoring.get("lead_segments", ["A", "B"])
+    order = "CASE segment " + " ".join(f"WHEN '{s}' THEN {i}" for i, s in enumerate(segs)) + " ELSE 9 END, opportunity DESC"
+    rows = db.query(where + f" AND segment IN ({','.join('?' * len(segs))}) AND score_status='done'",
+                    list(params) + segs, order=order)[:n]
     path = settings.data_dir / f"top{n}.csv"
     write_csv(rows, path)
     for i, b in enumerate(rows, 1):
@@ -273,8 +276,10 @@ def dossier(
     from leadagent.report.dossier import build_dossier_entry, collect_old_designs, render_dossier, write_dossier_json
 
     settings, cfg, db = _ctx()
-    rows = db.query("opt_out=0 AND segment IN ('A','B') AND score_status='done'",
-                    order="CASE segment WHEN 'A' THEN 0 ELSE 1 END, opportunity DESC")[:n]
+    segs = cfg.scoring.get("lead_segments", ["A", "B"])
+    order = "CASE segment " + " ".join(f"WHEN '{s}' THEN {i}" for i, s in enumerate(segs)) + " ELSE 9 END, opportunity DESC"
+    rows = db.query(f"opt_out=0 AND segment IN ({','.join('?' * len(segs))}) AND score_status='done'", segs,
+                    order=order)[:n]
     import json as _json
 
     cache_path = settings.reports_dir / "design_cache.json"

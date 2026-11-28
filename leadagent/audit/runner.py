@@ -180,16 +180,47 @@ class AuditRunner:
             snap["psi"] = await psi_task
         return snap
 
-    def _save_snapshot(self, biz_id: int, snap: dict) -> Path:
+    def _cache_path(self, domain: str | None) -> Path | None:
+        if not domain:
+            return None
+        safe = re.sub(r"[^a-z0-9.-]", "_", domain.lower())
+        return self.settings.cache_dir / "snapshots" / f"{safe}.json"
+
+    def cached_snapshot(self, biz: dict) -> dict | None:
+        """Frischer Snapshot derselben Domain (auch von einem anderen Agenten) -> kein erneuter Besuch."""
+        from datetime import datetime, timedelta, timezone
+
+        path = self._cache_path(biz.get("domain"))
+        if not path or not path.exists():
+            return None
+        try:
+            snap = json.loads(path.read_text(encoding="utf-8"))
+            age = datetime.now(timezone.utc) - datetime.fromisoformat(snap["audited_at"])
+        except (OSError, ValueError, KeyError):
+            return None
+        if age > timedelta(days=self.settings.snapshot_cache_days) or snap.get("unreachable"):
+            return None
+        return {**snap, "business_id": biz["id"], "from_cache": True}
+
+    def _save_snapshot(self, biz_id: int, snap: dict, domain: str | None = None) -> Path:
         path = self.settings.snapshots_dir / f"{biz_id}.json"
-        path.write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
+        text = json.dumps(snap, ensure_ascii=False)
+        path.write_text(text, encoding="utf-8")
+        cache = self._cache_path(domain)
+        if cache and not snap.get("from_cache") and snap.get("robots_allowed", True) and not snap.get("unreachable"):
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            cache.write_text(text, encoding="utf-8")
         return path
 
     async def _run_one(self, biz: dict, browser: BrowserAuditor, sem: asyncio.Semaphore) -> str:
         async with sem:
-            log.info("Audit #%s %s (%s)", biz["id"], biz["name"], biz["website"])
+            snap = None if getattr(self, "force", False) else self.cached_snapshot(biz)
+            if snap:
+                log.info("Audit #%s %s: aus Cache übernommen", biz["id"], biz["name"])
+            else:
+                log.info("Audit #%s %s (%s)", biz["id"], biz["name"], biz["website"])
             try:
-                snap = await self.audit_one(biz, browser)
+                snap = snap or await self.audit_one(biz, browser)
             except Exception as e:  # ein kaputter Lead darf den Lauf nicht abbrechen
                 log.exception("Audit #%s fehlgeschlagen", biz["id"])
                 self.db.update_business(biz["id"], {
@@ -197,7 +228,7 @@ class AuditRunner:
                     "audit_attempts": (biz.get("audit_attempts") or 0) + 1,
                 })
                 return "error"
-            path = self._save_snapshot(biz["id"], snap)
+            path = self._save_snapshot(biz["id"], snap, biz.get("domain"))
             fields = {"snapshot_path": str(path), "audited_at": snap["audited_at"],
                       "audit_attempts": (biz.get("audit_attempts") or 0) + 1, "audit_error": None,
                       "score_status": "pending"}
@@ -227,6 +258,7 @@ class AuditRunner:
 
     async def run(self, branche: str | None = None, stadt: str | None = None, force: bool = False,
                   limit: int | None = None, segments: list[str] | None = None) -> dict:
+        self.force = force
         todo = self.pending(branche, stadt, force, segments)
         if limit:
             todo = todo[:limit]

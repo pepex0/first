@@ -60,3 +60,10 @@ def test_osm_lead_without_reviews(cfg):
     res = score_business(biz, None, cfg)
     assert res["can_pay_signals"]["values"]["reviews"] is None
     assert res["segment"] == "DESCARTADO" and "datos insuficientes" in res["segment_reason"]
+
+
+def test_osm_email_tag():
+    e = {"type": "node", "id": 7, "tags": {"amenity": "dentist", "name": "Clínica Dental Sol", "email": "info@clinicasol.es"}}
+    assert parse_osm_element(e, "Valencia")["source_email"] == "info@clinicasol.es"
+    e["tags"]["email"] = "juan.perez@gmail.com"
+    assert parse_osm_element(e, "Valencia")["source_email"] is None

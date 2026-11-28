@@ -36,6 +36,7 @@ BUSINESS_COLUMNS: dict[str, str] = {
     "locations_count": "INTEGER DEFAULT 1",
     "places_fetched_at": "TEXT",
     "source": "TEXT DEFAULT 'google_places'",  # google_places | osm
+    "source_email": "TEXT",                    # in der Quelle (OSM) hinterlegte Firmen-E-Mail
     "created_at": "TEXT",
     # --- Audit ---
     "audit_status": "TEXT DEFAULT 'pending'",  # pending | done | error | skipped_robots | not_needed

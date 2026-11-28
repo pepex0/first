@@ -12,7 +12,7 @@ from leadagent.config import AppConfig, Settings
 from leadagent.db import DB, now_iso, search_filter
 from leadagent.report.hooks import conversation_hook
 from leadagent.scoring.can_pay import can_pay_score, signal_values
-from leadagent.scoring.segments import opportunity_score, segment, upsell_tags
+from leadagent.scoring.segments import hard_markers, opportunity_score, segment, segment_legacy, upsell_tags
 from leadagent.scoring.weakness import build_findings, weakness_score
 from leadagent.signals.contacts import extract_contacts
 from leadagent.signals.einforma import RevenueProvider
@@ -73,7 +73,12 @@ def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: Revenu
                              sc["can_pay"].get("unknown_priors"))
     weak = weakness_score(findings, sc["weakness"]["cap"], sc["weakness"].get("saturation", 0)) if (kind == "own" and audited) else None
     opp = opportunity_score(cp, weak, kind, sc["opportunity"])
-    seg, reason = segment(cp, weak, kind, sc["segments"], audited=audited, confidence=conf)
+    if sc["segments"].get("mode") == "legacy_hunter":
+        from datetime import date
+        marks = hard_markers(findings, sc.get("hard_markers", []), date.today().year)
+        seg, reason = segment_legacy(cp, weak, kind, marks, sc["segments"], audited=audited, confidence=conf)
+    else:
+        seg, reason = segment(cp, weak, kind, sc["segments"], audited=audited, confidence=conf)
     excluded = exclusion_reason(biz, cfg)
     ex = sc.get("exclude") or {}
     phones_found = [p for p in [biz.get("phone_e164")] + contacts["phones"] if p]
@@ -90,6 +95,8 @@ def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: Revenu
     if kind in ("social", "directory") and biz.get("website"):
         from leadagent.discovery.dedupe import normalize_domain
         contacts["social"] = {(normalize_domain(biz["website"]) or "web").split(".")[0]: biz["website"]}
+    if biz.get("source_email") and biz["source_email"] not in contacts["emails"]:
+        contacts["emails"] = contacts["emails"] + [biz["source_email"]]  # öffentliche Firmen-E-Mail aus OSM
     phones = [p for p in [biz.get("phone_e164")] + contacts["phones"] if p]
     return {
         "contact_phones": list(dict.fromkeys(phones)),

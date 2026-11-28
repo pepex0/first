@@ -1,0 +1,30 @@
+# Agent 2: Firmen OHNE Website oder mit EXTREM veralteter Website.
+# Wird über scoring.yaml gelegt (nur die hier genannten Werte ändern sich).
+# Start: PROFILE=sin_web_obsoletas DATA_DIR=data/agent2 python -m leadagent ...
+
+lead_segments: [OBSOLETA, SIN_WEB]
+
+segments:
+  mode: legacy_hunter
+  obsoleta:
+    can_pay_min: 55
+    weakness_min: 70          # ODER mindestens so viele harte Alt-Merkmale:
+    hard_markers_min: 2
+  sin_web:
+    can_pay_min: 55
+  # OSM-Firmen ohne Website haben wenig Daten (keine Bewertungen, keine Website-Signale)
+  min_confidence: 0.3
+
+# Harte Merkmale einer veralteten Website
+hard_markers: [no_viewport, horizontal_scroll, flash, table_layout, old_cms, old_jquery, seo_spam,
+               free_subdomain, no_https, ssl_invalid, outdated_copyright_2018]
+
+opportunity:
+  # Hier ist "sehr schlecht" gewollt: keine Dämpfung bei katastrophalen Websites
+  fit_curve: [[0, 0.0], [40, 0.3], [70, 1.0], [100, 1.0]]
+  sin_web_factor: 0.9
+
+exclude:
+  require_phone: true
+  # Ohne Website gibt es meist keine Firmen-E-Mail; Erstkontakt ohnehin per Telefon/Besuch/Post
+  require_email: false

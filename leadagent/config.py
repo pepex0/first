@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     data_dir: Path = Path("data")
     config_dir: Path = PROJECT_ROOT / "config"
     log_level: str = "INFO"
+    profile: str = ""                      # z. B. sin_web_obsoletas (config/profiles/<name>.yaml)
+    cache_dir: Path = Path("data/cache")   # von allen Agenten geteilter Snapshot-Cache
+    snapshot_cache_days: int = 30
     einforma_enabled: bool = False
     einforma_api_key: str = ""
 
@@ -66,7 +69,8 @@ class Settings(BaseSettings):
         return self.data_dir / "logs"
 
     def ensure_dirs(self) -> None:
-        for d in (self.data_dir, self.snapshots_dir, self.screenshots_dir, self.reports_dir, self.logs_dir):
+        for d in (self.data_dir, self.snapshots_dir, self.screenshots_dir, self.reports_dir, self.logs_dir,
+                  self.cache_dir / "snapshots"):
             d.mkdir(parents=True, exist_ok=True)
 
 
@@ -75,12 +79,22 @@ def _load_yaml(path: Path) -> dict:
         return yaml.safe_load(fh) or {}
 
 
+def deep_merge(base: dict, over: dict) -> dict:
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = deep_merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
 class AppConfig:
     """Fachliche Konfiguration: Scoring, Branchen, Städte, Mängel-Katalog, Agentur."""
 
-    def __init__(self, config_dir: Path):
+    def __init__(self, config_dir: Path, profile: str = ""):
         self.config_dir = Path(config_dir)
+        self.profile = profile
         self.scoring: dict = _load_yaml(self.config_dir / "scoring.yaml")
+        if profile:
+            self.scoring = deep_merge(self.scoring, _load_yaml(self.config_dir / "profiles" / f"{profile}.yaml"))
         self.industries: dict = _load_yaml(self.config_dir / "industries.yaml")
         self.findings: dict = _load_yaml(self.config_dir / "findings_es.yaml")
         self.cities: dict = _load_yaml(self.config_dir / "cities.yaml")

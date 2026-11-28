@@ -167,7 +167,8 @@ def run_report(db: DB, cfg: AppConfig, settings: Settings, segments: list[str] |
     where, params = search_filter(branche, stadt)
     scored = db.query(where + " AND score_status='done'", params, order="opportunity DESC")
     segments = [s.upper() for s in (segments or [])]
-    audit_segments = [s for s in (segments or ["A", "B"]) if s in ("A", "B")]
+    lead_segs = cfg.scoring.get("lead_segments", ["A", "B"])
+    audit_segments = [s for s in (segments or lead_segs) if s in lead_segs]
 
     html_paths = []
     audits_dir = settings.reports_dir / "audits"

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from leadagent.util import interp
 
-A, B, SIN_WEB, DISCARD = "A", "B", "SIN_WEB", "DESCARTADO"
+A, B, SIN_WEB, DISCARD, OBSOLETA = "A", "B", "SIN_WEB", "DESCARTADO", "OBSOLETA"
 NO_OWN_WEBSITE = ("none", "social", "directory", "broken")
 
 
@@ -64,3 +64,37 @@ def upsell_tags(biz: dict, findings: list[dict], site_signals: dict | None, indu
             reviews < cfg["reviews_management_reviews_below"]:
         tags.add("reviews_management")
     return sorted(tags)
+
+
+def segment_legacy(can_pay: float, weakness: float | None, website_kind: str, hard_markers: list[str],
+                   cfg: dict, audited: bool = True, confidence: float = 1.0) -> tuple[str, str]:
+    """Agent 2: Firmen ohne Website oder mit extrem veralteter Website."""
+    ob, sw = cfg["obsoleta"], cfg["sin_web"]
+    if confidence < cfg.get("min_confidence", 0):
+        return DISCARD, f"datos insuficientes (confianza {confidence:.0%})"
+    if website_kind in NO_OWN_WEBSITE:
+        label = {"none": "sin web", "social": "solo redes sociales", "directory": "solo directorio",
+                 "broken": "la web no carga"}[website_kind]
+        if can_pay >= sw["can_pay_min"]:
+            return SIN_WEB, f"{label}, Can Pay {can_pay:.0f}"
+        return DISCARD, f"{label}, pocas señales de pago (Can Pay {can_pay:.0f})"
+    if not audited or weakness is None:
+        return DISCARD, "web no auditada (robots.txt o error)"
+    very_old = weakness >= ob["weakness_min"] or len(hard_markers) >= ob["hard_markers_min"]
+    if not very_old:
+        return DISCARD, f"la web no está suficientemente obsoleta (Weakness {weakness:.0f})"
+    if can_pay < ob["can_pay_min"]:
+        return DISCARD, f"web obsoleta, pero pocas señales de pago (Can Pay {can_pay:.0f})"
+    marks = ", ".join(hard_markers[:4]) or "muchos fallos"
+    return OBSOLETA, f"web muy anticuada ({marks}), Weakness {weakness:.0f}, Can Pay {can_pay:.0f}"
+
+
+def hard_markers(findings: list[dict], wanted: list[str], current_year: int) -> list[str]:
+    out = []
+    for f in findings:
+        if f["id"] == "outdated_copyright":
+            if "outdated_copyright_2018" in wanted and f.get("evidence", "").isdigit() and int(f["evidence"]) <= 2018:
+                out.append(f"copyright {f['evidence']}")
+        elif f["id"] in wanted:
+            out.append(f["id"])
+    return out

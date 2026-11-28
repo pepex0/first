@@ -128,7 +128,18 @@ def parse_osm_element(e: dict, stadt: str) -> dict | None:
         "likely_sole_trader": int(likely_sole_trader(name)),
         "places_fetched_at": now_iso(),
         "source": "osm",
+        "source_email": _osm_email(t, name, website),
     }
+
+
+def _osm_email(tags: dict, name: str | None, website: str | None) -> str | None:
+    from leadagent.signals.contacts import is_business_email
+
+    e = (tags.get("email") or tags.get("contact:email") or "").split(";")[0].strip().lower()
+    if not e or "@" not in e:
+        return None
+    # Persönliche Adressen nur ausschließen, wenn sie eindeutig nicht nach Firma aussehen
+    return e if is_business_email(e, normalize_domain(website) or e.split("@")[1], name) else None
 
 
 class OSMClient:
