@@ -50,6 +50,8 @@ td.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
 .seg { display: inline-block; font: 600 0.72rem/1 var(--font-mono); padding: 4px 7px; border-radius: 4px; }
 .seg.A { background: var(--warn-soft); color: var(--warn); }
 .seg.B { background: var(--ok-soft); color: var(--ok); }
+.seg.OBSOLETA { background: var(--warn-soft); color: var(--warn); }
+.seg.SIN_WEB { background: var(--accent-soft); color: var(--accent); }
 .mono { font-family: var(--font-mono); font-size: 0.85rem; }
 .lead { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; display: grid; }
 .lead > * { padding: 22px 24px; border-bottom: 1px solid var(--line); }
@@ -118,13 +120,12 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
 <div class="wrap">
   <header class="intro">
     <span class="eyebrow">Lead-Dossier · {{ generated }}</span>
-    <h1>Top {{ entries|length }} Leads: Websites mit Budget und Verbesserungsbedarf</h1>
+    <h1>{{ headline }}</h1>
     <p class="lede">Pro Firma: was die Website heute hat und was fehlt, das alte und ein neues Design-System,
       Verkaufsargumente auf Spanisch, das Gerüst der neuen Website und was wir in Monat 2–3 dazuverkaufen.
-      Ausgeschlossen: Anwaltskanzleien und Firmen ohne Telefon und Firmen-E-Mail.</p>
+      {{ exclusion_note }}</p>
     <div class="legend">
-      <span><span class="seg A">A</span> Can Pay ≥ 70, Schwäche 40–85</span>
-      <span><span class="seg B">B</span> knapp darunter</span>
+      {% for code, text in legend %}<span><span class="seg {{ code }}">{{ code }}</span> {{ text }}</span>{% endfor %}
       <span>Quelle Firmen: OpenStreetMap (ODbL), Bewertungen nicht enthalten</span>
       <span>Geschwindigkeit: Google Lighthouse (lokal gemessen)</span>
     </div>
@@ -162,7 +163,7 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
         <span class="eyebrow">{{ loop.index }} · {{ e.industry }} · {{ e.city }}</span>
         <h2 id="h-{{ e.id }}">{{ e.name }} <span class="seg {{ e.segment }}">{{ e.segment }}</span></h2>
         <div class="contacts">
-          <span><a href="{{ e.website }}" target="_blank" rel="noopener">{{ e.domain }}</a>{% if e.address %} · {{ e.address }}{% endif %}</span>
+          <span>{% if e.website %}<a href="{{ e.website }}" target="_blank" rel="noopener">{{ e.domain }}</a>{% else %}{{ e.domain }}{% endif %}{% if e.address %} · {{ e.address }}{% endif %}</span>
           <span class="mono">Tel. {{ e.phones|join(' · ') }}{% if e.whatsapp %} · WhatsApp {{ e.whatsapp }}{% endif %}</span>
           <span class="mono">{{ e.emails|join(' · ') }}</span>
           <span class="note">E-Mail erst nach Einwilligung nutzen (LSSI Art. 21). Erstkontakt per Telefon, Besuch oder Post.</span>
@@ -209,7 +210,7 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
           </dl>
           {% if e.old_design.notes %}<div class="tags">{% for n in e.old_design.notes %}<span class="tag warn">{{ n }}</span>{% endfor %}</div>{% endif %}
         {% else %}
-          <p class="empty">Design konnte nicht ausgelesen werden (Seite beim zweiten Besuch nicht erreichbar).</p>
+          <p class="empty">{% if e.website_kind != 'own' %}Keine eigene Website – es gibt kein bestehendes Design. Logo und Farben beim Erstgespräch erfragen (Schild, Visitenkarte, Social-Media-Profil).{% else %}Design konnte nicht ausgelesen werden (Seite beim zweiten Besuch nicht erreichbar).{% endif %}</p>
         {% endif %}
       </div>
       <div class="ds">

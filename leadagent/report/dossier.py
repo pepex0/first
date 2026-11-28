@@ -188,6 +188,21 @@ def upsell_plan(tags: list[str], cfg: AppConfig) -> dict:
     return {"month2": m2, "month3": m3, "later": rest[2:]}
 
 
+SIN_WEB_PITCH = [
+    {"problem": "Sin web propia, sus clientes no le encuentran en Google",
+     "why": "Hoy la mayoría compara en Google antes de llamar; quien no aparece, no entra en la lista.",
+     "fix": "Web profesional con su dominio propio, optimizada para búsquedas en su zona."},
+    {"problem": "Un perfil en redes o en un directorio no es suyo",
+     "why": "Las plataformas cambian sus reglas y ponen a la competencia al lado de su ficha.",
+     "fix": "Una web propia donde usted controla la información, los precios y las fotos."},
+    {"problem": "Sin forma de pedir cita o presupuesto fuera de horario",
+     "why": "Las consultas de noche y fin de semana se van a quien sí permite contactar online.",
+     "fix": "Botón de llamada, WhatsApp y formulario de contacto desde el primer día."},
+]
+KIND_LABEL = {"none": "keine Website", "social": "nur Social-Media-Profil", "directory": "nur Verzeichniseintrag",
+              "broken": "Website lädt nicht"}
+
+
 def build_dossier_entry(biz: dict, cfg: AppConfig, old: dict | None) -> dict:
     snap = load_snapshot(biz.get("snapshot_path")) or {}
     industry = cfg.industry(biz.get("branche"), biz.get("primary_type"), biz.get("types"))
@@ -196,7 +211,16 @@ def build_dossier_entry(biz: dict, cfg: AppConfig, old: dict | None) -> dict:
     if findings and "fix_es" not in findings[0]:  # ältere Bewertungen: Texte neu aus dem Katalog
         findings = build_findings([(f["id"], f.get("evidence", "")) for f in findings], cfg.findings)
     has_psi = bool((snap.get("psi") or {}).get("mobile"))
-    has, missing = features(findings, industry, city, has_psi)
+    kind = biz.get("website_kind") or "none"
+    if kind == "own":
+        has, missing = features(findings, industry, city, has_psi)
+    else:
+        has = ["Telefon öffentlich gelistet"] if biz.get("contact_phones") else []
+        if biz.get("opening_hours"):
+            has.append("Öffnungszeiten öffentlich gelistet")
+        missing = [{"label": "Eigene Website", "detail": KIND_LABEL.get(kind, kind)},
+                   {"label": "Online-Kontakt / Termin", "detail": "nur telefonisch oder persönlich erreichbar"},
+                   {"label": "Sichtbarkeit bei Google", "detail": "keine eigene Seite, die in der Suche erscheinen kann"}]
     site = (biz.get("can_pay_signals") or {}).get("site") or {}
     if site.get("ads"):
         has.append("Werbe-Tracking aktiv (" + ", ".join(site["ads"]) + ") – investiert bereits in Marketing")
@@ -209,14 +233,15 @@ def build_dossier_entry(biz: dict, cfg: AppConfig, old: dict | None) -> dict:
     return {
         "id": biz["id"], "name": biz["name"], "segment": biz["segment"], "industry": industry["label"],
         "city": biz.get("city") or biz.get("stadt"), "address": biz.get("address"),
-        "website": biz.get("website"), "domain": biz.get("domain"),
+        "website": biz.get("website"), "domain": biz.get("domain") or KIND_LABEL.get(biz.get("website_kind") or "none"),
         "phones": biz.get("contact_phones") or [], "emails": biz.get("contact_emails") or [],
         "whatsapp": biz.get("contact_whatsapp"), "social": biz.get("social_links") or {},
         "can_pay": biz.get("can_pay"), "weakness": biz.get("weakness"), "opportunity": biz.get("opportunity"),
         "psi_mobile": psi.get("performance"), "lcp_ms": psi.get("lcp_ms"),
         "has": has, "missing": missing,
         "old_design": old, "new_design": new_design_system(old, ds, industry["label"]),
-        "pitch": pitch_points(biz, findings, site), "hook_es": biz.get("hook_es"),
+        "pitch": pitch_points(biz, findings, site) if kind == "own" else SIN_WEB_PITCH,
+        "hook_es": biz.get("hook_es"), "website_kind": kind,
         "skeleton": skeleton(ds, biz, biz.get("upsell_tags") or [], old),
         "upsell": upsell_plan(biz.get("upsell_tags") or [], cfg),
         "screenshot_desktop": biz.get("screenshot_desktop"), "screenshot_mobile": biz.get("screenshot_mobile"),
@@ -284,8 +309,17 @@ def render_dossier(entries: list[dict], cfg: AppConfig, path: Path, embed_screen
         e["skeleton"]["home_title"] = HERO.get(key, "{c}").format(c=city or "tu ciudad")
         e["skeleton"]["cta"], e["skeleton"]["cta_short"] = CTA.get(key, ("Contacta", "Contacto"))
         e["shot"] = _data_uri(e.get("screenshot_desktop")) if embed_screens else None
+    if cfg.scoring.get("segments", {}).get("mode") == "legacy_hunter":
+        headline = f"Top {len(entries)} Leads: ohne Website oder mit stark veralteter Website"
+        legend = [("OBSOLETA", "Website extrem veraltet"), ("SIN_WEB", "keine eigene Website")]
+        excl = "Ausgeschlossen: Anwaltskanzleien und Firmen ohne Telefonnummer."
+    else:
+        headline = f"Top {len(entries)} Leads: Websites mit Budget und Verbesserungsbedarf"
+        legend = [("A", "Can Pay ≥ 70, Schwäche 40–85"), ("B", "knapp darunter")]
+        excl = "Ausgeschlossen: Anwaltskanzleien und Firmen ohne Telefon und Firmen-E-Mail."
     html = _env().get_template("dossier.html.j2").render(
         entries=entries, generated=date.today().strftime("%d.%m.%Y"),
+        headline=headline, legend=legend, exclusion_note=excl,
         specimen_fonts_url=f"https://fonts.googleapis.com/css2?{fam}&display=swap",
     )
     path.parent.mkdir(parents=True, exist_ok=True)
