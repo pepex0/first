@@ -69,3 +69,8 @@ def test_viewport_initial_scale_counts_as_mobile(cfg):
 def test_whatsapp_without_country_code():
     c = extract_contacts(ParsedSite('<a href="https://wa.me/613910335">wa</a>', BASE))
     assert c["whatsapp"] == "+34613910335"
+
+
+def test_facebook_profile_id_kept():
+    c = extract_contacts(ParsedSite('<a href="https://www.facebook.com/profile.php?id=1000123">fb</a>', BASE))
+    assert c["social"]["facebook"] == "https://www.facebook.com/profile.php?id=1000123"

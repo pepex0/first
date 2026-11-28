@@ -32,7 +32,7 @@ FREEMAIL = {"gmail.com", "hotmail.com", "hotmail.es", "outlook.com", "outlook.es
             "icloud.com", "live.com", "telefonica.net", "gmx.es", "protonmail.com"}
 IGNORE_EMAIL_DOMAINS = ("example.com", "sentry.io", "wixpress.com", "domain.com", "email.com", "tudominio.com")
 SOCIAL = {
-    "facebook": re.compile(r"facebook\.com/(?!sharer|share|dialog|plugins|tr\b|groups)[^/?#]+"),
+    "facebook": re.compile(r"facebook\.com/(?!sharer|share|dialog|plugins|tr\b|groups|profile\.php)[^/?#]+"),
     "instagram": re.compile(r"instagram\.com/(?!p/|explore|reel)[^/?#]+"),
     "linkedin": re.compile(r"linkedin\.com/(company|school)/[^/?#]+"),
     "tiktok": re.compile(r"tiktok\.com/@[^/?#]+"),
@@ -100,8 +100,8 @@ def extract_contacts(site: ParsedSite, business_name: str | None = None,
             whatsapp = whatsapp or _phone_from_wa(link.href)
         href_low = link.href.lower()
         for net, rx in SOCIAL.items():
-            if net not in social and rx.search(href_low):
-                social[net] = link.href.split("?")[0]
+            if net not in social and (rx.search(href_low) or (net == "facebook" and "facebook.com/profile.php?id=" in href_low)):
+                social[net] = link.href if "profile.php" in href_low else link.href.split("?")[0]
         if booking_url is None and any(h in href_low for h in BOOKING_HOSTS):
             booking_url = link.href
     for src in site.iframe_srcs:
