@@ -296,3 +296,15 @@ def dossier(
     write_dossier_json(entries, settings.reports_dir / "dossier.json")
     path = render_dossier(entries, cfg, settings.reports_dir / "dossier.html")
     typer.echo(f"Dossier: {path} ({len(entries)} Leads)")
+
+
+@app.command("verify-web")
+def verify_web():
+    """Firmen "ohne Website": naheliegende Domains prüfen, ob es doch eine Website gibt."""
+    import asyncio as _asyncio
+
+    from leadagent.discovery.verify import verify_no_website
+
+    settings, _, db = _ctx()
+    stats = _asyncio.run(verify_no_website(db, settings.user_agent, settings.request_interval_seconds))
+    typer.echo(f"Geprüft: {stats['checked']}, doch mit Website: {stats['found']}")

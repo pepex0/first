@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from pathlib import Path
 
 from leadagent.checks.parse import ParsedSite
@@ -18,6 +19,7 @@ from leadagent.signals.contacts import extract_contacts
 from leadagent.signals.einforma import RevenueProvider
 from leadagent.signals.hours import weekly_hours
 from leadagent.signals.website import extract_site_signals
+from leadagent.util import norm
 
 log = logging.getLogger(__name__)
 
@@ -36,6 +38,9 @@ def exclusion_reason(biz: dict, cfg: AppConfig) -> str | None:
     industry_key = cfg.industry_key(biz.get("branche"), biz.get("primary_type"), biz.get("types"))
     if industry_key in (ex.get("industries") or []):
         return f"sector excluido ({industry_key})"
+    pattern = cfg.industries.get(industry_key, {}).get("exclude_name")
+    if pattern and re.search(pattern, norm(biz.get("name") or "")):
+        return "fuera de objetivo (uñas / pestañas / peluquería)"
     url = biz.get("website") or ""
     domain = (biz.get("domain") or "").lower()
     if any(c in domain for c in ex.get("chain_domains", [])):

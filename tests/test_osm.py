@@ -67,3 +67,22 @@ def test_osm_email_tag():
     assert parse_osm_element(e, "Valencia")["source_email"] == "info@clinicasol.es"
     e["tags"]["email"] = "juan.perez@gmail.com"
     assert parse_osm_element(e, "Valencia")["source_email"] is None
+
+
+def test_candidate_domains_and_evidence():
+    from leadagent.discovery.verify import candidate_domains, evidence
+    c = candidate_domains("Clínica Carrasquer")
+    assert "clinicacarrasquer.es" in c and "carrasquer.es" in c
+    page = "<title>Clínica Carrasquer · Dentistas</title><p>Llámanos 963 72 02 06</p>"
+    assert evidence(page, "Clínica Carrasquer", "+34963720206") == "phone"
+    assert evidence("<title>Clínica Carrasquer</title>", "Clínica Carrasquer", None) is None  # Ort fehlt
+    assert evidence("<title>Clínica Carrasquer</title><p>Valencia</p>", "Clínica Carrasquer", None, ["Valencia"]) == "name_and_place"
+    assert evidence("<title>Este dominio está en venta</title><p>dominio en venta</p>", "Clínica Carrasquer", None) is None
+    assert evidence("<title>Otra empresa</title>", "Clínica Carrasquer", "+34963720206") is None
+
+
+def test_nail_studios_excluded(cfg):
+    biz = {"id": 1, "name": "Rosa Angel Nail Bar", "branche": "clínica estética", "stadt": "Valencia",
+           "website": None, "website_kind": "none", "rating": None, "review_count": None, "phone_e164": "+34961956344"}
+    res = score_business(biz, None, cfg)
+    assert res["segment"] == "DESCARTADO" and "fuera de objetivo" in res["segment_reason"]

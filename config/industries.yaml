@@ -6,6 +6,7 @@
 #   international:    in Touristengebieten sind Fremdsprachen besonders relevant
 #   client_noun:      wie die Kunden im Gesprächsaufhänger heißen
 #   osm_selectors:    Overpass-Selektoren für discover --source osm
+#   exclude_name:     Regex (ohne Akzente, klein) – passende Firmennamen sind keine Zielkunden
 
 clinica_dental:
   label: Clínica dental
@@ -27,6 +28,8 @@ clinica_estetica:
   booking_relevant: true
   international: true
   client_noun: pacientes
+  # Nicht unsere Zielgruppe (Nagel-/Wimpern-/Friseurstudios), per Name ausgeschlossen
+  exclude_name: "nail|unas|manicur|pedicur|lash|pestan|cejas|brow|peluquer|barber|hair|estilist"
   osm_selectors:
     - 'nwr["shop"="beauty"]'
     - 'nwr["amenity"="clinic"]["healthcare:speciality"~"plastic|aesthetic|cosmetic|dermatology"]'
