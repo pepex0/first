@@ -1,0 +1,165 @@
+# Inhalte für die neue Website von YoReparo!
+# Quellen: Lead-Liste „liste leads 1“ (Nr. 1, Segment A) und die bestehende Website yo-reparo.com.
+# Nichts erfinden: Was hier fehlt (Öffnungszeiten, CIF, Google-Note), steht auf der Seite nicht oder als [Platzhalter].
+
+slug: yoreparo
+industry: reformas          # Schlüssel in config/design_systems.yaml
+demo: true                  # Hinweis „Propuesta de diseño“ + noindex, solange der Kunde nicht unterschrieben hat
+lang: es
+base_url: "https://www.yo-reparo.com"
+
+business:
+  name: "YoReparo!"
+  short: "YoReparo"
+  tagline: "Reparaciones · Instalaciones · Reformas"
+  years: 37
+  projects: 310
+  services_done: 3500
+  phone: "+34 613 910 335"
+  phone_display: "613 910 335"
+  whatsapp: "34613910335"
+  email: "info@yo-reparo.com"
+  street: "Av. Baleares, 41"
+  zip: "46023"
+  city: "València"
+  district: "Penya-Roja"
+  geo: { lat: 39.4589, lng: -0.3486 }   # ungefähr Av. Baleares 41 – vor Livegang prüfen
+  instagram: "https://www.instagram.com/yoreparoo"
+  facebook: "https://www.facebook.com/profile.php?id=61589971013587"
+  legal:   # für Aviso legal – beim Kunden erfragen
+    company: "[Razón social]"
+    cif: "[CIF]"
+    registry: "[Datos registrales]"
+
+design:   # berechnet mit leadagent.report.dossier.new_design_system (Markenfarbe #f5cc00 der alten Website)
+  fonts: { headings: "Archivo", body: "Inter" }
+  radius: 6
+  tokens:
+    primary: "#f5cc00"
+    on-primary: "#292719"
+    primary-soft: "#f7f4e9"
+    ink: "#292719"
+    muted: "#78745e"
+    surface: "#fcfcfa"
+    accent: "#ea580c"
+
+nav:
+  - { label: "Servicios", href: "servicios.html" }
+  - { label: "Proyectos", href: "proyectos.html" }
+  - { label: "Cómo trabajamos", href: "como-trabajamos.html" }
+  - { label: "Sobre nosotros", href: "sobre-nosotros.html" }
+  - { label: "Contacto", href: "contacto.html" }
+
+# Leistungen exakt wie auf der alten Website (4 Kategorien, 24 Leistungen)
+# Optional: Hintergrund-Video im Hero (aus Google Flow, siehe MEDIA-PROMPTS.md). Datei nach static/video/ legen.
+# hero_video: { src: "video/hero.mp4", poster: "img/terraza-despues.webp" }
+
+service_groups:
+  - id: reformas
+    title: "Reformas y acabados"
+    intro: "Renueva una estancia o plantea una reforma completa de tu vivienda."
+    items:
+      - { name: "Reformas", img: svc-reformas, text: "Renovación de baños, cocinas y otras estancias, con trabajos de albañilería, instalaciones y acabados." }
+      - { name: "Reforma integral", img: svc-reforma-integral, text: "Renovación completa de la vivienda, con intervención en distintas estancias, instalaciones y acabados." }
+      - { name: "Albañilería", img: svc-albanileria-exterior, text: "Trabajos de obra en baños, cocinas y otras estancias, dentro de reparaciones o reformas." }
+      - { name: "Pintura", img: svc-pintura, text: "Indica qué estancias o superficies quieres pintar y cuál es su estado actual." }
+      - { name: "Carpintería de madera", img: svc-carpinteria-madera, text: "Reparamos, sustituimos o incorporamos elementos de madera en tu espacio." }
+      - { name: "Carpintería metálica", img: svc-carpinteria-metalica, text: "Elementos metálicos a medida: cuéntanos qué necesitas y sus medidas." }
+      - { name: "Pladur y escayola", img: svc-pladur-escayola, text: "Tabiques, techos y trabajos en pladur o escayola para cualquier estancia." }
+      - { name: "Suelo laminado", img: svc-suelo-laminado, text: "Renovamos el suelo de las estancias que necesites con laminado flotante." }
+  - id: instalaciones
+    title: "Instalaciones y confort"
+    intro: "Fontanería, electricidad, climatización y otras instalaciones para tu espacio."
+    items:
+      - { name: "Fontanería", img: svc-fontaneria, text: "Desde el cambio de grifería hasta la renovación de una instalación de fontanería." }
+      - { name: "Gas y calefacción", img: svc-gas-calefaccion, text: "Calderas, calentadores y calefacción: instalamos o sustituimos el equipo que necesitas." }
+      - { name: "Electricidad", img: svc-electricidad, text: "Reparaciones e instalaciones eléctricas en viviendas y locales." }
+      - { name: "Aire acondicionado", img: svc-aire-acondicionado, text: "Instalación y trabajos de aire acondicionado en vivienda o negocio." }
+      - { name: "Boletines de gas y luz", img: svc-boletines-gas-luz, text: "Tramitamos el boletín que necesitas para tu instalación de gas o electricidad." }
+      - { name: "Aerotermia", img: svc-aerotermia, text: "Sistemas de aerotermia: instalación y trabajos sobre tu equipo." }
+      - { name: "Cámaras frigoríficas a medida", img: svc-camaras-frigorificas, text: "Diseño y fabricación de cámaras frigoríficas a medida para tu negocio." }
+  - id: mantenimiento
+    title: "Reparaciones y mantenimiento"
+    intro: "Persianas, humedades, estructuras y pequeños trabajos para mantener tu vivienda o edificio."
+    items:
+      - { name: "Persianas", img: svc-persianas, text: "Reparación de persianas que se atascan, no suben o cuesta accionar." }
+      - { name: "Impermeabilizaciones", img: svc-impermeabilizaciones, text: "Tratamiento de humedades y filtraciones en terrazas y fosos de ascensor." }
+      - { name: "Saneamiento de estructuras", img: svc-saneamiento-estructuras, text: "Saneamos estructuras dañadas según su estado actual." }
+      - { name: "Manitas para el hogar", img: svc-manitas-hogar, text: "Pequeños trabajos, como cambiar un grifo o montar una lámpara." }
+  - id: tecnologia
+    title: "Tecnología y electrónica"
+    intro: "Dispositivos, equipos y conexión WiFi."
+    items:
+      - { name: "Móvil y tablet", img: svc-movil-tablet, text: "Indica el modelo de tu móvil o tablet y el fallo que presenta." }
+      - { name: "Portátiles", img: svc-portatiles, text: "Describe el fallo de tu portátil e indica la marca y el modelo." }
+      - { name: "Ordenadores de sobremesa", img: svc-ordenadores-sobremesa, text: "Revisamos tu ordenador de sobremesa y te decimos qué necesita." }
+      - { name: "Consolas", img: svc-consolas, text: "Cuéntanos qué problema presenta tu consola e indica el modelo." }
+      - { name: "Soluciones WiFi", img: svc-soluciones-wifi, text: "Mejoramos la cobertura en las zonas de tu casa o local donde no llega." }
+
+# Startseite: die 6 Leistungen, die auch die alte Startseite zeigt
+home_services: ["Reformas", "Fontanería", "Persianas", "Gas y calefacción", "Impermeabilizaciones", "Cámaras frigoríficas a medida"]
+
+projects:
+  - id: cocina
+    year: "2026"
+    title: "Reforma integral de cocina"
+    place: "Valencia"
+    tag: "Reformas"
+    text: "Muebles de alta gama en blanco lacado brillo con encimera y salpicadero efecto mármol, iluminación LED empotrada en techo y suelo de madera. Un resultado moderno, luminoso y muy funcional."
+    compare: [cocina-antes, cocina-despues]
+  - id: bano
+    year: "2026"
+    title: "Reforma integral de baño"
+    place: "Valencia"
+    tag: "Reformas"
+    text: "Revestimiento total de paredes en mármol blanco, plato de ducha enrasado con mampara de vidrio templado, sanitario suspendido y suelo porcelánico efecto madera. Elegante, minimalista y de gran calidad."
+    compare: [bano-antes, bano-despues]
+    steps: [[bano-antes, "Antes"], [bano-obra, "Durante"], [bano-despues, "Después"]]
+  - id: casa
+    year: "2025"
+    title: "Reforma integral de vivienda"
+    place: "Náquera"
+    tag: "Reforma integral"
+    text: "Renovación completa de todas las estancias. Carpintería exterior nueva con ventanas y correderas de aluminio de gran formato con rotura de puente térmico, baño completo con plato enrasado, columna de lluvia y mueble suspendido, y suelo laminado flotante en las habitaciones."
+    steps: [[casa-antes, "Antes"], [casa-obra, "Durante"], [casa-despues-hab, "Después"], [casa-despues-bano, "Después"]]
+  - id: terraza
+    year: "2025"
+    title: "Reforma integral de terraza"
+    place: "Náquera"
+    tag: "Impermeabilización"
+    text: "Impermeabilización previa de toda la superficie para garantizar la estanqueidad y nueva carpintería de aluminio corredera de gran formato que une interior y exterior. Más luz natural, mejores vistas y acabados de alta calidad."
+    steps: [[terraza-antes, "Antes"], [terraza-obra, "Durante"], [terraza-despues, "Después"]]
+  - id: camara
+    year: "2024"
+    title: "Cámara frigorífica a medida 3×3 m"
+    place: "Av. Baleares 37 · Valencia"
+    tag: "Cámaras frigoríficas"
+    text: "Diseño y fabricación de una cámara de 3×3 metros adaptada al cliente: planificación técnica, paneles aislantes y montaje completo del sistema para un aislamiento eficiente."
+    steps: [[camara-antes, "Antes"], [camara-despues, "Después"], [camara-motor, "Equipo"]]
+  - id: foso
+    year: "2022"
+    title: "Impermeabilización de foso de ascensor"
+    place: "C/ Bachiller 15 · Valencia"
+    tag: "Impermeabilización"
+    text: "Tratamiento técnico para solucionar humedades y filtraciones con materiales especializados, garantizando la protección estructural del foso de la comunidad."
+    steps: [[foso-antes, "Antes"], [foso-obra, "Durante"], [foso-despues, "Después"]]
+
+# Echte Google-Bewertungen von der alten Website (die eine negative zum Handy-Service weggelassen)
+reviews:
+  - { name: "Mari Carmen Garcia", text: "Mi opinión sobre la empresa Yo Reparo, después de varias reparaciones y montaje, ha sido inmejorable. Siempre he quedado satisfecha, tanto del trabajo realizado como del trato. Sergio y su equipo son muy amables. Para mí es un SÍ." }
+  - { name: "Juan Espi García", text: "Excelente servicio, puntuales y profesionales. Me resolvieron la avería de fontanería sin problemas." }
+  - { name: "Teresa Navarro Navarro", text: "Recientemente la empresa me ha hecho unas pequeñas reparaciones en mi casa. Quedé satisfecho con las reparaciones que hizo el profesional que mandaron, llamado Sergio." }
+  - { name: "Maria del Mar Perez Sanz", text: "Muy bien, fueron muy amables y lo más importante: me solucionaron el problema." }
+  - { name: "Ballester Vilches Lucia", text: "Me han atendido muy bien y muy resolutivos, bien de precio." }
+
+faq:
+  - q: "¿Qué servicios puedo solicitar?"
+    a: "Instalaciones de fontanería, reparación de persianas, calderas y calentadores, reformas, impermeabilizaciones y cámaras frigoríficas a medida, entre otros. También presupuestamos pequeñas intervenciones, como el cambio de grifería. Tienes todas las especialidades en <a href=\"servicios.html\">Servicios</a>."
+  - q: "¿En qué zonas trabajáis?"
+    a: "Trabajamos en Valencia. Nuestra tienda está en Av. Baleares, 41 (Penya-Roja). Indica la dirección o zona en tu consulta y te confirmamos la disponibilidad."
+  - q: "¿Cómo pido un presupuesto?"
+    a: "Rellena el formulario, escríbenos por WhatsApp o llámanos. Cuéntanos qué ocurre, dónde hay que hacerlo y si es una reparación, una instalación o una reforma. Si puedes, envía fotos: así el presupuesto es más preciso."
+  - q: "¿El presupuesto tiene coste?"
+    a: "No. Preparamos el presupuesto sin compromiso."
+  - q: "¿Atendéis también locales y comunidades?"
+    a: "Sí. Trabajamos para viviendas, comunidades y negocios: desde una reparación en casa hasta la impermeabilización de una terraza comunitaria o una cámara frigorífica para un espacio profesional."

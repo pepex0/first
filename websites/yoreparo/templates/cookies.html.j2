@@ -1,0 +1,23 @@
+{% extends "_base.html.j2" %}
+{% from "_macros.j2" import page_hero %}
+{% block title %}Política de cookies | {{ b.name }}{% endblock %}
+{% block description %}Qué cookies y almacenamiento utiliza la web de {{ b.name }} y cómo gestionarlos.{% endblock %}
+{% block main %}
+{{ page_hero("Legal", "Política de cookies", "Esta web usa lo mínimo imprescindible. Nada de publicidad ni de seguimiento sin tu permiso.", "Política de cookies") }}
+<section class="section">
+  <div class="wrap prose">
+    <h2>1. Qué son las cookies</h2>
+    <p>Son pequeños archivos que una web guarda en tu navegador. También existen tecnologías similares, como el almacenamiento local (localStorage).</p>
+    <h2>2. Qué usamos</h2>
+    <table>
+      <tr><th>Nombre</th><th>Tipo</th><th>Finalidad</th><th>Duración</th></tr>
+      <tr><td>yr-consent</td><td>Técnica (almacenamiento local, propia)</td><td>Recordar tu elección sobre cookies</td><td>Hasta que la borres</td></tr>
+      <tr><td>Google Maps</td><td>Terceros (Google)</td><td>Mostrar el mapa de ubicación. Solo se carga si lo aceptas o pulsas «Ver mapa».</td><td>Según Google</td></tr>
+    </table>
+    <p>No utilizamos cookies analíticas ni publicitarias. Si en el futuro se incorporan, se actualizará esta política y se pedirá tu consentimiento previo.</p>
+    <h2>3. Cómo gestionarlas</h2>
+    <p>Puedes cambiar tu elección en cualquier momento: <button class="btn btn--sm btn--yellow" type="button" data-cookie-settings>Configurar cookies</button></p>
+    <p>También puedes borrar o bloquear las cookies desde la configuración de tu navegador (Chrome, Firefox, Safari, Edge).</p>
+  </div>
+</section>
+{% endblock %}

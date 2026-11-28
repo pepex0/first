@@ -1,0 +1,33 @@
+{% extends "_base.html.j2" %}
+{% from "_macros.j2" import page_hero %}
+{% block title %}Aviso legal | {{ b.name }}{% endblock %}
+{% block description %}Aviso legal de {{ b.name }} conforme a la Ley 34/2002 (LSSI-CE).{% endblock %}
+{% block main %}
+{# Vorlage – gelb markierte Felder vor Livegang mit dem Kunden ausfüllen und rechtlich prüfen lassen. #}
+{{ page_hero("Legal", "Aviso legal", "Información general conforme al artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE).", "Aviso legal") }}
+<section class="section">
+  <div class="wrap prose">
+    <h2>1. Datos identificativos</h2>
+    <table>
+      <tr><th>Titular</th><td><span class="ph">{{ b.legal.company }}</span> (nombre comercial: {{ b.name }})</td></tr>
+      <tr><th>NIF/CIF</th><td><span class="ph">{{ b.legal.cif }}</span></td></tr>
+      <tr><th>Domicilio</th><td>{{ b.street }}, {{ b.zip }} {{ b.city }} (Valencia)</td></tr>
+      <tr><th>Teléfono</th><td>{{ b.phone }}</td></tr>
+      <tr><th>Email</th><td>{{ b.email }}</td></tr>
+      <tr><th>Datos registrales</th><td><span class="ph">{{ b.legal.registry }}</span></td></tr>
+    </table>
+    <h2>2. Objeto</h2>
+    <p>Este sitio web informa sobre los servicios de reparación, instalación, mantenimiento y reforma que ofrece {{ b.name }} y permite a los usuarios solicitar presupuesto. El acceso y uso de la web atribuye la condición de usuario e implica la aceptación de este aviso legal.</p>
+    <h2>3. Condiciones de uso</h2>
+    <p>El usuario se compromete a hacer un uso adecuado de los contenidos y a no emplearlos para actividades ilícitas o contrarias a la buena fe. Los precios y condiciones de cada trabajo se fijan en el presupuesto correspondiente.</p>
+    <h2>4. Propiedad intelectual e industrial</h2>
+    <p>Los textos, fotografías, logotipos y diseño de esta web son titularidad de {{ b.name }} o se usan con autorización. Queda prohibida su reproducción, distribución o transformación sin permiso expreso.</p>
+    <h2>5. Responsabilidad</h2>
+    <p>{{ b.name }} no se hace responsable de los daños derivados de interrupciones del servicio, virus informáticos o del uso indebido de la web, ni de los contenidos de sitios de terceros enlazados desde ella.</p>
+    <h2>6. Protección de datos</h2>
+    <p>El tratamiento de datos personales se describe en la <a href="privacidad.html">política de privacidad</a>. El uso de cookies, en la <a href="cookies.html">política de cookies</a>.</p>
+    <h2>7. Legislación aplicable</h2>
+    <p>Este aviso legal se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a la normativa vigente.</p>
+  </div>
+</section>
+{% endblock %}

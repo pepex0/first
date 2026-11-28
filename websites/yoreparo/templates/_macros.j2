@@ -1,0 +1,69 @@
+{% macro icon(name, cls="") %}<svg class="{{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>{% endmacro %}
+
+{% macro wa_link(text="Hola YoReparo!, quiero pedir un presupuesto.") %}https://wa.me/{{ b.whatsapp }}?text={{ text|urlencode }}{% endmacro %}
+
+{% macro tel() %}tel:{{ b.phone|replace(" ", "") }}{% endmacro %}
+
+{# Vorher/Nachher-Regler #}
+{% macro ba(before, after, caption="", intro=false, eager=false) %}
+<div class="ba"{% if intro %} data-intro{% endif %}>
+  {{ img(before, "Antes: " ~ caption, "(min-width: 960px) 540px, 92vw", "ba__before", eager) }}
+  {{ img(after, "Después: " ~ caption, "(min-width: 960px) 540px, 92vw", "ba__after", eager) }}
+  <span class="ba__tag ba__tag--before">Antes</span>
+  <span class="ba__tag ba__tag--after">Después</span>
+  <span class="ba__line"></span>
+  <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Comparar antes y después{% if caption %}: {{ caption }}{% endif %}">
+  <span class="ba__knob">{{ icon("arrows") }}</span>
+  {% if caption %}<span class="ba__cap">{{ caption }}</span>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro steps_strip(steps, title) %}
+<div class="steps-strip" style="--n: {{ steps|length }}">
+  {% for s in steps %}
+  <figure>
+    <button class="zoom" type="button" data-zoom aria-label="Ampliar foto: {{ s[1] }} – {{ title }}">{{ img(s[0], s[1] ~ " – " ~ title, "(min-width: 900px) 200px, 33vw") }}</button>
+    <figcaption{% if s[1] == "Después" %} class="is-after"{% endif %}>{{ s[1] }}</figcaption>
+  </figure>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro service_card(s, i=0, sm=false) %}
+<a class="card{% if sm %} card--sm{% endif %}" href="presupuesto.html?servicio={{ s.name|urlencode }}" data-reveal style="--d: {{ i % 4 }}">
+  <div class="card__img">{{ img(s.img, s.name, "(min-width: 1180px) 380px, (min-width: 700px) 45vw, 92vw") }}</div>
+  <div class="card__body">
+    <h3>{{ s.name }}</h3>
+    <p>{{ s.text }}</p>
+    <span class="card__more">Pedir presupuesto {{ icon("arrow") }}</span>
+  </div>
+</a>
+{% endmacro %}
+
+{% macro page_hero(eyebrow, title, lead, crumb) %}
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Migas de pan"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span>{{ crumb }}</span></nav>
+    <span class="eyebrow">{{ eyebrow }}</span>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ lead }}</p>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro cta_band(title="¿Tienes algo que reparar, instalar o reformar?", text="Cuéntanoslo con un par de fotos y te preparamos un presupuesto sin compromiso.") %}
+<section class="section--tight">
+  <div class="wrap">
+    <div class="cta-band" data-reveal="zoom">
+      <div>
+        <h2>{{ title }}</h2>
+        <p>{{ text }}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--dark" href="presupuesto.html">Pide presupuesto gratis {{ icon("arrow", "arrow") }}</a>
+        <a class="btn btn--ghost" href="{{ tel() }}">{{ icon("phone") }} {{ b.phone_display }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endmacro %}

@@ -1,0 +1,29 @@
+{% extends "_base.html.j2" %}
+{% from "_macros.j2" import page_hero %}
+{% block title %}Política de privacidad | {{ b.name }}{% endblock %}
+{% block description %}Cómo trata {{ b.name }} los datos personales de sus clientes y usuarios conforme al RGPD y la LOPDGDD.{% endblock %}
+{% block main %}
+{# Vorlage – vor Livegang mit dem Kunden prüfen (Verantwortlicher, Auftragsverarbeiter, Fristen). #}
+{{ page_hero("Legal", "Política de privacidad", "Información sobre el tratamiento de datos personales conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).", "Política de privacidad") }}
+<section class="section">
+  <div class="wrap prose">
+    <h2>1. Responsable del tratamiento</h2>
+    <p><span class="ph">{{ b.legal.company }}</span> · NIF <span class="ph">{{ b.legal.cif }}</span> · {{ b.street }}, {{ b.zip }} {{ b.city }} · {{ b.phone }} · <a href="mailto:{{ b.email }}">{{ b.email }}</a></p>
+    <h2>2. Qué datos tratamos y para qué</h2>
+    <table>
+      <tr><th>Finalidad</th><th>Datos</th><th>Base jurídica</th></tr>
+      <tr><td>Responder a solicitudes de presupuesto y consultas (formulario, WhatsApp, email, teléfono)</td><td>Nombre, teléfono, email, zona, descripción y fotos que nos envíes</td><td>Medidas precontractuales a petición del interesado (art. 6.1.b RGPD) y consentimiento (art. 6.1.a)</td></tr>
+      <tr><td>Prestación del servicio contratado y facturación</td><td>Datos identificativos, dirección, datos de facturación</td><td>Ejecución del contrato (art. 6.1.b) y obligación legal (art. 6.1.c)</td></tr>
+    </table>
+    <p>No usamos tus datos para enviarte publicidad sin tu consentimiento ni tomamos decisiones automatizadas.</p>
+    <h2>3. Formulario y WhatsApp</h2>
+    <p>Al enviar el formulario por WhatsApp, el mensaje se transmite a través de WhatsApp (Meta Platforms Ireland Ltd.), sujeto a su propia política de privacidad. Si eliges el email, se abrirá tu programa de correo.</p>
+    <h2>4. Conservación</h2>
+    <p>Conservamos los datos de las consultas el tiempo necesario para responderlas y, como máximo, <span class="ph">[12 meses]</span> si no se contrata el servicio. Los datos de clientes, durante la relación contractual y los plazos legales de conservación (p. ej., fiscales).</p>
+    <h2>5. Destinatarios</h2>
+    <p>Solo los profesionales colaboradores que realicen tu trabajo, en la medida necesaria, y los proveedores que nos prestan servicios (alojamiento web, correo), con los que tenemos contratos de encargo de tratamiento. No se ceden datos a terceros salvo obligación legal.</p>
+    <h2>6. Tus derechos</h2>
+    <p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:{{ b.email }}">{{ b.email }}</a> o a nuestra dirección postal. Si consideras que no hemos atendido correctamente tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
+  </div>
+</section>
+{% endblock %}

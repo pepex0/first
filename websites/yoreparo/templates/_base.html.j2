@@ -1,0 +1,180 @@
+{% from "_macros.j2" import icon, wa_link, tel %}
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% endblock %}">
+  {% if site.demo %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <link rel="canonical" href="{{ site.base_url }}/{{ '' if page == 'index.html' else page }}">
+  <meta name="theme-color" content="#1c1b12">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:image" content="img/terraza-despues.webp">
+  <link rel="icon" href="img/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="application/ld+json">
+  {{ {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": b.name,
+    "description": "Reparaciones, instalaciones y reformas en Valencia para viviendas, comunidades y negocios.",
+    "url": site.base_url,
+    "logo": site.base_url ~ "/img/logo.webp",
+    "image": site.base_url ~ "/img/terraza-despues.webp",
+    "telephone": b.phone,
+    "email": b.email,
+    "address": {"@type": "PostalAddress", "streetAddress": b.street, "postalCode": b.zip, "addressLocality": b.city, "addressRegion": "Valencia", "addressCountry": "ES"},
+    "geo": {"@type": "GeoCoordinates", "latitude": b.geo.lat, "longitude": b.geo.lng},
+    "areaServed": "Valencia",
+    "sameAs": [b.instagram, b.facebook]
+  }|tojson }}
+  </script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.25-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 5C5.9 6.4 3.5 9.4 3.5 13.3c0 3.1 1.8 5.2 4.3 5.2 2.1 0 3.7-1.6 3.7-3.6s-1.4-3.4-3.3-3.4c-.4 0-.8.1-1 .2.4-2 2.1-3.9 4-4.8L9.6 5Zm9.4 0c-3.7 1.4-6.1 4.4-6.1 8.3 0 3.1 1.8 5.2 4.3 5.2 2.1 0 3.7-1.6 3.7-3.6s-1.4-3.4-3.3-3.4c-.4 0-.8.1-1 .2.4-2 2.1-3.9 4-4.8L19 5Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-arrows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 17v4M17 19h4"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-google" viewBox="0 0 24 24" fill="currentColor"><path d="M21.35 11.1H12v3.2h5.35c-.5 2.4-2.6 3.9-5.35 3.9a6.2 6.2 0 1 1 4.05-10.9l2.4-2.3A9.6 9.6 0 1 0 12 21.6c5.5 0 9.4-3.9 9.4-9.3 0-.4 0-.8-.05-1.2Z"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">Saltar al contenido</a>
+{% if site.demo %}<div class="demo-bar"><strong>Propuesta de diseño</strong> · Versión de demostración de la nueva web de {{ b.name }}</div>{% endif %}
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="index.html" aria-label="{{ b.name }} – Inicio">
+      <img src="img/logo.webp" width="339" height="345" alt="">
+      <span>{{ b.name }}<small>Reparaciones y reformas · Valencia</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      {% for n in site.nav %}<a href="{{ n.href }}"{% if page == n.href %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor %}
+    </nav>
+    <a class="header__phone" href="{{ tel() }}">{{ icon("phone") }}{{ b.phone_display }}</a>
+    <a class="btn btn--sm header__cta" href="presupuesto.html">Pide presupuesto</a>
+    <button class="burger" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Abrir menú">{{ icon("menu") }}</button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menú">
+  <div class="mnav__top">
+    <img src="img/logo.webp" width="339" height="345" alt="{{ b.name }}">
+    <button class="burger mnav__close" type="button" aria-controls="mnav" aria-label="Cerrar menú" style="background:var(--primary);color:var(--ink)">{{ icon("x") }}</button>
+  </div>
+  <a class="mnav__link" href="index.html">Inicio</a>
+  {% for n in site.nav %}<a class="mnav__link" href="{{ n.href }}">{{ n.label }}</a>{% endfor %}
+  <a class="mnav__link" href="presupuesto.html">Pide presupuesto</a>
+  <div class="btn-row">
+    <a class="btn" href="{{ tel() }}">{{ icon("phone") }} Llamar</a>
+    <a class="btn btn--wa" href="{{ wa_link() }}" target="_blank" rel="noopener">{{ icon("wa") }} WhatsApp</a>
+  </div>
+</div>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="img/logo.webp" width="339" height="345" alt="{{ b.name }}" loading="lazy">
+        <p>Más de {{ b.years }} años haciendo reparaciones, instalaciones y reformas en Valencia para viviendas, comunidades y negocios.</p>
+        <div class="socials">
+          <a href="{{ b.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{{ icon("ig") }}</a>
+          <a href="{{ b.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{{ icon("fb") }}</a>
+          <a href="{{ wa_link() }}" target="_blank" rel="noopener" aria-label="WhatsApp">{{ icon("wa") }}</a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer__h">Servicios</h2>
+        <ul>
+          {% for g in site.service_groups %}<li><a href="servicios.html#{{ g.id }}">{{ g.title }}</a></li>{% endfor %}
+          <li><a href="proyectos.html">Proyectos realizados</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__h">Empresa</h2>
+        <ul>
+          <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="como-trabajamos.html">Cómo trabajamos</a></li>
+          <li><a href="presupuesto.html">Pide presupuesto</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__h">Contacto</h2>
+        <ul>
+          <li><a href="{{ tel() }}">{{ b.phone_display }}</a></li>
+          <li><a href="{{ wa_link() }}" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:{{ b.email }}">{{ b.email }}</a></li>
+          <li>{{ b.street }}<br>{{ b.zip }} {{ b.city }}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© {{ year }} {{ b.name }} · Valencia</span>
+      <nav aria-label="Legal">
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="privacidad.html">Política de privacidad</a>
+        <a href="cookies.html">Política de cookies</a>
+        <button type="button" data-cookie-settings>Configurar cookies</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Contacto rápido">
+  <a class="mbar__call" href="{{ tel() }}">{{ icon("phone") }}Llamar</a>
+  <a class="mbar__wa" href="{{ wa_link() }}" target="_blank" rel="noopener">{{ icon("wa") }}WhatsApp</a>
+  <a class="mbar__q" href="presupuesto.html">{{ icon("file") }}Presupuesto</a>
+</nav>
+<a class="wa-float" href="{{ wa_link() }}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">{{ icon("wa") }}</a>
+
+<div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Preferencias de cookies">
+  <h2>Tu privacidad</h2>
+  <p>Usamos solo las cookies técnicas necesarias. Con tu permiso cargamos además contenido externo (mapa de Google). Más información en la <a href="cookies.html">política de cookies</a>.</p>
+  <div class="cookies__prefs">
+    <label><span>Necesarias<small>Funcionamiento básico de la web</small></span><input type="checkbox" checked disabled></label>
+    <label><span>Contenido externo<small>Mapa de Google Maps</small></span><input type="checkbox" id="c-ext"></label>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn--outline" type="button" data-c="none">Rechazar</button>
+    <button class="btn btn--outline" type="button" data-c="prefs">Configurar</button>
+    <button class="btn btn--yellow" type="button" data-c="all">Aceptar</button>
+  </div>
+</div>
+
+<dialog class="lightbox" id="lightbox"><img src="data:," alt=""><button type="button" aria-label="Cerrar">{{ icon("x") }}</button></dialog>
+<script src="js/site.js" defer></script>
+</body>
+</html>

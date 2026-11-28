@@ -1,0 +1,70 @@
+{% from "_macros.j2" import icon %}
+{% macro quote_form(id="q", photos=true, kinds=true) %}
+<div class="form-card" data-reveal="zoom">
+  <form data-quote data-wa="{{ b.whatsapp }}" data-email="{{ b.email }}" novalidate id="{{ id }}">
+    <div class="form-grid">
+      {% if kinds %}
+      <fieldset class="field" style="border:0;padding:0;margin:0">
+        <legend style="font-weight:700;font-size:.92rem;margin-bottom:8px">¿Qué necesitas?</legend>
+        <div class="chips">
+          {% for k in ["Reparación", "Instalación", "Reforma", "Mantenimiento", "Otro"] %}
+          <label><input type="checkbox" name="tipo" value="{{ k }}"{% if loop.first %} checked{% endif %}><span>{{ k }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      {% endif %}
+      <div class="form-grid form-grid--2">
+        <div class="field">
+          <label for="{{ id }}-nombre">Nombre *</label>
+          <input id="{{ id }}-nombre" name="nombre" autocomplete="name" required>
+          <span class="err">Indica tu nombre.</span>
+        </div>
+        <div class="field">
+          <label for="{{ id }}-tel">Teléfono *</label>
+          <input id="{{ id }}-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 +()-]{9,}">
+          <span class="err">Indica un teléfono válido.</span>
+        </div>
+        <div class="field">
+          <label for="{{ id }}-email">Email</label>
+          <input id="{{ id }}-email" name="email" type="email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="{{ id }}-zona">Zona o dirección</label>
+          <input id="{{ id }}-zona" name="zona" autocomplete="street-address" placeholder="Ej.: Benimaclet, Valencia">
+        </div>
+      </div>
+      <div class="field">
+        <label for="{{ id }}-msg">Cuéntanos qué ocurre *</label>
+        <textarea id="{{ id }}-msg" name="mensaje" required placeholder="Ej.: La persiana del salón no sube / quiero reformar el baño (unos 5 m²)…"></textarea>
+        <span class="err">Describe brevemente el trabajo.</span>
+      </div>
+      {% if photos %}
+      <div class="field">
+        <span style="display:block;font-weight:700;font-size:.92rem;margin-bottom:6px">Fotos (opcional, ayudan mucho)</span>
+        <label class="drop">
+          {{ icon("camera") }}
+          <b>Añade fotos del problema o del espacio</b>
+          <small>Arrastra aquí o toca para elegir · <span class="drop__count"></span></small>
+          <input type="file" name="fotos" accept="image/*" multiple>
+        </label>
+        <div class="thumbs"></div>
+      </div>
+      {% endif %}
+      <label class="check">
+        <input type="checkbox" name="privacidad" required>
+        <span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>. Usaremos tus datos solo para responder a tu consulta. *</span>
+      </label>
+      <div class="btn-row">
+        <button class="btn btn--wa" type="submit" value="whatsapp">{{ icon("wa") }} Enviar por WhatsApp</button>
+        <button class="btn btn--ghost" type="submit" value="email" style="color:var(--ink)">{{ icon("mail") }} Enviar por email</button>
+      </div>
+      <p class="form-note">Respuesta lo antes posible · Presupuesto sin compromiso</p>
+    </div>
+  </form>
+  <div class="form-success" role="status">
+    {{ icon("check") }}
+    <h3>¡Gracias! Ya casi está.</h3>
+    <p>Hemos preparado tu mensaje. Si has elegido WhatsApp, envíalo en la ventana que se ha abierto{% if photos %} y adjunta allí tus fotos{% endif %}. Te contestaremos lo antes posible.</p>
+  </div>
+</div>
+{% endmacro %}

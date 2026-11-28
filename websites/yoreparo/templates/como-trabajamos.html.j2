@@ -1,0 +1,55 @@
+{% extends "_base.html.j2" %}
+{% from "_macros.j2" import icon, wa_link, tel, page_hero, cta_band %}
+{% block title %}Cómo trabajamos: del presupuesto al trabajo terminado | {{ b.name }}{% endblock %}
+{% block description %}Así trabajamos en {{ b.name }}: nos cuentas qué necesitas, preparamos un presupuesto sin compromiso, hacemos el trabajo con técnicos propios y lo entregamos limpio.{% endblock %}
+{% block main %}
+{{ page_hero("Cómo trabajamos", "Claro desde el primer mensaje", "Te acompañamos en todo el proceso, desde el primer contacto hasta la finalización del trabajo, asesorándote y resolviendo cualquier duda que surja.", "Cómo trabajamos") }}
+
+<section class="section soft">
+  <div class="wrap">
+    <div class="process process--line">
+      <div class="step" data-reveal style="--d:0"><h3>Nos cuentas qué necesitas</h3><p>Llámanos, escríbenos por WhatsApp o rellena el formulario. Las fotos del problema o del espacio nos ayudan muchísimo.</p></div>
+      <div class="step" data-reveal style="--d:1"><h3>Presupuesto sin compromiso</h3><p>Nos ponemos en contacto contigo cuanto antes y preparamos un presupuesto claro para tu trabajo.</p></div>
+      <div class="step" data-reveal style="--d:2"><h3>Hacemos el trabajo</h3><p>Con técnicos propios o con autónomos y pequeñas empresas colaboradoras seleccionados por nuestro equipo.</p></div>
+      <div class="step" data-reveal style="--d:3"><h3>Entrega limpia</h3><p>Nos autoexigimos el mejor desempeño, limpieza y calidad. Dejamos el espacio en orden.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow" data-reveal>Antes de pedir presupuesto</span>
+      <h2 data-reveal style="--d:1">Qué indicarnos para darte un precio ajustado</h2>
+      <p class="lead" data-reveal style="--d:2">Cuanta más información, más preciso será el presupuesto y antes podremos empezar.</p>
+      <div class="btn-row" data-reveal style="margin-top:28px;--d:3">
+        <a class="btn" href="presupuesto.html">Pide presupuesto {{ icon("arrow", "arrow") }}</a>
+        <a class="btn btn--wa" href="{{ wa_link() }}" target="_blank" rel="noopener">{{ icon("wa") }} WhatsApp</a>
+      </div>
+    </div>
+    <ul class="checks">
+      <li data-reveal="right" style="--d:0">{{ icon("tool") }}<div><b>01 · Qué hay que reparar o instalar</b><span>Describe lo que ocurre: por ejemplo, una persiana que no sube o el equipo que quieres sustituir.</span></div></li>
+      <li data-reveal="right" style="--d:1">{{ icon("pin") }}<div><b>02 · Dónde se hará el trabajo</b><span>Indica la dirección o zona y si se trata de una vivienda, un local o una comunidad.</span></div></li>
+      <li data-reveal="right" style="--d:2">{{ icon("file") }}<div><b>03 · Qué alcance tiene</b><span>Si es una reforma, señala las estancias; para una cámara frigorífica, indica las medidas disponibles.</span></div></li>
+      <li data-reveal="right" style="--d:3">{{ icon("camera") }}<div><b>04 · Fotos, si puedes</b><span>Una imagen dice más que mil palabras: nos ahorra visitas y tiempo.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="wrap">
+    <div class="section-head"><div>
+      <span class="eyebrow" data-reveal>Para quién trabajamos</span>
+      <h2 data-reveal style="--d:1">Viviendas, comunidades y negocios</h2>
+    </div></div>
+    <div class="grid grid--3">
+      <div class="step" data-reveal style="--d:0"><h3>Particulares</h3><p>Pequeñas reparaciones, cambio de grifería, persianas, calderas, pintura o la reforma completa de tu casa.</p></div>
+      <div class="step" data-reveal style="--d:1"><h3>Comunidades</h3><p>Impermeabilización de terrazas comunitarias y fosos de ascensor, saneamiento de estructuras y mantenimiento.</p></div>
+      <div class="step" data-reveal style="--d:2"><h3>Negocios</h3><p>Cámaras frigoríficas a medida, instalaciones, climatización y reformas de locales.</p></div>
+    </div>
+  </div>
+</section>
+<style>.dark .grid .step::before{content:none}</style>
+
+{{ cta_band() }}
+{% endblock %}

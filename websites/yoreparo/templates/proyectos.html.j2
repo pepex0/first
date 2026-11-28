@@ -1,0 +1,28 @@
+{% extends "_base.html.j2" %}
+{% from "_macros.j2" import icon, ba, steps_strip, page_hero, cta_band %}
+{% block title %}Proyectos realizados: reformas e impermeabilizaciones en Valencia | {{ b.name }}{% endblock %}
+{% block description %}Antes y después de nuestros trabajos en Valencia: reformas integrales de cocina, baño y vivienda, terrazas, cámaras frigoríficas a medida e impermeabilización de fosos de ascensor.{% endblock %}
+{% block main %}
+{{ page_hero("Proyectos realizados", "Trabajos reales, antes y después", "Reformas integrales de cocinas y baños, impermeabilizaciones, instalaciones técnicas y cámaras frigoríficas a medida. Algunos de los proyectos más destacados de nuestro equipo.", "Proyectos") }}
+
+<section class="section--tight">
+  <div class="wrap">
+    {% for p in site.projects %}
+    <article class="project-row" id="{{ p.id }}">
+      <div class="project-row__media" data-reveal="{{ 'left' if loop.index is odd else 'right' }}">
+        {% if p.get("compare") %}{{ ba(p.compare[0], p.compare[1], p.title) }}{% else %}{{ steps_strip(p.steps, p.title) }}{% endif %}
+        {% if p.get("compare") and p.get("steps") %}<div style="margin-top:8px">{{ steps_strip(p.steps, p.title) }}</div>{% endif %}
+      </div>
+      <div data-reveal style="--d:1">
+        <div class="project__meta"><span class="tag">{{ p.tag }}</span><span>{{ p.place }} · {{ p.year }}</span></div>
+        <h2 style="font-size:clamp(1.6rem,3vw,2.3rem)">{{ p.title }}</h2>
+        <p class="lead">{{ p.text }}</p>
+        <a class="link-arrow" href="presupuesto.html?servicio={{ p.tag|urlencode }}">Quiero algo parecido {{ icon("arrow") }}</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{{ cta_band("¿Tu proyecto es el siguiente?", "Envíanos fotos del espacio y te preparamos un presupuesto sin compromiso.") }}
+{% endblock %}

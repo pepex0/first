@@ -1,0 +1,27 @@
+{% extends "_base.html.j2" %}
+{% from "_macros.j2" import icon, wa_link, tel, page_hero %}
+{% from "_form.j2" import quote_form %}
+{% block title %}Pide presupuesto gratis y sin compromiso | {{ b.name }} Valencia{% endblock %}
+{% block description %}Solicita presupuesto sin compromiso para tu reparación, instalación o reforma en Valencia. Envíanos fotos por WhatsApp o llámanos al {{ b.phone_display }}.{% endblock %}
+{% block main %}
+{{ page_hero("Pide presupuesto", "Presupuesto sin compromiso, con un par de fotos", "Cuéntanos qué necesitas y dónde. Nos pondremos en contacto contigo cuanto antes para preparar tu presupuesto.", "Pide presupuesto") }}
+
+<section class="section soft">
+  <div class="wrap split split--wide" style="align-items:start">
+    {{ quote_form("full") }}
+    <aside>
+      <span class="eyebrow" data-reveal>¿Prefieres hablar?</span>
+      <h2 data-reveal style="--d:1;font-size:clamp(1.6rem,3vw,2.2rem)">Llámanos o escríbenos directamente</h2>
+      <div class="contact-cards" style="margin-top:24px">
+        <a class="contact-card" href="{{ tel() }}" data-reveal style="--d:2"><span class="ic">{{ icon("phone") }}</span><small>Llamar</small><b>{{ b.phone_display }}</b></a>
+        <a class="contact-card contact-card--wa" href="{{ wa_link() }}" target="_blank" rel="noopener" data-reveal style="--d:3"><span class="ic">{{ icon("wa") }}</span><small>WhatsApp · envía fotos</small><b>{{ b.phone_display }}</b></a>
+      </div>
+      <ul class="checks" style="margin-top:32px">
+        <li data-reveal style="--d:4">{{ icon("check") }}<div><b>Sin compromiso</b><span>El presupuesto no tiene coste.</span></div></li>
+        <li data-reveal style="--d:5">{{ icon("check") }}<div><b>Desde lo más pequeño</b><span>Un grifo, una lámpara, una persiana… o una reforma integral.</span></div></li>
+        <li data-reveal style="--d:6">{{ icon("check") }}<div><b>Viviendas, comunidades y negocios</b><span>En Valencia. Indícanos la zona.</span></div></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+{% endblock %}

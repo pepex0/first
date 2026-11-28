@@ -1,0 +1,68 @@
+{% extends "_base.html.j2" %}
+{% from "_macros.j2" import icon, page_hero, cta_band %}
+{% block title %}Sobre nosotros: {{ b.years }} años de servicios del hogar en Valencia | {{ b.name }}{% endblock %}
+{% block description %}{{ b.name }} es una empresa de servicios del hogar del barrio de {{ b.district }} (Valencia) con más de {{ b.years }} años de experiencia en reparaciones, instalaciones y reformas.{% endblock %}
+{% block main %}
+{{ page_hero("Sobre nosotros", "Tu empresa de reparaciones de barrio, con " ~ b.years ~ " años de oficio", "Una empresa de servicios del hogar comprometida con ofrecer la mejor atención, calidad y tranquilidad en cada trabajo.", "Sobre nosotros") }}
+
+<section class="section">
+  <div class="wrap split">
+    <div data-reveal="left">
+      <div class="mosaic">
+        {{ img("casa-despues-pasillo", "Pasillo tras una reforma integral", "(min-width:900px) 280px, 46vw", "", false) }}
+        {{ img("terraza-despues", "Terraza reformada con carpintería de aluminio", "(min-width:900px) 280px, 46vw") }}
+        {{ img("camara-interior", "Interior de cámara frigorífica a medida", "(min-width:900px) 280px, 46vw") }}
+        {{ img("casa-despues-hab2", "Habitación con suelo laminado nuevo", "(min-width:900px) 280px, 46vw") }}
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow" data-reveal>Quiénes somos</span>
+      <h2 data-reveal style="--d:1">Lo más importante: que quedes satisfecho</h2>
+      <p data-reveal style="--d:2">En {{ b.name }} te acompañamos en todo el proceso, desde el primer contacto hasta la finalización del trabajo, asesorándote y resolviendo cualquier duda que vaya surgiendo.</p>
+      <p data-reveal style="--d:3">Presupuestamos trabajos desde lo más pequeño, como el cambio de una grifería o el montaje de una lámpara, hasta trabajos de mayor envergadura como reformas integrales de vivienda, impermeabilizaciones de terrazas o la fabricación de cámaras frigoríficas a medida.</p>
+      <div class="stats" data-reveal style="--d:4;margin-top:28px">
+        <div class="stat"><b data-count="{{ b.years }}" data-prefix="+">+{{ b.years }}</b><span>años</span></div>
+        <div class="stat"><b data-count="{{ b.projects }}" data-prefix="+">+{{ b.projects }}</b><span>proyectos</span></div>
+        <div class="stat"><b data-count="{{ b.services_done }}" data-prefix="+">+3.500</b><span>servicios</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow" data-reveal>Nuestro equipo</span>
+      <h2 data-reveal style="--d:1">Los mejores profesionales para cada trabajo</h2>
+      <p class="lead" data-reveal style="--d:2">Contamos con técnicos propios y con autónomos y pequeñas empresas colaboradoras, seleccionados cuidadosamente por nuestro personal cualificado.</p>
+    </div>
+    <ul class="checks">
+      <li data-reveal="right" style="--d:0">{{ icon("shield") }}<div><b>Servicio personalizado</b><span>Adaptado a las necesidades de cada cliente.</span></div></li>
+      <li data-reveal="right" style="--d:1">{{ icon("spark") }}<div><b>Calidad y limpieza</b><span>Nos autoexigimos el mejor desempeño en cada trabajo.</span></div></li>
+      <li data-reveal="right" style="--d:2">{{ icon("users") }}<div><b>Confianza</b><span>Priorizamos la calidad del trabajo y la confianza que depositan en nosotros.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow" data-reveal>Dónde estamos</span>
+      <h2 data-reveal style="--d:1">Barrio de {{ b.district }}, Valencia</h2>
+      <ul class="info-list" style="margin-top:24px">
+        <li data-reveal style="--d:2"><span class="ic">{{ icon("pin") }}</span><div><small>Tienda</small><b>{{ b.street }} · {{ b.zip }} {{ b.city }}</b></div></li>
+        <li data-reveal style="--d:3"><span class="ic">{{ icon("phone") }}</span><div><small>Teléfono</small><a href="tel:{{ b.phone|replace(' ', '') }}">{{ b.phone_display }}</a></div></li>
+      </ul>
+    </div>
+    <div class="map" data-reveal="zoom" data-map="https://www.google.com/maps?q={{ (b.street ~ ', ' ~ b.zip ~ ' Valencia')|urlencode }}&output=embed">
+      <div class="map__facade"><div>
+        <div class="map__pin">{{ icon("pin") }}</div><b>{{ b.street }}</b>
+        <div style="margin-top:14px"><button class="btn btn--sm btn--yellow" type="button" data-load-map>Ver mapa</button></div>
+        <p>Al cargar el mapa se conectará con Google Maps.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+{{ cta_band() }}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "_base.html.j2" %}
+{% from "_macros.j2" import icon, wa_link, tel, page_hero %}
+{% from "_form.j2" import quote_form %}
+{% block title %}Contacto: teléfono, WhatsApp y dirección | {{ b.name }} Valencia{% endblock %}
+{% block description %}Contacta con {{ b.name }}: teléfono y WhatsApp {{ b.phone_display }}, {{ b.email }}. Tienda en {{ b.street }}, {{ b.zip }} {{ b.city }} ({{ b.district }}).{% endblock %}
+{% block main %}
+{{ page_hero("Contacto", "Hablemos de tu reparación", "Llámanos, escríbenos por WhatsApp o pásate por nuestra tienda en " ~ b.district ~ ".", "Contacto") }}
+
+<section class="section--tight soft">
+  <div class="wrap">
+    <div class="contact-cards">
+      <a class="contact-card" href="{{ tel() }}" data-reveal style="--d:0"><span class="ic">{{ icon("phone") }}</span><small>Teléfono</small><b>{{ b.phone_display }}</b></a>
+      <a class="contact-card contact-card--wa" href="{{ wa_link() }}" target="_blank" rel="noopener" data-reveal style="--d:1"><span class="ic">{{ icon("wa") }}</span><small>WhatsApp</small><b>{{ b.phone_display }}</b></a>
+      <a class="contact-card" href="mailto:{{ b.email }}" data-reveal style="--d:2"><span class="ic">{{ icon("mail") }}</span><small>Email</small><b>{{ b.email }}</b></a>
+      <a class="contact-card" href="https://www.google.com/maps/search/?api=1&query={{ (b.street ~ ', ' ~ b.zip ~ ' Valencia')|urlencode }}" target="_blank" rel="noopener" data-reveal style="--d:3"><span class="ic">{{ icon("pin") }}</span><small>Tienda · {{ b.district }}</small><b>{{ b.street }}</b></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <span class="eyebrow" data-reveal>Escríbenos</span>
+      <h2 data-reveal style="--d:1">¿En qué podemos ayudarte?</h2>
+      <p class="lead" data-reveal style="--d:2">Te contestamos lo antes posible.</p>
+      <div class="map" data-reveal="zoom" style="margin-top:28px" data-map="https://www.google.com/maps?q={{ (b.street ~ ', ' ~ b.zip ~ ' Valencia')|urlencode }}&output=embed">
+        <div class="map__facade"><div>
+          <div class="map__pin">{{ icon("pin") }}</div><b>{{ b.name }} · {{ b.street }}, {{ b.zip }} {{ b.city }}</b>
+          <div style="margin-top:14px"><button class="btn btn--sm btn--yellow" type="button" data-load-map>Ver mapa</button></div>
+          <p>Al cargar el mapa se conectará con Google Maps.</p>
+        </div></div>
+      </div>
+      <div class="socials" style="margin-top:24px">
+        <a href="{{ b.instagram }}" target="_blank" rel="noopener" aria-label="Instagram" style="background:var(--ink-2);color:#fff">{{ icon("ig") }}</a>
+        <a href="{{ b.facebook }}" target="_blank" rel="noopener" aria-label="Facebook" style="background:var(--ink-2);color:#fff">{{ icon("fb") }}</a>
+      </div>
+    </div>
+    {{ quote_form("contact", photos=false, kinds=false) }}
+  </div>
+</section>
+{% endblock %}

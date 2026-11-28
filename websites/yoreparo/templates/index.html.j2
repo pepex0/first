@@ -1,0 +1,206 @@
+{% extends "_base.html.j2" %}
+{% from "_macros.j2" import icon, wa_link, tel, ba, steps_strip, service_card, cta_band %}
+{% from "_form.j2" import quote_form %}
+{% block title %}Reformas y reparaciones en Valencia · +{{ b.years }} años | {{ b.name }}{% endblock %}
+{% block description %}Reparaciones, instalaciones y reformas en Valencia: fontanería, persianas, calderas, reformas de baños y cocinas, impermeabilizaciones. Presupuesto sin compromiso. ☎ {{ b.phone_display }}{% endblock %}
+{% block head %}<link rel="preload" as="image" href="img/cocina-despues.webp" type="image/webp">{% endblock %}
+{% block main %}
+
+<!-- Hero mit echtem Projekt -->
+<section class="hero">
+  {% if site.get("hero_video") %}<video class="hero__video" autoplay muted loop playsinline preload="none" poster="{{ site.hero_video.poster }}" aria-hidden="true"><source src="{{ site.hero_video.src }}" type="video/mp4"></video>{% endif %}
+  <div class="wrap hero__in">
+    <div>
+      <span class="eyebrow">{{ b.tagline }}</span>
+      <h1>Reformas y reparaciones en <span class="hl">Valencia</span>, sin complicaciones.</h1>
+      <p class="lead">Desde cambiar un grifo hasta reformar tu vivienda. Más de {{ b.years }} años resolviendo averías, instalaciones y reformas para viviendas, comunidades y negocios.</p>
+      <div class="btn-row hero__ctas" data-reveal style="--d:3">
+        <a class="btn" href="presupuesto.html">Pide presupuesto gratis {{ icon("arrow", "arrow") }}</a>
+        <a class="btn btn--ghost" href="{{ tel() }}">{{ icon("phone") }} {{ b.phone_display }}</a>
+      </div>
+      <ul class="hero__trust" data-reveal style="--d:4">
+        <li>{{ icon("check") }} Presupuesto sin compromiso</li>
+        <li>{{ icon("check") }} Técnicos propios</li>
+        <li>{{ icon("check") }} Viviendas, comunidades y negocios</li>
+      </ul>
+    </div>
+    <div class="hero__visual" data-reveal="right" style="--d:2">
+      {{ ba("cocina-antes", "cocina-despues", "", intro=true, eager=true) }}
+      <div class="hero__badge"><b>+{{ b.years }}</b><span>años de experiencia</span></div>
+      <div class="hero__chip">{{ icon("wa") }} También por WhatsApp</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    {% for _ in range(2) %}
+    <ul>{% for g in site.service_groups %}{% for s in g["items"] %}{% if loop.index <= 5 %}<li>{{ s.name }}</li>{% endif %}{% endfor %}{% endfor %}</ul>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Leistungen -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" data-reveal>Servicios</span>
+        <h2 data-reveal style="--d:1">Todo lo que tu casa, comunidad o negocio necesita</h2>
+        <p class="lead" data-reveal style="--d:2">Técnicos propios y especialistas colaboradores para un servicio integral de reparaciones, mantenimiento y reformas.</p>
+      </div>
+      <a class="link-arrow" href="servicios.html" data-reveal>Ver los 24 servicios {{ icon("arrow") }}</a>
+    </div>
+    <div class="grid grid--3">
+      {% for name in site.home_services %}{{ service_card(services[name], loop.index0) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Projekte vorher/nachher -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" data-reveal>Proyectos realizados</span>
+        <h2 data-reveal style="--d:1">Antes y después: desliza y compara</h2>
+        <p class="lead" data-reveal style="--d:2">Trabajos reales de nuestro equipo en Valencia y alrededores.</p>
+      </div>
+      <a class="link-arrow" href="proyectos.html" data-reveal style="color:#fff">Ver todos los proyectos {{ icon("arrow") }}</a>
+    </div>
+    <div class="projects">
+      {% for p in site.projects[:2] %}
+      <article class="project" data-reveal style="--d:{{ loop.index0 }}">
+        {{ ba(p.compare[0], p.compare[1], p.title ~ " · " ~ p.place) }}
+        <div class="project__meta"><span class="tag">{{ p.tag }}</span><span>{{ p.place }} · {{ p.year }}</span></div>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="projects" style="margin-top:48px">
+      {% for p in site.projects[2:4] %}
+      <article class="project" data-reveal style="--d:{{ loop.index0 }}">
+        {{ steps_strip(p.steps[:3], p.title) }}
+        <div class="project__meta"><span class="tag">{{ p.tag }}</span><span>{{ p.place }} · {{ p.year }}</span></div>
+        <h3>{{ p.title }}</h3>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Ablauf -->
+<section class="section soft">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" data-reveal>Cómo trabajamos</span>
+        <h2 data-reveal style="--d:1">De tu mensaje al trabajo terminado, en 4 pasos</h2>
+      </div>
+      <a class="link-arrow" href="como-trabajamos.html" data-reveal>Más detalles {{ icon("arrow") }}</a>
+    </div>
+    <div class="process process--line">
+      <div class="step" data-reveal style="--d:0"><h3>Nos cuentas qué necesitas</h3><p>Por WhatsApp, teléfono o formulario. Con un par de fotos lo vemos mucho más claro.</p></div>
+      <div class="step" data-reveal style="--d:1"><h3>Presupuesto sin compromiso</h3><p>Te contactamos cuanto antes y preparamos un presupuesto claro para tu trabajo.</p></div>
+      <div class="step" data-reveal style="--d:2"><h3>Hacemos el trabajo</h3><p>Con técnicos propios o especialistas colaboradores seleccionados por nuestro equipo.</p></div>
+      <div class="step" data-reveal style="--d:3"><h3>Entrega limpia</h3><p>Te acompañamos hasta el final y dejamos todo limpio y en orden.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Zahlen & Garantien -->
+<section class="section">
+  <div class="wrap split split--wide">
+    <div>
+      <span class="eyebrow" data-reveal>Experiencia</span>
+      <h2 data-reveal style="--d:1">{{ b.years }} años arreglando Valencia</h2>
+      <p class="lead" data-reveal style="--d:2">Una empresa de servicios del hogar del barrio de {{ b.district }}, comprometida con la calidad, la limpieza y la tranquilidad de cada cliente.</p>
+      <div class="stats" data-reveal style="--d:3; margin-top:32px">
+        <div class="stat"><b data-count="{{ b.years }}" data-prefix="+">+{{ b.years }}</b><span>años de experiencia</span></div>
+        <div class="stat"><b data-count="{{ b.projects }}" data-prefix="+">+{{ b.projects }}</b><span>proyectos realizados</span></div>
+        <div class="stat"><b data-count="{{ b.services_done }}" data-prefix="+">+3.500</b><span>servicios realizados</span></div>
+      </div>
+    </div>
+    <ul class="checks">
+      <li data-reveal="right" style="--d:0">{{ icon("users") }}<div><b>Técnicos propios y colaboradores de confianza</b><span>Autónomos y pequeñas empresas seleccionados cuidadosamente por nuestro equipo.</span></div></li>
+      <li data-reveal="right" style="--d:1">{{ icon("file") }}<div><b>Presupuesto claro y sin compromiso</b><span>Desde una grifería hasta una reforma integral.</span></div></li>
+      <li data-reveal="right" style="--d:2">{{ icon("building") }}<div><b>Viviendas, comunidades y negocios</b><span>Terrazas comunitarias, fosos de ascensor, cámaras frigoríficas para tu local…</span></div></li>
+      <li data-reveal="right" style="--d:3">{{ icon("spark") }}<div><b>Limpieza y calidad en cada trabajo</b><span>Nos autoexigimos el mejor desempeño, de principio a fin.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Bewertungen -->
+<section class="section soft" data-carousel>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" data-reveal>Opiniones</span>
+        <h2 data-reveal style="--d:1">Lo que dicen nuestros clientes</h2>
+        <p class="lead" data-reveal style="--d:2">Reseñas publicadas en Google.</p>
+      </div>
+      <div class="carousel-ctrl" data-reveal>
+        <button type="button" data-dir="-1" aria-label="Anterior">{{ icon("left") }}</button>
+        <button type="button" data-dir="1" aria-label="Siguiente">{{ icon("right") }}</button>
+      </div>
+    </div>
+    <div class="reviews">
+      {% for r in site.reviews %}
+      <figure class="review" data-reveal style="--d:{{ loop.index0 }}; margin:0">
+        {{ icon("quote", "review__q") }}
+        <blockquote style="margin:0"><p>{{ r.text }}</p></blockquote>
+        <footer><span class="avatar" aria-hidden="true">{{ r.name[0] }}</span><div>{{ r.name }}<small>{{ icon("google") }} Reseña en Google</small></div></footer>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Zone -->
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow" data-reveal>Zona de trabajo</span>
+      <h2 data-reveal style="--d:1">En Valencia, desde {{ b.district }}</h2>
+      <p class="lead" data-reveal style="--d:2">Nuestra tienda está en {{ b.street }}. Trabajamos en Valencia: indícanos la dirección o zona y te confirmamos la disponibilidad.</p>
+      <ul class="info-list" style="margin-top:28px">
+        <li data-reveal style="--d:3"><span class="ic">{{ icon("pin") }}</span><div><small>Dirección</small><b>{{ b.street }} · {{ b.zip }} {{ b.city }}</b></div></li>
+        <li data-reveal style="--d:4"><span class="ic">{{ icon("phone") }}</span><div><small>Teléfono y WhatsApp</small><a href="{{ tel() }}">{{ b.phone_display }}</a></div></li>
+        <li data-reveal style="--d:5"><span class="ic">{{ icon("mail") }}</span><div><small>Email</small><a href="mailto:{{ b.email }}">{{ b.email }}</a></div></li>
+      </ul>
+    </div>
+    <div class="map" data-reveal="zoom" data-map="https://www.google.com/maps?q={{ (b.street ~ ', ' ~ b.zip ~ ' Valencia')|urlencode }}&output=embed">
+      <div class="map__facade">
+        <div>
+          <div class="map__pin">{{ icon("pin") }}</div>
+          <b>{{ b.name }} · {{ b.street }}</b>
+          <div style="margin-top:14px"><button class="btn btn--sm btn--yellow" type="button" data-load-map>Ver mapa</button></div>
+          <p>Al cargar el mapa se conectará con Google Maps.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ + Formular -->
+<section class="section dark" id="presupuesto">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <span class="eyebrow" data-reveal>Pide presupuesto</span>
+      <h2 data-reveal style="--d:1">Cuéntanos qué necesitas</h2>
+      <p class="lead" data-reveal style="--d:2">Indica qué hay que reparar, instalar o reformar, dónde se hará el trabajo y su alcance. Te contestamos lo antes posible.</p>
+      <div class="faq" style="margin-top:32px">
+        {% for f in site.faq %}
+        <details data-reveal style="--d:{{ loop.index0 }}"{% if loop.first %} open{% endif %}>
+          <summary>{{ f.q }}<i>{{ icon("plus") }}</i></summary>
+          <div class="faq__a"><p>{{ f.a|safe }}</p></div>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+    {{ quote_form("home") }}
+  </div>
+</section>
+
+{% endblock %}

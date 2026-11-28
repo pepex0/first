@@ -1,0 +1,32 @@
+{% extends "_base.html.j2" %}
+{% from "_macros.j2" import icon, service_card, page_hero, cta_band %}
+{% block title %}Servicios de reparación, instalación y reforma en Valencia | {{ b.name }}{% endblock %}
+{% block description %}24 servicios en Valencia: reformas, albañilería, pintura, fontanería, gas y calefacción, electricidad, aire acondicionado, persianas, impermeabilizaciones, cámaras frigoríficas y más.{% endblock %}
+{% block main %}
+{{ page_hero("Servicios", "Desde cambiar un grifo hasta una reforma integral", "Reparaciones, instalaciones y reformas en Valencia para viviendas, comunidades y negocios. Trabajamos con técnicos propios, autónomos y pequeñas empresas colaboradoras seleccionados por nuestro equipo.", "Servicios") }}
+
+<nav class="subnav" aria-label="Categorías">
+  <div class="wrap">
+    <ul>{% for g in site.service_groups %}<li><a href="#{{ g.id }}">{{ g.title }} <small>({{ g["items"]|length }})</small></a></li>{% endfor %}</ul>
+  </div>
+</nav>
+
+{% for g in site.service_groups %}
+<section class="section{% if loop.index is even %} soft{% endif %}" id="{{ g.id }}">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" data-reveal>{{ "%02d"|format(loop.index) }} · {{ g["items"]|length }} servicios</span>
+        <h2 data-reveal style="--d:1">{{ g.title }}</h2>
+        <p class="lead" data-reveal style="--d:2">{{ g.intro }}</p>
+      </div>
+    </div>
+    <div class="grid grid--4">
+      {% for s in g["items"] %}{{ service_card(s, loop.index0, sm=true) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+{{ cta_band("¿No ves tu trabajo en la lista?", "Cuéntanoslo igualmente: trabajamos con especialistas de muchas áreas y te decimos si podemos ayudarte.") }}
+{% endblock %}
