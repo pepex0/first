@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     # auto = API wenn Key vorhanden, sonst lokales Lighthouse falls installiert
     psi_backend: str = "auto"
     lighthouse_cmd: str = "lighthouse"
+    lighthouse_strategies: str = "mobile,desktop"   # "mobile" halbiert die Laufzeit
     chromium_executable_path: str = ""
     data_dir: Path = Path("data")
     config_dir: Path = PROJECT_ROOT / "config"

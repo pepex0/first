@@ -39,7 +39,8 @@ def _psi_backend(settings: Settings):
         return PageSpeedClient(settings.pagespeed_api_key, settings.psi_concurrency)
     if mode in ("lighthouse", "auto") and shutil.which(settings.lighthouse_cmd.split()[0]):
         log.info("Performance-Messung mit lokalem Lighthouse (%s).", settings.lighthouse_cmd)
-        return LighthouseLocal(settings.lighthouse_cmd, settings.chromium_executable_path)
+        return LighthouseLocal(settings.lighthouse_cmd, settings.chromium_executable_path,
+                               strategies=tuple(s.strip() for s in settings.lighthouse_strategies.split(",")))
     log.warning("Weder PAGESPEED_API_KEY noch lokales Lighthouse – Performance-Checks entfallen.")
     return None
 
