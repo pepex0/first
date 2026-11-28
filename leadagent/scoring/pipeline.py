@@ -74,6 +74,8 @@ def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: Revenu
         ctx = CheckContext(thresholds=sc["weakness"]["thresholds"], industry=industry, city=city)
         findings = build_findings(run_checks(snap, site, ctx), cfg.findings)
 
+    if biz.get("source_email") and biz["source_email"] not in contacts["emails"]:
+        contacts["emails"] = contacts["emails"] + [biz["source_email"]]  # öffentliche Firmen-E-Mail aus OSM
     rev = revenue.revenue_signal(biz) if revenue else None
     values = signal_values(biz, site_signals, industry, city, weekly_hours(biz.get("opening_hours")),
                            sc["can_pay"], rev)
@@ -106,8 +108,6 @@ def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: Revenu
     if kind in ("social", "directory") and biz.get("website"):
         from leadagent.discovery.dedupe import normalize_domain
         contacts["social"] = {(normalize_domain(biz["website"]) or "web").split(".")[0]: biz["website"]}
-    if biz.get("source_email") and biz["source_email"] not in contacts["emails"]:
-        contacts["emails"] = contacts["emails"] + [biz["source_email"]]  # öffentliche Firmen-E-Mail aus OSM
     phones = [p for p in [biz.get("phone_e164")] + contacts["phones"] if p]
     return {
         "contact_phones": list(dict.fromkeys(phones)),

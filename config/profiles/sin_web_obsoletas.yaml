@@ -26,8 +26,8 @@ opportunity:
 
 exclude:
   require_phone: true
-  # Ohne Website gibt es meist keine Firmen-E-Mail; Erstkontakt ohnehin per Telefon/Besuch/Post
-  require_email: false
+  # Vorgabe: auch bei Agent 2 nur Firmen mit Firmen-E-Mail (aus der Website oder aus OpenStreetMap)
+  require_email: true
 
 # "Ohne Website" laut OSM erst glauben, nachdem verify-web naheliegende Domains geprüft hat
 require_web_check: true

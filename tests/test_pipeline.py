@@ -145,9 +145,12 @@ def test_legacy_hunter_profile(site_html):
     cfg2 = AppConfig(PROJECT_ROOT / "config", "sin_web_obsoletas")
     assert cfg2.scoring["lead_segments"] == ["OBSOLETA", "SIN_WEB"]
     assert cfg2.scoring["exclude"]["industries"] == ["abogados"]  # Basis bleibt erhalten
-    # Ohne Website, aber mit Telefon -> SIN_WEB (E-Mail nicht Pflicht)
-    res = score_business(base_biz(website=None, website_kind="none", phone_e164="+34963123456"), None, cfg2)
+    # Ohne Website: Telefon UND Firmen-E-Mail (z. B. aus OSM) nötig
+    res = score_business(base_biz(website=None, website_kind="none", phone_e164="+34963123456",
+                                  source_email="info@sonrisaturia.es"), None, cfg2)
     assert res["segment"] == "SIN_WEB", res["segment_reason"]
+    res = score_business(base_biz(website=None, website_kind="none", phone_e164="+34963123456"), None, cfg2)
+    assert res["segment_reason"] == "sin email de empresa"
     # Ohne Telefon -> raus
     res = score_business(base_biz(website=None, website_kind="none"), None, cfg2)
     assert res["segment"] == "DESCARTADO"
@@ -161,6 +164,7 @@ def test_legacy_hunter_obsolete_site(site_html):
     cfg2 = AppConfig(PROJECT_ROOT / "config", "sin_web_obsoletas")
     snap = snapshot(site_html)
     snap["home_html"] = site_html("ruzafa")
+    snap["legal"]["aviso"] = {"ok": True, "status": 200, "has_tax_id": True, "emails": ["info@ruzafa.es"]}
     res = score_business(base_biz(phone_e164="+34963123456"), snap, cfg2)
     assert res["segment"] == "OBSOLETA", res["segment_reason"]
     assert "flash" in res["segment_reason"] or "no_viewport" in res["segment_reason"]
@@ -174,4 +178,5 @@ def test_chain_detected_by_name_and_unverified_sin_web(cfg):
     osm = base_biz(name="Clínica Dental Sol", website=None, website_kind="none", phone_e164="+34965000000", source="osm")
     assert "comprobar si tiene web" in score_business(osm, None, cfg2)["segment_reason"]
     osm["notes"] = "web-check"
+    osm["source_email"] = "info@clinicadentalsol.es"
     assert score_business(osm, None, cfg2)["segment"] == "SIN_WEB"
