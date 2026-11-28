@@ -320,6 +320,7 @@ def render_dossier(entries: list[dict], cfg: AppConfig, path: Path, embed_screen
     html = _env().get_template("dossier.html.j2").render(
         entries=entries, generated=date.today().strftime("%d.%m.%Y"),
         headline=headline, legend=legend, exclusion_note=excl,
+        page_title="Lead-Dossier Agent 2" if cfg.profile else "Lead-Dossier Webs Mejorables",
         specimen_fonts_url=f"https://fonts.googleapis.com/css2?{fam}&display=swap",
     )
     path.parent.mkdir(parents=True, exist_ok=True)
