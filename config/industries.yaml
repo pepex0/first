@@ -34,6 +34,21 @@ clinica_estetica:
     - 'nwr["shop"="beauty"]'
     - 'nwr["amenity"="clinic"]["healthcare:speciality"~"plastic|aesthetic|cosmetic|dermatology"]'
 
+clinica_privada:
+  label: Clínica privada
+  aliases: [clinica privada, policlinica, centro medico, clinica medica, medico privado]
+  places_types: [medical_clinic, doctor, medical_center]
+  customer_value: 1.0
+  booking_relevant: true
+  international: true
+  client_noun: pacientes
+  # Öffentliche Einrichtungen, Ketten-Krankenhäuser und Apotheken sind keine Zielkunden
+  exclude_name: "centro de salud|consultori|hospital|ambulatori|centro de especialidades|cruz roja|farmacia|residencia|urgencias|mutua|centro sanitario integrado|cap |ceip|veterinari"
+  osm_selectors:
+    - 'nwr["amenity"="clinic"]["operator:type"!="public"]'
+    - 'nwr["healthcare"="clinic"]["operator:type"!="public"]'
+    - 'nwr["amenity"="doctors"]["name"~"[Cc]l[ií]nica|[Cc]entro [Mm][eé]dico|[Pp]olicl[ií]nica"]'
+
 fisioterapia:
   label: Fisioterapia
   aliases: [fisioterap, fisio, osteopat, quiromasaj]
@@ -81,7 +96,7 @@ inmobiliaria:
 
 reformas:
   label: Reformas / Construcción
-  aliases: [reforma, construcc, constructora, albanil, interiorismo]
+  aliases: [reforma, construcc, constructora, albanil, interiorismo, bau]
   places_types: [general_contractor, home_improvement_store]
   customer_value: 0.85
   booking_relevant: false
@@ -90,6 +105,9 @@ reformas:
   osm_selectors:
     - 'nwr["craft"="builder"]'
     - 'nwr["office"="construction_company"]'
+    - 'nwr["office"="company"]["name"~"[Cc]onstrucci|[Cc]onstructora|[Rr]eformas"]'
+    - 'nwr["shop"]["name"~"[Rr]eformas|[Cc]onstrucciones"]'
+    - 'nwr["craft"]["name"~"[Rr]eformas|[Cc]onstrucciones|[Cc]onstructora"]'
 
 taller:
   label: Taller mecánico

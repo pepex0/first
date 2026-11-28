@@ -256,7 +256,11 @@ class AuditRunner:
         if not force:
             where += " AND (audit_status='pending' OR (audit_status='error' AND audit_attempts < ?))"
             params.append(MAX_ATTEMPTS)
-        return self.db.query(where, params)
+        rows = self.db.query(where, params)
+        focus = self.cfg.scoring.get("focus_industries") or []
+        if focus:  # nur Fokus-Branchen auditieren
+            rows = [r for r in rows if self.cfg.industry_key(r.get("branche"), r.get("primary_type"), r.get("types")) in focus]
+        return rows
 
     async def run(self, branche: str | None = None, stadt: str | None = None, force: bool = False,
                   limit: int | None = None, segments: list[str] | None = None) -> dict:

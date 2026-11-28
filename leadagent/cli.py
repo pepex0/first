@@ -308,3 +308,26 @@ def verify_web():
     settings, _, db = _ctx()
     stats = _asyncio.run(verify_no_website(db, settings.user_agent, settings.request_interval_seconds))
     typer.echo(f"Geprüft: {stats['checked']}, doch mit Website: {stats['found']}")
+
+
+@app.command("import-from")
+def import_from(
+    source_db: str = typer.Argument(..., help="Pfad zur anderen leads.db (z. B. data/agent2/leads.db)"),
+    only_own_website: bool = typer.Option(True, "--only-own-website/--all"),
+):
+    """Firmen aus der Datenbank eines anderen Agenten übernehmen (eine Firmensuche für beide Agenten)."""
+    from leadagent.discovery.places import upsert_with_dedupe
+
+    settings, cfg, db = _ctx()
+    src = DB(source_db)
+    where = "opt_out=0" + (" AND website_kind='own'" if only_own_website else "")
+    keep = {"place_id", "place_ids", "name", "address", "city", "postal_code", "phone", "phone_e164", "website",
+            "domain", "website_kind", "rating", "review_count", "primary_type", "types", "opening_hours",
+            "business_status", "maps_url", "likely_sole_trader", "places_fetched_at", "source", "source_email"}
+    legal_note = " ".join(str(cfg.agency.get("legal_basis_note", "")).split())
+    stats: dict = {}
+    for b in src.query(where):
+        rec = {k: v for k, v in b.items() if k in keep}
+        _, status = upsert_with_dedupe(db, rec, b.get("branche"), b.get("stadt"), legal_note)
+        stats[status] = stats.get(status, 0) + 1
+    typer.echo(f"Import: {stats}")

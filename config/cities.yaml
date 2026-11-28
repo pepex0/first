@@ -1,48 +1,112 @@
-# Städte: tier 1 = Großstadt/hohe Kaufkraft, 2 = mittel, 3 = klein.
-#   tourist:   nur Spanisch auf der Website ist hier ein Mangel (Upsell: EN/DE/FR)
-#   districts: für --limit > 60 wird zusätzlich pro Stadtteil gesucht
-#              (Places Text Search liefert max. 60 Treffer pro Suchanfrage)
-
 madrid:
   tier: 1
   tourist: true
-  districts: [Salamanca, Chamberí, Retiro, Chamartín, Centro, Moncloa, Arganzuela, Tetuán, Pozuelo de Alarcón, Las Rozas]
+  districts:
+  - Salamanca
+  - Chamberí
+  - Retiro
+  - Chamartín
+  - Centro
+  - Moncloa
+  - Arganzuela
+  - Tetuán
+  - Pozuelo de Alarcón
+  - Las Rozas
 barcelona:
   tier: 1
   tourist: true
-  districts: [Eixample, Gràcia, Sarrià-Sant Gervasi, Les Corts, Sant Martí, Ciutat Vella, Sants-Montjuïc, Horta-Guinardó]
+  districts:
+  - Eixample
+  - Gràcia
+  - Sarrià-Sant Gervasi
+  - Les Corts
+  - Sant Martí
+  - Ciutat Vella
+  - Sants-Montjuïc
+  - Horta-Guinardó
 valencia:
   tier: 1
   tourist: true
-  districts: [Ruzafa, Ensanche, Benimaclet, Campanar, El Carmen, Patraix, Algirós, Malvarrosa, Ciutat Vella, Jesús]
+  districts:
+  - Ruzafa
+  - Ensanche
+  - Benimaclet
+  - Campanar
+  - El Carmen
+  - Patraix
+  - Algirós
+  - Malvarrosa
+  - Ciutat Vella
+  - Jesús
 malaga:
   tier: 1
   tourist: true
-  districts: [Centro, Teatinos, El Palo, Carretera de Cádiz, Cruz de Humilladero, Pedregalejo, Churriana, Ciudad Jardín]
+  districts:
+  - Centro
+  - Teatinos
+  - El Palo
+  - Carretera de Cádiz
+  - Cruz de Humilladero
+  - Pedregalejo
+  - Churriana
+  - Ciudad Jardín
 sevilla:
   tier: 1
   tourist: true
-  districts: [Nervión, Triana, Los Remedios, Casco Antiguo, Macarena, Sevilla Este, Bellavista]
+  districts:
+  - Nervión
+  - Triana
+  - Los Remedios
+  - Casco Antiguo
+  - Macarena
+  - Sevilla Este
+  - Bellavista
 bilbao:
   tier: 1
   tourist: false
-  districts: [Abando, Indautxu, Deusto, Santutxu, Casco Viejo]
+  districts:
+  - Abando
+  - Indautxu
+  - Deusto
+  - Santutxu
+  - Casco Viejo
 zaragoza:
   tier: 2
   tourist: false
-  districts: [Centro, Delicias, Universidad, Actur, Casablanca, Torrero]
+  districts:
+  - Centro
+  - Delicias
+  - Universidad
+  - Actur
+  - Casablanca
+  - Torrero
 alicante:
   tier: 2
   tourist: true
-  districts: [Centro, Playa de San Juan, Benalúa, Carolinas, Albufereta]
+  districts:
+  - Centro
+  - Playa de San Juan
+  - Benalúa
+  - Carolinas
+  - Albufereta
 palma:
   tier: 2
   tourist: true
-  districts: [Centro, Santa Catalina, Son Espanyolet, El Molinar, Portixol]
+  districts:
+  - Centro
+  - Santa Catalina
+  - Son Espanyolet
+  - El Molinar
+  - Portixol
 marbella:
   tier: 1
   tourist: true
-  districts: [Nueva Andalucía, Puerto Banús, San Pedro de Alcántara, Golden Mile, Centro]
+  districts:
+  - Nueva Andalucía
+  - Puerto Banús
+  - San Pedro de Alcántara
+  - Golden Mile
+  - Centro
 benidorm:
   tier: 2
   tourist: true
@@ -50,11 +114,20 @@ benidorm:
 murcia:
   tier: 2
   tourist: false
-  districts: [Centro, El Carmen, Santa María de Gracia, Espinardo]
+  districts:
+  - Centro
+  - El Carmen
+  - Santa María de Gracia
+  - Espinardo
 granada:
   tier: 2
   tourist: true
-  districts: [Centro, Albaicín, Zaidín, Ronda, Chana]
+  districts:
+  - Centro
+  - Albaicín
+  - Zaidín
+  - Ronda
+  - Chana
 ibiza:
   tier: 2
   tourist: true
@@ -66,4 +139,152 @@ torremolinos:
 san sebastian:
   tier: 1
   tourist: true
-  districts: [Centro, Gros, Amara, Antiguo]
+  districts:
+  - Centro
+  - Gros
+  - Amara
+  - Antiguo
+las palmas de gran canaria:
+  tier: 2
+  tourist: true
+  districts: []
+santa cruz de tenerife:
+  tier: 2
+  tourist: true
+  districts: []
+cordoba:
+  tier: 2
+  tourist: true
+  districts: []
+valladolid:
+  tier: 2
+  tourist: false
+  districts: []
+vigo:
+  tier: 2
+  tourist: false
+  districts: []
+gijon:
+  tier: 2
+  tourist: false
+  districts: []
+vitoria-gasteiz:
+  tier: 2
+  tourist: false
+  districts: []
+a coruna:
+  tier: 2
+  tourist: false
+  districts: []
+elche:
+  tier: 2
+  tourist: false
+  districts: []
+oviedo:
+  tier: 2
+  tourist: false
+  districts: []
+cartagena:
+  tier: 3
+  tourist: true
+  districts: []
+jerez de la frontera:
+  tier: 3
+  tourist: true
+  districts: []
+pamplona:
+  tier: 2
+  tourist: false
+  districts: []
+almeria:
+  tier: 3
+  tourist: true
+  districts: []
+burgos:
+  tier: 3
+  tourist: false
+  districts: []
+albacete:
+  tier: 3
+  tourist: false
+  districts: []
+santander:
+  tier: 2
+  tourist: true
+  districts: []
+castellon de la plana:
+  tier: 3
+  tourist: false
+  districts: []
+logrono:
+  tier: 3
+  tourist: false
+  districts: []
+badajoz:
+  tier: 3
+  tourist: false
+  districts: []
+salamanca:
+  tier: 3
+  tourist: true
+  districts: []
+huelva:
+  tier: 3
+  tourist: false
+  districts: []
+lleida:
+  tier: 3
+  tourist: false
+  districts: []
+tarragona:
+  tier: 3
+  tourist: true
+  districts: []
+leon:
+  tier: 3
+  tourist: false
+  districts: []
+cadiz:
+  tier: 3
+  tourist: true
+  districts: []
+jaen:
+  tier: 3
+  tourist: false
+  districts: []
+girona:
+  tier: 2
+  tourist: true
+  districts: []
+santiago de compostela:
+  tier: 3
+  tourist: true
+  districts: []
+toledo:
+  tier: 3
+  tourist: true
+  districts: []
+caceres:
+  tier: 3
+  tourist: false
+  districts: []
+torrevieja:
+  tier: 3
+  tourist: true
+  districts: []
+estepona:
+  tier: 2
+  tourist: true
+  districts: []
+fuengirola:
+  tier: 2
+  tourist: true
+  districts: []
+sabadell:
+  tier: 2
+  tourist: false
+  districts: []
+terrassa:
+  tier: 2
+  tourist: false
+  districts: []

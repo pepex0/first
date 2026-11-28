@@ -94,6 +94,10 @@ upsell:
   reviews_management_rating_below: 4.3
   reviews_management_reviews_below: 30
 
+# Fokus-Branchen (beste Upsell-Chancen). Andere Branchen werden nicht auditiert und nicht als Lead geführt.
+# Leer lassen = alle Branchen.
+focus_industries: [clinica_dental, clinica_estetica, clinica_privada, reformas]
+
 exclude:
   # Branchen, die wir grundsätzlich nicht ansprechen (Schlüssel aus industries.yaml)
   industries: [abogados]

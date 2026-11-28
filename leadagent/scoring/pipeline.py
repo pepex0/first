@@ -38,6 +38,9 @@ def exclusion_reason(biz: dict, cfg: AppConfig) -> str | None:
     industry_key = cfg.industry_key(biz.get("branche"), biz.get("primary_type"), biz.get("types"))
     if industry_key in (ex.get("industries") or []):
         return f"sector excluido ({industry_key})"
+    focus = cfg.scoring.get("focus_industries") or []
+    if focus and industry_key not in focus:
+        return f"fuera del foco actual ({industry_key})"
     pattern = cfg.industries.get(industry_key, {}).get("exclude_name")
     if pattern and re.search(pattern, norm(biz.get("name") or "")):
         return "fuera de objetivo (uñas / pestañas / peluquería)"
