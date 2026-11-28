@@ -64,3 +64,8 @@ def test_viewport_initial_scale_counts_as_mobile(cfg):
     assert check_mobile({}, ok, ctx) == []
     bad = ParsedSite('<meta name="viewport" content="user-scalable=no">', BASE)
     assert check_mobile({}, bad, ctx) == [("no_viewport", "")]
+
+
+def test_whatsapp_without_country_code():
+    c = extract_contacts(ParsedSite('<a href="https://wa.me/613910335">wa</a>', BASE))
+    assert c["whatsapp"] == "+34613910335"

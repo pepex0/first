@@ -62,13 +62,20 @@ def is_business_email(email: str, site_domain: str | None, business_name: str | 
     return False
 
 
+def _wa_number(digits: str) -> str | None:
+    digits = re.sub(r"\D", "", digits)
+    if len(digits) == 9:  # spanische Nummer ohne Ländervorwahl
+        return normalize_phone(digits)
+    return normalize_phone("+" + digits) if digits else None
+
+
 def _phone_from_wa(url: str) -> str | None:
     p = urlsplit(url)
     if "wa.me" in p.netloc:
-        return normalize_phone("+" + p.path.strip("/").split("/")[0])
+        return _wa_number(p.path.strip("/").split("/")[0])
     q = parse_qs(p.query)
     if "phone" in q:
-        return normalize_phone("+" + q["phone"][0].lstrip("+"))
+        return _wa_number(q["phone"][0])
     return None
 
 

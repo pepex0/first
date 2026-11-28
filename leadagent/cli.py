@@ -260,3 +260,34 @@ def top(
         fs = " | ".join(f["title_es"] for f in top_findings(b.get("findings") or [], 3))
         typer.echo(f"{i:2}. [{b['segment']}] {b['name']} – {b.get('domain')} – {', '.join(b.get('contact_phones') or [])}\n    {fs}")
     typer.echo(f"\n{len(rows)} Leads -> {path}")
+
+
+@app.command()
+def dossier(
+    n: int = typer.Option(10, "--n", min=1, max=50),
+    no_visit: bool = typer.Option(False, "--no-visit", help="Altes Design nicht neu auslesen"),
+):
+    """Lead-Dossier der Top N: hat/fehlt, altes vs. neues Design-System, Argumente, Gerüst, Upsell M2–3."""
+    import asyncio as _asyncio
+
+    from leadagent.report.dossier import build_dossier_entry, collect_old_designs, render_dossier, write_dossier_json
+
+    settings, cfg, db = _ctx()
+    rows = db.query("opt_out=0 AND segment IN ('A','B') AND score_status='done'",
+                    order="CASE segment WHEN 'A' THEN 0 ELSE 1 END, opportunity DESC")[:n]
+    import json as _json
+
+    cache_path = settings.reports_dir / "design_cache.json"
+    try:
+        cache = {int(k): v for k, v in _json.loads(cache_path.read_text(encoding="utf-8")).items()}
+    except (OSError, ValueError):
+        cache = {}
+    todo = [b for b in rows if b["id"] not in cache]
+    if todo and not no_visit:
+        cache.update(_asyncio.run(collect_old_designs(todo, settings)))
+        cache_path.write_text(_json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    olds = cache
+    entries = [build_dossier_entry(b, cfg, olds.get(b["id"])) for b in rows]
+    write_dossier_json(entries, settings.reports_dir / "dossier.json")
+    path = render_dossier(entries, cfg, settings.reports_dir / "dossier.html")
+    typer.echo(f"Dossier: {path} ({len(entries)} Leads)")

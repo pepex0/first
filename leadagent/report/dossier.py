@@ -1,0 +1,293 @@
+"""Lead-Dossier: was die Website hat / was fehlt, altes vs. neues Design-System, Verkaufsargumente,
+Gerüst der neuen Website und Upsell-Plan für Monat 2–3."""
+
+from __future__ import annotations
+
+import asyncio
+import colorsys
+import json
+import logging
+from pathlib import Path
+
+from leadagent.config import AppConfig, Settings
+from leadagent.design.extract import extract_design, hex_to_rgb
+from leadagent.scoring.pipeline import load_snapshot
+from leadagent.scoring.weakness import build_findings, top_findings
+from leadagent.util import norm
+
+log = logging.getLogger(__name__)
+
+# Merkmal (deutsch) -> Mängel-IDs, deren Vorhandensein "fehlt" bedeutet
+FEATURES: list[tuple[str, list[str], str | None]] = [
+    ("HTTPS / Sicherheitszertifikat", ["no_https", "ssl_invalid"], None),
+    ("Eigene Domain", ["free_subdomain"], None),
+    ("Mobil-optimiert", ["no_viewport", "horizontal_scroll"], None),
+    ("Schnell auf dem Handy", ["psi_mobile_slow", "psi_mobile_mediocre"], "psi"),
+    ("Klick-zum-Anrufen", ["no_click_to_call"], None),
+    ("WhatsApp-Button", ["no_whatsapp"], None),
+    ("Online-Termin / Reservierung", ["no_booking"], "booking"),
+    ("Klarer Call-to-Action", ["no_clear_cta"], None),
+    ("Kontaktformular", ["no_contact_form"], None),
+    ("Karte / Anfahrt", ["no_map"], None),
+    ("SEO-Grundlagen (Titel, Beschreibung, H1)", ["missing_title", "missing_meta_description", "missing_h1", "psi_seo_low"], None),
+    ("Unternehmensdaten für Google (Schema)", ["no_schema_localbusiness"], None),
+    ("Aviso Legal (LSSI)", ["no_aviso_legal", "aviso_legal_incomplete"], None),
+    ("Datenschutzerklärung", ["no_privacy_policy"], None),
+    ("Cookie-Richtlinie", ["no_cookie_policy"], None),
+    ("Cookie-Banner RGPD-konform", ["no_cookie_banner", "cookies_before_consent"], None),
+    ("Mehrsprachig", ["spanish_only_tourist"], "tourist"),
+    ("Technisch aktuell & gepflegt", ["outdated_copyright", "old_cms", "old_jquery", "flash", "table_layout", "broken_links"], None),
+    ("Sauber (kein Spam / Hack)", ["seo_spam"], None),
+]
+GENERIC_NAV = {"inicio", "home", "contacto", "contact", "blog", "noticias", "nosotros", "quienes somos", "sobre nosotros",
+               "aviso legal", "privacidad", "cookies", "politica de privacidad", "politica de cookies", "en", "es", "de",
+               "fr", "english", "espanol", "castellano", "valencia", "valenciano", "menu", "cerrar", "pide cita",
+               "cita previa", "reservar", "reserva", "llamar", "whatsapp", "facebook", "instagram", "linkedin",
+               "equipo", "el equipo", "nuestro equipo", "clinica", "la clinica", "tienda", "faq", "preguntas frecuentes"}
+
+
+# --- Farbe ------------------------------------------------------------------
+def _lum(h: str) -> float:
+    def ch(c: float) -> float:
+        c /= 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = hex_to_rgb(h)
+    return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b)
+
+
+def contrast(a: str, b: str) -> float:
+    la, lb = sorted((_lum(a), _lum(b)), reverse=True)
+    return round((la + 0.05) / (lb + 0.05), 2)
+
+
+def _hls_hex(h: float, l: float, s: float) -> str:
+    r, g, b = colorsys.hls_to_rgb(h, max(0, min(1, l)), max(0, min(1, s)))
+    return "#{:02x}{:02x}{:02x}".format(round(r * 255), round(g * 255), round(b * 255))
+
+
+def accessible_primary(hex_color: str, min_ratio: float = 4.5) -> str:
+    """Markenfarbe so weit abdunkeln, bis weißer Text darauf WCAG AA erreicht."""
+    r, g, b = (x / 255 for x in hex_to_rgb(hex_color))
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    cur = hex_color
+    while contrast(cur, "#ffffff") < min_ratio and l > 0.05:
+        l -= 0.02
+        cur = _hls_hex(h, l, s)
+    return cur
+
+
+def new_design_system(old: dict | None, ds: dict, industry_label: str) -> dict:
+    brand_src = (old or {}).get("brand")
+    kept = bool(brand_src)
+    base = brand_src or ds["default_primary"]
+    r0, g0, b0 = (x / 255 for x in hex_to_rgb(base))
+    h, l0, s = colorsys.rgb_to_hls(r0, g0, b0)
+    ink = _hls_hex(h, 0.13, min(s, 0.25))
+    # Helle Markenfarben (Gelb, Gold, Beige) behalten und dunkle Schrift darauf setzen,
+    # statt sie bis zur Unkenntlichkeit abzudunkeln.
+    if l0 > 0.45 and contrast(base, "#ffffff") < 4.5 and contrast(base, ink) >= 4.5:
+        primary, on_primary = base, ink
+    else:
+        primary, on_primary = accessible_primary(base), "#ffffff"
+    tokens = {
+        "primary": primary,
+        "on-primary": on_primary,
+        "primary-soft": _hls_hex(h, 0.94, min(s, 0.45)),
+        "ink": ink,
+        "muted": _hls_hex(h, 0.42, min(s, 0.12)),
+        "surface": _hls_hex(h, 0.985, min(s, 0.3)),
+        "accent": accessible_primary(ds["accent"], 3.0),
+    }
+    return {
+        "style": ds["style"],
+        "fonts": {"headings": ds["fonts"][0], "body": ds["fonts"][1]},
+        "radius": ds["radius"],
+        "tokens": tokens,
+        "brand_source": brand_src,
+        "brand_kept": kept,
+        "contrast_on_primary": contrast(primary, on_primary),
+        "rationale": (
+            (f"Markenfarbe {brand_src} bleibt unverändert (Wiedererkennung), mit dunkler Schrift darauf "
+             f"(Kontrast {contrast(primary, on_primary)}:1)." if primary == brand_src else
+             f"Markenfarbe {brand_src} bleibt (Wiedererkennung), angepasst auf {primary} für lesbaren weißen Text "
+             f"(Kontrast {contrast(primary, on_primary)}:1).")
+            if kept else f"Keine klare Markenfarbe auf der alten Website – Branchenfarbe für {industry_label}."),
+        "components": ds["components"],
+    }
+
+
+# --- Inhalte ------------------------------------------------------------------
+def features(findings: list[dict], industry: dict, city: dict | None, has_psi: bool) -> tuple[list[str], list[dict]]:
+    ids = {f["id"]: f for f in findings}
+    has, missing = [], []
+    for label, neg, cond in FEATURES:
+        if cond == "psi" and not has_psi:
+            continue
+        if cond == "booking" and not industry.get("booking_relevant"):
+            continue
+        if cond == "tourist" and not (city and city.get("tourist")):
+            continue
+        hit = [ids[i] for i in neg if i in ids]
+        if hit:
+            missing.append({"label": label, "detail": "; ".join(f["title_es"] for f in hit)})
+        else:
+            has.append(label)
+    return has, missing
+
+
+NAV_NOISE = ("saltar al contenido", "skip to", "opens in new window", "facebook", "instagram", "twitter",
+             "linkedin", "youtube", "tiktok", "whatsapp", "buscar", "search", "mas informacion", "leer mas",
+             "saber mas", "ver mas", "consulta aqui", "envianos", "enviar", "llamar", "llamanos", "pide cita",
+             "reserva", "porfolio", "portfolio", "empleo", "trabaja con", "nuestros valores", "nuestra clinica",
+             "especialidades", "profesionales", "servicios", "tratamientos", "quiero vender", "comparo", "login",
+             "acceso", "carrito", "mi cuenta", "seguros", "precios", "tarifas", "galeria", "opiniones",
+             "horario", "contactar", "estamos aqui", "cita online", "equipo", "asi somos", "especialistas en",
+             "cercana", "bienestar", "nuestros inmuebles")
+
+
+def services_from_site(old: dict | None, name: str = "", limit: int = 8) -> list[str]:
+    """Konkrete Leistungen aus Menü/Überschriften der alten Website (Navigationsreste herausgefiltert)."""
+    out: list[str] = []
+    name_n = norm(name)
+    for t in (old or {}).get("nav", []) + [h for h in (old or {}).get("headings", []) if len(h.split()) <= 4]:
+        n = norm(t).strip(" ·|>-")
+        if (not n or n in GENERIC_NAV or len(n) < 4 or len(n) > 40 or any(ch.isdigit() for ch in n[:3])
+                or "?" in t or "¿" in t or any(x in n for x in NAV_NOISE)
+                or (name_n and (n in name_n or name_n in n))):
+            continue
+        label = t.title() if t.isupper() else t
+        if label.lower() not in (o.lower() for o in out):
+            out.append(label)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def skeleton(ds: dict, biz: dict, upsell_tags: list[str], old: dict | None) -> dict:
+    city = biz.get("city") or biz.get("stadt") or ""
+    home = [s.replace("%CIUDAD%", city) for s in ds["home"]]
+    pages = list(ds["pages"])
+    if "multilingual" in upsell_tags:
+        pages.append("Versión EN (y DE/FR según clientela)")
+    return {"pages": pages, "home": home, "services_found": services_from_site(old, biz.get("name") or "")}
+
+
+def pitch_points(biz: dict, findings: list[dict], extras: dict) -> list[dict]:
+    points = []
+    for f in top_findings(findings, 4):
+        points.append({"problem": f["title_es"], "why": f["cost_es"], "fix": f.get("fix_es", "")})
+    return points
+
+
+def upsell_plan(tags: list[str], cfg: AppConfig) -> dict:
+    offers = [dict(key=t, **cfg.upsells[t]) for t in tags if t in cfg.upsells]
+    offers.sort(key=lambda o: o["priority"])
+    m2 = [o for o in offers if o["month"] <= 2][:2]
+    rest = [o for o in offers if o not in m2]
+    m3 = rest[:2]
+    return {"month2": m2, "month3": m3, "later": rest[2:]}
+
+
+def build_dossier_entry(biz: dict, cfg: AppConfig, old: dict | None) -> dict:
+    snap = load_snapshot(biz.get("snapshot_path")) or {}
+    industry = cfg.industry(biz.get("branche"), biz.get("primary_type"), biz.get("types"))
+    city = cfg.city(biz.get("stadt")) or cfg.city(biz.get("city"))
+    findings = biz.get("findings") or []
+    if findings and "fix_es" not in findings[0]:  # ältere Bewertungen: Texte neu aus dem Katalog
+        findings = build_findings([(f["id"], f.get("evidence", "")) for f in findings], cfg.findings)
+    has_psi = bool((snap.get("psi") or {}).get("mobile"))
+    has, missing = features(findings, industry, city, has_psi)
+    site = (biz.get("can_pay_signals") or {}).get("site") or {}
+    if site.get("ads"):
+        has.append("Werbe-Tracking aktiv (" + ", ".join(site["ads"]) + ") – investiert bereits in Marketing")
+    if site.get("booking_tools"):
+        has.append("Buchungstool: " + ", ".join(site["booking_tools"]))
+    if biz.get("social_links"):
+        has.append("Social Media: " + ", ".join(sorted(biz["social_links"])))
+    ds = cfg.design_systems.get(industry["key"]) or cfg.design_systems["default"]
+    psi = (snap.get("psi") or {}).get("mobile") or {}
+    return {
+        "id": biz["id"], "name": biz["name"], "segment": biz["segment"], "industry": industry["label"],
+        "city": biz.get("city") or biz.get("stadt"), "address": biz.get("address"),
+        "website": biz.get("website"), "domain": biz.get("domain"),
+        "phones": biz.get("contact_phones") or [], "emails": biz.get("contact_emails") or [],
+        "whatsapp": biz.get("contact_whatsapp"), "social": biz.get("social_links") or {},
+        "can_pay": biz.get("can_pay"), "weakness": biz.get("weakness"), "opportunity": biz.get("opportunity"),
+        "psi_mobile": psi.get("performance"), "lcp_ms": psi.get("lcp_ms"),
+        "has": has, "missing": missing,
+        "old_design": old, "new_design": new_design_system(old, ds, industry["label"]),
+        "pitch": pitch_points(biz, findings, site), "hook_es": biz.get("hook_es"),
+        "skeleton": skeleton(ds, biz, biz.get("upsell_tags") or [], old),
+        "upsell": upsell_plan(biz.get("upsell_tags") or [], cfg),
+        "screenshot_desktop": biz.get("screenshot_desktop"), "screenshot_mobile": biz.get("screenshot_mobile"),
+    }
+
+
+async def collect_old_designs(rows: list[dict], settings: Settings) -> dict[int, dict | None]:
+    from playwright.async_api import async_playwright
+
+    from leadagent.net.http import Fetcher, RobotsUnavailable
+
+    fetcher = Fetcher(settings.user_agent, settings.request_interval_seconds, settings.request_timeout_seconds)
+    out: dict[int, dict | None] = {}
+    try:
+        async with async_playwright() as pw:
+            browser = await pw.chromium.launch(executable_path=settings.chromium_executable_path or None)
+            sem = asyncio.Semaphore(3)
+
+            async def one(b: dict):
+                async with sem:
+                    url = (load_snapshot(b.get("snapshot_path")) or {}).get("final_url") or b["website"]
+                    try:
+                        out[b["id"]] = await extract_design(browser, url, settings.user_agent,
+                                                            fetcher.limiter, fetcher.robots)
+                    except RobotsUnavailable:
+                        out[b["id"]] = None
+                    log.info("Design ausgelesen: %s", b["name"])
+
+            await asyncio.gather(*(one(b) for b in rows))
+            await browser.close()
+    finally:
+        await fetcher.aclose()
+    return out
+
+
+def write_dossier_json(entries: list[dict], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    slim = [{k: v for k, v in e.items() if not k.startswith("screenshot")} for e in entries]
+    path.write_text(json.dumps(slim, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+CTA = {"clinica_dental": ("Pide tu cita", "Cita"), "clinica_estetica": ("Reserva tu valoración", "Reservar"),
+       "fisioterapia": ("Reserva tu sesión", "Reservar"), "inmobiliaria": ("Valora tu vivienda gratis", "Valorar"),
+       "gestoria": ("Pide presupuesto", "Presupuesto"), "reformas": ("Pide presupuesto gratis", "Presupuesto"),
+       "taller": ("Pide cita para tu coche", "Cita"), "hotel": ("Reserva directa", "Reservar"),
+       "academia": ("Clase de prueba gratis", "Prueba")}
+HERO = {"clinica_dental": "Tu dentista en {c}", "clinica_estetica": "Medicina estética en {c}",
+        "fisioterapia": "Fisioterapia en {c}", "inmobiliaria": "Tu inmobiliaria en {c}",
+        "gestoria": "Tu asesoría en {c}", "reformas": "Reformas en {c}", "taller": "Tu taller en {c}",
+        "hotel": "Tu hotel en {c}", "academia": "Aprende en {c}"}
+
+
+def render_dossier(entries: list[dict], cfg: AppConfig, path: Path, embed_screens: bool = True) -> Path:
+    from datetime import date
+    from urllib.parse import quote_plus
+
+    from leadagent.report.build import _data_uri, _env
+
+    fonts = sorted({f for e in entries for f in e["new_design"]["fonts"].values()})
+    fam = "&".join(f"family={quote_plus(f)}:wght@400;600;700" for f in fonts)
+    for e in entries:
+        key = cfg.industry_key(e["industry"]) if e["industry"] else "default"
+        key = next((k for k, v in cfg.industries.items() if v.get("label") == e["industry"]), key)
+        city = (e.get("city") or "").split(",")[0]
+        e["skeleton"]["home_title"] = HERO.get(key, "{c}").format(c=city or "tu ciudad")
+        e["skeleton"]["cta"], e["skeleton"]["cta_short"] = CTA.get(key, ("Contacta", "Contacto"))
+        e["shot"] = _data_uri(e.get("screenshot_desktop")) if embed_screens else None
+    html = _env().get_template("dossier.html.j2").render(
+        entries=entries, generated=date.today().strftime("%d.%m.%Y"),
+        specimen_fonts_url=f"https://fonts.googleapis.com/css2?{fam}&display=swap",
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(html, encoding="utf-8")
+    return path

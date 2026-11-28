@@ -1,0 +1,59 @@
+# Upsell-Pakete für Monat 2–3 (nach Launch der Website). Preise sind Vorschläge pro Monat.
+#   month:    frühester sinnvoller Monat
+#   priority: kleiner = zuerst anbieten
+legal_compliance:
+  name: "Legal & Cookies Pro"
+  what: "Cookie-Consent-Tool (RGPD), Rechtstexte jährlich aktualisiert, Einwilligungsprotokoll"
+  pitch_es: "Le dejamos la web blindada ante la AEPD: banner de cookies certificado y textos legales siempre al día."
+  price: "15–30 €/Monat"
+  month: 2
+  priority: 1
+booking:
+  name: "Online-Termine"
+  what: "Terminbuchung/Reservas mit Erinnerung per SMS/E-Mail, Anbindung an bestehende Agenda"
+  pitch_es: "Sus pacientes y clientes reservan a cualquier hora, también de noche y en fin de semana."
+  price: "30–60 €/Monat"
+  month: 2
+  priority: 2
+whatsapp_chatbot:
+  name: "WhatsApp & Chatbot"
+  what: "WhatsApp-Business-Button, Chatbot für FAQ und Terminanfragen außerhalb der Öffnungszeiten"
+  pitch_es: "Responde automáticamente a las preguntas típicas y no pierde ninguna consulta fuera de horario."
+  price: "40–90 €/Monat"
+  month: 2
+  priority: 3
+reviews_management:
+  name: "Google-Bewertungen"
+  what: "Bewertungs-Einladungen nach jedem Termin, Antwort-Service, Bewertungs-Widget auf der Website"
+  pitch_es: "Más opiniones de 5 estrellas en Google sin tener que pedirlas una a una."
+  price: "30–60 €/Monat"
+  month: 2
+  priority: 4
+seo:
+  name: "Local SEO"
+  what: "Google-Unternehmensprofil, lokale Landingpages pro Leistung/Stadtteil, monatlicher Ranking-Report"
+  pitch_es: "Aparecer arriba cuando alguien busca su servicio en su barrio."
+  price: "90–200 €/Monat"
+  month: 3
+  priority: 5
+google_ads:
+  name: "Google Ads Management"
+  what: "Kampagnen-Setup + Betreuung, Conversion-Tracking (Anrufe/Formulare), Budget separat"
+  pitch_es: "Llamadas desde la primera semana, midiendo cuánto le cuesta cada paciente o cliente nuevo."
+  price: "100–250 €/Monat + Werbebudget"
+  month: 3
+  priority: 6
+multilingual:
+  name: "Mehrsprachigkeit"
+  what: "EN/DE/FR-Version, übersetzte Leistungsseiten, hreflang-SEO"
+  pitch_es: "Atender en su idioma a residentes extranjeros y turistas, que hoy se van a la competencia."
+  price: "40–80 €/Monat"
+  month: 3
+  priority: 7
+maintenance_plus:
+  name: "Wartung+"
+  what: "Tägliche Backups, Sicherheits-Monitoring, 2 Std. Inhaltsänderungen pro Monat"
+  pitch_es: "Usted se olvida de la web: nosotros la actualizamos, vigilamos y hacemos copias cada día."
+  price: "25–50 €/Monat"
+  month: 2
+  priority: 8

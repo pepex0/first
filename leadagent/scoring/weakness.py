@@ -24,6 +24,7 @@ def build_findings(hits: list[tuple[str, str]], catalog: dict) -> list[dict]:
             "explain_es": fmt(meta["explain_es"]),
             "cost_es": fmt(meta["cost_es"]),
             "hook_es": fmt(meta.get("hook_es", "")),
+            "fix_es": fmt(meta.get("fix_es", "")),
         })
     out.sort(key=lambda f: (-f["weight"] * f["sales_value"], f["id"]))
     return out

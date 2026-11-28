@@ -1,0 +1,112 @@
+# Neues Design-System und Website-Gerüst pro Branche (Schlüssel wie in industries.yaml).
+# Die Markenfarbe der Firma wird übernommen (Wiedererkennung) und nur kontraststark angepasst.
+#   style:        Kurzbeschreibung der Richtung
+#   fonts:        [Überschriften, Text] – Google Fonts
+#   default_primary: falls auf der alten Website keine Markenfarbe erkennbar ist
+#   accent:       Akzent für die wichtigste Handlung (Anrufen / Termin)
+#   radius:       Eckenradius für Buttons/Karten
+#   pages:        Seitenstruktur (Sitemap)
+#   home:         Abschnitte der Startseite in Reihenfolge
+#   components:   Bausteine, die jede Website dieser Branche bekommt
+
+_common_pages_end: &legal [Contacto, Aviso legal, Política de privacidad, Política de cookies]
+
+clinica_dental:
+  style: "Klinisch-ruhig, viel Weißraum, vertrauensbildend"
+  fonts: [Plus Jakarta Sans, Inter]
+  default_primary: "#1f6f8b"
+  accent: "#16a34a"
+  radius: 12
+  pages: [Inicio, Tratamientos (1 subpágina por tratamiento), Equipo, Antes y después, Financiación, Pide cita, Contacto, Aviso legal, Política de privacidad, Política de cookies]
+  home: [Hero con titular local + botón «Pide cita» + teléfono, Barra de confianza (años, pacientes, opiniones Google), Tratamientos principales (tarjetas), Primera visita / financiación, Equipo con fotos, Opiniones de pacientes, Ubicación con mapa y horario, Preguntas frecuentes, Formulario corto de cita]
+  components: [Barra fija móvil (Llamar · WhatsApp · Cita), Tarjetas de tratamiento, Widget de cita, Bloque de opiniones Google, Banner de cookies RGPD]
+
+clinica_estetica:
+  style: "Elegant-hell, editorial, ruhige Bilder"
+  fonts: [Cormorant Garamond, Inter]
+  default_primary: "#8a5a6b"
+  accent: "#b4835c"
+  radius: 6
+  pages: [Inicio, Tratamientos faciales, Tratamientos corporales, Medicina estética, Resultados, Sobre nosotros, Reserva, Contacto, Aviso legal, Política de privacidad, Política de cookies]
+  home: [Hero con imagen y botón «Reserva tu valoración», Tratamientos destacados, Resultados (antes/después con consentimiento), Por qué nosotros (doctora / tecnología), Opiniones, Bonos y promociones, Ubicación y horario, Reserva online]
+  components: [Barra fija móvil (Reservar · WhatsApp), Galería antes/después, Widget de reserva, Tarjetas de precio desde, Banner de cookies RGPD]
+
+fisioterapia:
+  style: "Aktiv, freundlich, klar strukturiert"
+  fonts: [Nunito Sans, Inter]
+  default_primary: "#0e7490"
+  accent: "#f59e0b"
+  radius: 14
+  pages: [Inicio, Tratamientos, Fisioterapia deportiva, Equipo, Tarifas y bonos, Reserva, Contacto, Aviso legal, Política de privacidad, Política de cookies]
+  home: [Hero «Fisioterapia en %CIUDAD%» + Reservar, Dolencias que tratamos, Cómo trabajamos (3 pasos), Equipo, Tarifas y bonos, Opiniones, Ubicación y horario, Reserva online]
+  components: [Barra fija móvil (Llamar · WhatsApp · Reservar), Selector de dolencias, Tabla de tarifas, Widget de reserva, Banner de cookies RGPD]
+
+inmobiliaria:
+  style: "Hochwertig, bildstark, Fokus auf Objekte"
+  fonts: [DM Serif Display, DM Sans]
+  default_primary: "#1e3a5f"
+  accent: "#c2410c"
+  radius: 8
+  pages: [Inicio, Comprar, Alquilar, Vender tu casa (valoración gratis), Sobre nosotros, Blog de zona, Contacto, Aviso legal, Política de privacidad, Política de cookies]
+  home: [Hero con buscador de inmuebles, Inmuebles destacados, Valoración gratuita de tu vivienda (captación), Zonas en las que trabajamos, Por qué vender con nosotros, Opiniones, Contacto con WhatsApp]
+  components: [Buscador con filtros, Fichas de inmueble, Formulario de valoración, Barra fija móvil (Llamar · WhatsApp), Banner de cookies RGPD]
+
+gestoria:
+  style: "Seriös, nüchtern, sehr gut lesbar"
+  fonts: [Source Serif 4, Inter]
+  default_primary: "#1e40af"
+  accent: "#0f766e"
+  radius: 6
+  pages: [Inicio, Servicios para autónomos, Servicios para empresas, Tarifas, Sobre nosotros, Área de clientes, Contacto, Aviso legal, Política de privacidad, Política de cookies]
+  home: [Hero «Asesoría en %CIUDAD%» + Pide presupuesto, Servicios (autónomos / empresas), Calendario fiscal / novedades, Tarifas orientativas, Equipo, Opiniones, Contacto]
+  components: [Calculadora de presupuesto, Tabla de tarifas, Barra fija móvil (Llamar · WhatsApp), Banner de cookies RGPD]
+
+reformas:
+  style: "Handfest, kontrastreich, Projektfotos im Mittelpunkt"
+  fonts: [Archivo, Inter]
+  default_primary: "#1f2937"
+  accent: "#ea580c"
+  radius: 6
+  pages: [Inicio, Servicios, Proyectos realizados, Cómo trabajamos, Sobre nosotros, Pide presupuesto, Contacto, Aviso legal, Política de privacidad, Política de cookies]
+  home: [Hero con proyecto real + «Pide presupuesto gratis», Servicios, Proyectos (antes/después), Cómo trabajamos (4 pasos), Garantías y años de experiencia, Opiniones, Zona de trabajo, Formulario de presupuesto con fotos]
+  components: [Formulario de presupuesto con subida de fotos, Galería de proyectos, Barra fija móvil (Llamar · WhatsApp · Presupuesto), Banner de cookies RGPD]
+
+taller:
+  style: "Robust, direkt, Termin in zwei Klicks"
+  fonts: [Barlow, Inter]
+  default_primary: "#1f2937"
+  accent: "#dc2626"
+  radius: 8
+  pages: [Inicio, Servicios, ITV y mantenimiento, Pide cita, Sobre nosotros, Contacto, Aviso legal, Política de privacidad, Política de cookies]
+  home: [Hero + «Pide cita para tu coche», Servicios con precios orientativos, Por qué nosotros, Opiniones, Ubicación y horario, Cita online]
+  components: [Widget de cita, Lista de precios, Barra fija móvil (Llamar · WhatsApp · Cita), Banner de cookies RGPD]
+
+hotel:
+  style: "Atmosphärisch, große Bilder, Direktbuchung"
+  fonts: [Fraunces, Inter]
+  default_primary: "#3f3a33"
+  accent: "#b45309"
+  radius: 4
+  pages: [Inicio, Habitaciones, Servicios, Ubicación y qué ver, Galería, Reservar, Contacto, Aviso legal, Política de privacidad, Política de cookies]
+  home: [Hero a pantalla completa + motor de reservas, Habitaciones, Experiencias / alrededores, Opiniones de huéspedes, Galería, Ubicación, Reserva directa (mejor precio)]
+  components: [Motor de reservas, Galería, Selector de idioma ES/EN/DE/FR, Banner de cookies RGPD]
+
+academia:
+  style: "Frisch, freundlich, klare Kursübersicht"
+  fonts: [Lexend, Inter]
+  default_primary: "#4338ca"
+  accent: "#f59e0b"
+  radius: 14
+  pages: [Inicio, Cursos, Horarios y precios, Profesores, Prueba de nivel, Inscripción, Contacto, Aviso legal, Política de privacidad, Política de cookies]
+  home: [Hero + «Reserva tu clase de prueba», Cursos, Horarios, Profesores, Resultados / opiniones, Preguntas frecuentes, Inscripción]
+  components: [Tabla de horarios, Formulario de inscripción, Barra fija móvil (Llamar · WhatsApp), Banner de cookies RGPD]
+
+default:
+  style: "Klar, modern, conversion-orientiert"
+  fonts: [Space Grotesk, Inter]
+  default_primary: "#1f2937"
+  accent: "#2563eb"
+  radius: 10
+  pages: [Inicio, Servicios, Sobre nosotros, Contacto, Aviso legal, Política de privacidad, Política de cookies]
+  home: [Hero + botón principal, Servicios, Por qué nosotros, Opiniones, Contacto]
+  components: [Barra fija móvil (Llamar · WhatsApp), Formulario de contacto, Banner de cookies RGPD]

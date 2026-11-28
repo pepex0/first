@@ -85,6 +85,8 @@ class AppConfig:
         self.findings: dict = _load_yaml(self.config_dir / "findings_es.yaml")
         self.cities: dict = _load_yaml(self.config_dir / "cities.yaml")
         self.agency: dict = _load_yaml(self.config_dir / "agency.yaml")
+        self.design_systems: dict = _load_yaml(self.config_dir / "design_systems.yaml")
+        self.upsells: dict = _load_yaml(self.config_dir / "upsells.yaml")
 
     # --- Branchen ---------------------------------------------------------
     def industry_key(self, branche: str | None, primary_type: str | None = None,
