@@ -33,6 +33,9 @@ def exclusion_reason(biz: dict, cfg: AppConfig) -> str | None:
     from urllib.parse import urlsplit
 
     ex = cfg.scoring.get("exclude") or {}
+    industry_key = cfg.industry_key(biz.get("branche"), biz.get("primary_type"), biz.get("types"))
+    if industry_key in (ex.get("industries") or []):
+        return f"sector excluido ({industry_key})"
     url = biz.get("website") or ""
     domain = (biz.get("domain") or "").lower()
     if any(c in domain for c in ex.get("chain_domains", [])):
@@ -72,6 +75,13 @@ def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: Revenu
     opp = opportunity_score(cp, weak, kind, sc["opportunity"])
     seg, reason = segment(cp, weak, kind, sc["segments"], audited=audited, confidence=conf)
     excluded = exclusion_reason(biz, cfg)
+    ex = sc.get("exclude") or {}
+    phones_found = [p for p in [biz.get("phone_e164")] + contacts["phones"] if p]
+    if not excluded and seg != "DESCARTADO":  # bestehende Ausschlussgründe nicht überschreiben
+        if ex.get("require_phone") and not phones_found:
+            excluded = "sin teléfono de contacto"
+        elif ex.get("require_email") and not contacts["emails"]:
+            excluded = "sin email de empresa"
     if excluded:
         seg, reason = "DESCARTADO", excluded
     if biz.get("review_count") is None and seg != "DESCARTADO":

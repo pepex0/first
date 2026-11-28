@@ -41,7 +41,9 @@ def test_score_business_typical_a_lead(cfg, site_html):
     assert res["can_pay_signals"]["industry"] == "clinica_dental"
 
 
-def test_score_business_sin_web(cfg):
+def test_score_business_sin_web(cfg, monkeypatch):
+    monkeypatch.setitem(cfg.scoring["exclude"], "require_email", False)
+    monkeypatch.setitem(cfg.scoring["exclude"], "require_phone", False)
     res = score_business(base_biz(website=None, website_kind="none"), None, cfg)
     assert res["segment"] == "SIN_WEB" and res["weakness"] is None and res["findings"] == []
     assert "no he encontrado una web propia" in res["hook_es"]
@@ -95,6 +97,11 @@ def test_score_business_collects_contacts(cfg, site_html):
     assert set(res["social_links"]) == {"facebook", "instagram"}
 
 
+def test_sin_web_dropped_when_email_required(cfg):
+    res = score_business(base_biz(website=None, website_kind="none", phone_e164="+34963123456"), None, cfg)
+    assert res["segment"] == "DESCARTADO" and res["segment_reason"] == "sin email de empresa"
+
+
 def test_social_only_business_keeps_profile_link(cfg):
     res = score_business(base_biz(website="https://www.facebook.com/x", website_kind="social"), None, cfg)
     assert res["social_links"] == {"facebook": "https://www.facebook.com/x"}
@@ -117,3 +124,17 @@ def test_free_subdomain_finding(cfg):
     ctx = CheckContext(thresholds={}, industry={}, city=None)
     assert check_free_subdomain({}, ParsedSite("", "https://moltoabogados.wixsite.com/x"), ctx) == [("free_subdomain", "moltoabogados.wixsite.com")]
     assert check_free_subdomain({}, ParsedSite("", "https://bufete.es/"), ctx) == []
+
+
+def test_excluded_industry_and_required_contacts(cfg, site_html):
+    snap = snapshot(site_html)
+    snap["legal"]["aviso"]["emails"] = ["info@sonrisaturia.example"]
+    ok = score_business(base_biz(phone_e164="+34963123456"), snap, cfg)
+    assert ok["segment"] == "A"
+    lawyer = score_business(base_biz(branche="abogados", phone_e164="+34963123456"), snap, cfg)
+    assert lawyer["segment"] == "DESCARTADO" and "sector excluido" in lawyer["segment_reason"]
+    snap_no_mail = snapshot(site_html)
+    snap_no_mail["home_html"] = snap_no_mail["home_html"].replace("info@sonrisaturia.example", "")
+    snap_no_mail["pages"]["contact"]["html"] = ""
+    res = score_business(base_biz(phone_e164="+34963123456"), snap_no_mail, cfg)
+    assert res["segment"] == "DESCARTADO" and res["segment_reason"] == "sin email de empresa"

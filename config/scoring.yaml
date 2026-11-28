@@ -95,6 +95,11 @@ upsell:
   reviews_management_reviews_below: 30
 
 exclude:
+  # Branchen, die wir grundsätzlich nicht ansprechen (Schlüssel aus industries.yaml)
+  industries: [abogados]
+  # Nur Leads, bei denen diese Kontaktwege gefunden wurden
+  require_phone: true
+  require_email: true
   # Ketten/Franchises: die lokale Filiale kauft keine eigene Website (Domain-Teilstrings)
   chain_domains: [adeslas, asisa, dentix, vitaldent, sanitas, dkv.es, caser, unidental, dentalcompany,
                   vivanta, idental, mapfre, quironsalud, vithas, hospital, tecnocasa, redpiso, remax,
