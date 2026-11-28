@@ -79,6 +79,20 @@ sources:
       - '("busco" OR "necesito") ("google ads" OR "campaña en google" OR "reservas online" OR "chatbot") lang:es -is:retweet'
     max_results: 100          # 10–100 pro Seite
     max_pages_per_query: 1
+    # Kostenlos: Suchlinks für die normale X-Suche im Browser (python -m leadagent social x-links).
+    # Ihr sucht von Hand mit eurem Account, kopiert passende Posts in die CSV und importiert sie.
+    # Web-Syntax: since:JJJJ-MM-TT, lang:es, -filter:retweets (wird automatisch ergänzt)
+    manual_queries:
+      - '(busco OR necesito OR "me recomendáis" OR "recomendáis") ("diseñador web" OR "diseñadora web" OR "página web" OR "pagina web" OR "hacerme una web")'
+      - '("alguien que me haga" OR "quién me hace" OR "quien me puede hacer") (web OR "página web" OR "tienda online")'
+      - '(busco OR necesito OR recomendáis) ("tienda online" OR shopify OR woocommerce OR ecommerce)'
+      - '(busco OR necesito OR recomendáis) (seo OR "posicionamiento web" OR "salir en google" OR "google maps")'
+      - '(busco OR necesito OR recomendáis) ("google ads" OR "campaña en google" OR "publicidad en google")'
+      - '(busco OR necesito) ("reservas online" OR "citas online" OR "sistema de reservas" OR chatbot)'
+      - '("me han hackeado la web" OR "se me ha caído la web" OR "mantenimiento web" OR "mi web va lenta")'
+      - '("cuánto cuesta una página web" OR "cuánto cuesta una web" OR "presupuesto para una web" OR "precio de una web")'
+      - '("no tengo web" OR "no tenemos web" OR "no tengo página web") (negocio OR tienda OR restaurante OR clínica)'
+      - '("próxima apertura" OR "abrimos pronto" OR "acabamos de abrir") (web OR reservas)'
   bluesky:
     # Öffentliche Bluesky-Suche (api.bsky.app), kostenlos, ohne Login. Viele Nutzer:innen in Spanien.
     # Suche ist Stichwort-basiert -> breite Begriffe, die Einstufung filtert danach.

@@ -178,6 +178,18 @@ def status():
     typer.echo(f"Kontakt:   {count('contact_status')}")
 
 
+@social_app.command("x-links")
+def x_links(hours: float = typer.Option(72, "--hours", help="Zeitraum der Suche in Stunden")):
+    """Kostenlos für X: Seite mit fertigen Suchlinks (Spanisch, neueste zuerst) + Import-Vorlage."""
+    from leadagent.social.xlinks import write_links_page
+
+    settings, cfg, _ = _ctx()
+    queries = cfg.social.get("sources", {}).get("x", {}).get("manual_queries") or []
+    page, template = write_links_page(queries, hours, settings.social_dir / "reports")
+    typer.echo(f"Suchlinks:      {page}\nImport-Vorlage: {template}\n"
+               f"Danach: python -m leadagent social import {template}")
+
+
 @social_app.command()
 def demo():
     """Probelauf ohne API-Keys mit Beispiel-Posts (Daten in data/demo/social/)."""

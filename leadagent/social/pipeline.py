@@ -175,7 +175,8 @@ def since_clause(hours: float | None) -> tuple[str, list]:
     if not hours:
         return "", []
     cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).replace(microsecond=0).isoformat()
-    return " AND created_at >= ?", [cutoff]
+    # Importierte Posts ohne Datum (z. B. aus der X-Suche) stammen aus einer Suche mit Zeitfilter -> behalten
+    return " AND (created_at >= ? OR created_at IS NULL)", [cutoff]
 
 
 def run_report(db: SocialDB, cfg: AppConfig, settings: Settings, include_discarded: bool = False,

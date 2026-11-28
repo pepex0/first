@@ -330,3 +330,21 @@ def test_report_hours_filter(tmp_path, cfg):
     run_scoring(db, cfg, settings, use_llm=False)
     assert run_report(db, cfg, settings)["leads"] == 2
     assert run_report(db, cfg, settings, hours=72)["leads"] == 1
+
+
+def test_x_links_page_and_import_roundtrip(tmp_path, cfg):
+    from urllib.parse import parse_qs, urlparse
+
+    from leadagent.social.xlinks import search_url, write_links_page
+
+    url = search_url('(busco OR necesito) "página web"', datetime(2026, 11, 25, tzinfo=timezone.utc))
+    q = parse_qs(urlparse(url).query)
+    assert q["f"] == ["live"] and q["q"][0].endswith("lang:es -filter:retweets since:2026-11-25")
+    queries = cfg.social["sources"]["x"]["manual_queries"]
+    page, template = write_links_page(queries, 72, tmp_path)
+    assert page.read_text(encoding="utf-8").count("x.com/search") == len(queries)
+    with template.open("a", encoding="utf-8") as fh:
+        fh.write("https://x.com/pepe/status/1;Busco diseñador web para mi bar en Cádiz, ¿me recomendáis a alguien?;x;pepe;\n")
+    rows = src.load_import(template)
+    assert rows[0]["platform"] == "x" and rows[0]["created_at"] is None
+    assert classify(rows[0], cfg, NOW)["segment"] != "DESCARTADO"

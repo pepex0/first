@@ -201,6 +201,7 @@ Einzelschritte: `social scan [--hours N]`, `social score [--rescore] [--llm]`, `
 |---|---|---|
 | Reddit | App vom Typ „script“ (kostenlos) | Suche pro Subreddit + global, max. 100 Requests/Minute |
 | X | API v2 *recent search* (kostenpflichtig) | nur die letzten 7 Tage; Queries und Seiten in `social.yaml` klein halten |
+| X (kostenlos, von Hand) | eigener X-Account im Browser | `social x-links --hours 72` erzeugt fertige Suchlinks (Spanisch, neueste zuerst) und eine Import-CSV; passende Posts eintragen, dann `social import` |
 | Instagram | Graph API, Business-/Creator-Konto + Meta-App | Hashtag-Suche, max. 30 Hashtags pro 7 Tage (das Tool zählt mit), nur Beiträge der letzten 24 h |
 | Bluesky | keiner nötig (öffentliche Such-API) | kostenlos; ohne Login nur die erste Ergebnisseite (100 Treffer) pro Suche |
 | Import | CSV/JSON mit `url;text[;platform;author]` | für alles ohne API: Facebook-Gruppen, LinkedIn, Foren |
