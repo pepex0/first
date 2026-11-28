@@ -215,6 +215,7 @@ Ohne Zugangsdaten wird die jeweilige Quelle übersprungen, der Rest läuft weite
   verlinkt (dann lässt sie sich mit Agent 1 auditieren)
 - **Aussortiert:** Freelancer, die sich selbst anbieten; Jobsuche; Gratis-Anfragen; Lateinamerika; kein
   Spanien-Bezug bei englischen Posts; keine unserer Leistungen; älter als 30 Tage
+- **Privatpersonen** (Hochzeit, Verein, persönliche Website) bleiben Leads und werden im Score-Text markiert.
 - **Alter:** Der Score sinkt mit dem Alter des Posts (nach 3 Tagen ×0,85, nach 7 Tagen ×0,6).
 - **Segmente:** 🔥 CALIENTE ab 70 (heute antworten), ✅ TIBIO ab 50 (diese Woche), sonst DESCARTADO mit Begründung
 
