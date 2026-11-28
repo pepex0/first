@@ -273,6 +273,7 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
               <div class="row"><b>{{ o.name }}</b><span class="price">{{ o.price }}</span></div>
               <span class="what">{{ o.what }}</span>
               <span class="es" lang="es">«{{ o.pitch_es }}»</span>
+              {% if o.roi %}<span class="what roi">↳ {{ o.roi }}</span>{% endif %}
             </div>
           {% else %}<p class="empty">Kein passendes Paket – Fokus auf Website-Abo.</p>{% endfor %}
         </div>

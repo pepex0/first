@@ -5,6 +5,8 @@
 #   booking_relevant: Online-Termin/Reserva ist hier ein echter Umsatzhebel
 #   international:    in Touristengebieten sind Fremdsprachen besonders relevant
 #   client_noun:      wie die Kunden im Gesprächsaufhänger heißen
+#   referral_relevant:     Mundpropaganda bringt hier viele Kunden (Upsell „referrals“)
+#   reactivation_relevant: wiederkehrende Kunden / Kundendatei lohnt sich (Upsell „database_reactivation“)
 #   osm_selectors:    Overpass-Selektoren für discover --source osm
 
 clinica_dental:
@@ -15,6 +17,8 @@ clinica_dental:
   booking_relevant: true
   international: true
   client_noun: pacientes
+  referral_relevant: true
+  reactivation_relevant: true
   osm_selectors:
     - 'nwr["amenity"="dentist"]'
     - 'nwr["healthcare"="dentist"]'
@@ -27,6 +31,8 @@ clinica_estetica:
   booking_relevant: true
   international: true
   client_noun: pacientes
+  referral_relevant: true
+  reactivation_relevant: true
   osm_selectors:
     - 'nwr["shop"="beauty"]'
     - 'nwr["amenity"="clinic"]["healthcare:speciality"~"plastic|aesthetic|cosmetic|dermatology"]'
@@ -39,6 +45,8 @@ fisioterapia:
   booking_relevant: true
   international: false
   client_noun: pacientes
+  referral_relevant: true
+  reactivation_relevant: true
   osm_selectors:
     - 'nwr["healthcare"="physiotherapist"]'
 
@@ -50,6 +58,8 @@ abogados:
   booking_relevant: false
   international: true
   client_noun: clientes
+  referral_relevant: false
+  reactivation_relevant: false
   osm_selectors:
     - 'nwr["office"="lawyer"]'
 
@@ -61,6 +71,8 @@ gestoria:
   booking_relevant: false
   international: false
   client_noun: clientes
+  referral_relevant: false
+  reactivation_relevant: false
   osm_selectors:
     - 'nwr["office"~"^(accountant|tax_advisor)$"]'
 
@@ -72,6 +84,8 @@ inmobiliaria:
   booking_relevant: false
   international: true
   client_noun: clientes
+  referral_relevant: false
+  reactivation_relevant: false
   osm_selectors:
     - 'nwr["office"="estate_agent"]'
     - 'nwr["shop"="estate_agent"]'
@@ -84,6 +98,8 @@ reformas:
   booking_relevant: false
   international: true
   client_noun: clientes
+  referral_relevant: true
+  reactivation_relevant: true
   osm_selectors:
     - 'nwr["craft"="builder"]'
     - 'nwr["office"="construction_company"]'
@@ -96,6 +112,8 @@ taller:
   booking_relevant: true
   international: false
   client_noun: clientes
+  referral_relevant: true
+  reactivation_relevant: true
   osm_selectors:
     - 'nwr["shop"="car_repair"]'
 
@@ -107,6 +125,8 @@ hotel:
   booking_relevant: true
   international: true
   client_noun: huéspedes
+  referral_relevant: false
+  reactivation_relevant: true
   osm_selectors:
     - 'nwr["tourism"="hotel"]'
     - 'nwr["tourism"="guest_house"]'
@@ -119,6 +139,8 @@ restaurante:
   booking_relevant: true
   international: true
   client_noun: clientes
+  referral_relevant: true
+  reactivation_relevant: false
   osm_selectors:
     - 'nwr["amenity"="restaurant"]'
 
@@ -130,6 +152,8 @@ academia:
   booking_relevant: false
   international: false
   client_noun: alumnos
+  referral_relevant: true
+  reactivation_relevant: true
   osm_selectors:
     - 'nwr["amenity"~"^(language_school|driving_school|prep_school)$"]'
 
@@ -141,3 +165,5 @@ default:
   booking_relevant: false
   international: false
   client_noun: clientes
+  referral_relevant: false
+  reactivation_relevant: false

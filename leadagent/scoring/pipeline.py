@@ -91,7 +91,7 @@ def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: Revenu
         seg, reason = "DESCARTADO", excluded
     if biz.get("review_count") is None and seg != "DESCARTADO":
         reason += " · sin reseñas de Google (fuente OSM)"
-    tags = upsell_tags(biz, findings, site_signals, industry, kind, sc["upsell"])
+    tags = upsell_tags(biz, findings, site_signals, industry, kind, sc["upsell"], contacts.get("social"))
     if kind in ("social", "directory") and biz.get("website"):
         from leadagent.discovery.dedupe import normalize_domain
         contacts["social"] = {(normalize_domain(biz["website"]) or "web").split(".")[0]: biz["website"]}

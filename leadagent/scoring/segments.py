@@ -46,7 +46,7 @@ def segment(can_pay: float, weakness: float | None, website_kind: str, cfg: dict
 
 
 def upsell_tags(biz: dict, findings: list[dict], site_signals: dict | None, industry: dict,
-                website_kind: str, cfg: dict) -> list[str]:
+                website_kind: str, cfg: dict, social_links: dict | None = None) -> list[str]:
     tags = {f["upsell"] for f in findings if f.get("upsell")}
     has_site = website_kind not in NO_OWN_WEBSITE
     if not has_site:
@@ -63,7 +63,31 @@ def upsell_tags(biz: dict, findings: list[dict], site_signals: dict | None, indu
     if (rating is not None and rating < cfg["reviews_management_rating_below"]) or \
             reviews < cfg["reviews_management_reviews_below"]:
         tags.add("reviews_management")
+    tags |= ai_upsell_tags(biz, site_signals, industry, website_kind, cfg, social_links)
     return sorted(tags)
+
+
+def ai_upsell_tags(biz: dict, site_signals: dict | None, industry: dict, website_kind: str, cfg: dict,
+                   social_links: dict | None = None) -> set[str]:
+    """KI-Pakete aus upsells.yaml. Jede Regel ist nur aktiv, wenn ihr Schwellwert in cfg steht."""
+    tags: set[str] = set()
+    value = industry.get("customer_value", 0)
+    site = site_signals or {}
+    has_social = bool(social_links or site.get("social")) or website_kind == "social"
+    if industry.get("referral_relevant"):
+        tags.add("referrals")
+    reviews_min = cfg.get("reactivation_reviews_min")
+    if reviews_min is not None and industry.get("reactivation_relevant") and (biz.get("review_count") or 0) >= reviews_min:
+        tags.add("database_reactivation")
+    voice_min = cfg.get("voice_agent_customer_value_min")
+    if voice_min is not None and value >= voice_min and not site.get("booking_tools"):
+        tags.add("voice_agent")
+    if cfg.get("social_automation_if_no_social") and not has_social:
+        tags.add("social_automation")
+    nurture_min = cfg.get("lead_nurture_customer_value_min")
+    if nurture_min is not None and value >= nurture_min and has_social:
+        tags.add("lead_nurture")
+    return tags
 
 
 def segment_legacy(can_pay: float, weakness: float | None, website_kind: str, hard_markers: list[str],

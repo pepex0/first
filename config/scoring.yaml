@@ -93,6 +93,11 @@ segments:
 upsell:
   reviews_management_rating_below: 4.3
   reviews_management_reviews_below: 30
+  # KI-Pakete (siehe upsells.yaml)
+  voice_agent_customer_value_min: 0.8     # hoher Kundenwert: jeder verpasste Anruf kostet
+  lead_nurture_customer_value_min: 0.8    # nur mit vorhandener Social-Präsenz als Traffic-Quelle
+  reactivation_reviews_min: 80
+  social_automation_if_no_social: true    # keine Social-Media-Links gefunden -> KI-Content-Paket            # so viele Google-Bewertungen = genug Kundenstamm für eine Kampagne
 
 exclude:
   # Branchen, die wir grundsätzlich nicht ansprechen (Schlüssel aus industries.yaml)

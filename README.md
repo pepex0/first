@@ -169,7 +169,18 @@ Die Checks decken ab:
 | ❌ DESCARTADO | Website schon gut (Weakness < 30), kaum Zahlungssignale (< 60), nicht auditierbar (robots.txt) oder außerhalb jedes Fensters, jeweils mit Begründung |
 
 - **Upsell-Tags:** `seo`, `google_ads`, `booking`, `multilingual`, `legal_compliance`,
-  `reviews_management`, `whatsapp_chatbot`, `maintenance_plus`.
+  `reviews_management`, `whatsapp_chatbot`, `maintenance_plus` sowie die KI-Pakete:
+
+| Tag | Paket | Wird vorgeschlagen, wenn … |
+|---|---|---|
+| `referrals` | Empfehlungsprogramm | Branche lebt von Mundpropaganda (`referral_relevant`) |
+| `database_reactivation` | Kundendatenbank reaktivieren | Branche mit Stammkunden (`reactivation_relevant`) und ≥ 80 Google-Bewertungen |
+| `voice_agent` | KI-Telefonassistent | Kundenwert ≥ 0,8 und kein Online-Buchungstool |
+| `social_automation` | Social Media mit KI | keine Social-Media-Links gefunden |
+| `lead_nurture` | Lead-Magnet & Nachfass-Automatik | Kundenwert ≥ 0,8 und Social-Präsenz vorhanden |
+
+  Schwellwerte stehen in `config/scoring.yaml` unter `upsell`, Preise und Argumente in
+  `config/upsells.yaml` (Quelle: „5 AI Services That Sell for $5K+“, auf spanische Preise umgerechnet).
 
 ## Tests
 

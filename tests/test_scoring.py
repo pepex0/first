@@ -184,3 +184,37 @@ def test_unknown_priors_dampen_single_signal():
     damped, conf = can_pay_score(vals, w, priors={"reviews": 0.5})
     assert damped == round(100 * (10 + 15 + 12) / 47, 1)
     assert conf == round(27 / 47, 2)
+
+
+AI_UP = {**UP, "voice_agent_customer_value_min": 0.8, "lead_nurture_customer_value_min": 0.8,
+         "reactivation_reviews_min": 80, "social_automation_if_no_social": True}
+
+
+def test_ai_upsells_high_value_without_social():
+    ind = {"customer_value": 1.0, "referral_relevant": True, "reactivation_relevant": True}
+    tags = upsell_tags({"rating": 4.8, "review_count": 213}, [], {"ads": ["google_ads"], "booking_tools": []},
+                       ind, "own", AI_UP)
+    assert {"referrals", "database_reactivation", "voice_agent", "social_automation"} <= set(tags)
+    assert "lead_nurture" not in tags
+
+
+def test_ai_upsells_with_social_and_booking_tool():
+    ind = {"customer_value": 0.9, "referral_relevant": False, "reactivation_relevant": True}
+    tags = upsell_tags({"rating": 4.8, "review_count": 20}, [], {"ads": ["google_ads"], "booking_tools": ["doctoralia"]},
+                       ind, "own", AI_UP, social_links={"instagram": "https://instagram.com/x"})
+    assert "lead_nurture" in tags
+    assert not {"referrals", "database_reactivation", "voice_agent", "social_automation"} & set(tags)
+
+
+def test_ai_upsells_off_without_thresholds():
+    ind = {"customer_value": 1.0, "reactivation_relevant": True}
+    tags = upsell_tags({"rating": 4.8, "review_count": 300}, [], {"ads": ["google_ads"]}, ind, "own", UP)
+    assert not {"database_reactivation", "voice_agent", "social_automation", "lead_nurture"} & set(tags)
+
+
+def test_ai_upsells_in_config(cfg):
+    for key in ("referrals", "database_reactivation", "voice_agent", "social_automation", "lead_nurture"):
+        offer = cfg.upsells[key]
+        assert {"name", "what", "pitch_es", "price", "roi", "month", "priority"} <= set(offer)
+    prios = [o["priority"] for o in cfg.upsells.values()]
+    assert len(prios) == len(set(prios))

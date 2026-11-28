@@ -1,6 +1,14 @@
 # Upsell-Pakete für Monat 2–3 (nach Launch der Website). Preise sind Vorschläge pro Monat.
 #   month:    frühester sinnvoller Monat
 #   priority: kleiner = zuerst anbieten
+#   roi:      optional, Wert-Argument fürs Verkaufsgespräch (intern, Deutsch)
+#
+# Die KI-Pakete (referrals, database_reactivation, voice_agent, social_automation, lead_nurture)
+# stammen aus „5 AI Services That Sell for $5K+“ (Automate AI Consulting, youtu.be/z84sIOLYFpk).
+# Die Video-Preise sind US-Preise (z. B. Voice Agent 1–5 k$ Setup, Reaktivierung 2–8 k$ pro Kampagne);
+# hier auf spanische Kleinbetriebe heruntergerechnet. Preis immer am Wert für den Kunden festmachen,
+# nicht an der Bauzeit. Bestandskunden per E-Mail/SMS/Anruf nur nach LSSI Art. 21.2 bzw. mit
+# Einwilligung kontaktieren, Robinson-Liste beachten (siehe COMPLIANCE.md).
 legal_compliance:
   name: "Legal & Cookies Pro"
   what: "Cookie-Consent-Tool (RGPD), Rechtstexte jährlich aktualisiert, Einwilligungsprotokoll"
@@ -35,25 +43,65 @@ seo:
   pitch_es: "Aparecer arriba cuando alguien busca su servicio en su barrio."
   price: "90–200 €/Monat"
   month: 3
-  priority: 5
+  priority: 7
 google_ads:
   name: "Google Ads Management"
   what: "Kampagnen-Setup + Betreuung, Conversion-Tracking (Anrufe/Formulare), Budget separat"
   pitch_es: "Llamadas desde la primera semana, midiendo cuánto le cuesta cada paciente o cliente nuevo."
   price: "100–250 €/Monat + Werbebudget"
   month: 3
-  priority: 6
+  priority: 9
 multilingual:
   name: "Mehrsprachigkeit"
   what: "EN/DE/FR-Version, übersetzte Leistungsseiten, hreflang-SEO"
   pitch_es: "Atender en su idioma a residentes extranjeros y turistas, que hoy se van a la competencia."
   price: "40–80 €/Monat"
   month: 3
-  priority: 7
+  priority: 12
 maintenance_plus:
   name: "Wartung+"
   what: "Tägliche Backups, Sicherheits-Monitoring, 2 Std. Inhaltsänderungen pro Monat"
   pitch_es: "Usted se olvida de la web: nosotros la actualizamos, vigilamos y hacemos copias cada día."
   price: "25–50 €/Monat"
   month: 2
+  priority: 13
+referrals:
+  name: "Empfehlungsprogramm"
+  what: "Nach jedem Auftrag automatisch Bitte um Bewertung + Empfehlung; Bonus erst, wenn der Geworbene zahlt"
+  pitch_es: "Cada cliente contento le trae clientes nuevos, y solo paga la recompensa cuando el recomendado ya ha contratado."
+  price: "250–600 € Setup + 40–80 €/Monat oder 10–15 % vom Empfehlungsumsatz"
+  roi: "Kunde zahlt aus Geld, das er ohne das System nie verdient hätte. Türöffner für alle weiteren Pakete."
+  month: 2
+  priority: 5
+database_reactivation:
+  name: "Kundendatenbank reaktivieren"
+  what: "Bestehende Kunden/Anfragen nach Lebenszyklus segmentieren, gezielte Angebote per E-Mail, SMS und Sprach-KI"
+  pitch_es: "En su base de datos hay clientes que ya confían en usted y no han vuelto: los recuperamos con una oferta a medida."
+  price: "600–2.500 € pro Kampagne oder 300 € + 5–10 % vom Umsatz"
+  roi: "Rechnen mit Kundenzahl × 5 % × Ticket (z. B. 2.000 Kontakte × 5 % × 300 € = 30.000 €). Höchster Ticketpreis, ROI sofort sichtbar."
+  month: 3
+  priority: 6
+voice_agent:
+  name: "KI-Telefonassistent"
+  what: "Sprach-KI nimmt 24/7 Anrufe an, beantwortet FAQ, bucht Termine; Outbound: verpasste Anrufe und alte Anfragen sofort zurückrufen"
+  pitch_es: "Ninguna llamada sin atender, aunque esté con un cliente: el asistente responde, da cita y le pasa el resumen."
+  price: "500–1.500 € Setup + 150–300 €/Monat (inkl. Telefonie)"
+  roi: "Speed to lead: ein zusätzlicher Kunde pro Monat bezahlt den Assistenten. Günstiger als Rezeption/Callcenter."
+  month: 3
   priority: 8
+social_automation:
+  name: "Social Media mit KI"
+  what: "20–40 gebrandete KI-Posts pro Monat (Tipps, Team, Leistungen) inkl. Bildern, automatisch geplant und veröffentlicht"
+  pitch_es: "Sus redes activas cada semana con contenido de su marca, sin que usted tenga que pensar qué publicar."
+  price: "150–400 €/Monat"
+  roi: "Verkauft wird Glaubwürdigkeit, nicht „Posten“: ein Community Manager kostet 600–1.200 €/Monat."
+  month: 2
+  priority: 10
+lead_nurture:
+  name: "Lead-Magnet & Nachfass-Automatik"
+  what: "Kostenloser Ratgeber/Checkliste auf der Website, Kontakterfassung, automatische E-Mail/SMS-Sequenz bis zum Termin (mit Einwilligung)"
+  pitch_es: "Convertimos a quien hoy solo mira su web o sus redes en una cita, con un seguimiento automático."
+  price: "400–1.200 € Setup + 60–150 €/Monat"
+  roi: "Arbeitet 24/7 ohne laufende Werbekosten; auch als kleine Fixgebühr + Anteil am Lead-Umsatz anbietbar."
+  month: 3
+  priority: 11
