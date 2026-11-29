@@ -10,7 +10,7 @@ const cards = {
     <div style="font-size:118px;font-weight:800;line-height:1.08;letter-spacing:-2px;margin-top:14px;color:#fff">Hi, table for 4 on<br>Saturday 8 PM?</div></div></div>`],
   card_calllog: [2000, 600, `<div style="display:flex;align-items:center;gap:50px;padding:0 100px;height:100%">${PH}
     <div><div style="font-size:92px;font-weight:800;color:#fff">+34 699 ··· 218</div><div style="font-size:60px;color:#aab;margin-top:6px">Today 20:16 · 1:42</div></div>
-    <div style="margin-left:auto;padding:26px 48px;border-radius:999px;border:5px solid rgba(61,214,140,.7);color:#3DD68C;font-size:64px;font-weight:800">Booked · 4</div></div>`],
+    <div style="margin-left:auto;padding:26px 48px;border-radius:999px;border:5px solid rgba(61,214,140,.7);color:#3DD68C;font-size:64px;font-weight:800">Booking · 4</div></div>`],
 };
 (async () => {
   const b = await chromium.launch();

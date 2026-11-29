@@ -240,14 +240,14 @@ def environment(glow_hex="#F07A3F", glow=1.0):
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     e = ramp.color_ramp.elements
     e[0].position, e[0].color = 0.0, lin("#060607")
-    e[1].position, e[1].color = 0.62, lin("#2a1206")
-    mid = e.new(0.88); mid.color = lin("#5a2a10")
-    e2 = e.new(1.0); e2.color = lin("#6b3414")
+    e[1].position, e[1].color = 0.62, lin("#1f1209")
+    mid = e.new(0.88); mid.color = lin("#4f2a16")
+    e2 = e.new(1.0); e2.color = lin("#5e3219")
     nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
     nt.links.new(mp.outputs["Vector"], gr.inputs["Vector"])
     nt.links.new(gr.outputs["Fac"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], em.inputs["Color"])
-    em.inputs["Strength"].default_value = 1.0 * glow
+    em.inputs["Strength"].default_value = 0.55 * glow
     nt.links.new(em.outputs[0], out.inputs["Surface"])
     bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 9, -0.2), rotation=(math.radians(90), 0, 0))
     bpy.context.active_object.data.materials.append(m)
@@ -273,8 +273,8 @@ def phone(screen, loc=(0, 0, 0), rot=(0, 0, 0), finish="black"):
     d = bpy.data.materials.get("Display")
     if d:   # softer cover-glass reflection so the UI stays readable
         p = d.node_tree.nodes["Principled BSDF"]
-        p.inputs["Coat Weight"].default_value = 0.45
-        p.inputs["Coat Roughness"].default_value = 0.06
+        p.inputs["Coat Weight"].default_value = 0.16
+        p.inputs["Coat Roughness"].default_value = 0.08
     return root
 
 
@@ -329,7 +329,7 @@ elif SHOT == 3:
         env = math.exp(-(x / 0.8) ** 2)
         h = 0.06 + 0.9 * env * (0.35 + 0.65 * abs(math.sin(i * 0.9) * math.sin(i * 0.37 + 1.0)))
         capsule_bar(f"Bar{i}", x, h, 0.42, -0.08, wave, r=0.017)
-    glass_card("CallLog", 0.72, 0.22, (0.12, -0.8, -0.55), (4, 0, -8), os.path.join(TEX, "card_calllog.png"))
+    glass_card("CallLog", 0.72, 0.22, (0.14, -0.8, -0.74), (4, 0, -8), os.path.join(TEX, "card_calllog.png"))
     camera((0.35, -5.2, 0.2), (0, 0, 0.0), focal=85, fstop=2.0, focus=ph)
 elif SHOT == 4:
     # End card: the Resev.it mark as a glossy 3D tile in warm light
