@@ -55,7 +55,9 @@ def exclusion_reason(biz: dict, cfg: AppConfig) -> str | None:
     if chain:
         return f"cadena o franquicia ({chain}): la web la gestiona la central"
     depth = len([p for p in urlsplit(url).path.split("/") if p])
-    if biz.get("website_kind") == "own" and depth > ex.get("max_path_depth", 99):
+    label = re.sub(r"[^a-z0-9]", "", domain.split(":")[0].removeprefix("www.").rsplit(".", 1)[0])
+    own_domain = len(label) >= 4 and len(name_c) >= 4 and (label in name_c or name_c in label)
+    if biz.get("website_kind") == "own" and depth > ex.get("max_path_depth", 99) and not own_domain:
         return f"la ficha apunta a una subpágina de otra organización ({domain})"
     return None
 

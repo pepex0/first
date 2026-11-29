@@ -88,3 +88,13 @@ def test_menu_check(gcfg):
     assert _menu_hits('<a href="/files/menu.pdf">PDF</a><a href="/la-carta">Carta</a>', ind) == []
     # Andere Branchen: kein Speisekarten-Check
     assert _menu_hits("<p>hola</p>", gcfg.industry("reformas")) == []
+
+
+def test_deep_url_on_own_domain_is_not_a_subpage(gcfg):
+    from leadagent.scoring.pipeline import exclusion_reason
+    own = gastro_biz(name="7 Portes", website="https://7portes.com/catala/index2.php", domain="7portes.com",
+                     website_kind="own")
+    assert exclusion_reason(own, gcfg) is None
+    hotel = gastro_biz(name="Abba mia", website="https://www.abbahoteles.com/es/destinos/abba-sants/restaurante.html",
+                       domain="abbahoteles.com", website_kind="own")
+    assert "subpágina" in exclusion_reason(hotel, gcfg)
