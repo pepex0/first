@@ -331,3 +331,49 @@ def import_from(
         _, status = upsert_with_dedupe(db, rec, b.get("branche"), b.get("stadt"), legal_note)
         stats[status] = stats.get(status, 0) + 1
     typer.echo(f"Import: {stats}")
+
+
+SHEET_COLUMNS = ["Nr", "Status", "Firma", "Branche", "Ort", "Adresse", "Website", "Telefon", "WhatsApp",
+                 "E-Mail (erst nach Einwilligung nutzen)", "Kontaktseite", "Facebook", "Instagram", "Can Pay",
+                 "Schwäche Website", "Was fehlt", "Top-Argument (ES)", "Design alt", "Design neu (Vorlage)",
+                 "Abo-Vorschlag", "Upsell ab Start", "Upsell Monat 2", "Upsell Monat 3", "Gesprächsaufhänger (ES)",
+                 "Kontaktkanal", "Kontaktiert am", "Ergebnis / Notizen"]
+STATUS_LABEL = {"A": "A-Lead", "B": "B-Lead", "OBSOLETA": "Website extrem veraltet", "SIN_WEB": "Keine Website gefunden"}
+
+
+@app.command("sheet-rows")
+def sheet_rows(out: str = typer.Option(..., "--out", help="JSON-Datei mit den Tabellenzeilen (Kopf + Leads)")):
+    """Zeilen für die Google-Sheets-Listen aus dem aktuellen Dossier (dossier.json) erzeugen."""
+    import json as _json
+
+    settings, cfg, db = _ctx()
+    entries = _json.loads((settings.reports_dir / "dossier.json").read_text(encoding="utf-8"))
+
+    def tel(p: str) -> str:
+        d = p.replace("+34", "")
+        return f"+34 {d[:3]} {d[3:6]} {d[6:]}" if len(d) == 9 else p
+
+    rows = [SHEET_COLUMNS]
+    for i, e in enumerate(entries, 1):
+        b = db.get(e["id"])
+        own = b["website_kind"] == "own"
+        dt = e.get("design_type") or {}
+        up = e["upsell"]
+        rows.append([
+            i, STATUS_LABEL.get(b["segment"], b["segment"]), b["name"], e["industry"], b.get("city") or b.get("stadt") or "",
+            b.get("address") or "", b["website"] if own else "keine gefunden (im Gespräch nachfragen)",
+            " / ".join(tel(p) for p in (b.get("contact_phones") or [])),
+            tel(b["contact_whatsapp"]) if b.get("contact_whatsapp") else "",
+            ", ".join(b.get("contact_emails") or []), b.get("contact_page_url") or "",
+            (b.get("social_links") or {}).get("facebook", ""), (b.get("social_links") or {}).get("instagram", ""),
+            round(b["can_pay"]), round(b["weakness"]) if b["weakness"] is not None else "",
+            " | ".join(m["label"] for m in e["missing"]),
+            (e["pitch"][0]["problem"] + ": " + e["pitch"][0]["fix"]) if e["pitch"] else "",
+            e["old_type"]["name"], dt.get("name", ""), dt.get("price", ""),
+            ", ".join(o["name"] for o in up.get("start", [])) or "–",
+            ", ".join(o["name"] for o in up["month2"]) or "–", ", ".join(o["name"] for o in up["month3"]) or "–",
+            b.get("hook_es") or "", "", "", "",
+        ])
+    from pathlib import Path as _P
+    _P(out).write_text(_json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+    typer.echo(f"{len(rows) - 1} Zeilen -> {out}")
