@@ -156,6 +156,27 @@ def decal(name, png, w, h, loc, parent, mat=None, strength=1.6):
     return ob
 
 
+def superellipse(half, n=5.0, count=192):
+    """iOS app-icon outline: superellipse |x|^n + |z|^n = 1 (continuous-curvature corners)."""
+    pts = []
+    for i in range(count):
+        t = 2 * math.pi * i / count
+        c, sn = math.cos(t), math.sin(t)
+        pts.append((half * math.copysign(abs(c) ** (2 / n), c), half * math.copysign(abs(sn) ** (2 / n), sn)))
+    return pts
+
+
+def app_icon_body(name, size, depth, mat):
+    """Thin app-icon slab in the squircle shape, with a soft rounded rim."""
+    ob = ip.prism(name, superellipse(size / 2), -depth / 2, depth / 2, (mat, mat, mat), rim_bevel=depth * 0.42)
+    bv = ob.modifiers.get("Rim")
+    if bv:
+        bv.segments = 8
+    for poly in ob.data.polygons:
+        poly.use_smooth = True
+    return ob
+
+
 CHAN = {
     "phone": ("#22C55E", None),
     "wa": ("#25D366", None),
@@ -175,9 +196,10 @@ def channel_tile(kind, loc, rot, size=0.36):
             pp.inputs["Coat Roughness"].default_value = 0.14
     root = bpy.data.objects.new(f"Tile_{kind}", None)
     sc.collection.objects.link(root)
-    body = rounded_box(f"TileBody_{kind}", size, size * 0.26, size, size * 0.24, _mats[kind], 12)
+    depth = size * 0.11
+    body = app_icon_body(f"TileBody_{kind}", size, depth, _mats[kind])
     body.parent = root
-    decal(f"TileGlyph_{kind}", os.path.join(TEX, f"glyph_{kind}.png"), size * 0.62, size * 0.62, (0, -size * 0.13 - 0.0015, 0), root, strength=2.2)
+    decal(f"TileGlyph_{kind}", os.path.join(TEX, f"glyph_{kind}.png"), size * 0.6, size * 0.6, (0, -depth / 2 - 0.0012, 0), root, strength=2.2)
     root.location = loc
     root.rotation_euler = tuple(math.radians(a) for a in rot)
     return root
