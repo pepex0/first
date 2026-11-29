@@ -177,6 +177,48 @@ def app_icon_body(name, size, depth, mat):
     return ob
 
 
+def candy(m, sss=0.18):
+    """Premium finish: clear-coat over a satin base with a touch of subsurface glow."""
+    p = m.node_tree.nodes["Principled BSDF"]
+    p.inputs["Roughness"].default_value = 0.3
+    p.inputs["Coat Weight"].default_value = 1.0
+    p.inputs["Coat Roughness"].default_value = 0.045
+    p.inputs["Coat IOR"].default_value = 1.5
+    p.inputs["Subsurface Weight"].default_value = sss
+    p.inputs["Subsurface Scale"].default_value = 0.015
+    p.inputs["Specular IOR Level"].default_value = 0.55
+    return m
+
+
+def _shade(hexc, f):
+    h = hexc.lstrip("#")
+    c = [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    c = [min(255, int(v + (255 - v) * f)) if f > 0 else int(v * (1 + f)) for v in c]
+    return "#%02x%02x%02x" % tuple(c)
+
+
+def solid_gradient_material(name, hexc):
+    """One colour, lit from within: lighter at the top, deeper at the bottom (object-space Z)."""
+    m = mat_principled(name, hexc)
+    nt = m.node_tree
+    p = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    mad = nt.nodes.new("ShaderNodeMath"); mad.operation = "MULTIPLY_ADD"
+    mad.inputs[1].default_value = 2.6; mad.inputs[2].default_value = 0.5
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    e = ramp.color_ramp.elements
+    e[0].position, e[0].color = 0.0, lin(_shade(hexc, -0.28))
+    e[1].position, e[1].color = 1.0, lin(_shade(hexc, 0.22))
+    mid = e.new(0.55); mid.color = lin(hexc)
+    nt.links.new(tc.outputs["Object"], sep.inputs[0])
+    nt.links.new(sep.outputs["Z"], mad.inputs[0])
+    nt.links.new(mad.outputs[0], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], p.inputs["Base Color"])
+    p.inputs["Subsurface Radius"].default_value = (0.9, 0.9, 0.9)
+    return m
+
+
 CHAN = {
     "phone": ("#22C55E", None),
     "wa": ("#25D366", None),
@@ -189,11 +231,7 @@ def channel_tile(kind, loc, rot, size=0.36):
     """Soft, glossy app-style tile with an emissive glyph."""
     col, grad = CHAN[kind]
     if kind not in _mats:
-        _mats[kind] = gradient_material(f"Tile_{kind}", grad, rough=0.45) if grad else mat_principled(f"Tile_{kind}", col, rough=0.45, coat=0.25, coat_rough=0.25)
-        if grad:
-            pp = _mats[kind].node_tree.nodes["Principled BSDF"]
-            pp.inputs["Coat Weight"].default_value = 0.25
-            pp.inputs["Coat Roughness"].default_value = 0.25
+        _mats[kind] = candy(gradient_material(f"Tile_{kind}", grad) if grad else solid_gradient_material(f"Tile_{kind}", col))
     root = bpy.data.objects.new(f"Tile_{kind}", None)
     sc.collection.objects.link(root)
     # chunky "3D app icon" look: thick pillow slab + raised white glyph
@@ -201,7 +239,7 @@ def channel_tile(kind, loc, rot, size=0.36):
     body = app_icon_body(f"TileBody_{kind}", size, depth, _mats[kind])
     body.parent = root
     if "GlyphWhite" not in _mats:
-        _mats["GlyphWhite"] = mat_principled("GlyphWhite", "#F2F2F4", rough=0.38, coat=0.3, coat_rough=0.2)
+        _mats["GlyphWhite"] = candy(mat_principled("GlyphWhite", "#F6F5F2"), sss=0.35)   # glossy porcelain
     g = glyph3d.build_glyph(f"TileGlyph_{kind}", kind, size * 0.64, -depth / 2 + size * 0.004, _mats["GlyphWhite"], stroke=1.3)
     g.parent = root
     root.location = loc
