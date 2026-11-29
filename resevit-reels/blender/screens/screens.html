@@ -70,11 +70,12 @@ const LOGO = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100" fill=
 const status = (t = '20:14') => `<div class="status"><span>${t}</span><span class="r">▪▪▪ <span style="font-size:40px">5G</span> <span class="bat"><i></i></span></span></div>`;
 const tabbar = (on) => `<div class="tabbar">${[['grid', 'Dashboard'], ['inbox', 'Messages'], ['cal', 'Calendar'], ['mic', 'Assistant']].map(([i, l]) => `<div class="${l === on ? 'on' : ''}">${ico(i, 74, l === on ? '#F26B2A' : '#9A9AA6', 1.8)}${l}</div>`).join('')}</div><div class="home"></div>`;
 
+const _h = (location.hash || '#lock').slice(1); const _m = _h.match(/^lock(\d)$/); if (_m) window.__count = +_m[1];
 const html = {
   lock: `${status('')}<div class="date">Saturday, 28 November</div><div class="time">20:14</div>
     <div class="notes">${[['phone', 'Missed call', '+34 612 ··· 104', 'now'], ['wa', 'WhatsApp', 'Table for tonight?', '1m'], ['ig', 'Instagram', 'Do you have space at 9?', '2m'],
       ['ms', 'Messenger', 'Booking for 6 people', '4m'], ['mail', 'Mail', 'Christmas dinner request', '6m'], ['phone', 'Missed call', '+34 655 ··· 377', '9m']]
-      .map(([i, t, s, tm]) => `<div class="note">${tile(i, 120)}<div><div class="t">${t}</div><div class="s">${s}</div></div><div class="tm">${tm}</div></div>`).join('')}</div><div class="home"></div>`,
+      .slice(0, window.__count ?? 6).map(([i, t, s, tm]) => `<div class="note">${tile(i, 120)}<div><div class="t">${t}</div><div class="s">${s}</div></div><div class="tm">${tm}</div></div>`).join('')}</div><div class="home"></div>`,
   logo: `<div style="position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 40% at 50% 50%, #3a1c0c, #0b0b0d 70%)"><div style="display:flex;flex-direction:column;align-items:center;gap:60px"><div class="logo">${LOGO(200)}</div><div style="font-size:110px;font-weight:900;letter-spacing:-3px">Resev.it</div></div></div>`,
   inbox: `${status()}<div class="hdr"><h1>Messages</h1><p>All requests in one inbox</p></div>
     <div style="position:absolute;left:0;right:0;top:470px"><div class="chips"><span class="chip on">All</span><span class="chip">WhatsApp</span><span class="chip">Instagram</span><span class="chip">Mail</span></div>
@@ -102,7 +103,7 @@ const html = {
     <div style="padding:70px 64px 20px;font-size:54px;font-weight:800">Weekly overview</div>
     ${[['Mon', 28, '6 · 18'], ['Tue', 34, '8 · 24'], ['Wed', 38, '9 · 27'], ['Thu', 50, '12 · 38'], ['Fri', 82, '21 · 74'], ['Sat', 97, '26 · 90'], ['Sun', 55, '14 · 45']].map(([d, w, n]) => `<div class="wk"><span style="width:110px;font-weight:700">${d}</span><div class="bar"><i style="width:${w}%"></i></div><span class="n" style="${d === 'Sat' ? 'color:#3DD68C' : ''}">${n} guests</span></div>`).join('')}</div>${tabbar('Calendar')}`,
 };
-const which = (location.hash || '#lock').slice(1);
+const which = _m ? 'lock' : _h;
 document.body.innerHTML = `<div id="${which}" class="scr ${which === 'lock' ? '' : 'app'}" style="display:block">${html[which]}</div>`;
 window.__ready = true;
 </script></body></html>
