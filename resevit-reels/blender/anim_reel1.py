@@ -170,12 +170,12 @@ lock_t = [0.35, 0.65, 0.95, 1.25, 1.55, 1.85]
 states = [("screen_lock0.png", 0, 0, "base")]
 states += [(f"screen_lock{i + 1}.png", t, t + 0.12, "fade") for i, t in enumerate(lock_t)]
 states += [("screen_logo.png", 5.85, 6.05, "fade"),
-           ("screen_inbox.png", 6.95, 7.25, "fade"),
+           ("screen_inbox.png", 7.02, 7.02, "cut"),
            ("screen_assistant.png", 11.05, 11.6, "slide"),
            ("screen_calendar.png", 15.05, 15.6, "slide")]
 dmat, dp = screen_stack(disp, states)
 # display flash when everything lands in the phone
-kf_socket(dmat, dp.inputs["Emission Strength"], [(0, 1.15), (5.8, 1.15), (5.95, 3.2), (6.4, 1.15)], easing="EASE_OUT")
+kf_socket(dmat, dp.inputs["Emission Strength"], [(0, 1.15), (5.8, 1.15), (5.95, 3.2), (6.4, 1.15), (6.9, 1.15), (7.02, 3.4), (7.4, 1.15)], easing="EASE_OUT")
 
 kf(ph, "location", [(0, (0, 0, -0.05)), (4.5, (0, 0, -0.05)), (6.2, (0, 0, -0.05)), (18.45, (0, 0, -0.05)), (19.3, (0, 1.2, -3.0))], easing="EASE_IN_OUT")
 kf(ph, "rotation_euler", [(0, (4, 0, -8)), (6.2, (4, 0, -8)), (6.9, (0, 0, 0)), (7.35, (0, 0, 0)), (8.4, (2, 0, 18)),
@@ -269,6 +269,7 @@ for i in range(n):
     t0 = 11.3 + abs(x) * 0.25
     kf(bar, "scale", [(0, (1, 1, 0.001)), (t0, (1, 1, 0.001)), (t0 + 0.35, (1, 1, 1)), (14.8, (1, 1, 1)), (15.15, (1, 1, 0.001))], easing="EASE_OUT")
     noise(bar, "scale", 0.55, 4.0, t0 + 0.35, 14.8, index=2, blend=0.2)
+    show_between(bar, 11.25, 15.2)
 
 # ---- call log card slides in from the right (13.6 s)
 cl = glass_card("CallLog", 0.72, 0.22, (0.14, -0.8, -0.62), (4, 0, -8), os.path.join(TEX, "card_calllog.png"))
