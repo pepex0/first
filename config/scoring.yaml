@@ -109,6 +109,8 @@ exclude:
                   vivanta, idental, mapfre, quironsalud, vithas, hospital, tecnocasa, redpiso, remax,
                   century21, engelvoelkers, donpiso, gilmar, solvia, alfainmobiliaria, opencel, depilhair,
                   centrosaludmapfre, fisiofocus, upv.es, odsolidaria, gva.es, comercioscomunitatvalenciana,
-                  quiropracticos.com.es, percentservicios]
+                  quiropracticos.com.es, percentservicios, ascires, fundacionrenal, synlab, unilabs, eurofins,
+                  vithas, hm hospitales, hmhospitales, quiron, ribera, viamed, recoletas, asisa, clinica baviera, clinicabaviera,
+                  vissum, oftalvist, dorsia, svenson, corporacion dermoestetica, dermoestetica, centros ideal, centrosideal]
   # Website-URL mit so vielen Pfadsegmenten = Unterseite einer größeren Organisation
   max_path_depth: 1
