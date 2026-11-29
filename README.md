@@ -171,6 +171,33 @@ Die Checks decken ab:
 - **Upsell-Tags:** `seo`, `google_ads`, `booking`, `multilingual`, `legal_compliance`,
   `reviews_management`, `whatsapp_chatbot`, `maintenance_plus`.
 
+## Agent 4: Gastronomie Barcelona & Madrid (mit resev.it)
+
+Profil `gastro_bcn_mad` (`config/profiles/gastro_bcn_mad.yaml`):
+
+- **Nur Gastronomen:** Restaurants (`restaurante`) sowie Bars, Tapas-Bars und Cafeterías (`bar_cafeteria`).
+  Fast-Food- und Gastro-Ketten (Goiko, 100 Montaditos, VIPS, Starbucks …) werden per Name/Domain aussortiert.
+- **Nur Barcelona und Madrid** (`only_cities`). Die OSM-Suche ohne `--radius-km` bleibt in der Stadtgrenze.
+- **resev.it im ersten Monat:** Jeder Lead bekommt die Upscaling-App resev.it fest ins Paket des ersten Monats
+  (`config/upsells.yaml`, `month1_bundle: true`). Sie belegt keinen der zwei „ab Start“-Plätze, steht im Dossier
+  unter „Monat 1 / ab Start“ und wird im Gesprächsaufhänger erwähnt (`hook_offer_es`).
+- **Gastro-Mängel:** „Carta fehlt“ (`no_menu`) und „Carta nur als PDF“ (`menu_pdf_only`), dazu Reservierung,
+  Mehrsprachigkeit (beide Städte touristisch) und die üblichen Checks.
+- Can-Pay-Schwellen sind etwas niedriger als bei Kliniken (A ab 62), weil Gastronomie-Kundenwerte kleiner sind.
+- Design-Typen „Mesa Viva“ (89–149 €/Monat) und „Mesa Premium“ (159–279 €/Monat).
+
+```bash
+export PROFILE=gastro_bcn_mad DATA_DIR=data/agent4
+python -m leadagent discover --source osm --branche "restaurante" --stadt "Barcelona" --limit 150 --only-with-website
+python -m leadagent discover --source osm --branche "restaurante" --stadt "Madrid" --limit 150 --only-with-website
+python -m leadagent discover --source osm --branche "bar de tapas" --stadt "Barcelona" --limit 60 --only-with-website
+python -m leadagent audit && python -m leadagent score && python -m leadagent report
+python -m leadagent dossier --n 20
+```
+
+Ist ein Overpass-Server langsam oder gesperrt, `OVERPASS_URL` auf einen anderen Spiegel setzen
+(z. B. `https://maps.mail.ru/osm/tools/overpass/api/interpreter`); er wird dann zuerst versucht.
+
 ## Tests
 
 ```bash

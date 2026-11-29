@@ -59,6 +59,7 @@ def upsell_tags(biz: dict, findings: list[dict], site_signals: dict | None, indu
     if has_site and industry.get("booking_relevant") and not (site_signals or {}).get("booking_tools") \
             and any(f["id"] == "no_booking" for f in findings):
         tags.add("booking")
+    tags.update(cfg.get("always") or [])
     rating, reviews = biz.get("rating"), biz.get("review_count") or 0
     if (rating is not None and rating < cfg["reviews_management_rating_below"]) or \
             reviews < cfg["reviews_management_reviews_below"]:

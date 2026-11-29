@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     config_dir: Path = PROJECT_ROOT / "config"
     log_level: str = "INFO"
     profile: str = ""                      # z. B. sin_web_obsoletas (config/profiles/<name>.yaml)
+    overpass_url: str = ""                 # bevorzugter Overpass-Server für --source osm (optional)
     cache_dir: Path = Path("data/cache")   # von allen Agenten geteilter Snapshot-Cache
     snapshot_cache_days: int = 30
     einforma_enabled: bool = False

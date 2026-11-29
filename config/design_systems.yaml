@@ -91,6 +91,26 @@ hotel:
   home: [Hero a pantalla completa + motor de reservas, Habitaciones, Experiencias / alrededores, Opiniones de huéspedes, Galería, Ubicación, Reserva directa (mejor precio)]
   components: [Motor de reservas, Galería, Selector de idioma ES/EN/DE/FR, Banner de cookies RGPD]
 
+restaurante:
+  style: "Appetitlich, große Food-Fotos, Reservierung immer sichtbar"
+  fonts: [Fraunces, Inter]
+  default_primary: "#7c2d12"
+  accent: "#d97706"
+  radius: 10
+  pages: [Inicio, Carta, Menú del día / degustación, Reservar, Grupos y eventos, Galería, Sobre nosotros, Contacto, Aviso legal, Política de privacidad, Política de cookies]
+  home: [Hero con plato estrella + «Reservar mesa», Carta destacada (HTML, no PDF), Menú del día / degustación, Opiniones de Google, Galería del local, Grupos y eventos, Horario y ubicación en %CIUDAD%]
+  components: [Widget de reservas resev.it, Carta en HTML con alérgenos, Selector de idioma ES/EN, Barra fija móvil (Llamar · WhatsApp · Reservar), Banner de cookies RGPD]
+
+bar_cafeteria:
+  style: "Lebendig, warm, Stimmung des Lokals, Karte auf einen Blick"
+  fonts: [Bricolage Grotesque, Inter]
+  default_primary: "#1c1917"
+  accent: "#ca8a04"
+  radius: 14
+  pages: [Inicio, Carta, Brunch / Tapas, Reservar, Eventos, Galería, Contacto, Aviso legal, Política de privacidad, Política de cookies]
+  home: [Hero con ambiente + «Reserva tu mesa», Carta (tapas, vinos, cócteles), Happy hour / brunch, Eventos y partidos, Instagram del local, Horario y ubicación en %CIUDAD%]
+  components: [Widget de reservas resev.it, Carta en HTML, Feed de Instagram, Barra fija móvil (Llamar · WhatsApp · Reservar), Banner de cookies RGPD]
+
 academia:
   style: "Frisch, freundlich, klare Kursübersicht"
   fonts: [Lexend, Inter]

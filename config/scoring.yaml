@@ -111,6 +111,15 @@ exclude:
                   centrosaludmapfre, fisiofocus, upv.es, odsolidaria, gva.es, comercioscomunitatvalenciana,
                   quiropracticos.com.es, percentservicios, ascires, fundacionrenal, synlab, unilabs, eurofins,
                   vithas, hm hospitales, hmhospitales, quiron, ribera, viamed, recoletas, asisa, clinica baviera, clinicabaviera,
-                  vissum, oftalvist, dorsia, svenson, corporacion dermoestetica, dermoestetica, centros ideal, centrosideal]
+                  vissum, oftalvist, dorsia, svenson, corporacion dermoestetica, dermoestetica, centros ideal, centrosideal,
+                  # Gastronomie-Ketten und -Gruppen
+                  mcdonalds, burgerking, telepizza, dominos, fostershollywood, vips.es, grupovips, ginos.es, latagliatella,
+                  goiko, fiveguys, 100montaditos, lizarran, rodilla, udon, starbucks, timhortons, granier, panaria,
+                  santagloria, cervecerialasurena, lasurena, thegoodburger, tgb.es, muerdelapasta, honestgreens,
+                  grupolarrumba, larrumba, grupotragaluz, tragaluz, grupoiglesias, sagardi, grupotriciclo,
+                  lateral.com, tierraburrito, brasaylena, kfc, tacobell, papajohns, pansandcompany,
+                  vicio.es, wokipedia, juanvaldez, dunkin, costacoffee, carlsjr, popeyes, wendys, ribs.es, alsaraj,
+                  saonaonline, lamafia, lamafiasesientaalamesa, grupomafia, lacasadelasenchiladas,
+                  lafabbrica, bacoa, beertical]
   # Website-URL mit so vielen Pfadsegmenten = Unterseite einer größeren Organisation
   max_path_depth: 1

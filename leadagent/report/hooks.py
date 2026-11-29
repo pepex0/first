@@ -19,7 +19,7 @@ def _social_network(url: str | None) -> str:
 
 
 def conversation_hook(biz: dict, findings: list[dict], industry: dict, website_kind: str,
-                      audited: bool = True) -> str:
+                      audited: bool = True, offer_es: str = "") -> str:
     name = biz.get("name") or "su negocio"
     noun = industry.get("client_noun", "clientes")
     rating, reviews = biz.get("rating"), biz.get("review_count") or 0
@@ -54,4 +54,4 @@ def conversation_hook(biz: dict, findings: list[dict], industry: dict, website_k
     else:
         third = ("Si le parece, me paso cinco minutos y le enseño cómo podría ser su web, "
                  "sin ningún compromiso.")
-    return " ".join([first, second, third])
+    return " ".join(x for x in [first, second, offer_es, third] if x)

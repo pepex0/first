@@ -250,6 +250,30 @@ no_booking:
   hook_es: "no se puede pedir cita ni reservar online, así que las personas que buscan fuera de horario no pueden reservar"
   fix_es: "Petición de cita online integrada en la web."
 
+no_menu:
+  weight: 7
+  category: conversion
+  sales_value: 3
+  screenshot: mobile
+  upsell: null
+  title_es: "La carta no está en la web"
+  explain_es: "No hemos encontrado la carta ni el menú en la web."
+  cost_es: "Lo primero que mira quien elige restaurante es la carta; si no la encuentra, elige otro sitio."
+  hook_es: "no he encontrado la carta en la web, que es lo primero que mira quien busca dónde comer"
+  fix_es: "Carta en la web, fácil de leer en el móvil y con los alérgenos."
+
+menu_pdf_only:
+  weight: 4
+  category: conversion
+  sales_value: 2
+  screenshot: mobile
+  upsell: null
+  title_es: "La carta solo está en PDF"
+  explain_es: "La carta solo se puede ver descargando un PDF."
+  cost_es: "En el móvil un PDF se lee mal y Google no muestra sus platos en las búsquedas."
+  hook_es: "la carta solo está en PDF, que en el móvil se lee mal y Google no la tiene en cuenta"
+  fix_es: "Carta en HTML, legible en el móvil, traducible y visible para Google."
+
 no_clear_cta:
   weight: 6
   category: conversion

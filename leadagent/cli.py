@@ -52,7 +52,8 @@ def do_discover(settings, cfg, db, branche, stadt, limit, backend=None, source="
     if source == "osm":
         from leadagent.discovery.osm import OSMClient, OSMError, discover_osm
         try:
-            return discover_osm(db, cfg, OSMClient(settings.user_agent), branche, stadt, limit,
+            return discover_osm(db, cfg, OSMClient(settings.user_agent, preferred_endpoint=settings.overpass_url),
+                                branche, stadt, limit,
                                 radius_km, only_with_website)
         except OSMError as e:
             _fail(str(e))

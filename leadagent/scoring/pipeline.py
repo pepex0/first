@@ -41,9 +41,12 @@ def exclusion_reason(biz: dict, cfg: AppConfig) -> str | None:
     focus = cfg.scoring.get("focus_industries") or []
     if focus and industry_key not in focus:
         return f"fuera del foco actual ({industry_key})"
+    only = [norm(c) for c in cfg.scoring.get("only_cities") or []]
+    if only and not any(norm(biz.get(k) or "") in only for k in ("stadt", "city")):
+        return f"fuera de las ciudades objetivo ({biz.get('city') or biz.get('stadt') or '?'})"
     pattern = cfg.industries.get(industry_key, {}).get("exclude_name")
     if pattern and re.search(pattern, norm(biz.get("name") or "")):
-        return "fuera de objetivo (uñas / pestañas / peluquería)"
+        return f"fuera de objetivo por nombre ({cfg.industries[industry_key].get('label', industry_key)})"
     url = biz.get("website") or ""
     domain = (biz.get("domain") or "").lower()
     name_c = re.sub(r"[^a-z0-9]", "", norm(biz.get("name") or ""))
@@ -128,7 +131,8 @@ def score_business(biz: dict, snap: dict | None, cfg: AppConfig, revenue: Revenu
         "segment_reason": reason,
         "findings": findings,
         "upsell_tags": tags,
-        "hook_es": conversation_hook(biz, findings, industry, kind, audited=audited),
+        "hook_es": conversation_hook(biz, findings, industry, kind, audited=audited,
+                                     offer_es=" ".join(str(sc.get("hook_offer_es") or "").split())),
         "score_status": "done",
         "scored_at": now_iso(),
     }

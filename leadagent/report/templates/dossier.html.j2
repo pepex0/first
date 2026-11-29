@@ -286,7 +286,7 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
     <div>
       <h3>Upsell nach dem Launch</h3>
       <div class="upsell" style="margin-top:10px">
-        {% for label, offers in [('Ab Start (mit dem Website-Abo)', e.upsell.start), ('Monat 2', e.upsell.month2), ('Monat 3', e.upsell.month3)] %}
+        {% for label, offers in [('Monat 1 / ab Start (mit dem Website-Abo)', e.upsell.start), ('Monat 2', e.upsell.month2), ('Monat 3', e.upsell.month3)] %}
         <div class="month">
           <span class="eyebrow">{{ label }}</span>
           {% for o in offers %}

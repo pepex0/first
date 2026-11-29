@@ -33,6 +33,7 @@ TYPE_MAP = {
     "tax_advisor": "accounting", "car_repair": "car_repair", "hotel": "hotel", "guest_house": "lodging",
     "restaurant": "restaurant", "language_school": "school", "driving_school": "driving_school",
     "builder": "general_contractor", "construction_company": "general_contractor", "clinic": "medical_clinic",
+    "bar": "bar", "pub": "pub", "cafe": "cafe",
 }
 DAYS = {"mo": 1, "tu": 2, "we": 3, "th": 4, "fr": 5, "sa": 6, "su": 0}
 
@@ -157,8 +158,11 @@ def _osm_email(tags: dict, name: str | None, website: str | None) -> str | None:
 
 
 class OSMClient:
-    def __init__(self, user_agent: str, timeout: float = 120.0):
+    def __init__(self, user_agent: str, timeout: float = 120.0, preferred_endpoint: str = ""):
         self.client = httpx.Client(timeout=timeout, headers={"User-Agent": user_agent})
+        # Bevorzugter Overpass-Server (OVERPASS_URL) zuerst, dann die öffentlichen Spiegel
+        self.endpoints = [preferred_endpoint] * bool(preferred_endpoint) + \
+            [e for e in OVERPASS_ENDPOINTS if e != preferred_endpoint]
 
     def geocode(self, stadt: str) -> dict:
         r = self.client.get(NOMINATIM, params={"q": f"{stadt}, España", "format": "json", "limit": 5,
@@ -185,7 +189,7 @@ class OSMClient:
         q = f"[out:json][timeout:90];{head}({body});out center tags;"
         last = None
         for attempt in range(8):
-            ep = OVERPASS_ENDPOINTS[attempt % len(OVERPASS_ENDPOINTS)]
+            ep = self.endpoints[attempt % len(self.endpoints)]
             try:
                 r = self.client.post(ep, data={"data": q})
                 if r.status_code == 200:

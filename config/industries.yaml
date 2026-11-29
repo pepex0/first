@@ -5,6 +5,7 @@
 #   booking_relevant: Online-Termin/Reserva ist hier ein echter Umsatzhebel
 #   international:    in Touristengebieten sind Fremdsprachen besonders relevant
 #   client_noun:      wie die Kunden im Gesprächsaufhänger heißen
+#   menu_relevant:    Speisekarte online ist ein Kernmerkmal (Gastronomie)
 #   osm_selectors:    Overpass-Selektoren für discover --source osm
 #   exclude_name:     Regex (ohne Akzente, klein) – passende Firmennamen sind keine Zielkunden
 
@@ -135,14 +136,33 @@ hotel:
 
 restaurante:
   label: Restaurante
-  aliases: [restaurante, asador, marisqueria, arroceria, gastrobar]
-  places_types: [restaurant]
+  aliases: [restaurante, asador, marisqueria, arroceria, gastrobar, taberna, braseria, pizzeria, trattoria, sidreria, cocina]
+  places_types: [restaurant, spanish_restaurant, seafood_restaurant, mediterranean_restaurant, italian_restaurant, tapas_restaurant]
   customer_value: 0.55
   booking_relevant: true
+  menu_relevant: true
   international: true
   client_noun: clientes
+  # Fast Food, Lieferdienste und Kantinen sind keine Zielkunden (Ketten zusätzlich über exclude.chain_domains)
+  exclude_name: "mcdonald|burger king|kfc|telepizza|domino|papa john|foster|vips\\b|ginos|tagliatella|goiko|five guys|taco bell|100 montaditos|cien montaditos|lizarran|rodilla|udon|wok|kebab|doner|comedor|cantina|catering|food truck"
   osm_selectors:
     - 'nwr["amenity"="restaurant"]'
+
+bar_cafeteria:
+  label: Bar / Cafetería
+  aliases: [bar de tapas, bar de vinos, tapas, cerveceria, cafeteria, vermuteria, cocteleria, wine bar, brunch]
+  places_types: [bar, pub, wine_bar, cafe, coffee_shop, brunch_restaurant]
+  customer_value: 0.45
+  booking_relevant: true
+  menu_relevant: true
+  international: true
+  client_noun: clientes
+  # Ketten, Spielhallen und Nachtclubs sind keine Zielkunden
+  exclude_name: "starbucks|tim hortons|costa coffee|granier|panaria|pans & company|santagloria|365|cafe de indias|la sure|tgb|the good burger|100 montaditos|cien montaditos|lizarran|rodilla|juan valdez|dunkin|club|discoteca|disco|casino|salon de juegos|apuestas|kebab|doner|shisha|cachimba"
+  osm_selectors:
+    - 'nwr["amenity"="bar"]'
+    - 'nwr["amenity"="pub"]'
+    - 'nwr["amenity"="cafe"]["cuisine"!~"coffee_shop|bubble_tea|ice_cream"]'
 
 academia:
   label: Academia

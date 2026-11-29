@@ -54,3 +54,22 @@ types:
     radius: 4
     layout: "Referenz-Hero · Projekte nach Typ (Neubau, Reforma integral, Gewerbe) · Zertifikate · Team · Kontakt für Großprojekte"
     price: "179–299 €/Monat"
+  mesa_viva:
+    name: "Mesa Viva"
+    for: [restaurante, bar_cafeteria]
+    style: "Warm und appetitlich, große Food-Fotos, Reservieren immer einen Daumen entfernt"
+    fonts: [Fraunces, Inter]
+    accent: "#d97706"
+    radius: 10
+    layout: "Food-Hero mit «Reservar mesa» (resev.it) · Carta in HTML mit Allergenen · Menú del día · Google-Bewertungen · Galerie · Gruppen/Events · Anfahrt"
+    price: "89–149 €/Monat"
+  mesa_premium:
+    name: "Mesa Premium"
+    for: [restaurante, bar_cafeteria]
+    premium: true
+    style: "Editorial, Fine-Dining-Look, Chef und Produkt im Mittelpunkt, ES/EN/CA"
+    fonts: [Cormorant Garamond, Inter]
+    accent: "#a16207"
+    radius: 4
+    layout: "Vollbild-Hero · Chef & Philosophie · Degustationsmenü · Reservierung mit Vorauszahlung (resev.it) · Private Dining & Events · Presse · Mehrsprachig"
+    price: "159–279 €/Monat"

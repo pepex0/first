@@ -1,0 +1,43 @@
+# Agent 4: nur Gastronomen (Restaurants, Bars, Cafeterías) in Barcelona und Madrid.
+# Jeder Lead bekommt die App resev.it fest ins Paket des ersten Monats.
+# Wird über scoring.yaml gelegt (nur die hier genannten Werte ändern sich).
+# Start: PROFILE=gastro_bcn_mad DATA_DIR=data/agent4 python -m leadagent ...
+
+title: "Lead-Dossier Agent 4 · Gastronomie Barcelona & Madrid"
+
+lead_segments: [A, B, SIN_WEB]
+
+focus_industries: [restaurante, bar_cafeteria]
+
+# Nur diese Städte (Schlüssel aus cities.yaml). Firmen aus Vororten, die die Suche mitliefert,
+# werden mit Begründung aussortiert.
+only_cities: [barcelona, madrid]
+
+segments:
+  A:
+    # Gastronomen haben niedrigere Kundenwerte als Kliniken: Can-Pay-Schwellen etwas tiefer
+    can_pay_min: 62
+  B:
+    near_can_pay_min: 52
+  sin_web:
+    can_pay_min: 55
+  # OSM liefert für Lokale kaum Signale (keine Bewertungen)
+  min_confidence: 0.4
+  discard:
+    can_pay_below: 52
+
+upsell:
+  # Diese Pakete bekommt jeder Lead (fest im Paket des ersten Monats)
+  always: [resevit]
+
+# Satz im Gesprächsaufhänger vor dem Abschluss
+hook_offer_es: >-
+  Además, el primer mes le incluimos resev.it, una app que conecta reservas, Google,
+  Instagram y WhatsApp en un solo sitio.
+
+exclude:
+  require_phone: true
+  require_email: true
+
+# "Ohne Website" laut OSM erst glauben, nachdem verify-web naheliegende Domains geprüft hat
+require_web_check: true

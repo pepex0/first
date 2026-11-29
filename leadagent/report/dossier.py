@@ -26,6 +26,7 @@ FEATURES: list[tuple[str, list[str], str | None]] = [
     ("Klick-zum-Anrufen", ["no_click_to_call"], None),
     ("WhatsApp-Button", ["no_whatsapp"], None),
     ("Online-Termin / Reservierung", ["no_booking"], "booking"),
+    ("Speisekarte online (nicht nur PDF)", ["no_menu", "menu_pdf_only"], "menu"),
     ("Klarer Call-to-Action", ["no_clear_cta"], None),
     ("Kontaktformular", ["no_contact_form"], None),
     ("Karte / Anfahrt", ["no_map"], None),
@@ -169,6 +170,8 @@ def features(findings: list[dict], industry: dict, city: dict | None, has_psi: b
             continue
         if cond == "booking" and not industry.get("booking_relevant"):
             continue
+        if cond == "menu" and not industry.get("menu_relevant"):
+            continue
         if cond == "tourist" and not (city and city.get("tourist")):
             continue
         hit = [ids[i] for i in neg if i in ids]
@@ -224,11 +227,14 @@ def pitch_points(biz: dict, findings: list[dict], extras: dict) -> list[dict]:
 
 
 def upsell_plan(tags: list[str], cfg: AppConfig, finding_ids: set[str] | None = None,
-                site_signals: dict | None = None, city: dict | None = None) -> dict:
-    """Ab Start (durch konkrete Mängel/Signale begründet), dann Monat 2 und Monat 3."""
+                site_signals: dict | None = None, city: dict | None = None, industry_key: str | None = None) -> dict:
+    """Festes Paket im ersten Monat, ab Start (durch konkrete Mängel/Signale begründet), dann Monat 2 und 3."""
     finding_ids = finding_ids or set()
     offers = [dict(key=t, **cfg.upsells[t]) for t in tags if t in cfg.upsells]
+    offers = [o for o in offers if not o.get("for_industries") or industry_key in o["for_industries"]]
     offers.sort(key=lambda o: o["priority"])
+    bundle = [{**o, "why": o.get("start_why", "")} for o in offers if o.get("month1_bundle")]
+    offers = [o for o in offers if not o.get("month1_bundle")]
     start = []
     for o in offers:
         hit = set(o.get("start_when") or []) & finding_ids
@@ -239,7 +245,7 @@ def upsell_plan(tags: list[str], cfg: AppConfig, finding_ids: set[str] | None = 
             hit = {sig}
         if hit:
             start.append({**o, "why": o.get("start_why", "")})
-    start = start[:2]
+    start = bundle + start[:2]
     rest = [o for o in offers if o["key"] not in {s["key"] for s in start}]
     m2 = [o for o in rest if o["month"] <= 2][:2]
     rest = [o for o in rest if o not in m2]
@@ -306,7 +312,8 @@ def build_dossier_entry(biz: dict, cfg: AppConfig, old: dict | None) -> dict:
         "pitch": pitch_points(biz, findings, site) if kind == "own" else SIN_WEB_PITCH,
         "hook_es": biz.get("hook_es"), "website_kind": kind,
         "skeleton": skeleton(ds, biz, biz.get("upsell_tags") or [], old),
-        "upsell": upsell_plan(biz.get("upsell_tags") or [], cfg, {f["id"] for f in findings}, site, city),
+        "upsell": upsell_plan(biz.get("upsell_tags") or [], cfg, {f["id"] for f in findings}, site, city,
+                              industry["key"]),
         "screenshot_desktop": biz.get("screenshot_desktop"), "screenshot_mobile": biz.get("screenshot_mobile"),
     }
 
@@ -350,11 +357,13 @@ CTA = {"clinica_dental": ("Pide tu cita", "Cita"), "clinica_estetica": ("Reserva
        "fisioterapia": ("Reserva tu sesión", "Reservar"), "inmobiliaria": ("Valora tu vivienda gratis", "Valorar"),
        "gestoria": ("Pide presupuesto", "Presupuesto"), "reformas": ("Pide presupuesto gratis", "Presupuesto"),
        "taller": ("Pide cita para tu coche", "Cita"), "hotel": ("Reserva directa", "Reservar"),
-       "academia": ("Clase de prueba gratis", "Prueba")}
+       "academia": ("Clase de prueba gratis", "Prueba"), "restaurante": ("Reservar mesa", "Reservar"),
+       "bar_cafeteria": ("Reserva tu mesa", "Reservar")}
 HERO = {"clinica_dental": "Tu dentista en {c}", "clinica_estetica": "Medicina estética en {c}",
         "fisioterapia": "Fisioterapia en {c}", "inmobiliaria": "Tu inmobiliaria en {c}",
         "gestoria": "Tu asesoría en {c}", "reformas": "Reformas en {c}", "taller": "Tu taller en {c}",
-        "hotel": "Tu hotel en {c}", "academia": "Aprende en {c}"}
+        "hotel": "Tu hotel en {c}", "academia": "Aprende en {c}", "restaurante": "Cocina con alma en {c}",
+        "bar_cafeteria": "Tu bar en {c}"}
 
 
 def render_dossier(entries: list[dict], cfg: AppConfig, path: Path, embed_screens: bool = True) -> Path:
@@ -392,7 +401,7 @@ def render_dossier(entries: list[dict], cfg: AppConfig, path: Path, embed_screen
         design_types=dts,
         entries=entries, generated=date.today().strftime("%d.%m.%Y"),
         headline=headline, legend=legend, exclusion_note=excl,
-        page_title="Lead-Dossier Agent 2" if cfg.profile else "Lead-Dossier Webs Mejorables",
+        page_title=cfg.scoring.get("title") or ("Lead-Dossier Agent 2" if cfg.profile else "Lead-Dossier Webs Mejorables"),
         specimen_fonts_url=f"https://fonts.googleapis.com/css2?{fam}&display=swap",
     )
     path.parent.mkdir(parents=True, exist_ok=True)

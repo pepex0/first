@@ -3,6 +3,18 @@
 #   priority: kleiner = zuerst anbieten
 #   start_when: Mängel-IDs, bei denen das Paket schon zum Launch angeboten wird ("ab Start")
 #   start_when_signal: Website-Signal (z. B. google_ads), das "ab Start" auslöst
+#   month1_bundle: true = gehört fest zum Paket im ersten Monat (zählt nicht gegen das Limit "ab Start")
+#   for_industries: nur für diese Branchen (Schlüssel aus industries.yaml)
+resevit:
+  name: "resev.it"
+  what: "Upscaling-App für Gastronomen, verbindet sich mit allem: Website, Google, Instagram, WhatsApp, Reservierungsportale und Kasse in einer App"
+  pitch_es: "Con resev.it todo queda conectado en una sola app: reservas, Google, Instagram y WhatsApp. El primer mes va incluido con su web nueva."
+  price: "im 1. Monat inklusive"
+  month: 1
+  priority: 0
+  month1_bundle: true
+  for_industries: [restaurante, bar_cafeteria]
+  start_why: "Fester Bestandteil des Startpakets für Gastronomen – im ersten Monat inklusive"
 legal_compliance:
   name: "Legal & Cookies Pro"
   what: "Cookie-Consent-Tool (RGPD), Rechtstexte jährlich aktualisiert, Einwilligungsprotokoll"

@@ -47,6 +47,8 @@ STRONG_CTA = re.compile(
     r"cita previa|book now|hablamos|te llamamos|quiero informacion"
 )
 CTA_TEXT = re.compile(r"cita|contact|reserv|presupuesto|llam|consulta|agenda|book")
+MENU_TEXT = re.compile(r"(?<![a-z])(carta|cartas|menu|menus|menu del dia|our menu|food menu|la carta|nuestra carta|"
+                       r"tapas|platos|degustacion|brunch|carta de vinos)(?![a-z])")
 BUTTON_CLASS = re.compile(r"btn|button|cta|boton", re.I)
 WHATSAPP = re.compile(r"wa\.me/|api\.whatsapp\.com|web\.whatsapp\.com|whatsapp://|joinchat|wa-chat|whatsapp-button|click-to-chat")
 MAP = re.compile(r"google\.[a-z.]+/maps|maps\.google\.|maps\.googleapis\.com|openstreetmap\.org|api\.mapbox\.com|leaflet")
@@ -278,6 +280,28 @@ def check_conversion(snap: dict, site: ParsedSite, ctx: CheckContext) -> list[Hi
     return hits
 
 
+def check_menu(snap: dict, site: ParsedSite, ctx: CheckContext) -> list[Hit]:
+    """Gastronomie: Speisekarte fehlt oder ist nur als PDF/Bild verlinkt."""
+    if not ctx.industry.get("menu_relevant"):
+        return []
+    def is_menu(l) -> bool:
+        raw = l.raw_href.strip().lower()
+        if raw in ("", "#") or raw.startswith(("javascript:", "tel:", "mailto:")):  # z. B. Hamburger-Button "Menú"
+            return False
+        return bool(MENU_TEXT.search(norm(l.text)) or MENU_TEXT.search(norm(re.sub(r"[-_/.#]", " ", raw))))
+
+    menu_links = [l for l in site.links if is_menu(l)]
+    pdf_links = [l for l in menu_links if re.search(r"\.(pdf|jpe?g|png)(\?|$)", l.raw_href.lower())]
+    html_links = [l for l in menu_links if l not in pdf_links]
+    # Karte direkt auf der Startseite (mehrere Preise in Euro)
+    prices_on_home = len(re.findall(r"\d{1,3}(?:[.,]\d{2})?\s?€|€\s?\d{1,3}", site.home.get_text(" ", strip=True)))
+    if html_links or prices_on_home >= 6:
+        return []
+    if pdf_links:
+        return [("menu_pdf_only", pdf_links[0].raw_href[:120])]
+    return [("no_menu", "")]
+
+
 # ----------------------------------------------------------------------------
 # SEO
 # ----------------------------------------------------------------------------
@@ -385,7 +409,7 @@ def check_i18n(snap: dict, site: ParsedSite, ctx: CheckContext) -> list[Hit]:
 
 ALL_CHECKS: list[Callable[[dict, ParsedSite, CheckContext], list[Hit]]] = [
     check_https, check_seo_spam, check_free_subdomain, check_mobile, check_psi, check_weight, check_tech, check_copyright,
-    check_broken_links, check_conversion, check_seo, check_legal, check_i18n,
+    check_broken_links, check_conversion, check_menu, check_seo, check_legal, check_i18n,
 ]
 
 
