@@ -275,6 +275,8 @@ def phone(screen, loc=(0, 0, 0), rot=(0, 0, 0), finish="black"):
         p = d.node_tree.nodes["Principled BSDF"]
         p.inputs["Coat Weight"].default_value = 0.16
         p.inputs["Coat Roughness"].default_value = 0.08
+        p.inputs["Roughness"].default_value = 0.18
+        p.inputs["Specular IOR Level"].default_value = 0.12
     return root
 
 
@@ -343,6 +345,9 @@ elif SHOT == 4:
     root.rotation_euler = (math.radians(4), 0, math.radians(-8))
     camera((0, -6.0, 0.25), (0, 0, 0.1), focal=85, fstop=2.4, focus=root)
 
+for ob in bpy.data.objects:
+    if any(ob.name.startswith(k) for k in ("Tile", "Badge", "Bar", "Bubble", "CallLog")):
+        ob.visible_glossy = False
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 sc.render.filepath = OUT
 bpy.ops.render.render(write_still=True)
