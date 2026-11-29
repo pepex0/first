@@ -63,9 +63,9 @@ kf(ph, "rotation_euler", [(0, (4, 0, -8)), (7.4, (4, 0, -8)), (8.3, (2, 0, 16)),
 noise(ph, "location", 0.025, 60, 0, DURATION, index=2)
 
 # ---------------------------------------------------------------- empty tables float in (0 - 2 s)
-tabs = [table_tile("TileT1", "lbl_t04.png", (-0.62, -0.55, 0.32), (8, -16, 12)),
-        table_tile("TileT2", "lbl_t06.png", (0.62, -0.7, 0.05), (-6, 14, -10)),
-        table_tile("TileT3", "lbl_t04.png", (-0.52, -0.85, -0.7), (12, 20, -8), size=0.27)]
+tabs = [table_tile("TileT1", "lbl_t04.png", (-0.47, -0.55, 0.32), (8, -16, 12)),
+        table_tile("TileT2", "lbl_t06.png", (0.47, -0.7, 0.05), (-6, 14, -10)),
+        table_tile("TileT3", "lbl_t04.png", (-0.42, -0.85, -0.7), (12, 20, -8), size=0.27)]
 for i, t in enumerate(tabs):
     end = tuple(t.location)
     start = (end[0] * 3.2, end[1] - 0.6, end[2] + 0.4)
@@ -77,7 +77,7 @@ for i, t in enumerate(tabs):
     show_between(t, 0, 7.65)
 # table 1 turns green when booked
 g1 = table_tile("TileT1g", "lbl_t44.png", tuple(tabs[0].location), (8, -16, 12))
-kf(g1, "location", [(5.55, tuple(tabs[0].location)), (7.2, tuple(tabs[0].location)), (7.6, (-1.98, -0.55, 0.32))], easing="EASE_OUT")
+kf(g1, "location", [(5.55, tuple(tabs[0].location)), (7.2, tuple(tabs[0].location)), (7.6, (-1.5, -0.55, 0.32))], easing="EASE_OUT")
 kf(g1, "scale", [(5.55, (0.6, 0.6, 0.6)), (5.75, (1.15, 1.15, 1.15)), (5.95, (1, 1, 1))], easing="EASE_OUT")
 show_between(g1, 5.55, 7.65)
 show_between(tabs[0], 0, 5.56)
@@ -107,8 +107,8 @@ for t, e in ((0, 0), (2.3, 0), (2.7, 160), (4.5, 160), (5.0, 0)):
 sw = disc_badge("BadgeClock", "#F07A3F", "clock", (0.44, -0.35, 0.62), r=0.11)
 kf(sw, "scale", [(0, (0, 0, 0)), (4.5, (0, 0, 0)), (4.75, (1.2, 1.2, 1.2)), (4.9, (1, 1, 1)), (7.1, (1, 1, 1)), (7.4, (0, 0, 0))], easing="EASE_OUT")
 kf(sw, "rotation_euler", [(4.5, (0, 0, 40)), (4.9, (0, 0, 0)), (5.55, (0, 0, 0)), (5.7, (0, 0, -12)), (5.9, (0, 0, 0))], easing="EASE_OUT", deg=True)
-sec = label_card("CardSec", 0.5, 0.19, (0.30, -0.95, 0.38), (4, 0, -6), "lbl_empty.png")
-number_decals(sec, "lbl_sec_", [(4.6, "0.5"), (4.78, "1.0"), (4.96, "1.5"), (5.14, "2.0"), (5.32, "2.5"), (5.5, "3.0")], 0.47, 0.176, (0, -0.0195, 0))
+sec = label_card("CardSec", 0.46, 0.175, (0.24, -0.95, 0.38), (4, 0, -6), "lbl_empty.png")
+number_decals(sec, "lbl_sec_", [(4.6, "0.5"), (4.78, "1.0"), (4.96, "1.5"), (5.14, "2.0"), (5.32, "2.5"), (5.5, "3.0")], 0.43, 0.162, (0, -0.0195, 0))
 kf(sec, "scale", [(0, (0, 0, 0)), (4.5, (0, 0, 0)), (4.75, (1, 1, 1)), (7.1, (1, 1, 1)), (7.4, (0, 0, 0))], interp="BACK", easing="EASE_OUT")
 kf(sec, "scale", [(5.5, (1, 1, 1)), (5.62, (1.12, 1.12, 1.12)), (5.8, (1, 1, 1))], easing="EASE_OUT")
 show_between(sec, 4.5, 7.45)
@@ -125,10 +125,10 @@ for t, v in ((0, 0.0), (8.1, 0.0), (10.7, 0.86)):
 for o in (tr, ro):
     kf(o, "scale", [(0, (0.6, 0.6, 0.6)), (7.7, (0.6, 0.6, 0.6)), (8.2, (1, 1, 1)), (10.95, (1, 1, 1)), (11.3, (0.6, 0.6, 0.6))], easing="EASE_OUT")
     show_between(o, 7.7, 11.3)
-occ = label_card("CardOcc", 0.5, 0.29, (0.34, -0.85, -0.6), (4, 0, -8), "lbl_empty.png")
+occ = label_card("CardOcc", 0.5, 0.29, (0.22, -0.85, -0.6), (4, 0, -8), "lbl_empty.png")
 decal("OccCap", os.path.join(TEX, "lbl_occ_cap.png"), 0.42, 0.07, (0, -0.0195, 0.095), occ, strength=1.6)
 number_decals(occ, "lbl_occ_", [(8.1, 0), (8.45, 15), (8.8, 30), (9.2, 45), (9.6, 60), (10.1, 75), (10.7, 86)], 0.4, 0.2, (0, -0.0195, -0.03))
-kf(occ, "location", [(0, (1.9, -0.85, -0.6)), (7.9, (1.9, -0.85, -0.6)), (8.35, (0.34, -0.85, -0.6)), (10.85, (0.34, -0.85, -0.6)), (11.2, (1.9, -0.85, -0.5))], easing="EASE_OUT")
+kf(occ, "location", [(0, (1.9, -0.85, -0.6)), (7.9, (1.9, -0.85, -0.6)), (8.35, (0.22, -0.85, -0.6)), (10.85, (0.22, -0.85, -0.6)), (11.2, (1.9, -0.85, -0.5))], easing="EASE_OUT")
 show_between(occ, 7.9, 11.25)
 
 # ---------------------------------------------------------------- 412 reservations card (12.9 s)
@@ -146,7 +146,7 @@ for t, v in ((0, 0.0), (15.0, 0.0), (16.3, 0.982)):
 for o in (tr2, rg):
     kf(o, "scale", [(0, (0.6, 0.6, 0.6)), (14.7, (0.6, 0.6, 0.6)), (15.1, (1, 1, 1)), (16.9, (1, 1, 1)), (17.2, (0.6, 0.6, 0.6))], easing="EASE_OUT")
     show_between(o, 14.7, 17.2)
-ns = label_card("CardNoShow", 0.46, 0.23, (0.3, -0.85, -0.62), (4, 0, -6), "lbl_noshow.png")
+ns = label_card("CardNoShow", 0.46, 0.23, (0.2, -0.85, -0.62), (4, 0, -6), "lbl_noshow.png")
 kf(ns, "scale", [(0, (0, 0, 0)), (15.25, (0, 0, 0)), (15.6, (1.12, 1.12, 1.12)), (15.8, (1, 1, 1)), (16.9, (1, 1, 1)), (17.15, (0, 0, 0))], easing="EASE_OUT")
 show_between(ns, 15.25, 17.17)
 confetti(16.3, (0.0, -0.3, 0.45), n=34, seed=22)

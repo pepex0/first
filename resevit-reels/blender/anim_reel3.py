@@ -69,12 +69,13 @@ kf(sw, "scale", [(0, (0.4, 0.4, 0.4)), (0.4, (1.05, 1.05, 1.05)), (0.6, (1, 1, 1
 kf(sw, "rotation_euler", [(0, (8, 0, -20)), (0.6, (4, 0, -6)), (1.75, (2, 0, 4))], easing="EASE_OUT", deg=True)
 kf(hand_pivot, "rotation_euler", [(0, (0, 0, 0)), (0.55, (0, 0, 0)), (0.68, (0, 6, 0))], interp="BACK", easing="EASE_OUT", deg=True)
 show_between(sw, 0, 2.1)
+show_between(ph, 1.75, 99)
 
 # ---------------------------------------------------------------- today: KPI glass cards pop out of the screen (2.3 - 6 s)
-kpis = [("CardRev", "card_r3_rev.png", (-0.55, -0.72, 0.42), (4, 0, 10)), ("CardStaff", "card_r3_staff.png", (0.56, -0.78, 0.22), (4, 0, -10)),
-        ("CardGuests", "card_r3_guests.png", (-0.56, -0.82, -0.3), (4, 0, 10)), ("CardOcc", "card_r3_occ.png", (0.55, -0.88, -0.55), (4, 0, -10))]
+kpis = [("CardRev", "card_r3_rev.png", (-0.3, -0.85, 0.44), (4, 0, 10)), ("CardStaff", "card_r3_staff.png", (0.3, -0.9, 0.2), (4, 0, -10)),
+        ("CardGuests", "card_r3_guests.png", (-0.3, -0.95, -0.28), (4, 0, 10)), ("CardOcc", "card_r3_occ.png", (0.3, -1.0, -0.55), (4, 0, -10))]
 for i, (n, png, loc, rot) in enumerate(kpis):
-    c = label_card(n, 0.62, 0.213, loc, rot, png)
+    c = label_card(n, 0.5, 0.172, loc, rot, png)
     t0 = 2.4 + i * 0.2
     kf(c, "location", [(0, (loc[0] * 0.2, -0.1, loc[2] * 0.5)), (t0, (loc[0] * 0.2, -0.1, loc[2] * 0.5)), (t0 + 0.45, loc), (5.7, loc), (6.05, (loc[0] * 3.2, loc[1], loc[2]))], easing="EASE_OUT")
     kf(c, "scale", [(t0, (0.2, 0.2, 0.2)), (t0 + 0.45, (1, 1, 1))], easing="EASE_OUT")
@@ -105,8 +106,8 @@ for t, v in ((0, 0.0), (6.5, 0.0), (8.4, 0.81)):
 for o in (tr, ry):
     kf(o, "scale", [(0, (0.6,) * 3), (6.1, (0.6,) * 3), (6.6, (1,) * 3), (9.85, (1,) * 3), (10.2, (0.6,) * 3)], easing="EASE_OUT")
     show_between(o, 6.1, 10.2)
-mc = label_card("CardMonth", 0.46, 0.23, (0.34, -0.85, -0.6), (4, 0, -8), "lbl_month.png")
-kf(mc, "location", [(0, (1.9, -0.85, -0.6)), (7.0, (1.9, -0.85, -0.6)), (7.45, (0.34, -0.85, -0.6)), (9.8, (0.34, -0.85, -0.6)), (10.15, (1.9, -0.85, -0.5))], easing="EASE_OUT")
+mc = label_card("CardMonth", 0.46, 0.23, (0.22, -0.85, -0.6), (4, 0, -8), "lbl_month.png")
+kf(mc, "location", [(0, (1.9, -0.85, -0.6)), (7.0, (1.9, -0.85, -0.6)), (7.45, (0.22, -0.85, -0.6)), (9.8, (0.22, -0.85, -0.6)), (10.15, (1.9, -0.85, -0.5))], easing="EASE_OUT")
 show_between(mc, 7.0, 10.2)
 
 # ---------------------------------------------------------------- chart: 3D bars grow behind the phone (10 - 14 s)
@@ -137,13 +138,13 @@ for i in range(9):
     c = bpy.context.active_object; c.name = f"PropCoin{i}"
     bm = c.modifiers.new("Bevel", "BEVEL"); bm.width, bm.segments = 0.008, 4
     c.data.materials.append(gold); bpy.ops.object.shade_smooth()
-    rest = (-0.62 + (i % 2) * 0.012, -0.7, -0.78 + i * 0.036)
+    rest = (-0.44 + (i % 2) * 0.012, -0.75, -0.78 + i * 0.036)
     t0 = 14.6 + i * 0.12
     kf(c, "location", [(0, (rest[0], rest[1], 2.2)), (t0, (rest[0], rest[1], 2.2)), (t0 + 0.38, rest), (17.3, rest), (17.6, (rest[0] - 1.6, rest[1], rest[2]))], interp="BOUNCE", easing="EASE_OUT")
     kf(c, "rotation_euler", [(t0, (40, 20, 0)), (t0 + 0.38, (0, 0, i * 25))], easing="EASE_OUT", deg=True)
     show_between(c, t0, 17.62)
-ct = label_card("CardTotal", 0.62, 0.213, (0.52, -0.82, 0.34), (4, 0, -10), "card_r3_total.png"); pop_in_out(ct, 15.3, 17.25)
-cti = label_card("CardTips", 0.62, 0.213, (0.52, -0.9, -0.2), (4, 0, -10), "card_r3_tips.png"); pop_in_out(cti, 15.8, 17.25)
+ct = label_card("CardTotal", 0.5, 0.172, (0.27, -0.9, 0.36), (4, 0, -10), "card_r3_total.png"); pop_in_out(ct, 15.3, 17.25)
+cti = label_card("CardTips", 0.5, 0.172, (0.27, -0.95, -0.15), (4, 0, -10), "card_r3_tips.png"); pop_in_out(cti, 15.8, 17.25)
 
 # ---------------------------------------------------------------- result: green 3D trend arrow + card + confetti (17.5 - 20 s)
 cu = bpy.data.curves.new("PropArrow", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 0.045; cu.bevel_resolution = 8
@@ -166,7 +167,7 @@ head.location = (0.62 + 0.06 * math.cos(ang), 0, 0.48 + 0.06 * math.sin(ang))
 head.rotation_euler = (0, D2R(90) - ang, 0)
 kf(head, "scale", [(0, (0, 0, 0)), (19.05, (0, 0, 0)), (19.3, (1.25, 1.25, 1.25)), (19.45, (1, 1, 1))], easing="EASE_OUT")
 show_between(arrow, 18.0, 20.0); show_between(head, 19.0, 20.0)
-cr = label_card("CardResult", 0.62, 0.213, (-0.3, -0.95, 0.42), (4, 0, 8), "card_r3_result.png"); pop_in_out(cr, 18.9, 19.85)
+cr = label_card("CardResult", 0.5, 0.172, (-0.22, -0.95, -0.62), (4, 0, 8), "card_r3_result.png"); pop_in_out(cr, 18.9, 19.85)
 confetti(19.25, (0.4, -0.6, 0.2), n=34, seed=31)
 
 # ---------------------------------------------------------------- end card + camera

@@ -60,7 +60,7 @@ disp = bpy.data.objects["Display"]
 states = [("s_r4_scan.png", 0, 0, "base"), ("s_r4_finance_0.png", 6.0, 6.45, "slide")]
 states += [(f"s_r4_finance_{k}.png", 6.7 + i * 0.25, 6.7 + i * 0.25, "cut") for i, k in enumerate([0.33, 0.66, 1])]
 states += [("s_r4_closings_21.png", 9.4, 9.9, "slide")]
-states += [(f"s_r4_closings_{n}.png", 10.6 + i * 0.25, 10.6 + i * 0.25, "cut") for i, n in enumerate([16, 11, 6, 2, 0])]
+states += [(f"s_r4_closings_{n}.png", 11.35 + i * 0.12, 11.35 + i * 0.12, "cut") for i, n in enumerate([16, 11, 6, 2, 0])]
 states += [("s_r4_payroll_0.png", 13.0, 13.5, "slide")]
 states += [(f"s_r4_payroll_{n}.png", 14.35 + i * 0.4, 14.35 + i * 0.4, "cut") for i, n in enumerate([2, 4, 6, 8])]
 dmat, dp = screen_stack(disp, states)
@@ -126,8 +126,8 @@ data = label_card("CardData", 0.7, 0.309, (0, -0.9, 0.15), (4, 0, -4), "card_r4_
 kf(data, "location", [(0, (0, -0.95, -0.4)), (4.4, (0, -0.95, -0.4)), (4.9, (0, -0.9, 0.15)), (5.85, (0, -0.9, 0.15)), (6.35, (0.0, -0.06, 0.25))], easing="EASE_IN_OUT")
 kf(data, "scale", [(4.4, (0.3, 0.3, 0.3)), (4.9, (1, 1, 1)), (5.85, (1, 1, 1)), (6.35, (0.12, 0.12, 0.12))], easing="EASE_OUT")
 show_between(data, 4.4, 6.37)
-fi = chunky_icon("IconFile", "#F5C451", "file", (-0.6, -0.75, 0.42), (6, -14, 12), size=0.28)
-ci = chunky_icon("IconEuro", "#2FCB7A", "euro", (0.6, -0.85, -0.5), (-6, 14, -12), size=0.26)
+fi = chunky_icon("IconFile", "#F5C451", "file", (-0.46, -0.75, 0.42), (6, -14, 12), size=0.28)
+ci = chunky_icon("IconEuro", "#2FCB7A", "euro", (0.46, -0.85, -0.5), (-6, 14, -12), size=0.26)
 for ic, t0 in ((fi, 6.4), (ci, 6.6)):
     end = tuple(ic.location)
     kf(ic, "location", [(0, (end[0] * 3, end[1], end[2])), (t0, (end[0] * 3, end[1], end[2])), (t0 + 0.5, end), (9.0, end), (9.35, (end[0] * 3, end[1], end[2]))], easing="EASE_OUT")
