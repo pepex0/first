@@ -1,2 +1,2 @@
-build/frames/
-build/*.wav
+build*/frames/
+build*/*.wav

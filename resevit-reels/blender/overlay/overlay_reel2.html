@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Reel 1 overlay</title>
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  html, body, #frame { background: transparent !important; }
+  #frame::before { display: none; }
+  .cap { text-shadow: 0 6px 40px rgba(0,0,0,.75), 0 2px 8px rgba(0,0,0,.5); }
+  #endtxt { position:absolute; left:0; right:0; top:1130px; display:flex; flex-direction:column; align-items:center; gap:40px; }
+  #endtxt .w { font-size:132px; font-weight:900; letter-spacing:-4px; }
+  #endtxt .t { font-size:62px; font-weight:700; letter-spacing:-1.5px; color:#e9e9ee; height:80px; }
+  #endtxt .t span { display:inline-block; margin:0 9px; }
+  #endtxt .p { margin-top:30px; padding:26px 70px; border-radius:999px; background:#F07A3F; color:#fff; font-size:54px; font-weight:800; box-shadow:0 20px 60px rgba(240,122,63,.5); }
+</style></head>
+<body>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/ui.js"></script>
+<script>
+// Transparent 2D layer over the Blender take: brand, captions, end-card text + the SFX cue list.
+const { $ } = RV;
+UI.skeleton();
+$('#frame').style.background = 'transparent';
+['#gridbg', '#vignette', '#grain'].forEach((s) => $(s).remove());
+const R = RV.Reel({ duration: 20 });
+const { tl, POP } = R;
+
+R.brand(.1, 2.0);
+R.caption('Empty tables?', 0.05, 1.0, true);
+R.caption('<em>Not for long.</em>', 1.0, 2.0, true);
+R.caption('New *booking.*', 2.1, 4.5);
+R.caption('Table booked in *3 seconds.*', 4.6, 7.4);
+R.caption('Three rooms. *One view.*', 8.3, 10.95);
+R.caption('*412* reservations this month.', 11.75, 14.45);
+R.caption('Almost *no no-shows.*', 15.2, 16.95);
+// end-card text under the 3D logo tile
+const end = UI.el(`<div id="endtxt"><div class="w">Resev.it</div><div class="t"><span>Your</span><span>restaurant.</span><span>One</span><span>app.</span></div><div class="p">resev.it</div></div>`, $('#frame'));
+tl.fromTo('#endtxt .w', { autoAlpha: 0, y: 40, scale: .9 }, { autoAlpha: 1, y: 0, scale: 1, duration: .5, ease: POP }, 17.95);
+document.querySelectorAll('#endtxt .t span').forEach((s, i) => {
+  tl.fromTo(s, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .3, ease: POP }, 18.40 + i * .28);
+  R.sfx(18.40 + i * .28, 'type', .5);
+});
+tl.fromTo('#endtxt .p', { y: 260, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .5, ease: POP }, 19.50);
+R.sfx(19.50, 'pop', .8);
+
+
+R.sfx(0.1, 'pop', 0.8);
+R.sfx(0.28, 'pop', 0.8);
+R.sfx(0.46, 'pop', 0.8);
+R.sfx(2.05, 'whoosh', 0.7);
+R.sfx(2.55, 'thud', 0.8);
+R.sfx(2.7, 'ping', 0.5);
+R.sfx(4.6, 'whoosh', 0.9);
+R.sfx(4.6, 'stopwatch', 0.45);
+R.sfx(4.779999999999999, 'stopwatch', 0.45);
+R.sfx(4.96, 'stopwatch', 0.45);
+R.sfx(5.14, 'stopwatch', 0.45);
+R.sfx(5.319999999999999, 'stopwatch', 0.45);
+R.sfx(5.5, 'stopwatch', 0.45);
+R.sfx(5.5, 'cash', 1);
+R.sfx(5.58, 'confetti', 0.7);
+R.sfx(7.4, 'whoosh', 0.9);
+R.sfx(8.1, 'sweep', 0.7);
+R.sfx(8.7, 'whoosh', 0.6);
+R.sfx(9.75, 'whoosh', 0.6);
+R.sfx(8.45, 'tick', 0.5);
+R.sfx(8.8, 'tick', 0.5);
+R.sfx(9.2, 'tick', 0.5);
+R.sfx(9.6, 'tick', 0.5);
+R.sfx(10.1, 'tick', 0.5);
+R.sfx(10.7, 'tick', 0.5);
+R.sfx(10.7, 'ping', 0.6);
+R.sfx(11.0, 'whoosh', 0.9);
+R.sfx(11.95, 'tick', 0.55);
+R.sfx(12.15, 'tick', 0.55);
+R.sfx(12.35, 'tick', 0.55);
+R.sfx(12.55, 'tick', 0.55);
+R.sfx(12.75, 'tick', 0.55);
+R.sfx(12.95, 'tick', 0.55);
+R.sfx(12.95, 'pop', 0.9);
+R.sfx(14.5, 'whoosh', 0.9);
+R.sfx(15.0, 'sweep', 0.8);
+R.sfx(15.25, 'pop', 0.8);
+R.sfx(16.3, 'ping', 0.9);
+R.sfx(16.3, 'confetti', 0.8);
+R.sfx(16.95, 'whoosh', 1);
+R.sfx(17.6, 'logo', 1);
+R.finish();
+</script>
+</body></html>
