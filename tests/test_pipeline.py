@@ -180,3 +180,17 @@ def test_chain_detected_by_name_and_unverified_sin_web(cfg):
     osm["notes"] = "web-check"
     osm["source_email"] = "info@clinicadentalsol.es"
     assert score_business(osm, None, cfg2)["segment"] == "SIN_WEB"
+
+
+def test_upsell_start_and_design_types(cfg):
+    from leadagent.report.dossier import choose_design_type, classify_old_design, upsell_plan
+    plan = upsell_plan(["legal_compliance", "booking", "seo", "google_ads", "reviews_management"], cfg,
+                       {"no_cookie_banner", "no_booking"}, {"ads": []}, {"tier": 1})
+    assert [o["key"] for o in plan["start"]] == ["legal_compliance", "booking"]
+    assert all(o["key"] not in ("legal_compliance", "booking") for o in plan["month2"] + plan["month3"])
+    plan = upsell_plan(["google_ads", "seo"], cfg, set(), {"ads": ["google_ads"]}, None)
+    assert [o["key"] for o in plan["start"]] == ["google_ads"]
+    assert choose_design_type(cfg, "reformas", {"can_pay": 60})["key"] == "obra_solida"
+    assert choose_design_type(cfg, "clinica_dental", {"can_pay": 90})["key"] == "clinica_premium"
+    assert classify_old_design("own", [{"id": "no_viewport"}], None)[0].startswith("Nur Desktop")
+    assert classify_old_design("none", [], None)[0] == "Keine Website"

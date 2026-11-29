@@ -101,7 +101,7 @@ td.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
 .hook { background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; font-style: italic; margin-top: 12px; }
 .sk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-size: 0.92rem; }
-.upsell { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.upsell { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .month { display: grid; gap: 10px; align-content: start; }
 .offer { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; }
 .offer .row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -122,7 +122,7 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
     <span class="eyebrow">Lead-Dossier · {{ generated }}</span>
     <h1>{{ headline }}</h1>
     <p class="lede">Pro Firma: was die Website heute hat und was fehlt, das alte und ein neues Design-System,
-      Verkaufsargumente auf Spanisch, das Gerüst der neuen Website und was wir in Monat 2–3 dazuverkaufen.
+      Verkaufsargumente auf Spanisch, das Gerüst der neuen Website, den passenden Design-Typ und was wir ab Start und in Monat 2–3 dazuverkaufen.
       {{ exclusion_note }}</p>
     <div class="legend">
       {% for code, text in legend %}<span><span class="seg {{ code }}">{{ code }}</span> {{ text }}</span>{% endfor %}
@@ -131,11 +131,28 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
     </div>
   </header>
 
+  {% if design_types %}
+  <section aria-labelledby="types-h">
+    <h2 id="types-h" class="eyebrow" style="margin-bottom:10px">Design-Typen (Vorlagen für die neuen Websites)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Typ</th><th>Für</th><th>Stil</th><th>Schriften</th><th>Aufbau</th><th>Abo-Vorschlag</th><th>Leads</th></tr></thead>
+        <tbody>
+        {% for t in design_types %}
+          <tr><td><b>{{ t.name }}</b>{% if t.premium %} <span class="tag">Premium</span>{% endif %}</td><td>{{ t.for_labels }}</td><td>{{ t.style }}</td>
+              <td>{{ t.fonts|join(' · ') }}</td><td>{{ t.layout }}</td><td class="mono">{{ t.price }}</td><td class="num">{{ t.count }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+
   <section aria-labelledby="overview-h">
     <h2 id="overview-h" class="eyebrow" style="margin-bottom:10px">Übersicht</h2>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>#</th><th>Firma</th><th>Seg.</th><th>Branche</th><th>Telefon</th><th>E-Mail</th><th>Can Pay</th><th>Schwäche</th><th>Größter Hebel</th></tr></thead>
+        <thead><tr><th>#</th><th>Firma</th><th>Seg.</th><th>Branche</th><th>Telefon</th><th>E-Mail</th><th>Can Pay</th><th>Schwäche</th><th>Design alt → neu</th><th>Upsell ab Start</th><th>Größter Hebel</th></tr></thead>
         <tbody>
         {% for e in entries %}
           <tr>
@@ -147,6 +164,8 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
             <td class="mono">{{ e.emails[0] if e.emails else '–' }}</td>
             <td class="num">{{ e.can_pay|round|int }}</td>
             <td class="num">{{ e.weakness|round|int if e.weakness is not none else '–' }}</td>
+            <td>{{ e.old_type.name }} → {{ e.design_type.name if e.design_type else '–' }}</td>
+            <td>{{ e.upsell.start|map(attribute='name')|join(', ') or '–' }}</td>
             <td>{{ e.pitch[0].problem if e.pitch else '–' }}</td>
           </tr>
         {% endfor %}
@@ -197,6 +216,7 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
     <div class="design">
       <div class="ds">
         <h3>Altes Design-System</h3>
+        <p><span class="tag warn">{{ e.old_type.name }}</span> <span class="empty">{{ e.old_type.why }}</span></p>
         {% if e.old_design %}
           <div class="swatches">
             {% for c, pct in e.old_design.backgrounds[:4] %}<div class="sw"><i style="background: {{ c }}"></i><span>{{ c }} · Fläche {{ pct }}%</span></div>{% endfor %}
@@ -215,6 +235,7 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
       </div>
       <div class="ds">
         <h3>Neues Design-System</h3>
+        {% if e.design_type %}<p><span class="tag" style="background: var(--accent-soft); color: var(--accent)">Design-Typ: {{ e.design_type.name }}</span> <span class="empty">{{ e.design_type.layout }} · Abo-Vorschlag {{ e.design_type.price }}</span></p>{% endif %}
         <p class="empty">{{ e.new_design.style }}. {{ e.new_design.rationale }}</p>
         <div class="swatches">
           {% for k, c in t.items() %}<div class="sw"><i style="background: {{ c }}"></i><span>{{ k }}<br>{{ c }}</span></div>{% endfor %}
@@ -265,16 +286,17 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
     <div>
       <h3>Upsell nach dem Launch</h3>
       <div class="upsell" style="margin-top:10px">
-        {% for label, offers in [('Monat 2', e.upsell.month2), ('Monat 3', e.upsell.month3)] %}
+        {% for label, offers in [('Ab Start (mit dem Website-Abo)', e.upsell.start), ('Monat 2', e.upsell.month2), ('Monat 3', e.upsell.month3)] %}
         <div class="month">
           <span class="eyebrow">{{ label }}</span>
           {% for o in offers %}
             <div class="offer">
               <div class="row"><b>{{ o.name }}</b><span class="price">{{ o.price }}</span></div>
               <span class="what">{{ o.what }}</span>
+              {% if o.why %}<span class="what"><b>Warum ab Start:</b> {{ o.why }}</span>{% endif %}
               <span class="es" lang="es">«{{ o.pitch_es }}»</span>
             </div>
-          {% else %}<p class="empty">Kein passendes Paket – Fokus auf Website-Abo.</p>{% endfor %}
+          {% else %}<p class="empty">Kein passendes Paket.</p>{% endfor %}
         </div>
         {% endfor %}
       </div>

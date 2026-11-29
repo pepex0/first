@@ -1,6 +1,8 @@
 # Upsell-Pakete für Monat 2–3 (nach Launch der Website). Preise sind Vorschläge pro Monat.
 #   month:    frühester sinnvoller Monat
 #   priority: kleiner = zuerst anbieten
+#   start_when: Mängel-IDs, bei denen das Paket schon zum Launch angeboten wird ("ab Start")
+#   start_when_signal: Website-Signal (z. B. google_ads), das "ab Start" auslöst
 legal_compliance:
   name: "Legal & Cookies Pro"
   what: "Cookie-Consent-Tool (RGPD), Rechtstexte jährlich aktualisiert, Einwilligungsprotokoll"
@@ -8,6 +10,8 @@ legal_compliance:
   price: "15–30 €/Monat"
   month: 2
   priority: 1
+  start_when: [no_cookie_banner, cookies_before_consent, no_aviso_legal, aviso_legal_incomplete, no_privacy_policy, no_cookie_policy]
+  start_why: "Rechtliche Lücken – direkt beim Launch schließen"
 booking:
   name: "Online-Termine"
   what: "Terminbuchung/Reservas mit Erinnerung per SMS/E-Mail, Anbindung an bestehende Agenda"
@@ -15,6 +19,8 @@ booking:
   price: "30–60 €/Monat"
   month: 2
   priority: 2
+  start_when: [no_booking]
+  start_why: "Online-Termine sind für Kliniken Kernnutzen – gleich mit einbauen"
 whatsapp_chatbot:
   name: "WhatsApp & Chatbot"
   what: "WhatsApp-Business-Button, Chatbot für FAQ und Terminanfragen außerhalb der Öffnungszeiten"
@@ -43,6 +49,8 @@ google_ads:
   price: "100–250 €/Monat + Werbebudget"
   month: 3
   priority: 6
+  start_when_signal: google_ads
+  start_why: "Schaltet schon Google Ads – Conversion-Tracking und Landingpage sofort, sonst verbrennt Budget"
 multilingual:
   name: "Mehrsprachigkeit"
   what: "EN/DE/FR-Version, übersetzte Leistungsseiten, hreflang-SEO"
@@ -50,6 +58,9 @@ multilingual:
   price: "40–80 €/Monat"
   month: 3
   priority: 7
+  start_when: [spanish_only_tourist]
+  start_tier_max: 1
+  start_why: "Großstadt mit viel internationaler Kundschaft – Englisch gleich zum Start"
 maintenance_plus:
   name: "Wartung+"
   what: "Tägliche Backups, Sicherheits-Monitoring, 2 Std. Inhaltsänderungen pro Monat"
@@ -57,3 +68,5 @@ maintenance_plus:
   price: "25–50 €/Monat"
   month: 2
   priority: 8
+  start_when: [seo_spam, old_cms, old_jquery, ssl_invalid]
+  start_why: "Gehackte oder veraltete Technik – Sicherheit ab Tag 1"

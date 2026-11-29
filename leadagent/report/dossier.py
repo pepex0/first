@@ -76,7 +76,51 @@ def accessible_primary(hex_color: str, min_ratio: float = 4.5) -> str:
     return cur
 
 
-def new_design_system(old: dict | None, ds: dict, industry_label: str) -> dict:
+OLD_TYPES = {
+    "retro": ("Retro (vor 2012)", "Flash oder Tabellenlayout – technisch aus einer anderen Zeit"),
+    "desktop_only": ("Nur Desktop (ca. 2010–2016)", "nicht für Handys gebaut, wird dort winzig angezeigt"),
+    "builder": ("Baukasten-Website", "Wix, Duda, Jimdo & Co. oder Gratis-Adresse – wenig individuell, schwer erweiterbar"),
+    "wp_template": ("WordPress-Theme von der Stange", "Standard-Theme mit Page-Builder, wirkt austauschbar und ist oft langsam"),
+    "heavy_modern": ("Modern, aber schwer", "zeitgemäßes Aussehen, aber langsam und mit Lücken bei Kontakt und Recht"),
+    "custom": ("Individuell, gealtert", "eigene Website, aber erkennbar in die Jahre gekommen"),
+    "none": ("Keine Website", "nur Telefon, Social Media oder Verzeichniseintrag"),
+}
+
+
+def classify_old_design(kind: str, findings: list[dict], old: dict | None) -> tuple[str, str]:
+    ids = {f["id"] for f in findings}
+    builder = " ".join((old or {}).get("builder") or []).lower()
+    if kind != "own":
+        key = "none"
+    elif ids & {"flash", "table_layout"}:
+        key = "retro"
+    elif "no_viewport" in ids:
+        key = "desktop_only"
+    elif "free_subdomain" in ids or any(b in builder for b in ("wix", "duda", "jimdo", "webnode", "squarespace", "hostinger")):
+        key = "builder"
+    elif "wordpress" in builder and any(b in builder for b in ("elementor", "divi", "astra", "wpbakery", "avada", "oxygen")):
+        key = "wp_template"
+    elif ids & {"psi_mobile_slow", "heavy_page", "unoptimized_images"}:
+        key = "heavy_modern"
+    else:
+        key = "custom"
+    return OLD_TYPES[key]
+
+
+def choose_design_type(cfg: AppConfig, industry_key: str, biz: dict) -> dict | None:
+    dt = cfg.design_types or {}
+    types = dt.get("types") or {}
+    premium = (biz.get("can_pay") or 0) >= dt.get("premium_min", 101) or (biz.get("locations_count") or 1) >= 2
+    fitting = [dict(key=k, **v) for k, v in types.items() if industry_key in v.get("for", [])]
+    if not fitting:
+        return None
+    pick = [t for t in fitting if bool(t.get("premium")) == premium] or fitting
+    return pick[0]
+
+
+def new_design_system(old: dict | None, ds: dict, industry_label: str, dtype: dict | None = None) -> dict:
+    if dtype:  # Design-Typ überschreibt Stil, Schriften, Akzent und Radius der Branchen-Vorgabe
+        ds = {**ds, "style": dtype["style"], "fonts": dtype["fonts"], "accent": dtype["accent"], "radius": dtype["radius"]}
     brand_src = (old or {}).get("brand")
     kept = bool(brand_src)
     base = brand_src or ds["default_primary"]
@@ -179,13 +223,28 @@ def pitch_points(biz: dict, findings: list[dict], extras: dict) -> list[dict]:
     return points
 
 
-def upsell_plan(tags: list[str], cfg: AppConfig) -> dict:
+def upsell_plan(tags: list[str], cfg: AppConfig, finding_ids: set[str] | None = None,
+                site_signals: dict | None = None, city: dict | None = None) -> dict:
+    """Ab Start (durch konkrete Mängel/Signale begründet), dann Monat 2 und Monat 3."""
+    finding_ids = finding_ids or set()
     offers = [dict(key=t, **cfg.upsells[t]) for t in tags if t in cfg.upsells]
     offers.sort(key=lambda o: o["priority"])
-    m2 = [o for o in offers if o["month"] <= 2][:2]
-    rest = [o for o in offers if o not in m2]
+    start = []
+    for o in offers:
+        hit = set(o.get("start_when") or []) & finding_ids
+        if o.get("start_tier_max") and not (city and city.get("tier", 9) <= o["start_tier_max"]):
+            hit = set()
+        sig = o.get("start_when_signal")
+        if sig and sig in ((site_signals or {}).get("ads") or []):
+            hit = {sig}
+        if hit:
+            start.append({**o, "why": o.get("start_why", "")})
+    start = start[:2]
+    rest = [o for o in offers if o["key"] not in {s["key"] for s in start}]
+    m2 = [o for o in rest if o["month"] <= 2][:2]
+    rest = [o for o in rest if o not in m2]
     m3 = rest[:2]
-    return {"month2": m2, "month3": m3, "later": rest[2:]}
+    return {"start": start, "month2": m2, "month3": m3, "later": rest[2:]}
 
 
 SIN_WEB_PITCH = [
@@ -229,6 +288,8 @@ def build_dossier_entry(biz: dict, cfg: AppConfig, old: dict | None) -> dict:
     if biz.get("social_links"):
         has.append("Social Media: " + ", ".join(sorted(biz["social_links"])))
     ds = cfg.design_systems.get(industry["key"]) or cfg.design_systems["default"]
+    dtype = choose_design_type(cfg, industry["key"], biz)
+    old_type = classify_old_design(kind, findings, old)
     psi = (snap.get("psi") or {}).get("mobile") or {}
     return {
         "id": biz["id"], "name": biz["name"], "segment": biz["segment"], "industry": industry["label"],
@@ -239,11 +300,13 @@ def build_dossier_entry(biz: dict, cfg: AppConfig, old: dict | None) -> dict:
         "can_pay": biz.get("can_pay"), "weakness": biz.get("weakness"), "opportunity": biz.get("opportunity"),
         "psi_mobile": psi.get("performance"), "lcp_ms": psi.get("lcp_ms"),
         "has": has, "missing": missing,
-        "old_design": old, "new_design": new_design_system(old, ds, industry["label"]),
+        "old_design": old, "new_design": new_design_system(old, ds, industry["label"], dtype),
+        "old_type": {"name": old_type[0], "why": old_type[1]},
+        "design_type": dtype,
         "pitch": pitch_points(biz, findings, site) if kind == "own" else SIN_WEB_PITCH,
         "hook_es": biz.get("hook_es"), "website_kind": kind,
         "skeleton": skeleton(ds, biz, biz.get("upsell_tags") or [], old),
-        "upsell": upsell_plan(biz.get("upsell_tags") or [], cfg),
+        "upsell": upsell_plan(biz.get("upsell_tags") or [], cfg, {f["id"] for f in findings}, site, city),
         "screenshot_desktop": biz.get("screenshot_desktop"), "screenshot_mobile": biz.get("screenshot_mobile"),
     }
 
@@ -317,7 +380,16 @@ def render_dossier(entries: list[dict], cfg: AppConfig, path: Path, embed_screen
         headline = f"Top {len(entries)} Leads: Websites mit Budget und Verbesserungsbedarf"
         legend = [("A", "Can Pay ≥ 70, Schwäche 40–85"), ("B", "knapp darunter")]
         excl = "Ausgeschlossen: Anwaltskanzleien und Firmen ohne Telefon und Firmen-E-Mail."
+    counts: dict[str, int] = {}
+    for e in entries:
+        if e.get("design_type"):
+            counts[e["design_type"]["key"]] = counts.get(e["design_type"]["key"], 0) + 1
+    dts = []
+    for k, t in ((cfg.design_types or {}).get("types") or {}).items():
+        labels = ", ".join(cfg.industries.get(i, {}).get("label", i) for i in t.get("for", []))
+        dts.append({**t, "key": k, "for_labels": labels, "count": counts.get(k, 0)})
     html = _env().get_template("dossier.html.j2").render(
+        design_types=dts,
         entries=entries, generated=date.today().strftime("%d.%m.%Y"),
         headline=headline, legend=legend, exclusion_note=excl,
         page_title="Lead-Dossier Agent 2" if cfg.profile else "Lead-Dossier Webs Mejorables",

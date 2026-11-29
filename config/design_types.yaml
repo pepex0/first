@@ -1,0 +1,56 @@
+# Design-Typen: wenige feste Vorlagen, aus denen jede neue Website gebaut wird.
+# Die Markenfarbe der Firma wird immer übernommen; Typ bestimmt Stil, Schriften, Aufbau und Preisrahmen.
+#   for:      Branchen (Schlüssel aus industries.yaml)
+#   premium:  wird gewählt, wenn Can Pay >= premium_min oder mehrere Standorte
+#   price:    Vorschlag Monatsabo (Website + Hosting + Wartung + Rechtstexte)
+
+premium_min: 85
+
+types:
+  clinica_clean:
+    name: "Clínica Clean"
+    for: [clinica_dental, clinica_privada]
+    style: "Ruhig, viel Weißraum, große Fotos vom echten Team, vertrauensbildend"
+    fonts: [Plus Jakarta Sans, Inter]
+    accent: "#16a34a"
+    radius: 12
+    layout: "Hero mit Termin-Button und Telefon · Leistungs-Karten · Team · Bewertungen · Standort"
+    price: "99–149 €/Monat"
+  clinica_premium:
+    name: "Clínica Premium"
+    for: [clinica_dental, clinica_privada]
+    premium: true
+    style: "Editorial, hochwertige Typografie, Fokus auf Spezialisten und Technologie, mehrsprachig vorbereitet"
+    fonts: [Fraunces, Inter]
+    accent: "#b45309"
+    radius: 8
+    layout: "Großes Hero-Bild · Spezialisten-Profile · Behandlungs-Landingpages · Fallbeispiele · Finanzierung · Online-Termin"
+    price: "179–299 €/Monat"
+  estetica_editorial:
+    name: "Estética Editorial"
+    for: [clinica_estetica]
+    style: "Elegant-hell, Magazin-Look, Vorher/Nachher-Galerie, Preise ab"
+    fonts: [Cormorant Garamond, Inter]
+    accent: "#b4835c"
+    radius: 6
+    layout: "Bild-Hero mit Reservierung · Behandlungen nach Zone · Vorher/Nachher · Bonos · Bewertungen"
+    price: "129–229 €/Monat"
+  obra_solida:
+    name: "Obra Sólida"
+    for: [reformas]
+    style: "Handfest, kontrastreich, echte Projektfotos im Mittelpunkt, Angebot in zwei Klicks"
+    fonts: [Archivo, Inter]
+    accent: "#ea580c"
+    radius: 6
+    layout: "Projekt-Hero mit «Presupuesto gratis» · Leistungen · Projekte vorher/nachher · Ablauf in 4 Schritten · Garantien · Angebotsformular mit Fotos"
+    price: "119–199 €/Monat"
+  obra_premium:
+    name: "Obra Premium"
+    for: [reformas]
+    premium: true
+    style: "Architektur-Look, großformatige Referenzen, für Bauunternehmen mit größeren Projekten"
+    fonts: [DM Serif Display, DM Sans]
+    accent: "#c2410c"
+    radius: 4
+    layout: "Referenz-Hero · Projekte nach Typ (Neubau, Reforma integral, Gewerbe) · Zertifikate · Team · Kontakt für Großprojekte"
+    price: "179–299 €/Monat"

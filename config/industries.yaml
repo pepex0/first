@@ -43,7 +43,7 @@ clinica_privada:
   international: true
   client_noun: pacientes
   # Öffentliche Einrichtungen, Ketten-Krankenhäuser und Apotheken sind keine Zielkunden
-  exclude_name: "centro de salud|consultori|hospital|ambulatori|centro de especialidades|cruz roja|farmacia|residencia|urgencias|mutua|centro sanitario integrado|cap |ceip|veterinari|dialisis|fundacion|laboratori|analisis clinicos|centro analitico|mylab|ambulancia"
+  exclude_name: "centro de salud|consultori|hospital|ambulatori|centro de especialidades|cruz roja|farmacia|residencia|urgencias|mutua|centro sanitario integrado|cap |ceip|veterinari|dialisis|fundacion|laboratori|analisis clinicos|centro analitico|mylab|ambulancia|electromedicina|ortopedia|optica|suministros|material medico"
   osm_selectors:
     - 'nwr["amenity"="clinic"]["operator:type"!="public"]'
     - 'nwr["healthcare"="clinic"]["operator:type"!="public"]'

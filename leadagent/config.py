@@ -101,6 +101,7 @@ class AppConfig:
         self.agency: dict = _load_yaml(self.config_dir / "agency.yaml")
         self.design_systems: dict = _load_yaml(self.config_dir / "design_systems.yaml")
         self.upsells: dict = _load_yaml(self.config_dir / "upsells.yaml")
+        self.design_types: dict = _load_yaml(self.config_dir / "design_types.yaml")
 
     # --- Branchen ---------------------------------------------------------
     def industry_key(self, branche: str | None, primary_type: str | None = None,
