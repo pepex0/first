@@ -1,0 +1,216 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Reel 1 · Your phone never stops ringing</title>
+<link rel="stylesheet" href="../lib/base.css">
+<style>
+  .row { display:flex; align-items:center; gap: 22px; padding: 22px 34px; border-top: 1.5px solid var(--line); }
+  .row .nm { font-size: 32px; font-weight: 700; }
+  .row .pv { font-size: 26px; color: var(--muted); margin-top: 6px; white-space: nowrap; }
+  .row .tm { margin-left: auto; font-size: 24px; color: var(--muted); text-align: right; }
+  .row .un { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; background: var(--orange); color:#fff; font-size: 22px; font-weight:800; display:grid; place-items:center; }
+  .bubble { display:inline-block; padding: 24px 30px; border-radius: 30px 30px 30px 8px; background: #22262a; font-size: 34px; font-weight: 600; line-height: 1.3; }
+  .dots i { display:inline-block; width:14px; height:14px; margin: 0 5px; border-radius:50%; background:#bbb; }
+  .wave { display:flex; align-items:center; justify-content:center; gap: 9px; height: 230px; }
+  .wave b { display:block; width: 10px; border-radius: 6px; background: linear-gradient(180deg, var(--orange2), var(--orange)); }
+  .log { display:flex; align-items:center; gap: 20px; padding: 20px 34px; border-top: 1.5px solid var(--line); font-size: 28px; }
+  .log .mut { color: var(--muted); font-size: 24px; }
+  .day { flex:1; height: 120px; border-radius: 22px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:800; font-size: 40px; }
+  .day small { font-size: 22px; font-weight:600; color: var(--muted); }
+  .wk { display:flex; align-items:center; gap: 18px; padding: 10px 34px; font-size: 27px; }
+  .wk .bar { flex:1; height: 14px; border-radius: 8px; background: rgba(255,255,255,.06); overflow:hidden; }
+  .wk .bar i { display:block; height: 100%; border-radius: 8px; background: var(--orange); }
+  .wk .n { width: 190px; text-align:right; color: var(--muted); font-size: 24px; }
+  .confirm { position:absolute; left: 110px; top: 640px; width: 860px; padding: 26px 34px; border-radius: 28px; background: linear-gradient(180deg,#1f2a22,#17201a);
+    border: 2px solid rgba(61,214,140,.5); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 40px rgba(61,214,140,.25); display:flex; align-items:center; gap: 22px; font-size: 32px; font-weight: 700; }
+</style></head>
+<body>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/ui.js"></script>
+<script>
+const { $, $$, rng } = RV;
+UI.skeleton();
+const R = RV.Reel({ duration: 22 });
+const { tl, POP } = R;
+UI.drift(R, 1);
+
+/* ---------- shots 1–2: phone gets flooded ---------- */
+const phone = UI.el(UI.phone(`
+  <div style="position:absolute;left:0;right:0;top:110px;text-align:center;font-size:120px;font-weight:300;letter-spacing:-3px">20:14</div>
+  <div style="position:absolute;left:0;right:0;top:250px;text-align:center;font-size:30px;color:#ccc">Saturday, 28 November</div>
+  <div id="notifs" style="position:absolute;left:24px;right:24px;top:330px"></div>`));
+phone.style.left = '305px'; phone.style.top = '700px';
+const bigBadge = UI.el(`<div style="position:absolute;left:705px;top:668px;min-width:120px;height:120px;padding:0 20px;border-radius:999px;background:#FF3B30;color:#fff;font-weight:900;font-size:60px;display:grid;place-items:center;border:8px solid #0F0F11;box-shadow:0 0 50px rgba(255,59,48,.6)" class="tnum">0</div>`);
+tl.fromTo(phone, { y: 500, autoAlpha: 0, rotation: 8 }, { y: 0, autoAlpha: 1, rotation: 0, duration: .5, ease: 'power3.out' }, 0);
+
+// lock-screen notifications pile up
+const notes = [
+  ['call', 'Missed call', '+34 612 ··· 104'], ['whatsapp', 'WhatsApp', 'Table for tonight?'], ['instagram', 'Instagram', 'Do you have space at 9?'],
+  ['messenger', 'Messenger', 'Booking for 6 people'], ['email', 'Email', 'Christmas dinner request'], ['call', 'Missed call', '+34 655 ··· 377'],
+];
+notes.forEach((n, i) => {
+  const d = UI.el(`<div style="position:absolute;left:0;right:0;top:${i * 104}px;height:94px;border-radius:26px;background:rgba(40,40,46,.85);display:flex;align-items:center;gap:16px;padding:0 18px">
+    ${UI.chanMini(n[0], 56)}<div><div style="font-size:24px;font-weight:700">${n[1]}</div><div style="font-size:22px;color:#aaa">${n[2]}</div></div></div>`, $('#notifs'));
+  tl.fromTo(d, { y: -60, autoAlpha: 0, scale: .9 }, { y: 0, autoAlpha: 1, scale: 1, duration: .3, ease: POP }, .45 + i * .55);
+});
+
+// big channel icons fall in and hit the phone
+const drops = [['call', 330, 1010, .2], ['whatsapp', 600, 960, .55], ['instagram', 250, 1250, .9], ['messenger', 680, 1210, 1.2], ['email', 465, 1400, 1.5]];
+const counts = [3, 12, 27, 41, 9];
+const icons = drops.map(([n, x, y, t], i) => {
+  const ic = UI.el(UI.channel(n, 150, '0'));
+  ic.style.left = x + 'px'; ic.style.top = y + 'px';
+  tl.fromTo(ic, { y: -2300, rotation: (i % 2 ? 1 : -1) * 40, autoAlpha: 1 }, { y: 0, rotation: (i % 2 ? 1 : -1) * 8, duration: .45, ease: 'bounce.out' }, t);
+  tl.fromTo(phone, { rotation: (i % 2 ? 2.5 : -2.5) }, { rotation: 0, duration: .45, ease: 'elastic.out(1.2,.3)' }, t + .2);
+  R.sfx(t + .18, 'buzz', .7); R.sfx(t + .2, 'hit', .5);
+  const b = $('.badge', ic);
+  R.count(b, { to: counts[i], start: 2.0 + i * .2, dur: 2.2, ticks: 0 });
+  return ic;
+});
+// second wave: smaller icons pile around
+const r = rng(11);
+const extra = [];
+const kinds = ['whatsapp', 'instagram', 'call', 'messenger', 'email'];
+for (let i = 0; i < 12; i++) {
+  const x = i % 2 ? 760 + r() * 160 : 40 + r() * 170, y = 820 + r() * 760, t = 2.0 + i * .19;
+  const ic = UI.el(UI.channel(kinds[i % 5], 96 + r() * 20));
+  ic.style.left = x + 'px'; ic.style.top = y + 'px';
+  tl.fromTo(ic, { y: -2300, rotation: r() * 80 - 40 }, { y: 0, rotation: r() * 30 - 15, duration: .4, ease: 'bounce.out' }, t);
+  if (i % 2 === 0) R.sfx(t + .15, 'pop', .5);
+  extra.push(ic);
+}
+// red badge climbs 3, 12, 27, 41
+[[2.2, 3], [2.8, 12], [3.4, 27], [4.0, 41]].forEach(([t, v], i) => {
+  tl.fromTo(bigBadge, { scale: 1.5 }, { scale: 1, duration: .35, ease: 'back.out(3)' }, t);
+  R.sfx(t, 'pop', .9); R.sfx(t, 'tick', .6);
+});
+tl.fromTo(bigBadge, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .3, ease: POP }, 2.15);
+R.at((t) => { bigBadge.textContent = t < 2.2 ? '0' : t < 2.8 ? '3' : t < 3.4 ? '12' : t < 4.0 ? '27' : '41'; });
+R.shake(2.1, 4.5, 7);
+
+/* ---------- shot 3: everything into one funnel ---------- */
+const funnel = UI.el(`<svg style="position:absolute;left:140px;top:930px;overflow:visible" width="800" height="420" viewBox="0 0 800 420">
+  <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F07A3F" stop-opacity=".55"/><stop offset="1" stop-color="#F07A3F" stop-opacity=".05"/></linearGradient></defs>
+  <path d="M0 0 H800 L470 330 V420 H330 V330 Z" fill="url(#fg)" stroke="#FF9A5C" stroke-width="5" style="filter:drop-shadow(0 0 30px #F07A3F)"/>
+  <ellipse cx="400" cy="0" rx="400" ry="40" fill="rgba(240,122,63,.25)" stroke="#FF9A5C" stroke-width="5"/></svg>`);
+tl.fromTo(funnel, { scaleY: 0, autoAlpha: 0, transformOrigin: '50% 100%' }, { scaleY: 1, autoAlpha: 1, duration: .4, ease: POP }, 4.6);
+const sucked = [...icons, ...extra, bigBadge];
+sucked.forEach((ic, i) => {
+  const bx = ic.getBoundingClientRect ? 0 : 0;
+  const L = parseFloat(ic.style.left) || 705, T = parseFloat(ic.style.top) || 668;
+  tl.to(ic, { x: 540 - L - 60, y: 980 - T, scale: .15, rotation: 360, autoAlpha: 0, duration: .55, ease: 'power3.in' }, 4.85 + i * .04);
+});
+tl.to(phone, { y: 500, scale: .1, autoAlpha: 0, duration: .6, ease: 'power3.in' }, 5.2);
+R.sfx(4.8, 'whoosh', 1); R.sfx(5.3, 'whoosh', .6);
+tl.fromTo('#shake', { scale: 1.14 }, { scale: 1, duration: 1.3, ease: 'power2.out' }, 4.8);
+const bigLogo = UI.el(`<div style="position:absolute;left:390px;top:1330px">${RV.LOGO(300)}</div>`);
+tl.fromTo(bigLogo, { scale: 0, autoAlpha: 0, y: -100 }, { scale: 1, autoAlpha: 1, y: 0, duration: .6, ease: 'back.out(2.4)' }, 5.95);
+tl.to(funnel, { scaleY: 0, autoAlpha: 0, duration: .4, ease: 'power3.in' }, 6.3);
+tl.to(bigLogo, { y: -420, scale: 1.15, duration: .7, ease: 'power3.inOut' }, 6.3);
+R.sfx(5.95, 'logo', 1);
+
+/* ---------- shot 4: unified inbox ---------- */
+const msgs = UI.el(`<div class="card" style="left:60px;top:680px;width:960px;height:830px;overflow:hidden">
+  <div class="hd" style="flex-direction:column;align-items:flex-start;gap:6px;font-size:40px">Messages<span style="font-size:26px;font-weight:500;color:var(--muted)">All requests in one inbox</span></div>
+  <div style="display:flex;gap:14px;padding:6px 34px 22px"><span class="chip orange">All</span><span class="chip">WhatsApp</span><span class="chip">Instagram</span><span class="chip">Email</span></div>
+  <div class="row" id="rw1">${UI.chanMini('whatsapp', 76)}<div><div class="nm">Meyer family</div><div class="pv" id="pv1">typing…</div></div><div class="un">1</div></div>
+  <div class="row" id="rw2">${UI.chanMini('instagram', 76)}<div><div class="nm">Laura G.</div><div class="pv">Do you have vegan options?</div></div><div class="tm">19:58</div></div>
+  <div class="row" id="rw3">${UI.chanMini('email', 76)}<div><div class="nm">Tom Becker</div><div class="pv">Group dinner for 12 next Friday</div></div><div class="tm">19:41</div></div>
+  <div style="padding: 34px 34px 0;border-top:1.5px solid var(--line)">
+    <div class="label" style="margin-bottom:18px">Meyer family · WhatsApp</div>
+    <div class="bubble" id="bub"><span class="dots"><i></i><i></i><i></i></span></div>
+  </div></div>`);
+tl.to(bigLogo, { scale: 7, autoAlpha: 0, duration: .45, ease: 'power3.in' }, 6.95);
+tl.fromTo(msgs, { scale: .35, autoAlpha: 0, rotationX: 30, rotationY: -20 }, { scale: 1, autoAlpha: 1, rotationX: 6, rotationY: -6, duration: .6, ease: 'power3.out' }, 7.05);
+tl.to(msgs, { rotationX: 2, rotationY: 5, duration: 3.4, ease: 'sine.inOut' }, 7.65);
+R.sfx(6.95, 'whoosh', .8);
+['#rw1', '#rw2', '#rw3'].forEach((id, i) => { tl.fromTo(id, { x: 120, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .35, ease: POP }, 7.45 + i * .18); R.sfx(7.45 + i * .18, 'pop', .6); });
+tl.fromTo('#bub', { scale: .5, autoAlpha: 0, transformOrigin: '0 100%' }, { scale: 1, autoAlpha: 1, duration: .3, ease: POP }, 8.3);
+const dots = $$('.dots i');
+R.at((t) => dots.forEach((d, i) => { d.style.transform = `translateY(${t > 8.3 && t < 9.3 ? Math.sin(t * 12 - i) * 6 : 0}px)`; }));
+R.at((t) => {
+  if (t >= 9.3) { $('#bub').innerHTML = 'Hi, table for 4 on<br>Saturday 8 PM? 🙂'.replace('🙂', ''); $('#pv1').textContent = 'Hi, table for 4 on Saturday 8 PM?'; $('#pv1').style.color = '#fff'; }
+  else { $('#bub').innerHTML = '<span class="dots"><i></i><i></i><i></i></span>'; $('#pv1').textContent = 'typing…'; $('#pv1').style.color = ''; }
+});
+R.at(() => {}); // keep order
+tl.fromTo('#bub', { scale: .9 }, { scale: 1, duration: .35, ease: 'back.out(3)' }, 9.3);
+R.sfx(8.4, 'type', .4); R.sfx(8.7, 'type', .4); R.sfx(9.3, 'pop', 1); R.sfx(9.35, 'ping', .4);
+// the bubble re-queries dots each frame, so re-bind
+R.at((t) => $$('.dots i').forEach((d, i) => { d.style.transform = `translateY(${Math.sin(t * 12 - i) * 6}px)`; }));
+
+/* ---------- shot 5: phone assistant ---------- */
+let bars = ''; for (let i = 0; i < 44; i++) bars += '<b></b>';
+const pa = UI.el(`<div class="card" style="left:60px;top:680px;width:960px;height:860px;overflow:hidden">
+  <div class="hd" style="font-size:40px">${UI.iconBox('phone', 'var(--orange)', 60)} Phone Assistant <span class="chip green" style="margin-left:auto">● Live call <span class="tnum" id="ctime">0:00</span></span></div>
+  <div class="wave" id="wave">${bars}</div>
+  <div style="padding:0 34px 30px;text-align:center"><div class="bubble" style="border-radius:30px;background:rgba(240,122,63,.14);border:1.5px solid rgba(240,122,63,.4)"><span id="say"></span></div></div>
+  <div class="hd" style="font-size:30px;padding-top:10px">${UI.icon('phone', 30, 'var(--muted)')} Call Logs</div>
+  <div class="log" id="lnew">${UI.icon('phone', 30, 'var(--green)')}<div>+34 699 ··· 218<div class="mut">Today 20:16 · 1:42</div></div><span class="chip green" style="margin-left:auto">Booking · Meyer, 4</span></div>
+  <div class="log">${UI.icon('phone', 30, 'var(--muted)')}<div>+34 655 ··· 377<div class="mut">Today 19:52 · 0:48</div></div><span class="chip" style="margin-left:auto">Opening hours</span></div>
+  <div class="log">${UI.icon('phone', 30, 'var(--muted)')}<div>+34 612 ··· 104<div class="mut">Today 19:30 · 2:10</div></div><span class="chip green" style="margin-left:auto">Booking · 2 guests</span></div>
+  </div>`);
+tl.to(msgs, { x: -1250, rotationY: 30, autoAlpha: 0, duration: .5, ease: 'power3.in' }, 10.9);
+tl.fromTo(pa, { x: 1250, rotationY: -35, autoAlpha: 0 }, { x: 0, rotationY: -5, autoAlpha: 1, duration: .6, ease: 'power3.out' }, 11.05);
+tl.to(pa, { rotationY: 4, rotationX: 3, duration: 3.4, ease: 'sine.inOut' }, 11.65);
+R.sfx(10.9, 'whoosh', .9);
+const wb = $$('#wave b');
+R.at((t) => {
+  const on = t > 11.4 && t < 15;
+  const beat = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 * 115 / 60)), 4);
+  wb.forEach((b, i) => {
+    const c = 1 - Math.abs(i - 21.5) / 22;
+    const v = on ? (0.25 + 0.75 * Math.abs(Math.sin(t * 9 + i * .7) * Math.sin(t * 4.3 + i * .23))) * (0.6 + 0.4 * beat) : 0.08;
+    b.style.height = (20 + 190 * v * (0.4 + 0.6 * c)) + 'px';
+  });
+  const s = Math.max(0, Math.floor((t - 11.2) * 1));
+  $('#ctime').textContent = `0:${String(Math.min(59, s)).padStart(2, '0')}`;
+});
+R.type($('#say'), 'Hello, El Santo! How can I help?', 11.9, 24);
+tl.fromTo('#lnew', { x: 900, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .45, ease: POP }, 13.7);
+tl.fromTo('#lnew', { backgroundColor: 'rgba(61,214,140,.18)' }, { backgroundColor: 'rgba(61,214,140,0)', duration: 1.2 }, 14.1);
+R.sfx(13.7, 'whoosh', .4); R.sfx(14.0, 'ping', .6);
+
+/* ---------- shot 6: booked into the calendar ---------- */
+const week = [['Mo', 30, 6, 18, 28], ['Tu', 1, 8, 24, 34], ['We', 2, 9, 27, 38], ['Th', 3, 12, 38, 50], ['Fr', 4, 21, 74, 82], ['Sa', 5, 25, 86, 88], ['Su', 6, 14, 45, 55]];
+const cal = UI.el(`<div class="card" style="left:60px;top:790px;width:960px;height:830px;overflow:hidden">
+  <div class="hd" style="flex-direction:column;align-items:flex-start;gap:6px;font-size:40px">Calendar<span style="font-size:26px;font-weight:500;color:var(--muted)">Nov 30 – Dec 6, 2026</span></div>
+  <div style="display:flex;gap:12px;padding:10px 34px 24px">${week.map((d, i) => `<div class="day" id="d${i}" style="background:${i === 5 ? 'rgba(240,122,63,.08)' : 'transparent'}"><small>${d[0]}</small>${d[1]}</div>`).join('')}</div>
+  <div class="hd" style="font-size:30px;padding-top:6px">Weekly overview</div>
+  ${week.map((d, i) => `<div class="wk"><span style="width:80px;font-weight:700">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i]}</span><div class="bar"><i id="b${i}" style="width:${d[4]}%"></i></div><span class="n tnum" id="n${i}">${d[2]} · ${d[3]} guests</span></div>`).join('')}
+  </div>`);
+const chip = UI.el(`<div class="confirm">${UI.chanMini('whatsapp', 64)}<div style="flex:1">Meyer family · 4 guests · Sat 8:00 PM</div><span class="chip green" id="ok">${UI.icon('check', 26, 'var(--green)', 3)} Confirmed</span></div>`);
+tl.to(pa, { y: -900, rotationX: 30, autoAlpha: 0, duration: .5, ease: 'power3.in' }, 14.95);
+tl.fromTo(cal, { y: 900, rotationX: -25, autoAlpha: 0 }, { y: 0, rotationX: 5, autoAlpha: 1, duration: .55, ease: 'power3.out' }, 15.05);
+tl.to(cal, { rotationX: 0, rotationY: -3, duration: 3, ease: 'sine.inOut' }, 15.6);
+R.sfx(14.95, 'whoosh', .8);
+tl.fromTo(chip, { scale: .4, autoAlpha: 0, y: -60 }, { scale: 1, autoAlpha: 1, y: 0, duration: .45, ease: POP }, 15.35);
+R.sfx(15.35, 'pop', .9);
+// arc into Saturday (day box 5)
+const dx = 258, dy = 296;
+tl.to(chip, { x: dx, duration: .7, ease: 'power1.inOut' }, 16.0);
+tl.to(chip, { y: dy, duration: .7, ease: 'power2.in' }, 16.0);
+tl.to(chip, { scale: .14, autoAlpha: 0, duration: .7, ease: 'power3.in' }, 16.0);
+R.sfx(16.0, 'whoosh', .6);
+tl.to('#d5', { backgroundColor: '#F07A3F', color: '#fff', scale: 1.08, duration: .3, ease: POP }, 16.7);
+tl.to('#d5', { scale: 1, duration: .4 }, 17.0);
+tl.fromTo('#b5', { width: '88%' }, { width: '97%', duration: .6, ease: 'power3.out' }, 16.75);
+R.at((t) => { $('#n5').textContent = t < 16.75 ? '25 · 86 guests' : '26 · 90 guests'; $('#n5').style.color = t < 16.75 ? '' : 'var(--green)'; });
+const tick = UI.el(`<div style="position:absolute;left:${540 + dx - 70}px;top:${698 + dy - 70}px;width:140px;height:140px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 0 60px rgba(61,214,140,.7)">${UI.icon('check', 80, '#0F0F11', 3.5)}</div>`);
+tl.fromTo(tick, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .4, ease: 'back.out(3)' }, 16.7);
+tl.to(tick, { scale: .6, autoAlpha: 0, y: -80, duration: .4, ease: 'power2.in' }, 17.6);
+R.sfx(16.72, 'ping', 1);
+R.confetti(16.75, 540 + dx, 698 + dy, 40, 7, .9);
+
+/* ---------- end ---------- */
+tl.to(cal, { scale: 1.6, autoAlpha: 0, filter: 'blur(12px)', duration: .45, ease: 'power3.in' }, 18.5);
+R.endcard(18.65);
+
+R.brand(.1, 2.0);
+R.caption('Bookings from <em>5 channels?</em>', .05, 2.0, true);
+R.caption('Missed calls. *Unread DMs.*', 2.1, 4.55);
+R.caption('*One* inbox.', 4.65, 6.95, true);
+R.caption('Every channel. *One place.*', 7.1, 10.95);
+R.caption('The AI *answers the phone.*', 11.1, 14.95);
+R.caption('Booked. *Automatically.*', 15.1, 18.5);
+R.finish();
+</script>
+</body></html>

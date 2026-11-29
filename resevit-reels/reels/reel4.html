@@ -1,0 +1,238 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Reel 4 · Bookkeeping? Done.</title>
+<link rel="stylesheet" href="../lib/base.css">
+<style>
+  .paper { position:absolute; width:230px; height:300px; border-radius: 14px; background: #F4F1EA; color:#222; padding: 22px; box-shadow: 0 30px 60px rgba(0,0,0,.55); }
+  .paper h4 { font-size: 22px; font-weight: 900; letter-spacing: 2px; color:#333; }
+  .paper i { display:block; height: 9px; border-radius: 5px; background: #cfc9bd; margin-top: 14px; }
+  .inv { position:absolute; left:210px; top:700px; width:660px; height:880px; border-radius: 22px; background:#F6F3EC; color:#1b1b1b; padding: 46px 48px; box-shadow: 0 50px 120px rgba(0,0,0,.7); overflow:hidden; }
+  .inv .f { position:relative; display:inline-block; padding: 4px 10px; margin-left:-10px; border-radius: 12px; }
+  .inv .hl { position:absolute; inset:-6px; border-radius: 14px; border: 4px solid var(--orange); background: rgba(240,122,63,.12); }
+  .inv .ln { display:flex; justify-content:space-between; font-size: 27px; padding: 14px 0; border-bottom: 2px solid #e2ddd2; }
+  .scan { position:absolute; left:0; right:0; height: 8px; background: var(--orange); box-shadow: 0 0 40px 10px rgba(240,122,63,.7); }
+  .scan::after { content:''; position:absolute; left:0; right:0; bottom:8px; height:160px; background: linear-gradient(0deg, rgba(240,122,63,.28), transparent); }
+  .fld { display:flex; justify-content:space-between; align-items:center; padding: 20px 34px; border-top:1.5px solid var(--line); font-size: 32px; }
+  .fld .label { font-size: 26px; }
+  .frow { display:flex; align-items:center; gap: 20px; padding: 20px 34px; border-top:1.5px solid var(--line); font-size: 29px; }
+  .frow .mut { color: var(--muted); font-size: 24px; margin-top: 4px; }
+  .frow b { margin-left:auto; font-variant-numeric: tabular-nums; }
+  .warn { position:absolute; left:60px; top:720px; width:960px; height:130px; border-radius: 28px; display:flex; align-items:center; gap: 22px; padding: 0 40px; font-size: 40px; font-weight: 800; transform-style: preserve-3d; }
+  .days { position:absolute; left:60px; top:900px; width:960px; display:grid; grid-template-columns: repeat(10, 1fr); gap: 14px; padding: 34px; }
+  .days div { height: 74px; border-radius: 16px; display:grid; place-items:center; font-size: 26px; font-weight: 800; }
+  .emp { position:absolute; width: 440px; height: 104px; border-radius: 24px; background: #17171A; border:1.5px solid var(--line); display:flex; align-items:center; gap: 18px; padding: 0 20px; font-size: 28px; font-weight: 700; }
+  .av { width: 64px; height: 64px; border-radius: 50%; display:grid; place-items:center; font-size: 30px; font-weight: 900; color:#0F0F11; flex: none; }
+  .pg { position:absolute; width: 130px; height: 170px; border-radius: 10px; background:#F6F3EC; box-shadow: 0 16px 40px rgba(0,0,0,.5); padding: 14px; }
+  .pg i { display:block; height: 7px; border-radius: 4px; background:#cfc9bd; margin-top: 10px; }
+</style></head>
+<body>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/ui.js"></script>
+<script>
+const { $, $$, rng, eur } = RV;
+UI.skeleton();
+const R = RV.Reel({ duration: 22 });
+const { tl, POP } = R;
+UI.drift(R, 1);
+
+/* ---------- shot 1: paper chaos ---------- */
+const rr = rng(21);
+const kinds = ['INVOICE', 'RECEIPT', 'PAYSLIP', 'INVOICE', 'DELIVERY NOTE', 'RECEIPT'];
+const papers = [];
+for (let i = 0; i < 18; i++) {
+  const p = UI.el(`<div class="paper"><h4>${kinds[i % kinds.length]}</h4><i style="width:70%"></i><i></i><i style="width:85%"></i><i style="width:60%"></i><i></i><i style="width:40%;margin-top:40px;background:#b9b2a3"></i></div>`);
+  papers.push({ p, a: rr() * Math.PI * 2, rad: 180 + rr() * 330, w: (rr() > .5 ? 1 : -1) * (1.6 + rr() * 1.6), z: .6 + rr() * .7, rot: rr() * 360, cy: 1080 + (rr() - .5) * 260 });
+}
+R.at((t) => {
+  papers.forEach((o, i) => {
+    if (t > 2.3) { o.p.style.opacity = 0; return; }
+    const a = o.a + o.w * t;
+    const out = Math.max(0, t - 1.9) / .4;  // blow away at the end of the hook
+    const x = 540 + Math.cos(a) * o.rad * (1 + out * 2.5) - 115, y = o.cy + Math.sin(a) * o.rad * .8 * (1 + out * 2.5) - 150;
+    const jit = Math.sin(t * 40 + i) * 4;
+    o.p.style.opacity = Math.min(1, t * 4) * (1 - out);
+    o.p.style.transform = `translate(${x + jit}px,${y}px) rotate(${o.rot + t * o.w * 40}deg) scale(${o.z})`;
+  });
+});
+// papers that slap onto the camera
+[[.7, 'INVOICE', -8], [1.35, 'PAYSLIP', 10]].forEach(([t, k, r], i) => {
+  const s = UI.el(`<div class="paper" style="left:425px;top:810px"><h4>${k}</h4><i style="width:70%"></i><i></i><i style="width:85%"></i><i></i><i style="width:50%"></i></div>`);
+  tl.fromTo(s, { scale: .3, rotation: r * 3, autoAlpha: 0, filter: 'blur(0px)' }, { scale: 5.5, rotation: r, autoAlpha: 1, duration: .32, ease: 'power3.in' }, t);
+  tl.to(s, { autoAlpha: 0, filter: 'blur(14px)', scale: 6.5, duration: .25 }, t + .38);
+  R.sfx(t + .3, 'thud', .8); R.sfx(t, 'whoosh', .5);
+});
+R.sfx(0, 'paper', .9); R.sfx(.6, 'paper', .8); R.sfx(1.2, 'paper', .9);
+R.shake(0, 2.1, 6);
+
+/* ---------- shot 2: scan one invoice ---------- */
+const inv = UI.el(`<div class="inv">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div><div class="f" id="f1"><div class="hl"></div><span style="font-size:40px;font-weight:900">Fresh Market Calpe</span></div>
+      <div style="font-size:22px;color:#666;margin-top:8px">Fruit · Vegetables · Wholesale</div></div>
+    <div style="font-size:30px;font-weight:900;letter-spacing:3px;color:#888">INVOICE</div></div>
+  <div style="display:flex;gap:60px;margin-top:40px;font-size:24px;color:#555">
+    <div>Invoice no.<div style="font-size:30px;color:#111;font-weight:700">2026-1147</div></div>
+    <div>Date<br><div class="f" id="f2" style="font-size:30px;color:#111;font-weight:700;margin-top:2px"><div class="hl"></div>26 Nov 2026</div></div></div>
+  <div style="margin-top:40px">
+    <div class="ln"><span>Tomatoes, 40 kg</span><span>€96.00</span></div>
+    <div class="ln"><span>Olive oil, 30 l</span><span>€312.00</span></div>
+    <div class="ln"><span>Seafood mix, 25 kg</span><span>€562.50</span></div>
+    <div class="ln"><span>Lemons, herbs, greens</span><span>€197.25</span></div>
+    <div class="ln" style="color:#777"><span>VAT</span><span>€116.75</span></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:38px">
+    <span style="font-size:30px;font-weight:800">Total</span>
+    <div class="f" id="f3"><div class="hl"></div><span style="font-size:56px;font-weight:900">€1,284.50</span></div></div>
+  <div class="scan" id="scan" style="top:0"></div></div>`);
+tl.fromTo(inv, { y: -2300, rotation: -14, autoAlpha: 1 }, { y: 0, rotation: 0, duration: .55, ease: 'back.out(1.3)' }, 1.95);
+R.sfx(2.35, 'thud', 1);
+tl.to(inv, { rotationX: 8, rotationY: -5, duration: 2.2, ease: 'sine.inOut' }, 2.5);
+tl.fromTo('#scan', { top: 0, autoAlpha: 0 }, { autoAlpha: 1, duration: .1 }, 2.6);
+tl.fromTo('#scan', { top: 0 }, { top: 872, duration: 1.4, ease: 'none' }, 2.6);
+tl.to('#scan', { autoAlpha: 0, duration: .15 }, 4.0);
+R.sfx(2.6, 'beep', .7); R.sfx(2.6, 'sweep', .6);
+[['#f1', 2.75], ['#f2', 3.2], ['#f3', 3.95]].forEach(([id, t]) => {
+  tl.fromTo(`${id} .hl`, { scale: 1.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .3, ease: 'back.out(3)' }, t);
+  R.sfx(t, 'tick', 1); R.sfx(t, 'pop', .6);
+});
+// data lifts out into a clean card
+const data = UI.el(`<div class="card" style="left:110px;top:760px;width:860px;height:620px;overflow:hidden">
+  <div class="hd" style="font-size:36px">${UI.iconBox('scan', 'var(--orange)', 58)} Scan invoice <span class="chip orange" style="margin-left:auto">AI · 1.2 s</span></div>
+  <div class="fld"><span class="label">Supplier</span><b>Fresh Market Calpe</b></div>
+  <div class="fld"><span class="label">Date</span><b>26 Nov 2026</b></div>
+  <div class="fld"><span class="label">Category</span><span class="chip purple">Food &amp; beverages</span></div>
+  <div class="fld"><span class="label">Total</span><b style="font-size:50px;color:var(--orange)">€1,284.50</b></div></div>`);
+tl.to(inv, { y: 500, scale: .7, autoAlpha: 0, rotationX: 40, duration: .6, ease: 'power3.in' }, 4.45);
+tl.fromTo(data, { y: 260, scale: .8, autoAlpha: 0, rotationX: -30 }, { y: 0, scale: 1, autoAlpha: 1, rotationX: 4, duration: .6, ease: 'back.out(1.4)' }, 4.55);
+$$('.fld', data).forEach((f, i) => { tl.fromTo(f, { x: -80, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .3 }, 4.8 + i * .12); R.sfx(4.8 + i * .12, 'tick', .5); });
+R.sfx(4.5, 'whoosh', .7);
+
+/* ---------- shot 3: filed in Finance & Accounting ---------- */
+const fin = UI.el(`<div class="card" style="left:60px;top:660px;width:960px;height:930px;overflow:hidden">
+  <div class="hd" style="font-size:40px">${UI.iconBox('folder', 'var(--purple)', 58)} Finance &amp; Accounting <span class="sub">November 2026</span></div>
+  <div style="display:flex;gap:20px;padding:6px 30px 24px">
+    <div class="tile tint-yellow" style="flex:1"><div class="top"><span class="label yellow">Purchase costs</span>${UI.icon('file', 30, 'var(--yellow)')}</div><div class="big yellow tnum" id="pc" style="font-size:58px">€18,515.50</div></div>
+    <div class="tile" style="flex:1"><div class="top"><span class="label">Invoices this month</span>${UI.icon('file', 30, 'var(--muted)')}</div>
+      <div style="margin-top:16px;font-size:34px;font-weight:800"><span class="green tnum">38</span> <span class="label">paid</span> &nbsp; <span style="color:var(--red)" class="tnum" id="open">4</span> <span class="label">open</span></div></div></div>
+  <div class="hd" style="font-size:30px">${UI.icon('file', 30, 'var(--red)')} Invoice receipts</div>
+  <div class="frow" id="slot" style="height:118px"></div>
+  <div class="frow" id="o1">${UI.iconBox('file', 'var(--muted)', 54)}<div>Bodega Norte<div class="mut">24 Nov · Drinks</div></div><b>€642.00</b><span class="chip green">Paid</span></div>
+  <div class="frow" id="o2">${UI.iconBox('file', 'var(--muted)', 54)}<div>Panadería Sol<div class="mut">23 Nov · Bakery</div></div><b>€96.40</b><span class="chip green">Paid</span></div>
+  <div class="frow" id="o3">${UI.iconBox('file', 'var(--muted)', 54)}<div>Café Import Co.<div class="mut">21 Nov · Coffee</div></div><b>€418.20</b><span class="chip yellow">Open</span></div>
+  </div>`);
+const newRow = UI.el(`<div class="frow" style="position:absolute;left:60px;top:1053px;width:960px;height:118px;border:none;background:rgba(240,122,63,.10)">${UI.iconBox('file', 'var(--orange)', 54)}<div>Fresh Market Calpe<div class="mut">26 Nov · Food &amp; beverages</div></div><b>€1,284.50</b><span class="chip orange">New</span></div>`);
+tl.fromTo(fin, { y: 600, autoAlpha: 0, rotationX: -20 }, { y: 0, autoAlpha: 1, rotationX: 4, duration: .6, ease: 'power3.out' }, 5.9);
+tl.to(fin, { rotationX: 0, rotationY: -3, duration: 3.2, ease: 'sine.inOut' }, 6.5);
+tl.to(data, { y: 300, scale: .45, autoAlpha: 0, duration: .5, ease: 'power3.in' }, 6.45);
+tl.fromTo(newRow, { y: -320, scale: 1.12, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: .45, ease: 'back.out(2)' }, 6.85);
+R.sfx(5.9, 'whoosh', .7); R.sfx(7.25, 'stamp', 1);
+tl.fromTo(['#o1', '#o2', '#o3'], { y: -40 }, { y: 0, duration: .4, ease: 'back.out(2)', stagger: .05 }, 7.2);
+R.count($('#pc'), { from: 18515.5, to: 19800, start: 7.4, dur: 1.1, fmt: (v) => eur(v, 2), ticks: 6 });
+R.at((t) => { $('#open').textContent = t < 7.4 ? '4' : '5'; });
+tl.fromTo('#open', { scale: 1.8 }, { scale: 1, duration: .4, ease: 'back.out(3)' }, 7.4);
+
+/* ---------- shot 4: daily closings ---------- */
+const warn = UI.el(`<div class="warn" style="background:rgba(245,196,81,.14);border:2.5px solid rgba(245,196,81,.55);color:var(--yellow)"><span id="wico">${UI.icon('alert', 50, 'var(--yellow)', 2.4)}</span><span id="wtxt"><span class="tnum" id="wn">21</span> missing daily closings</span></div>`);
+const missing = new Set([2, 3, 5, 6, 8, 9, 10, 12, 13, 15, 16, 17, 19, 20, 22, 23, 24, 26, 27, 28, 30]);
+const days = UI.el(`<div class="days card">${Array.from({ length: 30 }, (_, i) => `<div id="dy${i + 1}">${i + 1}</div>`).join('')}</div>`);
+const order = [...missing];
+const flipAt = (d) => 10.45 + order.indexOf(d) * .055;
+R.at((t) => {
+  for (let d = 1; d <= 30; d++) {
+    const el = $('#dy' + d);
+    const miss = missing.has(d) && t < flipAt(d);
+    el.style.background = miss ? 'rgba(245,196,81,.16)' : 'rgba(61,214,140,.16)';
+    el.style.color = miss ? 'var(--yellow)' : 'var(--green)';
+    el.style.border = miss ? '2px solid rgba(245,196,81,.5)' : '2px solid rgba(61,214,140,.4)';
+  }
+});
+order.forEach((d, i) => { if (i % 3 === 0) R.sfx(flipAt(d), 'tick', .6); });
+tl.to(fin, { x: -1250, rotationY: 30, autoAlpha: 0, duration: .5, ease: 'power3.in' }, 9.35);
+tl.to(newRow, { x: -1250, autoAlpha: 0, duration: .5, ease: 'power3.in' }, 9.35);
+tl.fromTo(warn, { x: 1200, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .5, ease: 'power3.out' }, 9.5);
+tl.fromTo(days, { y: 700, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .55, ease: 'power3.out' }, 9.6);
+R.sfx(9.35, 'whoosh', .9);
+tl.fromTo(warn, { x: -14 }, { x: 14, duration: .06, yoyo: true, repeat: 7, ease: 'none' }, 10.0);
+R.sfx(10.0, 'glitch', .6);
+// flip to green
+tl.to(warn, { rotationX: 90, duration: .18, ease: 'power2.in' }, 11.75);
+tl.set(warn, { background: 'rgba(61,214,140,.16)', borderColor: 'rgba(61,214,140,.6)', color: '#3DD68C' }, 11.93);
+R.at((t) => {
+  const g = t >= 11.93;
+  $('#wico').innerHTML = g ? UI.icon('check', 50, 'var(--green)', 3) : UI.icon('alert', 50, 'var(--yellow)', 2.4);
+  const left = order.filter((d) => t < flipAt(d)).length;
+  $('#wtxt').innerHTML = g ? 'All closed · 0 missing' : `<span class="tnum">${left}</span> missing daily closings`;
+});
+tl.fromTo(warn, { rotationX: -90 }, { rotationX: 0, duration: .35, ease: 'back.out(2)', immediateRender: false }, 11.93);
+R.sfx(11.95, 'ping', 1);
+
+/* ---------- shot 5: payroll office ---------- */
+const team = [['Max Mustermann', '#3DD68C'], ['Lucia', '#F07A3F'], ['Marco', '#9B7BFF'], ['Sofia', '#F5C451'], ['Daniel', '#4F8BFF'], ['Ana', '#FF7AB6'], ['Pablo', '#3DD6C8'], ['Elena', '#FF9A5C']];
+const pay = UI.el(`<div class="card" style="left:60px;top:660px;width:960px;height:950px;overflow:hidden">
+  <div class="hd" style="font-size:40px">${UI.iconBox('users', 'var(--purple)', 58)} Payroll Office</div>
+  <div style="margin:4px 34px;height:250px;border:3px dashed rgba(255,255,255,.18);border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px" id="drop">
+    <div style="font-size:32px;font-weight:800">Upload payslips</div><div class="label">One PDF with all payslips</div></div></div>`);
+const emps = team.map(([n, c], i) => {
+  const x = 85 + (i % 2) * 470, y = 1010 + Math.floor(i / 2) * 124;
+  const e = UI.el(`<div class="emp" style="left:${x}px;top:${y}px"><div class="av" style="background:${c}">${n[0]}</div><div style="flex:1">${n}<div class="label" style="font-size:22px">Payslip Nov 2026</div></div><div class="ck" style="width:50px;height:50px;border-radius:50%;background:var(--green);display:grid;place-items:center">${UI.icon('check', 30, '#0F0F11', 3.4)}</div></div>`);
+  return { e, x, y };
+});
+const pdf = UI.el(`<div style="position:absolute;left:430px;top:770px;width:220px;height:270px;border-radius:18px;background:#F6F3EC;box-shadow:0 30px 70px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#222">
+  <div style="padding:6px 18px;border-radius:10px;background:#E5484D;color:#fff;font-weight:900;font-size:30px">PDF</div><div style="font-size:22px;font-weight:700">payslips_nov.pdf</div><div style="font-size:20px;color:#777">8 pages</div></div>`);
+tl.to([warn, days], { y: -900, autoAlpha: 0, rotationX: 30, duration: .5, ease: 'power3.in', stagger: .05 }, 12.85);
+tl.fromTo(pay, { y: 900, autoAlpha: 0, rotationX: -25 }, { y: 0, autoAlpha: 1, rotationX: 0, duration: .55, ease: 'power3.out' }, 12.95);
+R.sfx(12.85, 'whoosh', .9);
+emps.forEach(({ e }, i) => { tl.fromTo(e, { y: 300, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, ease: 'power3.out' }, 13.05 + i * .03); tl.set($('.ck', e), { scale: 0, autoAlpha: 0 }, 0); });
+tl.fromTo(pdf, { y: -2000, rotation: 10, autoAlpha: 1 }, { y: 0, rotation: 0, duration: .5, ease: 'back.out(1.5)' }, 13.3);
+tl.to('#drop', { borderColor: 'rgba(240,122,63,.8)', backgroundColor: 'rgba(240,122,63,.08)', duration: .2 }, 13.6);
+R.sfx(13.75, 'thud', .9);
+tl.to(pdf, { scale: .8, autoAlpha: 0, duration: .2 }, 14.0);
+R.sfx(14.0, 'shuffle', 1);
+emps.forEach(({ e, x, y }, i) => {
+  const pg = UI.el(`<div class="pg" style="left:475px;top:790px"><i style="width:60%"></i><i></i><i style="width:80%"></i><i></i><i style="width:45%"></i></div>`);
+  const t0 = 14.0, t1 = 14.25 + i * .17;
+  tl.fromTo(pg, { autoAlpha: 0, rotation: 0, x: 0, y: 0 }, { autoAlpha: 1, rotation: (i - 3.5) * 9, x: (i - 3.5) * 22, duration: .2 }, t0 + i * .015);
+  tl.to(pg, { x: x + 330 - 475, y: y - 790 - 30, scale: .35, rotation: 0, duration: .45, ease: 'power2.inOut' }, t1);
+  tl.to(pg, { autoAlpha: 0, duration: .1 }, t1 + .45);
+  tl.fromTo($('.ck', e), { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .3, ease: 'back.out(3)' }, t1 + .45);
+  tl.fromTo(e, { borderColor: 'rgba(61,214,140,.8)' }, { borderColor: 'rgba(44,44,51,1)', duration: .8 }, t1 + .45);
+  R.sfx(t1 + .45, 'pop', .7);
+});
+
+/* ---------- shot 6: ready for the accountant ---------- */
+const acc = UI.el(`<div style="position:absolute;left:0;right:0;top:760px;height:820px">
+  <div id="folder" style="position:absolute;left:270px;top:250px;width:540px;height:400px">
+    <div style="position:absolute;left:0;top:0;width:220px;height:70px;border-radius:24px 24px 0 0;background:#C9622F"></div>
+    <div style="position:absolute;left:0;top:40px;width:540px;height:360px;border-radius:0 28px 28px 28px;background:linear-gradient(180deg,#D86A34,#B8552A);box-shadow:0 40px 90px rgba(0,0,0,.6)"></div>
+    <div id="docs" style="position:absolute;left:60px;top:-40px;width:420px;height:300px">
+      <div class="pg" style="left:30px;top:0;transform:rotate(-8deg)"><i></i><i style="width:60%"></i><i></i></div>
+      <div class="pg" style="left:150px;top:-20px"><i></i><i style="width:70%"></i><i></i></div>
+      <div class="pg" style="left:270px;top:0;transform:rotate(8deg)"><i></i><i style="width:50%"></i><i></i></div></div>
+    <div id="flap" style="position:absolute;left:0;top:120px;width:540px;height:280px;border-radius:28px;background:linear-gradient(180deg,#F07A3F,#D86A34);transform-origin:50% 100%;display:grid;place-items:center;box-shadow:0 -10px 30px rgba(0,0,0,.3)">
+      <div style="font-size:36px;font-weight:900;color:#fff;text-align:center;line-height:1.2">Ready for<br>the accountant</div></div></div>
+  <div id="accav" style="position:absolute;left:640px;top:20px;width:220px;height:220px;border-radius:50%;background:#1F1F24;border:3px solid var(--line);display:grid;place-items:center;box-shadow:0 30px 70px rgba(0,0,0,.6)">
+    ${UI.icon('user', 120, '#e8e8ee', 1.6)}
+    <div id="thumb" style="position:absolute;right:-20px;bottom:-10px;width:110px;height:110px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 0 40px rgba(61,214,140,.6)">${UI.icon('thumb', 60, '#0F0F11', 2.4)}</div></div></div>`);
+tl.to([pay, ...emps.map((o) => o.e)], { scale: .6, autoAlpha: 0, y: '+=200', duration: .45, ease: 'power3.in' }, 16.9);
+tl.fromTo('#folder', { y: 500, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .5, ease: 'back.out(1.6)' }, 17.0);
+tl.fromTo('#docs', { y: -400, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .4, ease: 'power2.in' }, 17.25);
+tl.fromTo('#flap', { rotationX: -75 }, { rotationX: 0, duration: .3, ease: 'power3.in' }, 17.9);
+R.sfx(16.9, 'whoosh', .8); R.sfx(18.2, 'stamp', 1);
+tl.fromTo('#accav', { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .5, ease: 'back.out(2.2)' }, 17.35);
+tl.fromTo('#thumb', { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: .45, ease: 'back.out(3)' }, 17.7);
+R.sfx(17.35, 'pop', .8); R.sfx(17.7, 'ping', .8);
+tl.to('#folder', { scale: 1.04, duration: .6, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 18.2);
+
+/* ---------- end ---------- */
+tl.to(acc, { scale: 1.6, autoAlpha: 0, filter: 'blur(12px)', duration: .45, ease: 'power3.in' }, 19.0);
+R.endcard(19.15);
+
+R.brand(.1, 2.0);
+R.caption('Drowning in <em>paperwork?</em>', .05, 1.95, true);
+R.caption('Scan it. *The AI reads it.*', 2.05, 5.85);
+R.caption('Filed in *seconds.*', 5.95, 9.35);
+R.caption('No gaps. *Every day closed.*', 9.5, 12.85);
+R.caption('Payslips. *Sorted automatically.*', 12.95, 16.9);
+R.caption('Your accountant *will love you.*', 17.0, 19.0);
+R.finish();
+</script>
+</body></html>

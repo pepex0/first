@@ -13,6 +13,11 @@
   const eur = (v, d = 0) => '€' + v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const num = (v, d = 0) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 
+  // Resev.it mark: white stylised R on a dark rounded tile (recreated from the app screenshots)
+  const LOGO = (size) => `<div class="logo-mark" style="width:${size}px;height:${size}px;border-radius:${size*.28}px">
+    <svg width="${size*.66}" height="${size*.66}" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 22 H58 a18 18 0 0 1 0 36 H36"/><path d="M30 22 V84"/><path d="M52 58 L74 84"/></svg></div>`;
+
   function Reel(opts) {
     const R = {
       duration: opts.duration, fps: 30,
@@ -103,7 +108,7 @@
     R.endcard = (start) => {
       const e = $('#end');
       e.innerHTML = `<div class="glow"></div><div class="wrap">
-        <div class="logo"><div class="logo-mark">R</div><div class="logo-word">Resev<span>.it</span></div></div>
+        <div class="logo">${LOGO(150)}<div class="logo-word">Resev.it</div></div>
         <div class="tag"><span>Your</span><span>restaurant.</span><span>One</span><span>app.</span></div>
         <div class="pill">resev.it</div></div>`;
       R.tl.set(e, { display: 'none' }, 0);
@@ -131,5 +136,5 @@
     return R;
   }
 
-  window.RV = { Reel, $, $$, clamp, lerp, easeOut, easeInOut, rng, eur, num };
+  window.RV = { LOGO, Reel, $, $$, clamp, lerp, easeOut, easeInOut, rng, eur, num };
 })();

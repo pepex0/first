@@ -37,6 +37,12 @@ def sine_sweep(f0, f1, dur, curve=3.0):
     return np.sin(2 * np.pi * np.cumsum(f) / SR)
 
 
+def add(out, o, x, g=1.0):
+    if o >= len(out) or o < 0: return
+    n = min(len(x), len(out) - o)
+    out[o:o + n] += x[:n] * g
+
+
 def norm(x, peak=0.9):
     m = np.max(np.abs(x)) or 1
     return x / m * peak
@@ -218,21 +224,23 @@ def music(duration, bpm=115, key=0):
         pad = sum(saw(f, dur) + saw(f * 1.004, dur) for f in chord)
         pad = fft_filter(pad, 200, 1400) * .05
         o = int(bar0 * SR)
-        out[o:o + len(pad)] += pad[:len(out) - o]
+        add(out, o, pad)
         for q in range(4):
             tq = bar0 + q * beat
             o = int(tq * SR)
-            out[o:o + len(K)] += K[:len(out) - o] * .9
+            add(out, o, K, .9)
             dk = np.minimum(1, np.arange(int(beat * SR)) / (beat * SR * .55)) ** 1.5
-            side[o:o + len(dk)] = np.minimum(side[o:o + len(dk)], .35 + .65 * dk[:len(side) - o])
+            if o < len(side):
+                m = min(len(dk), len(side) - o)
+                side[o:o + m] = np.minimum(side[o:o + m], .35 + .65 * dk[:m])
             oh = int((tq + beat / 2) * SR)
-            out[oh:oh + len(H)] += H[:len(out) - oh] * .25
+            add(out, oh, H, .25)
             if q in (1, 3):
-                out[o:o + len(C)] += C[:len(out) - o] * .18
+                add(out, o, C, .18)
             # offbeat bass
             bb = saw(chord[0] / 2, beat / 2) * env(int(beat / 2 * SR), .005, .18)
             bb = fft_filter(bb, 40, 600) * .35
-            out[oh:oh + len(bb)] += bb[:len(out) - oh]
+            add(out, oh, bb)
     # duck everything except kick slightly via side (approximation: apply to whole bed then re-add kick body)
     out = out * (0.55 + 0.45 * side)
     out = out[:n]
@@ -257,9 +265,7 @@ def main():
             print('unknown sfx', name); continue
         if name not in cache: cache[name] = LIB[name]()
         s = cache[name] * c.get('gain', 1)
-        o = int(c['t'] * SR)
-        if o >= len(fx): continue
-        fx[o:o + len(s)] += s[:len(fx) - o]
+        add(fx, int(c['t'] * SR), s)
     fx = fx[:n]
     bed = music(dur, key=key)
     mix = fx * .75 + bed * .55

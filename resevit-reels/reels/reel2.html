@@ -1,0 +1,181 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Reel 2 · Table booked in 3 seconds</title>
+<link rel="stylesheet" href="../lib/base.css">
+<style>
+  .room { position:absolute; width:960px; height:940px; transform-origin: 0 0; }
+  .tabs { display:flex; gap:14px; padding: 0 34px 22px; }
+  .tab { display:flex; align-items:center; gap:12px; padding: 14px 24px; border-radius: 18px; border:1.5px solid var(--line); font-size: 28px; font-weight: 700; }
+  .tab.on { background: #6D5DF6; border-color: #6D5DF6; }
+  .tab .ct { font-size: 24px; padding: 2px 12px; border-radius: 10px; background: rgba(255,255,255,.14); }
+  .canvas { position:absolute; left:30px; top:250px; width:900px; height:660px; border-radius: 26px; border: 2px dashed rgba(165,180,252,.35);
+    background-color: #131318; background-image: radial-gradient(rgba(255,255,255,.09) 1.6px, transparent 1.6px); background-size: 34px 34px; }
+  .canvas .rname { position:absolute; right: 30px; top: 16px; font-size: 90px; font-weight: 900; color: rgba(255,255,255,.04); }
+  .tbl { position:absolute; border-radius: 30px; border: 4px solid #A5B4FC; background: rgba(165,180,252,.06); display:flex; flex-direction:column; align-items:center; justify-content:center; gap: 8px; }
+  .tbl .no { font-size: 50px; font-weight: 900; }
+  .tbl .tcap { font-size: 28px; font-weight: 700; color: #A5B4FC; }
+  .tbl.full { border-color: var(--green); background: rgba(61,214,140,.16); box-shadow: 0 0 40px rgba(61,214,140,.35); }
+  .tbl.full .tcap { color: var(--green); }
+  .resv { position:absolute; left: 190px; top: 520px; width: 700px; padding: 26px 32px; border-radius: 28px; background: linear-gradient(180deg,#2a1d15,#1e1612);
+    border: 2.5px solid var(--orange); box-shadow: 0 0 60px rgba(240,122,63,.45), 0 30px 80px rgba(0,0,0,.6); display:flex; align-items:center; gap: 22px; font-size: 34px; font-weight: 800; }
+  .lrow { display:flex; align-items:center; gap: 22px; padding: 22px 34px; border-top: 1.5px solid var(--line); font-size: 30px; }
+  .lrow .nm { font-weight: 700; } .lrow .mut { color: var(--muted); font-size: 25px; margin-top: 4px; }
+  .lrow .chip { margin-left: auto; }
+</style></head>
+<body>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/ui.js"></script>
+<script>
+const { $, $$ } = RV;
+UI.skeleton();
+const R = RV.Reel({ duration: 20 });
+const { tl, POP } = R;
+UI.drift(R, 1);
+
+function room(id, name, tabs, tables) {
+  return UI.el(`<div class="room card" id="${id}" style="left:60px;top:700px">
+    <div class="hd" style="flex-direction:column;align-items:flex-start;gap:6px;font-size:40px">Floor plan<span style="font-size:26px;font-weight:500;color:var(--muted)">Saturday, 5 December 2026 · 8:00 PM</span></div>
+    <div class="tabs">${tabs.map((t, i) => `<div class="tab ${t[0] === name ? 'on' : ''}">${UI.icon(i === 2 ? 'layout' : 'layout', 26, '#fff')} ${t[0]} <span class="ct tnum" data-room="${t[0]}">0/${t[1]}</span></div>`).join('')}</div>
+    <div class="canvas"><div class="rname">${name}</div>
+      ${tables.map((t) => `<div class="tbl" data-cap="${t[3]}" style="left:${t[1]}px;top:${t[2]}px;width:${t[4] || 200}px;height:${t[5] || 200}px"><div class="no">${t[0]}</div><div class="tcap tnum">0/${t[3]}P</div></div>`).join('')}
+    </div></div>`);
+}
+const TABS = [['Room 1', 3], ['Room 2', 5], ['Terrace', 5]];
+const r1 = room('r1', 'Room 1', TABS, [['1', 110, 110, 4], ['2', 520, 110, 6, 260, 200], ['3', 320, 400, 4]]);
+
+/* ---------- shot 1: empty plan, tables pop in ---------- */
+tl.fromTo(r1, { y: 300, autoAlpha: 0, rotationX: 20 }, { y: 0, autoAlpha: 1, rotationX: 6, duration: .5, ease: 'power3.out' }, 0);
+tl.to(r1, { rotationX: 2, rotationY: -3, duration: 4, ease: 'sine.inOut' }, .5);
+$$('.tbl', r1).forEach((t, i) => {
+  tl.fromTo(t, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .4, ease: 'back.out(2.4)' }, .35 + i * .15);
+  R.sfx(.35 + i * .15, 'pop', .9);
+});
+
+/* ---------- shot 2: new booking ---------- */
+const card = UI.el(`<div class="resv">${UI.iconBox('calendar', 'var(--orange)', 64)}<div><div>Meyer family</div><div style="font-size:26px;font-weight:600;color:#e7c3ae;margin-top:4px">4 guests · Sat 8:00 PM</div></div><span class="chip orange" style="margin-left:auto">New</span></div>`);
+tl.fromTo(card, { y: -700, rotation: -6, autoAlpha: 0 }, { y: 0, rotation: 0, autoAlpha: 1, duration: .55, ease: 'back.out(1.6)' }, 2.05);
+tl.fromTo(card, { boxShadow: '0 0 0px rgba(240,122,63,0)' }, { boxShadow: '0 0 90px rgba(240,122,63,.7)', duration: .5, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 2.6);
+R.sfx(2.05, 'whoosh', .6); R.sfx(2.5, 'ping', .5);
+
+/* ---------- shot 3: drag onto table 1 (3 seconds) ---------- */
+// table 1 sits at canvas (110,110) -> page approx (60+30+110, 700+250+110)
+const T1x = 200 + 100, T1y = 1060 + 100; // table centre on the page
+const cx0 = 190 + 350, cy0 = 520 + 62;      // card centre
+const cursor = UI.el(`<div style="position:absolute;left:0;top:0;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 10px rgba(255,255,255,.2)"></div>`);
+tl.set(cursor, { x: cx0 + 120, y: cy0 + 200, autoAlpha: 0 }, 0);
+tl.to(cursor, { autoAlpha: 1, x: cx0 + 150, y: cy0 - 10, duration: .4, ease: 'power2.out' }, 4.3);
+tl.to(cursor, { scale: .8, duration: .12 }, 4.7);
+// ghosts for the trail
+const ghosts = [1, 2, 3].map((k) => { const g = card.cloneNode(true); g.style.opacity = .0; $('#stage').insertBefore(g, card); return g; });
+const dragT = 4.85, dragD = .8;
+const target = { x: T1x - cx0, y: T1y - cy0, scale: .3 };
+tl.to(card, { x: target.x, y: target.y, scale: target.scale, rotation: -4, duration: dragD, ease: 'power3.inOut' }, dragT);
+ghosts.forEach((g, k) => {
+  tl.fromTo(g, { autoAlpha: 0 }, { autoAlpha: .25 - k * .06, duration: .1 }, dragT + .05 * (k + 1));
+  tl.fromTo(g, { x: 0, y: 0, rotation: 0, scale: 1 }, { x: target.x, y: target.y, scale: target.scale, duration: dragD, ease: 'power3.inOut' }, dragT + .06 * (k + 1));
+  tl.to(g, { autoAlpha: 0, duration: .15 }, dragT + dragD);
+});
+tl.to(cursor, { x: T1x + 30, y: T1y - 10, duration: dragD, ease: 'power3.inOut' }, dragT);
+tl.to(cursor, { scale: 1, autoAlpha: 0, duration: .3 }, dragT + dragD + .1);
+tl.to(card, { scale: 0, autoAlpha: 0, duration: .18, ease: 'power2.in' }, dragT + dragD);
+R.sfx(dragT, 'whoosh', .9);
+const snap = dragT + dragD;
+const t1 = $$('.tbl', r1)[0];
+tl.fromTo(t1, { scale: 1.18 }, { scale: 1, duration: .5, ease: 'elastic.out(1.1,.35)' }, snap);
+R.at((t) => {
+  const full = t >= snap; t1.classList.toggle('full', full); $('.tcap', t1).textContent = full ? '4/4P' : '0/4P';
+});
+R.sfx(snap, 'cash', 1); R.confetti(snap + .02, T1x, T1y - 60, 30, 4, .8);
+// stopwatch badge "3 sec"
+const sw = UI.el(`<div style="position:absolute;left:300px;top:975px;display:flex;align-items:center;gap:12px;padding:14px 24px;border-radius:999px;background:#0F0F11;border:2px solid var(--orange);font-size:34px;font-weight:800;box-shadow:0 0 40px rgba(240,122,63,.4)">${UI.icon('clock', 36, 'var(--orange)', 2.4)} <span id="swt" class="tnum">0.0</span> sec</div>`);
+tl.fromTo(sw, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .35, ease: POP }, 4.6);
+R.at((t) => { $('#swt').textContent = Math.min(3, Math.max(0, (t - 4.6) / (snap - 4.6) * 3)).toFixed(1); });
+for (let k = 0; k < 6; k++) R.sfx(4.65 + k * .14, 'stopwatch', .35);
+tl.to(sw, { scale: 1.15, duration: .15, yoyo: true, repeat: 1 }, snap);
+
+/* ---------- shot 4: zoom out to three rooms ---------- */
+const r2 = room('r2', 'Room 2', TABS, [['4', 90, 90, 4], ['5', 380, 90, 4], ['6', 670, 90, 2, 160, 160], ['7', 150, 380, 6, 260, 200], ['8', 560, 400, 4]]);
+const r3 = room('r3', 'Terrace', TABS, [['9', 100, 110, 2, 170, 170], ['10', 360, 110, 4], ['11', 640, 110, 4], ['12', 200, 400, 6, 260, 200], ['13', 600, 410, 2, 170, 170]]);
+const S = .47;
+const occ = UI.el(`<div class="card" style="left:${60 + 960 * S + 26}px;top:${640 + 940 * S + 26}px;width:${960 * S}px;height:${940 * S}px;padding:34px">
+  <div class="label" style="font-size:28px">Occupancy tonight</div>
+  <div class="big tnum" id="occ" style="font-size:120px;margin-top:20px;color:var(--orange)">0%</div>
+  <div style="height:22px;border-radius:12px;background:rgba(255,255,255,.07);margin-top:26px;overflow:hidden"><i id="occbar" style="display:block;height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,var(--orange),var(--orange2))"></i></div>
+  <div class="label" style="margin-top:24px;font-size:25px">13 tables · 3 rooms</div></div>`);
+tl.to(r1, { x: 0, y: -60, scale: S, rotationX: 0, rotationY: 0, duration: .7, ease: 'power3.inOut' }, 7.5);
+tl.to(sw, { autoAlpha: 0, scale: .5, duration: .3 }, 7.45);
+tl.fromTo(r2, { x: 960 * S + 26 + 600, y: -60, scale: S, autoAlpha: 0 }, { x: 960 * S + 26, autoAlpha: 1, duration: .6, ease: 'power3.out' }, 7.75);
+tl.fromTo(r3, { x: 0, y: -60 + 940 * S + 26 + 600, scale: S, autoAlpha: 0 }, { y: -60 + 940 * S + 26, autoAlpha: 1, duration: .6, ease: 'power3.out' }, 7.9);
+tl.fromTo(occ, { y: 600, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'power3.out' }, 8.05);
+R.sfx(7.5, 'whoosh', .9);
+// rapid-fire fills in rhythm (115 BPM -> eighth note ~0.26 s)
+const fills = [[r1, 1], [r1, 2], [r2, 0], [r2, 1], [r2, 3], [r2, 4], [r3, 0], [r3, 1], [r3, 3], [r3, 2], [r2, 2]];
+fills.forEach(([rm, i], k) => {
+  const t = 8.4 + k * .23;
+  const tb = $$('.tbl', rm)[i];
+  const cap = +tb.dataset.cap;
+  tl.fromTo(tb, { scale: 1.25 }, { scale: 1, duration: .4, ease: 'elastic.out(1,.4)' }, t);
+  R.at((tt) => { const f = tt >= t; tb.classList.toggle('full', f); $('.tcap', tb).textContent = (f ? cap : 0) + '/' + cap + 'P'; });
+  R.sfx(t, 'pop', .8);
+});
+// tab counters
+R.at((t) => {
+  const n1 = t >= 8.63 ? 3 : t >= 8.4 ? 2 : t >= snap ? 1 : 0;
+  const n2 = [8.86, 9.09, 9.32, 9.55, 10.70].filter((x) => t >= x).length;
+  const n3 = [9.78, 10.01, 10.24, 10.47].filter((x) => t >= x).length;
+  $$('[data-room]').forEach((c) => { const r = c.dataset.room; c.textContent = (r === 'Room 1' ? n1 : r === 'Room 2' ? n2 : n3) + '/' + (r === 'Room 1' ? 3 : 5); });
+});
+R.count($('#occ'), { to: 86, start: 8.4, dur: 2.5, fmt: (v) => Math.round(v) + '%', ticks: 0 });
+R.at((t) => { $('#occbar').style.width = (86 * RV.easeOut((t - 8.4) / 2.5)) + '%'; });
+
+/* ---------- shot 5: reservations list ---------- */
+const rows = [
+  ['Meyer family', '4 guests · Sat 8:00 PM', 'green', 'Confirmed'], ['Laura G.', '2 guests · Sat 8:30 PM', 'yellow', 'Pending'],
+  ['Tom Becker', '12 guests · Fri 7:30 PM', 'green', 'Confirmed'], ['Sofia R.', '3 guests · Fri 9:00 PM', 'yellow', 'Pending'],
+  ['Daniel K.', '2 guests · Thu 8:00 PM', 'purple', 'Completed'],
+];
+const list = UI.el(`<div class="card" style="left:60px;top:650px;width:960px;height:960px;overflow:hidden">
+  <div class="hd" style="font-size:40px">Reservations <span class="sub" style="font-size:26px">November 2026</span></div>
+  <div style="display:flex;align-items:baseline;gap:20px;padding:0 34px 18px"><span class="big tnum" id="cnt" style="font-size:120px;color:var(--orange)">0</span><span class="label" style="font-size:32px">reservations this month</span></div>
+  <div style="display:flex;gap:12px;padding:0 34px 22px"><span class="chip" style="background:#fff;color:#111">All</span><span class="chip yellow">Pending</span><span class="chip green">Confirmed</span><span class="chip purple">Completed</span></div>
+  ${rows.map((r) => `<div class="lrow">${UI.iconBox('user', 'var(--muted)', 56)}<div><div class="nm">${r[0]}</div><div class="mut">${r[1]}</div></div><span class="chip ${r[2]}">${r[3]}</span></div>`).join('')}
+  </div>`);
+tl.to([r1, r2, r3, occ], { scale: '-=0.1', autoAlpha: 0, y: '-=300', duration: .5, ease: 'power3.in', stagger: .04 }, 10.95);
+tl.fromTo(list, { y: 900, rotationX: -25, autoAlpha: 0 }, { y: 0, rotationX: 5, autoAlpha: 1, duration: .55, ease: 'power3.out' }, 11.1);
+tl.to(list, { rotationX: 0, rotationY: 4, duration: 3, ease: 'sine.inOut' }, 11.65);
+R.sfx(10.95, 'whoosh', .9);
+R.count($('#cnt'), { to: 412, start: 11.4, dur: 1.6, ticks: 9 });
+$$('.lrow', list).forEach((r, i) => { tl.fromTo(r, { x: 140, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .35, ease: POP }, 11.55 + i * .14); R.sfx(11.55 + i * .14, 'pop', .45); });
+
+/* ---------- shot 6: no-show rate ---------- */
+const ns = UI.el(`<div class="card" style="left:60px;top:700px;width:960px;height:860px;overflow:hidden">
+  <div class="hd" style="font-size:40px">${UI.iconBox('users', 'var(--red)', 60)} No-Show Rate <span class="sub">Last 30 days</span></div>
+  <div style="position:relative;width:440px;height:440px;margin:20px auto 0" id="nsring">${UI.ring(440, 40, 'var(--green)')}
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <div class="big tnum green" id="nsv" style="font-size:120px">10.0%</div><div class="label" style="font-size:30px">no-shows</div></div></div>
+  <div style="display:flex;gap:20px;padding:30px 34px">
+    <div class="tile tint-green" style="flex:1;text-align:center"><div class="big tnum" style="font-size:52px">412</div><div class="label">Reservations</div></div>
+    <div class="tile" style="flex:1;text-align:center"><div class="big tnum" style="font-size:52px">98.2%</div><div class="label">Showed up</div></div></div></div>`);
+tl.to(list, { x: -1250, rotationY: 30, autoAlpha: 0, duration: .5, ease: 'power3.in' }, 14.4);
+tl.fromTo(ns, { x: 1250, rotationY: -35, autoAlpha: 0 }, { x: 0, rotationY: -5, autoAlpha: 1, duration: .55, ease: 'power3.out' }, 14.55);
+tl.to(ns, { rotationY: 3, rotationX: 2, duration: 2.4, ease: 'sine.inOut' }, 15.1);
+R.sfx(14.4, 'whoosh', .9);
+UI.ringAnim(R, $('#nsring'), 0, 98.2, 14.8, 1.4); R.sfx(14.8, 'sweep', .8);
+R.count($('#nsv'), { from: 10, to: 1.8, start: 14.8, dur: 1.4, fmt: (v) => v.toFixed(1) + '%', ticks: 6 });
+R.confetti(16.25, 540, 1050, 36, 9, 1); R.sfx(16.25, 'ping', .8);
+
+/* ---------- end ---------- */
+tl.to(ns, { scale: 1.6, autoAlpha: 0, filter: 'blur(12px)', duration: .45, ease: 'power3.in' }, 17.0);
+R.endcard(17.15);
+
+R.brand(.1, 2.0);
+R.caption('Empty tables?', .05, 1.0, true);
+R.caption('<em>Not for long.</em>', 1.0, 2.0, true);
+R.caption('New *booking.*', 2.1, 4.5);
+R.caption('Table booked in *3 seconds.*', 4.6, 7.45);
+R.caption('Three rooms. *One view.*', 7.6, 10.95);
+R.caption('*412* reservations this month.', 11.1, 14.4);
+R.caption('Almost *no no-shows.*', 14.55, 17.0);
+R.finish();
+</script>
+</body></html>

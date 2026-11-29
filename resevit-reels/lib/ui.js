@@ -6,7 +6,7 @@
   function skeleton() {
     document.body.innerHTML = `<div id="frame"><div class="grid-bg" id="gridbg"></div>
       <div id="shake"><div id="stage"></div></div><div id="fx"></div><div id="captions"></div>
-      <div id="brand"><div class="logo-mark">R</div><div class="logo-word">Resev<span>.it</span></div></div>
+      <div id="brand">${RV.LOGO(58)}<div class="logo-word">Resev.it</div></div>
       <div id="end"></div><div id="vignette"></div><div id="grain"></div></div>`;
     return $('#stage');
   }
@@ -78,4 +78,24 @@
     `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${P[name] || ''}</svg>`;
   UI.iconBox = (name, color = 'var(--orange)', size = 64) =>
     `<div style="width:${size}px;height:${size}px;border-radius:${size * .3}px;display:grid;place-items:center;background:color-mix(in srgb, ${color} 16%, transparent);border:1.5px solid color-mix(in srgb, ${color} 35%, transparent)">${UI.icon(name, size * .5, color)}</div>`;
+})();
+(function () {
+  // stylised channel tiles (generic glyphs in each channel's colour, no official logos)
+  const G = {
+    call: { bg: '#22C55E', g: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>' },
+    whatsapp: { bg: '#25D366', g: '<path d="M3 21l1.65-4.5A8.5 8.5 0 1 1 8 20.1L3 21z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1-1.2 1.8.8c-.3 1-1 1.6-2 1.6-3 0-6-3-6-6 0-1 .6-1.7 1.6-2l.8 1.8L9 9.5z" fill="#fff" stroke="none"/>' },
+    instagram: { bg: 'linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4)', g: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/>' },
+    messenger: { bg: 'linear-gradient(135deg,#00B2FF,#A033FF)', g: '<path d="M12 2.5C6.5 2.5 2.5 6.5 2.5 11.5c0 2.8 1.3 5.2 3.4 6.8V22l3.3-1.8c.9.3 1.8.4 2.8.4 5.5 0 9.5-4 9.5-9.1S17.5 2.5 12 2.5z"/><path d="M6.5 14l3.5-3.7 2.5 2 4.5-3.5-3.5 3.7-2.5-2z" fill="#fff"/>' },
+    email: { bg: '#4F8BFF', g: '<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/>' },
+  };
+  UI.channel = (name, size = 140, badge = '') =>
+    `<div class="chan" style="position:absolute;width:${size}px;height:${size}px;border-radius:${size * .28}px;background:${G[name].bg};display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.25)">
+      <svg width="${size * .55}" height="${size * .55}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${G[name].g}</svg>
+      ${badge !== '' ? `<div class="badge" style="position:absolute;right:${-size * .12}px;top:${-size * .12}px;min-width:${size * .36}px;height:${size * .36}px;padding:0 ${size * .08}px;border-radius:999px;background:#FF3B30;color:#fff;font-weight:800;font-size:${size * .2}px;display:grid;place-items:center;border:4px solid #0F0F11">${badge}</div>` : ''}</div>`;
+  UI.chanMini = (name, size = 44) => UI.channel(name, size).replace('position:absolute;', 'position:relative;flex:none;');
+
+  // phone mockup (generic, no brand)
+  UI.phone = (inner = '', w = 470, h = 940) => `<div class="phone" style="position:absolute;width:${w}px;height:${h}px;border-radius:78px;background:linear-gradient(160deg,#3a3a40,#16161a);padding:14px;box-shadow:0 60px 140px rgba(0,0,0,.7), inset 0 0 0 2px rgba(255,255,255,.08)">
+    <div class="screen" style="position:relative;width:100%;height:100%;border-radius:66px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#2a1a12,#0d0d10 60%)">
+      <div style="position:absolute;left:50%;top:22px;width:150px;height:42px;margin-left:-75px;border-radius:30px;background:#000;z-index:5"></div>${inner}</div></div>`;
 })();
