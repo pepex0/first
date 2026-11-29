@@ -315,12 +315,12 @@ if SHOT == 1:
     channel_tile("ig", (-0.55, 0.9, 0.58), (10, -10, 30), size=0.26)
     channel_tile("wa", (0.62, 1.1, -0.35), (-8, 20, -20), size=0.24)
     badge((0.33, -0.12, 0.64), 41, r=0.11)
-    camera((0, -6.3, 0.18), (0, 0, 0.1), focal=85, fstop=2.0, focus=ph)
+    camera((0, -6.8, 0.23), (0, 0, 0.23), focal=85, fstop=2.0, focus=ph)
 elif SHOT == 2:
     # One inbox: phone 3/4 close-up, the WhatsApp request floats out of the screen as a smoked-glass card
     ph = phone("inbox", (0.08, 0, -0.12), (2, 0, 18))
-    glass_card("Bubble", 0.70, 0.29, (-0.12, -0.72, -0.52), (4, 0, 10), os.path.join(TEX, "card_bubble.png"))
-    camera((-0.35, -4.6, 0.25), (0.0, 0, 0.05), focal=85, fstop=2.0, focus=ph)
+    glass_card("Bubble", 0.70, 0.29, (-0.14, -0.72, -0.40), (4, 0, 10), os.path.join(TEX, "card_bubble.png"))
+    camera((-0.42, -6.0, 0.20), (0.0, 0, 0.20), focal=85, fstop=2.0, focus=ph)
 elif SHOT == 3:
     # The AI answers: phone turned the other way, an orange voice wave pulses behind it
     ph = phone("assistant", (-0.08, 0, -0.1), (2, 0, -20))
@@ -331,8 +331,8 @@ elif SHOT == 3:
         env = math.exp(-(x / 0.8) ** 2)
         h = 0.06 + 0.9 * env * (0.35 + 0.65 * abs(math.sin(i * 0.9) * math.sin(i * 0.37 + 1.0)))
         capsule_bar(f"Bar{i}", x, h, 0.42, -0.08, wave, r=0.017)
-    glass_card("CallLog", 0.72, 0.22, (0.14, -0.8, -0.74), (4, 0, -8), os.path.join(TEX, "card_calllog.png"))
-    camera((0.35, -5.2, 0.2), (0, 0, 0.0), focal=85, fstop=2.0, focus=ph)
+    glass_card("CallLog", 0.72, 0.22, (0.14, -0.8, -0.62), (4, 0, -8), os.path.join(TEX, "card_calllog.png"))
+    camera((0.40, -6.0, 0.22), (0, 0, 0.22), focal=85, fstop=2.0, focus=ph)
 elif SHOT == 4:
     # End card: the Resev.it mark as a glossy 3D tile in warm light
     m = mat_principled("LogoTile", "#121215", rough=0.28, coat=0.9, coat_rough=0.06, metallic=0.1)
