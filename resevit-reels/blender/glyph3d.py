@@ -11,7 +11,7 @@ GLYPHS = {
            ("path", "M9 9.5c.5 2 2.5 4 4.5 4.5l1-1.2 1.8.8c-.3 1-1 1.6-2 1.6-3 0-6-3-6-6 0-1 .6-1.7 1.6-2l.8 1.8L9 9.5z")],
     "ig": [("rrect", (3, 3, 18, 18, 5)), ("circle", (12, 12, 4)), ("dot", (17.5, 6.5, 1.15))],
     "ms": [("path", "M12 2.5C6.5 2.5 2.5 6.5 2.5 11.5c0 2.8 1.3 5.2 3.4 6.8V22l3.3-1.8c.9.3 1.8.4 2.8.4 5.5 0 9.5-4 9.5-9.1S17.5 2.5 12 2.5z"),
-           ("polyline", [(6.5, 14), (10, 10.3), (12.5, 12.3), (17, 8.8)])],
+           ("polyline_bold", [(6.6, 14), (10, 10.4), (12.6, 12.4), (16.9, 8.9)])],
     "mail": [("rrect", (2, 4, 20, 16, 2)), ("polyline", [(22, 6), (12, 13), (2, 6)])],
     "logo": [("svgbox100", "M14 22 H58 a18 18 0 0 1 0 36 H36"), ("svgbox100", "M30 22 V84"), ("svgbox100", "M52 58 L74 84")],
 }
@@ -123,7 +123,16 @@ def _circle(cx, cy, r, n=48):
 
 
 def build_glyph(name, kind, size, y_front, mat, stroke=1.25, grid=24.0):
-    """Raised white glyph as round-beveled curves. size = glyph extent in BU, y_front = icon front surface."""
+    """Raised white glyph as round-beveled curves. size = glyph extent in BU, y_front = icon front surface.
+    Returns the main glyph object; bold parts become a child object with a thicker bevel."""
+    main = _build(name, kind, size, y_front, mat, stroke, grid, bold=False)
+    if any(el == "polyline_bold" for el, _ in GLYPHS[kind]):
+        b = _build(name + "_bold", kind, size, y_front, mat, stroke * 1.55, grid, bold=True)
+        b.parent = main
+    return main
+
+
+def _build(name, kind, size, y_front, mat, stroke, grid, bold):
     s = size / grid
     cu = bpy.data.curves.new(name, "CURVE")
     cu.dimensions = "3D"
@@ -132,7 +141,11 @@ def build_glyph(name, kind, size, y_front, mat, stroke=1.25, grid=24.0):
     cu.use_fill_caps = True
     subs = []
     for el, data in GLYPHS[kind]:
-        if el == "path":
+        if (el == "polyline_bold") != bold:
+            continue
+        if el == "polyline_bold":
+            subs.append((data, False))
+        elif el == "path":
             subs += parse_path(data)
         elif el == "svgbox100":
             subs += [([(x * 0.24, y * 0.24) for x, y in p], c) for p, c in parse_path(data)]
