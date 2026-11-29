@@ -16,6 +16,14 @@ resevit:
   month1_bundle: true
   for_industries: [restaurante, bar_cafeteria]
   replaces: [booking]   # Reservierungen laufen über resev.it, kein zweites Buchungstool
+  # Funktionen auf der neuen Website (bitte mit dem tatsächlichen Funktionsumfang von resev.it abgleichen)
+  features:
+    - "Reservierungs-Widget «Reservar mesa» auf jeder Seite und in der Handy-Leiste"
+    - "Reservieren direkt aus Google (Suche und Maps)"
+    - "Reservierungs-Button im Instagram-Profil"
+    - "Bestätigung und Erinnerung per WhatsApp, weniger No-Shows"
+    - "Ein Kalender für alle Kanäle: Telefon, Website, Portale"
+    - "Anbindung an Kasse/TPV und Gäste-Datenbank für Stammgäste"
   start_why: "Fester Bestandteil des Startpakets für Gastronomen – im ersten Monat inklusive"
 legal_compliance:
   name: "Legal & Cookies Pro"

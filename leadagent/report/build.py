@@ -103,6 +103,21 @@ async def html_to_pdf(html_paths: list[Path], executable_path: str = "") -> list
     return out
 
 
+async def dossier_pdf(html_path: Path, executable_path: str = "") -> Path:
+    """Dossier als A4-PDF (helles Druck-Layout, jeder Lead auf neuer Seite)."""
+    from playwright.async_api import async_playwright
+
+    pdf = html_path.with_suffix(".pdf")
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch(executable_path=executable_path or None)
+        page = await browser.new_page()
+        await page.emulate_media(media="print", color_scheme="light")
+        await page.goto(html_path.resolve().as_uri(), wait_until="load", timeout=60000)
+        await page.pdf(path=str(pdf), format="A4", print_background=True, prefer_css_page_size=True)
+        await browser.close()
+    return pdf
+
+
 def write_csv(rows: list[dict], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     # Semikolon + BOM: öffnet sich in spanischem/deutschem Excel direkt korrekt.

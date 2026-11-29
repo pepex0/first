@@ -111,9 +111,36 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
 .empty { color: var(--muted); font-size: 0.88rem; }
 .foot { color: var(--muted); font-size: 0.82rem; display: grid; gap: 4px; }
 @media (max-width: 760px) {
-  .lead-head, .grid2, .design, .sk, .upsell { grid-template-columns: minmax(0, 1fr); }
+  .lead-head, .grid2, .design, .sk, .upsell, .fn { grid-template-columns: minmax(0, 1fr); }
   .lead > * { padding: 18px 16px; }
 }
+.fn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin: 10px 0 0; padding: 0; list-style: none; }
+.fn li { display: flex; gap: 8px; align-items: baseline; font-size: 0.9rem; }
+.fn small { display: block; color: var(--muted); font-size: 0.78rem; }
+.kind { font: 500 0.68rem/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 6px; border-radius: 4px; background: var(--chip); color: var(--muted); white-space: nowrap; }
+.kind.neu { background: var(--ok-soft); color: var(--ok); }
+.kind.app { background: var(--accent-soft); color: var(--accent); }
+table.rev, table.fnd { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.86rem; }
+table.rev th, table.rev td, table.fnd th, table.fnd td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.rev th, table.fnd th { font: 500 0.72rem/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+table.rev td.num { font-family: var(--font-mono); white-space: nowrap; color: var(--accent); font-weight: 500; }
+table.fnd td small { color: var(--muted); display: block; }
+@media print {
+  :root, :root:not([data-theme="light"]) {
+    --bg: #ffffff; --panel: #ffffff; --ink: #18211c; --muted: #5a645e; --line: #dde2dc;
+    --accent: #0e6b55; --accent-soft: #e3f1ec; --warn: #a8401a; --warn-soft: #fbece5; --ok: #1d6f43; --ok-soft: #e5f3ea;
+    --chip: #edf0ec; color-scheme: light;
+  }
+  body { font-size: 11.5px; }
+  article.lead { break-before: page; }
+  h2, h3 { break-after: avoid; }
+  .table-scroll { overflow: visible !important; }
+  .table-scroll table { font-size: 9.5px; min-width: 0 !important; width: 100%; table-layout: auto; }
+  .table-scroll th, .table-scroll td { padding: 4px 5px !important; white-space: normal !important; }
+  .offer, .month, tr, .sw, .fn li { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+@page { size: A4; margin: 12mm 10mm; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 
@@ -194,6 +221,7 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
           <span>Opportunity <b>{{ e.opportunity|round|int }}</b></span>
           {% if e.psi_mobile is not none %}<span>Handy-Speed <b>{{ e.psi_mobile }}/100</b></span>{% endif %}
         </div>
+        {% if e.segment_reason %}<p class="empty" style="margin-top:6px">Bewertung: {{ e.segment_reason }}{% if e.can_pay_confidence is not none %} · Datenbasis {{ (e.can_pay_confidence * 100)|round|int }} %{% endif %}</p>{% endif %}
       </div>
       {% if e.shot %}<img class="shot" src="{{ e.shot }}" alt="Aktuelle Startseite von {{ e.name }}">{% endif %}
     </div>
@@ -284,7 +312,15 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
     </div>
 
     <div>
-      <h3>Upsell nach dem Launch</h3>
+      <h3>Funktionen der neuen Website</h3>
+      <p class="empty">Grün = behebt einen Mangel der heutigen Website · grau = Standard im Design-Typ · blau = App-Integration</p>
+      <ul class="fn">
+        {% for f in e.functions %}<li><span class="kind {{ 'neu' if f.kind == 'neu' else ('' if f.kind == 'standard' else 'app') }}">{{ 'neu' if f.kind == 'neu' else ('Standard' if f.kind == 'standard' else f.kind) }}</span><span>{{ f.name }}{% if f.detail %}<small>{{ f.detail }}</small>{% endif %}</span></li>{% endfor %}
+      </ul>
+    </div>
+
+    <div>
+      <h3>Upscaling-Plan</h3>
       <div class="upsell" style="margin-top:10px">
         {% for label, offers in [('Monat 1 / ab Start (mit dem Website-Abo)', e.upsell.start), ('Monat 2', e.upsell.month2), ('Monat 3', e.upsell.month3)] %}
         <div class="month">
@@ -301,7 +337,28 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
         {% endfor %}
       </div>
       {% if e.upsell.later %}<p class="empty" style="margin-top:10px">Später: {{ e.upsell.later|map(attribute='name')|join(' · ') }}</p>{% endif %}
+      {% if e.revenue %}
+      <table class="rev">
+        <thead><tr><th>Zeitpunkt</th><th>Kommt dazu</th><th>Abo gesamt pro Monat</th></tr></thead>
+        <tbody>
+          <tr><td>Start</td><td>Website-Abo {{ e.design_type.name if e.design_type else '' }} </td><td class="num">{{ e.design_type.price|replace('/Monat','') if e.design_type else '–' }}</td></tr>
+          {% for r in e.revenue %}<tr><td>{{ r.label }}</td><td>{{ r['items']|join(' · ') or '–' }}</td><td class="num">{{ r.low }}–{{ r.high }} €</td></tr>{% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
     </div>
+
+    {% if e.findings_all %}
+    <div>
+      <h3>Alle Befunde der Website-Prüfung ({{ e.findings_all|length }})</h3>
+      <table class="fnd">
+        <thead><tr><th>Befund</th><th>Was es kostet</th><th>Lösung auf der neuen Website</th></tr></thead>
+        <tbody>
+          {% for f in e.findings_all %}<tr><td lang="es"><b>{{ f.title_es }}</b><small>{{ f.explain_es }}{% if f.evidence %} · {{ f.evidence[:90] }}{% endif %}</small></td><td lang="es">{{ f.cost_es }}</td><td lang="es">{{ f.fix_es }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
   </article>
   {% endfor %}
 

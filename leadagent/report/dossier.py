@@ -40,6 +40,29 @@ FEATURES: list[tuple[str, list[str], str | None]] = [
     ("Technisch aktuell & gepflegt", ["outdated_copyright", "old_cms", "old_jquery", "flash", "table_layout", "broken_links"], None),
     ("Sauber (kein Spam / Hack)", ["seo_spam"], None),
 ]
+# Merkmal, das heute fehlt -> Funktion der neuen Website
+NEW_FUNCTIONS: dict[str, str] = {
+    "HTTPS / Sicherheitszertifikat": "SSL-Zertifikat und Hosting in der EU – kein «No seguro» mehr",
+    "Eigene Domain": "Eigene Domain mit professioneller E-Mail-Adresse",
+    "Mobil-optimiert": "Mobile-first-Layout, auf jedem Handy lesbar ohne Zoomen",
+    "Schnell auf dem Handy": "Optimierte Bilder und schlanker Code: lädt auf dem Handy in unter 2 Sekunden",
+    "Klick-zum-Anrufen": "Feste Handy-Leiste: ein Tipp und der Anruf startet",
+    "WhatsApp-Button": "WhatsApp-Button immer sichtbar",
+    "Online-Termin / Reservierung": "Online-Reservierung rund um die Uhr",
+    "Speisekarte online (nicht nur PDF)": "Speisekarte in HTML mit Allergenen, auf dem Handy lesbar und für Google sichtbar",
+    "Klarer Call-to-Action": "Klarer Haupt-Button auf jeder Seite",
+    "Kontaktformular": "Kontakt- und Gruppenanfrage-Formular",
+    "Karte / Anfahrt": "Google-Maps-Karte mit Anfahrt und Öffnungszeiten",
+    "SEO-Grundlagen (Titel, Beschreibung, H1)": "SEO-Grundlagen: Titel, Beschreibung und Überschriften je Seite",
+    "Unternehmensdaten für Google (Schema)": "Strukturierte Daten (Restaurant-Schema): Öffnungszeiten, Karte, Preise direkt in Google",
+    "Aviso Legal (LSSI)": "Aviso Legal mit NIF/CIF nach LSSI",
+    "Datenschutzerklärung": "Datenschutzerklärung nach RGPD",
+    "Cookie-Richtlinie": "Cookie-Richtlinie",
+    "Cookie-Banner RGPD-konform": "RGPD-konformer Cookie-Banner, Tracking erst nach Einwilligung",
+    "Mehrsprachig": "Mehrsprachig (ES/EN, auf Wunsch CA/FR/DE) für Touristen und Expats",
+    "Technisch aktuell & gepflegt": "Aktuelle Technik mit Updates, Backups und Monitoring im Abo",
+    "Sauber (kein Spam / Hack)": "Bereinigt und abgesichert gegen Spam und Hacks",
+}
 GENERIC_NAV = {"inicio", "home", "contacto", "contact", "blog", "noticias", "nosotros", "quienes somos", "sobre nosotros",
                "aviso legal", "privacidad", "cookies", "politica de privacidad", "politica de cookies", "en", "es", "de",
                "fr", "english", "espanol", "castellano", "valencia", "valenciano", "menu", "cerrar", "pide cita",
@@ -254,6 +277,55 @@ def upsell_plan(tags: list[str], cfg: AppConfig, finding_ids: set[str] | None = 
     return {"start": start, "month2": m2, "month3": m3, "later": rest[2:]}
 
 
+def site_functions(missing: list[dict], ds: dict, upsell: dict, kind: str) -> list[dict]:
+    """Funktionen der neuen Website: erst was heute fehlt, dann Standard-Bausteine, dann App-Integrationen."""
+    out, seen = [], set()
+
+    def add(name: str, kind_: str, detail: str = "") -> None:
+        if name.lower() not in seen:
+            seen.add(name.lower())
+            out.append({"name": name, "kind": kind_, "detail": detail})
+
+    if kind != "own":
+        for label in ("Mobil-optimiert", "Klick-zum-Anrufen", "SEO-Grundlagen (Titel, Beschreibung, H1)",
+                      "Unternehmensdaten für Google (Schema)", "Aviso Legal (LSSI)", "Cookie-Banner RGPD-konform"):
+            add(NEW_FUNCTIONS[label], "neu", "heute keine eigene Website")
+    for m in missing:
+        if m["label"] in NEW_FUNCTIONS:
+            add(NEW_FUNCTIONS[m["label"]], "neu", "fehlt heute: " + m["detail"])
+    for c in ds.get("components") or []:
+        add(c, "standard")
+    for o in upsell.get("start") or []:
+        for f in o.get("features") or []:
+            add(f, o["name"])
+    return out
+
+
+def _price_range(text: str | None) -> tuple[int, int] | None:
+    import re as _re
+    nums = [int(n) for n in _re.findall(r"\d+", text or "")]
+    if not nums or "inklusive" in (text or ""):
+        return None
+    return (nums[0], nums[1] if len(nums) > 1 else nums[0])
+
+
+def revenue_plan(design_type: dict | None, upsell: dict) -> list[dict]:
+    """Monatlicher Umsatz pro Kunde: Website-Abo plus die Pakete, die bis zu diesem Monat dazukommen."""
+    base = _price_range((design_type or {}).get("price")) or (0, 0)
+    lo, hi = base
+    steps = []
+    for label, offers in (("Monat 1", upsell.get("start") or []), ("Monat 2", upsell.get("month2") or []),
+                          ("Monat 3", upsell.get("month3") or [])):
+        items = []
+        for o in offers:
+            r = _price_range(o.get("price"))
+            if r:
+                lo, hi = lo + r[0], hi + r[1]
+            items.append(f"{o['name']} ({o.get('price', '')})")
+        steps.append({"label": label, "items": items, "low": lo, "high": hi})
+    return steps
+
+
 SIN_WEB_PITCH = [
     {"problem": "Sin web propia, sus clientes no le encuentran en Google",
      "why": "Hoy la mayoría compara en Google antes de llamar; quien no aparece, no entra en la lista.",
@@ -298,6 +370,7 @@ def build_dossier_entry(biz: dict, cfg: AppConfig, old: dict | None) -> dict:
     dtype = choose_design_type(cfg, industry["key"], biz)
     old_type = classify_old_design(kind, findings, old)
     psi = (snap.get("psi") or {}).get("mobile") or {}
+    plan = upsell_plan(biz.get("upsell_tags") or [], cfg, {f["id"] for f in findings}, site, city, industry["key"])
     return {
         "id": biz["id"], "name": biz["name"], "segment": biz["segment"], "industry": industry["label"],
         "city": biz.get("city") or biz.get("stadt"), "address": biz.get("address"),
@@ -313,8 +386,13 @@ def build_dossier_entry(biz: dict, cfg: AppConfig, old: dict | None) -> dict:
         "pitch": pitch_points(biz, findings, site) if kind == "own" else SIN_WEB_PITCH,
         "hook_es": biz.get("hook_es"), "website_kind": kind,
         "skeleton": skeleton(ds, biz, biz.get("upsell_tags") or [], old),
-        "upsell": upsell_plan(biz.get("upsell_tags") or [], cfg, {f["id"] for f in findings}, site, city,
-                              industry["key"]),
+        "upsell": plan,
+        "functions": site_functions(missing, ds, plan, kind),
+        "revenue": revenue_plan(dtype, plan),
+        "segment_reason": biz.get("segment_reason"),
+        "can_pay_confidence": biz.get("can_pay_confidence"),
+        "findings_all": [{k: f.get(k) for k in ("id", "title_es", "explain_es", "cost_es", "fix_es", "evidence",
+                                                 "category", "weight")} for f in findings],
         "screenshot_desktop": biz.get("screenshot_desktop"), "screenshot_mobile": biz.get("screenshot_mobile"),
     }
 
@@ -402,7 +480,10 @@ def render_dossier(entries: list[dict], cfg: AppConfig, path: Path, embed_screen
         if e.get("design_type"):
             counts[e["design_type"]["key"]] = counts.get(e["design_type"]["key"], 0) + 1
     dts = []
+    focus = set(cfg.scoring.get("focus_industries") or [])
     for k, t in ((cfg.design_types or {}).get("types") or {}).items():
+        if focus and not focus & set(t.get("for", [])):
+            continue
         labels = ", ".join(cfg.industries.get(i, {}).get("label", i) for i in t.get("for", []))
         dts.append({**t, "key": k, "for_labels": labels, "count": counts.get(k, 0)})
     html = _env().get_template("dossier.html.j2").render(

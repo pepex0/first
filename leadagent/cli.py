@@ -270,6 +270,7 @@ def top(
 def dossier(
     n: int = typer.Option(10, "--n", min=1, max=50),
     no_visit: bool = typer.Option(False, "--no-visit", help="Altes Design nicht neu auslesen"),
+    pdf: bool = typer.Option(False, "--pdf", help="Zusätzlich als PDF (eine Datei mit allem)"),
 ):
     """Lead-Dossier der Top N: hat/fehlt, altes vs. neues Design-System, Argumente, Gerüst, Upsell M2–3."""
     import asyncio as _asyncio
@@ -297,6 +298,9 @@ def dossier(
     write_dossier_json(entries, settings.reports_dir / "dossier.json")
     path = render_dossier(entries, cfg, settings.reports_dir / "dossier.html")
     typer.echo(f"Dossier: {path} ({len(entries)} Leads)")
+    if pdf:
+        from leadagent.report.build import dossier_pdf
+        typer.echo(f"PDF:     {_asyncio.run(dossier_pdf(path, settings.chromium_executable_path))}")
 
 
 @app.command("verify-web")
