@@ -1,0 +1,295 @@
+{
+ "duration": 22,
+ "sfx": [
+  {
+   "t": 0,
+   "name": "paper",
+   "gain": 0.9
+  },
+  {
+   "t": 0.6,
+   "name": "paper",
+   "gain": 0.8
+  },
+  {
+   "t": 0.65,
+   "name": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 0.95,
+   "name": "thud",
+   "gain": 0.8
+  },
+  {
+   "t": 1.2,
+   "name": "paper",
+   "gain": 0.9
+  },
+  {
+   "t": 1.3,
+   "name": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 1.6,
+   "name": "thud",
+   "gain": 0.8
+  },
+  {
+   "t": 1.9,
+   "name": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "t": 2.05,
+   "name": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 2.5,
+   "name": "thud",
+   "gain": 1
+  },
+  {
+   "t": 2.7,
+   "name": "beep",
+   "gain": 0.7
+  },
+  {
+   "t": 2.7,
+   "name": "sweep",
+   "gain": 0.6
+  },
+  {
+   "t": 2.9,
+   "name": "tick",
+   "gain": 1
+  },
+  {
+   "t": 3.25,
+   "name": "tick",
+   "gain": 1
+  },
+  {
+   "t": 3.9,
+   "name": "tick",
+   "gain": 1
+  },
+  {
+   "t": 4.4,
+   "name": "whoosh",
+   "gain": 0.7
+  },
+  {
+   "t": 4.9,
+   "name": "pop",
+   "gain": 0.8
+  },
+  {
+   "t": 5.85,
+   "name": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "t": 6.35,
+   "name": "stamp",
+   "gain": 1
+  },
+  {
+   "t": 6.4,
+   "name": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 6.6,
+   "name": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 6.7,
+   "name": "tick",
+   "gain": 0.6
+  },
+  {
+   "t": 6.95,
+   "name": "tick",
+   "gain": 0.6
+  },
+  {
+   "t": 7.2,
+   "name": "tick",
+   "gain": 0.6
+  },
+  {
+   "t": 9.3,
+   "name": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 10,
+   "name": "pop",
+   "gain": 0.9
+  },
+  {
+   "t": 10.4,
+   "name": "glitch",
+   "gain": 0.6
+  },
+  {
+   "t": 10.6,
+   "name": "tick",
+   "gain": 0.55
+  },
+  {
+   "t": 10.85,
+   "name": "tick",
+   "gain": 0.55
+  },
+  {
+   "t": 11.1,
+   "name": "tick",
+   "gain": 0.55
+  },
+  {
+   "t": 11.35,
+   "name": "tick",
+   "gain": 0.55
+  },
+  {
+   "t": 11.6,
+   "name": "tick",
+   "gain": 0.55
+  },
+  {
+   "t": 11.85,
+   "name": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 12.1,
+   "name": "ping",
+   "gain": 1
+  },
+  {
+   "t": 13,
+   "name": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 13.3,
+   "name": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 13.75,
+   "name": "thud",
+   "gain": 0.9
+  },
+  {
+   "t": 14,
+   "name": "shuffle",
+   "gain": 1
+  },
+  {
+   "t": 14.8,
+   "name": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 15,
+   "name": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 15.2,
+   "name": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 15.4,
+   "name": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 15.6,
+   "name": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 15.8,
+   "name": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 16,
+   "name": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 16.2,
+   "name": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 16.9,
+   "name": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 17.25,
+   "name": "paper",
+   "gain": 0.8
+  },
+  {
+   "t": 18.1,
+   "name": "stamp",
+   "gain": 1
+  },
+  {
+   "t": 18.3,
+   "name": "ping",
+   "gain": 0.8
+  },
+  {
+   "t": 18.3,
+   "name": "confetti",
+   "gain": 0.7
+  },
+  {
+   "t": 18.95,
+   "name": "whoosh",
+   "gain": 1
+  },
+  {
+   "t": 19.6,
+   "name": "logo",
+   "gain": 1
+  },
+  {
+   "t": 20.45,
+   "name": "type",
+   "gain": 0.5
+  },
+  {
+   "t": 20.73,
+   "name": "type",
+   "gain": 0.5
+  },
+  {
+   "t": 21.01,
+   "name": "type",
+   "gain": 0.5
+  },
+  {
+   "t": 21.29,
+   "name": "type",
+   "gain": 0.5
+  },
+  {
+   "t": 21.55,
+   "name": "pop",
+   "gain": 0.8
+  }
+ ]
+}
