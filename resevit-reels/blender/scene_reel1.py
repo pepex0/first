@@ -11,8 +11,8 @@ from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import importlib, iphone as ip
-importlib.reload(ip)
+import importlib, iphone as ip, glyph3d
+importlib.reload(ip); importlib.reload(glyph3d)
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 def arg(k, d=None):
@@ -168,10 +168,10 @@ def superellipse(half, n=5.0, count=192):
 
 def app_icon_body(name, size, depth, mat):
     """Thin app-icon slab in the squircle shape, with a soft rounded rim."""
-    ob = ip.prism(name, superellipse(size / 2), -depth / 2, depth / 2, (mat, mat, mat), rim_bevel=depth * 0.42)
+    ob = ip.prism(name, superellipse(size / 2), -depth / 2, depth / 2, (mat, mat, mat), rim_bevel=depth * 0.47)
     bv = ob.modifiers.get("Rim")
     if bv:
-        bv.segments = 8
+        bv.segments = 12
     for poly in ob.data.polygons:
         poly.use_smooth = True
     return ob
@@ -189,17 +189,21 @@ def channel_tile(kind, loc, rot, size=0.36):
     """Soft, glossy app-style tile with an emissive glyph."""
     col, grad = CHAN[kind]
     if kind not in _mats:
-        _mats[kind] = gradient_material(f"Tile_{kind}", grad, rough=0.38) if grad else mat_principled(f"Tile_{kind}", col, rough=0.38, coat=0.55, coat_rough=0.14)
+        _mats[kind] = gradient_material(f"Tile_{kind}", grad, rough=0.45) if grad else mat_principled(f"Tile_{kind}", col, rough=0.45, coat=0.25, coat_rough=0.25)
         if grad:
             pp = _mats[kind].node_tree.nodes["Principled BSDF"]
-            pp.inputs["Coat Weight"].default_value = 0.55
-            pp.inputs["Coat Roughness"].default_value = 0.14
+            pp.inputs["Coat Weight"].default_value = 0.25
+            pp.inputs["Coat Roughness"].default_value = 0.25
     root = bpy.data.objects.new(f"Tile_{kind}", None)
     sc.collection.objects.link(root)
-    depth = size * 0.11
+    # chunky "3D app icon" look: thick pillow slab + raised white glyph
+    depth = size * 0.30
     body = app_icon_body(f"TileBody_{kind}", size, depth, _mats[kind])
     body.parent = root
-    decal(f"TileGlyph_{kind}", os.path.join(TEX, f"glyph_{kind}.png"), size * 0.6, size * 0.6, (0, -depth / 2 - 0.0012, 0), root, strength=2.2)
+    if "GlyphWhite" not in _mats:
+        _mats["GlyphWhite"] = mat_principled("GlyphWhite", "#F2F2F4", rough=0.38, coat=0.3, coat_rough=0.2)
+    g = glyph3d.build_glyph(f"TileGlyph_{kind}", kind, size * 0.64, -depth / 2 + size * 0.004, _mats["GlyphWhite"], stroke=1.3)
+    g.parent = root
     root.location = loc
     root.rotation_euler = tuple(math.radians(a) for a in rot)
     return root
