@@ -68,14 +68,34 @@ class RobotsCache:
 
     async def _load(self, origin: str) -> RobotFileParser | bool | None:
         r = None
-        for attempt in range(2):
-            await self.limiter.wait(origin)
-            try:
-                r = await self.client.get(f"{origin}/robots.txt")
+        candidates = [origin]
+        if origin.startswith("http://"):  # manche Netze erlauben nur HTTPS; gleicher Host
+            candidates.append("https://" + origin[len("http://"):])
+        for base in candidates:
+            for attempt in range(2):
+                await self.limiter.wait(origin)
+                try:
+                    r = await self.client.get(f"{base}/robots.txt")
+                    break
+                except httpx.ConnectError as e:
+                    if "CERTIFICATE" in str(e).upper() or "SSL" in str(e).upper():
+                        # Kaputtes Zertifikat: robots.txt trotzdem lesen (nur lesen, kein Inhalt verschickt)
+                        try:
+                            async with httpx.AsyncClient(verify=False, timeout=self.client.timeout,
+                                                         headers=self.client.headers, follow_redirects=True) as ic:
+                                r = await ic.get(f"{base}/robots.txt")
+                            break
+                        except httpx.HTTPError:
+                            pass
+                    log.info("robots.txt nicht erreichbar (%s): %s", base, e)
+                    if "Name or service not known" in str(e):
+                        break  # DNS: zweiter Versuch sinnlos, nächste Variante
+                    await asyncio.sleep(2)
+                except httpx.HTTPError as e:
+                    log.info("robots.txt nicht erreichbar (%s): %s", base, e)
+                    await asyncio.sleep(2)
+            if r is not None:
                 break
-            except httpx.HTTPError as e:
-                log.info("robots.txt nicht erreichbar (%s): %s", origin, e)
-                await asyncio.sleep(3)
         if r is None:
             return None
         if r.status_code >= 500:
@@ -106,7 +126,12 @@ class Fetcher:
             log.debug("robots.txt verbietet %s", url)
             return None
         await self.limiter.wait(url)
-        return await self.client.request(method, url)
+        try:
+            return await self.client.request(method, url)
+        except httpx.ConnectError:
+            if url.startswith("http://"):  # nur-HTTPS-Netz: gleiche URL per HTTPS versuchen
+                return await self.client.request(method, "https://" + url[len("http://"):])
+            raise
 
     async def aclose(self) -> None:
         await self.client.aclose()

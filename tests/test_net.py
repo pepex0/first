@@ -101,3 +101,18 @@ def test_rate_limiter_spaces_requests_per_domain():
 def test_settings_never_faster_than_one_request_per_second():
     from leadagent.config import Settings
     assert Settings(request_interval_seconds=0.1).request_interval_seconds == 1.0
+
+
+@respx.mock
+def test_robots_http_falls_back_to_https():
+    respx.get("http://f.es/robots.txt").mock(side_effect=httpx.ConnectError("[Errno -2] Name or service not known"))
+    respx.get("https://f.es/robots.txt").mock(return_value=httpx.Response(200, text="User-agent: *\nDisallow: /x\n"))
+
+    async def go():
+        f = Fetcher(UA)
+        try:
+            return await f.robots.allowed("http://f.es/"), await f.robots.allowed("http://f.es/x")
+        finally:
+            await f.aclose()
+
+    assert run(go()) == (True, False)
