@@ -5,3 +5,7 @@ __pycache__/
 .env
 data/
 *.egg-info/
+
+# Demo-Seiten: Fotos der Firmen nicht einchecken
+demos/*/assets/
+demos/*/.raw/

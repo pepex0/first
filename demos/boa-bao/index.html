@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boa-Bao Barcelona · Cocina panasiática y cócteles en el Eixample</title>
+<meta name="description" content="Restaurante panasiático en Plaça del Dr. Letamendi, Barcelona. Dim sum, baos, currys, woks y cócteles de autor en una antigua galería de arte de dos plantas. Reserva tu mesa.">
+<meta name="theme-color" content="#0f1b19">
+<meta property="og:title" content="Boa-Bao Barcelona">
+<meta property="og:description" content="Un viaje gastronómico por Asia en el corazón del Eixample.">
+<!-- DEPLOY STEP: og:image y og:url necesitan la URL absoluta del sitio publicado -->
+<meta property="og:image" content="assets/hero-padthai.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1b19'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' text-anchor='middle' fill='%23deccb5'%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero-fachada.webp">
+<style>
+:root{
+  --ink:#0f1b19; --ink-2:#14241f; --ink-3:#1b2f29;
+  --jade:#2e5a52; --jade-soft:#7fb0a5;
+  --paper:#f2e8d6; --beige:#deccb5; --muted:#b9ab95;
+  --lacquer:#c23a26; --lacquer-ink:#b23a28; --lacquer-glow:#e0573f; --on-lacquer:#fff8ec;
+  --lantern:#f0a94a;
+  --page:#efe3cc; --page-ink:#1c1712; --page-muted:#6b5d4c;
+  --f-display:"Josefin Sans", "Futura", system-ui, sans-serif;
+  --f-body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"Space Mono", ui-monospace, monospace;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.65,0,.35,1);
+  --gutter:clamp(16px,4vw,56px);
+  --maxw:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;animation:pageIn .9s var(--ease-out) both}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lacquer-glow);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;transition:top .3s var(--ease-out)}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the one environment layer behind everything: lantern light drifting through the room */
+.env{position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(40% 35% at 20% 30%, rgba(240,169,74,.10), transparent 70%),
+    radial-gradient(35% 30% at 80% 70%, rgba(46,90,82,.35), transparent 70%),
+    radial-gradient(30% 25% at 60% 10%, rgba(194,58,38,.08), transparent 70%);
+  animation:drift 90s var(--ease-soft) infinite alternate;animation-delay:-20s}
+@keyframes drift{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(4%,-3%,0) rotate(6deg)}}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- type ---------- */
+.kicker{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--jade-soft)}
+.display{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em;line-height:1.02;margin:0}
+h2.display{font-size:clamp(36px,5.6vw,76px)}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:52ch}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+
+/* ---------- buttons ---------- */
+.btn{--bg:var(--lacquer);display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;border:0;background:var(--bg);color:var(--on-lacquer);font:600 15px/1 var(--f-body);letter-spacing:.02em;text-decoration:none;cursor:pointer;position:relative;isolation:isolate;transition:transform .35s var(--ease-out),background-color .35s var(--ease-out)}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(224,87,63,.0),0 10px 40px -6px rgba(224,87,63,.65);opacity:0;z-index:-1;transition:opacity .4s var(--ease-out)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover::after{opacity:1}
+.btn.ghost{--bg:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px rgba(242,232,214,.55)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--paper)}
+.btn svg{width:18px;height:18px}
+@media (pointer:coarse){.btn,.tab,.mbar a{min-height:44px}}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:28px;padding:18px var(--gutter);transition:background-color .5s var(--ease-out),padding .5s var(--ease-out),backdrop-filter .5s}
+.nav.solid{background:rgba(15,27,25,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:12px}
+.nav .logo img{height:22px;width:auto}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--paper);opacity:.85;position:relative;transition:opacity .3s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1.5px;background:var(--beige);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-out)}
+.nav ul a:hover{opacity:1}.nav ul a:hover::after{transform:scaleX(1)}
+.lang{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.lang b{color:var(--paper);font-weight:700}
+.nav .btn{padding:11px 18px;font-size:14px}
+@media (max-width:900px){.nav ul,.nav .lang{display:none}.nav .btn{margin-left:auto}}
+
+/* ---------- hero journey ---------- */
+.journey{position:relative;height:430vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a0f0e}
+.scene{position:absolute;inset:0;will-change:transform,opacity}
+.scene img{width:100%;height:100%;object-fit:cover}
+#s1 img{object-position:50% 58%}
+#s2{opacity:0}
+#s3{opacity:0}
+#s3 img{object-position:50% 72%}
+.flash{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 55%, rgba(240,169,74,.85), rgba(194,58,38,.35) 45%, transparent 75%);opacity:0;mix-blend-mode:screen;pointer-events:none}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(6,10,9,.65) 100%)}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.band{position:absolute;z-index:3;opacity:0;will-change:opacity,transform;pointer-events:none}
+.band.live{pointer-events:auto}
+.band .scrim{position:absolute;inset:-18% -22%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side, rgba(8,14,12,.78), rgba(8,14,12,.45) 60%, transparent);}
+.band h1,.band h2{font-family:var(--f-display);font-weight:700;line-height:1.02;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.band p{text-shadow:0 1px 14px rgba(0,0,0,.7)}
+#b0{left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:min(92vw,760px)}
+#b0 .logo-xl{width:min(78vw,520px);height:auto;margin:0 auto 22px;filter:drop-shadow(0 4px 30px rgba(0,0,0,.6))}
+#b0 p{font-size:clamp(16px,1.6vw,20px);margin:0 auto;max-width:34ch;color:var(--paper)}
+.cue{margin-top:34px;display:inline-flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--beige)}
+.cue i{width:1.5px;height:46px;background:linear-gradient(var(--beige),transparent);transform-origin:top;animation:cue 2.4s var(--ease-soft) infinite;animation-delay:-.6s}
+@keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+#b1{left:var(--gutter);bottom:16vh;max-width:min(560px,86vw)}
+#b1 h2{font-size:clamp(34px,4.6vw,66px)}
+#b2{right:var(--gutter);top:22vh;max-width:min(520px,86vw);text-align:right}
+#b2 h2{font-size:clamp(32px,4.2vw,60px)}
+#b2 p{color:var(--paper);font-size:clamp(16px,1.35vw,19px);margin:18px 0 0 auto;max-width:36ch}
+#b3{right:var(--gutter);top:50%;transform:translateY(-50%);max-width:min(470px,90vw)}
+#b3 h2{font-size:clamp(38px,4.8vw,72px)}
+#b3 p{color:var(--paper);font-size:clamp(16px,1.35vw,19px);max-width:38ch;margin:18px 0 28px}
+#b3 .row{display:flex;gap:12px;flex-wrap:wrap}
+.band .kicker{display:block;margin-bottom:14px;color:var(--beige);text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.8)}
+.loadbar{position:absolute;left:0;bottom:0;height:2px;background:var(--beige);transform-origin:left;transform:scaleX(0);opacity:.7}
+@media (max-width:720px){
+  #b1{bottom:20vh}
+  #b2{top:auto;bottom:18vh;text-align:left;right:auto;left:var(--gutter)}
+  #b2 p{margin-left:0}
+  #b3{top:auto;bottom:calc(14vh + 64px);transform:none;right:auto;left:var(--gutter)}
+  #s3 img{object-position:46% 62%}
+  .stage::after{content:"";position:absolute;z-index:2;inset:40% 0 0;pointer-events:none;background:linear-gradient(transparent,rgba(8,14,12,.82) 70%)}
+}
+
+/* static hero (reduced motion) */
+.static-hero .journey{height:auto}
+.static-hero .stage{position:relative;height:100svh}
+.static-hero #s1,.static-hero #s2,.static-hero #b0,.static-hero #b1,.static-hero #b2,.static-hero .flash{display:none}
+.static-hero #s3,.static-hero #b3{opacity:1}
+
+/* ---------- reveal choreography ---------- */
+.reveal .r{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.reveal.in .r{opacity:1;transform:none}
+.reveal.in .r:nth-child(2){transition-delay:.09s}
+.reveal.in .r:nth-child(3){transition-delay:.18s}
+.reveal.in .r:nth-child(4){transition-delay:.27s}
+.reveal.in .r:nth-child(5){transition-delay:.36s}
+.reveal.in.done .r:nth-child(n){transition-delay:0s}
+
+section{position:relative}
+.pad{padding:clamp(90px,13vw,170px) 0}
+
+/* ---------- historia: route ---------- */
+.historia .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,90px);align-items:center}
+.historia p{color:var(--muted);max-width:50ch}
+.historia p strong{color:var(--paper);font-weight:600}
+.route{margin-top:42px;width:100%;max-width:520px;height:auto;overflow:visible}
+.route .trail{fill:none;stroke:var(--beige);stroke-width:1.6;stroke-dasharray:4 7;opacity:.35}
+.route .ink{fill:none;stroke:var(--lacquer-glow);stroke-width:2.2;stroke-linecap:round}
+.route .city circle{fill:var(--ink);stroke:var(--beige);stroke-width:1.6;transition:fill .5s var(--ease-out)}
+.route .city.on circle{fill:var(--lacquer-glow);stroke:var(--lacquer-glow)}
+.route .city text{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;fill:var(--beige);text-transform:uppercase}
+.route .city .yr{fill:var(--jade-soft);font-size:11px}
+.route .bird{fill:var(--paper)}
+.historia figure{margin:0;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5}
+.historia figure img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.historia figcaption{position:absolute;left:16px;bottom:14px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);text-shadow:0 1px 10px rgba(0,0,0,.8)}
+@media (max-width:860px){.historia .grid{grid-template-columns:1fr}}
+
+/* ---------- pasaporte (the light page) ---------- */
+.pasaporte{background:var(--page);color:var(--page-ink)}
+.pasaporte::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(0deg, transparent 0 31px, rgba(28,23,18,.06) 31px 32px)}
+.pasaporte .kicker{color:var(--jade)}
+.pasaporte .lede{color:var(--page-muted)}
+.pasaporte .head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:clamp(48px,6vw,80px)}
+.pasaporte .head .display{max-width:13ch}
+.visas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.visa{position:relative;padding:34px 26px 30px;border-radius:4px;background:rgba(255,252,244,.55);box-shadow:0 1px 0 rgba(28,23,18,.08),0 20px 40px -28px rgba(28,23,18,.35)}
+.visa:nth-child(2){margin-top:46px}
+.visa:nth-child(3){margin-top:16px}
+.stamp{--c:var(--lacquer-ink);--rot:-8deg;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--c);border:3px solid var(--c);box-shadow:inset 0 0 0 5px var(--page),inset 0 0 0 6.5px var(--c);font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.12em;font-size:10.5px;line-height:1.35;margin:-70px 0 18px auto;transform:rotate(var(--rot)) scale(1.6);opacity:0;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  transition:transform .55s cubic-bezier(.3,1.6,.5,1),opacity .2s linear}
+.stamp b{display:block;font-size:15px;letter-spacing:.06em;margin:3px 0}
+.visa:nth-child(2) .stamp{--c:var(--jade);--rot:6deg}
+.visa:nth-child(3) .stamp{--c:#8a5a1c;--rot:-3deg}
+.reveal.in .stamp{transform:rotate(var(--rot)) scale(1);opacity:.92}
+.reveal.in .visa:nth-child(2) .stamp{transition-delay:.25s}
+.reveal.in .visa:nth-child(3) .stamp{transition-delay:.5s}
+.visa h3{font-family:var(--f-display);font-size:26px;line-height:1.1;margin:0 0 6px}
+.visa .mood{color:var(--page-muted);margin:0 0 18px;font-size:15.5px}
+.visa ul{list-style:none;margin:0;padding:0;border-top:1px dashed rgba(28,23,18,.25)}
+.visa li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(28,23,18,.25);font-size:15.5px}
+.visa li span:last-child{font-family:var(--f-mono);font-size:13px;color:var(--page-muted);white-space:nowrap}
+@media (max-width:900px){.visas{grid-template-columns:1fr}.visa:nth-child(n){margin-top:40px}.visa:first-child{margin-top:0}}
+
+/* ---------- carta ---------- */
+.carta .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:start}
+.carta .photo{position:sticky;top:96px;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--ink-2)}
+.carta .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s var(--ease-out),transform 1.4s var(--ease-out)}
+.carta .photo img.on{opacity:1;transform:scale(1)}
+.carta .photo .tag{position:absolute;left:16px;bottom:14px;z-index:2;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.85)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 26px}
+.tab{appearance:none;border:0;cursor:pointer;padding:10px 16px;border-radius:999px;background:var(--ink-3);color:var(--muted);font:500 14.5px/1 var(--f-body);transition:background-color .35s var(--ease-out),color .35s var(--ease-out);display:inline-flex;align-items:center}
+.tab[aria-selected="true"]{background:var(--beige);color:var(--ink)}
+.tab:hover{color:var(--paper)}
+.tab[aria-selected="true"]:hover{color:var(--ink)}
+.panel{display:none}
+.panel.on{display:block;animation:panelIn .6s var(--ease-out)}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dish{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:18px 0;border-bottom:1px solid rgba(242,232,214,.12)}
+.dish h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.2;letter-spacing:.005em}
+.dish .price{font-family:var(--f-mono);font-size:14px;color:var(--beige);align-self:baseline;white-space:nowrap}
+.dish p{grid-column:1/-1;margin:0;color:var(--muted);font-size:15.5px;max-width:60ch}
+.dish .tags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:rgba(127,176,165,.14);color:var(--jade-soft)}
+.chip.fav{background:rgba(224,87,63,.14);color:#f08a75}
+.carta .note{margin-top:26px;font-size:14px;color:var(--muted)}
+.carta .note a{color:var(--beige)}
+@media (max-width:860px){.carta .grid{grid-template-columns:1fr}.carta .photo{position:relative;top:0;aspect-ratio:4/3}}
+
+/* ---------- cocteles ---------- */
+.cocteles{background:linear-gradient(180deg, transparent, rgba(46,90,82,.22) 30%, rgba(46,90,82,.22) 70%, transparent)}
+.cocteles .grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,6vw,90px)}
+.cocteles figure{margin:0;position:relative;aspect-ratio:4/5;border-radius:999px 999px 6px 6px;overflow:hidden}
+.cocteles figure img{width:100%;height:100%;object-fit:cover}
+.cocteles figure::after{content:"";position:absolute;inset:0;background:radial-gradient(50% 40% at 50% 60%, rgba(240,169,74,.35), transparent 70%);mix-blend-mode:screen;opacity:.0}
+.cocteles.alive figure::after{animation:glow 5s var(--ease-soft) infinite alternate;animation-delay:-2s}
+@keyframes glow{to{opacity:1}}
+.same{font-family:var(--f-display);font-size:clamp(30px,3.6vw,48px);line-height:1.05;margin:0}
+.same em{font-style:normal;color:var(--lantern)}
+.drinks{margin-top:30px}
+.drink{display:grid;grid-template-columns:auto 1fr auto;gap:2px 16px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(242,232,214,.12)}
+.drink .n{font-family:var(--f-mono);font-size:12px;color:var(--jade-soft)}
+.drink h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:21px}
+.drink .price{font-family:var(--f-mono);font-size:14px;color:var(--beige)}
+.drink p{grid-column:2/-1;margin:0;color:var(--muted);font-size:15px}
+.drink .flavour{color:var(--lantern);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:860px){.cocteles .grid{grid-template-columns:1fr}.cocteles figure{max-width:460px}}
+
+/* ---------- grupos: the interactive stamp ---------- */
+.grupos .card{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:10px;overflow:hidden;background:var(--page);color:var(--page-ink);box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.grupos .left{padding:clamp(28px,5vw,64px);position:relative}
+.grupos .left .kicker{color:var(--jade)}
+.grupos .left h2{font-size:clamp(34px,4.4vw,58px)}
+.grupos .left p{color:var(--page-muted);max-width:40ch}
+.grupos .right{position:relative;padding:clamp(28px,5vw,64px);border-left:1px dashed rgba(28,23,18,.3);background:rgba(255,252,244,.5)}
+.hold{position:relative;margin-top:26px;display:inline-flex;align-items:center;gap:14px;padding:12px 22px 12px 12px;border-radius:999px;border:0;background:var(--page-ink);color:var(--page);font:600 15px/1.2 var(--f-body);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.hold .ring{width:44px;height:44px;flex:none}
+.hold .ring circle{fill:none;stroke-width:3}
+.hold .ring .bg{stroke:rgba(239,227,204,.25)}
+.hold .ring .fg{stroke:var(--lacquer-glow);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+.hold small{display:block;font:400 12.5px/1.3 var(--f-body);opacity:.7}
+.big-stamp{position:absolute;right:clamp(16px,4vw,48px);top:clamp(16px,3vw,36px);width:150px;height:150px;--c:var(--lacquer-ink);--rot:-12deg;margin:0;opacity:0;transform:rotate(var(--rot)) scale(2.2);transition:transform .45s cubic-bezier(.3,1.7,.5,1),opacity .15s linear}
+.big-stamp b{font-size:20px}
+.grupos.stamped .big-stamp{opacity:.95;transform:rotate(var(--rot)) scale(1)}
+.lotus h3{font-family:var(--f-display);font-size:24px;margin:0 0 4px}
+.lotus .pp{font-family:var(--f-mono);font-size:13px;color:var(--page-muted);margin:0 0 18px}
+.lotus ol{list-style:none;margin:0;padding:0;counter-reset:c}
+.lotus li{padding:14px 0;border-top:1px dashed rgba(28,23,18,.25);opacity:.28;filter:blur(2px);transition:opacity .7s var(--ease-out),filter .7s var(--ease-out)}
+.lotus li b{display:block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--jade);margin-bottom:4px}
+.grupos.stamped .lotus li{opacity:1;filter:none}
+.grupos.stamped .lotus li:nth-child(2){transition-delay:.15s}
+.grupos.stamped .lotus li:nth-child(3){transition-delay:.3s}
+.grupos.stamped .lotus li:nth-child(4){transition-delay:.45s}
+.lotus .after{margin-top:22px;opacity:0;transform:translateY(10px);transition:opacity .7s .6s var(--ease-out),transform .7s .6s var(--ease-out)}
+.grupos.stamped .lotus .after{opacity:1;transform:none}
+.lotus .after .btn{--bg:var(--lacquer)}
+@media (max-width:860px){.grupos .card{grid-template-columns:1fr}.grupos .right{border-left:0;border-top:1px dashed rgba(28,23,18,.3)}.big-stamp{width:116px;height:116px;top:auto;bottom:24px}}
+
+/* ---------- opiniones ---------- */
+.opiniones .grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,7vw,110px);align-items:center}
+.score{font-family:var(--f-display);font-weight:700;font-size:clamp(110px,16vw,210px);line-height:.85;color:var(--paper);letter-spacing:-.03em}
+.score small{display:block;font:400 15px/1.4 var(--f-body);color:var(--muted);letter-spacing:0;margin-top:16px}
+.stars{display:flex;gap:6px;margin-top:14px}
+.stars svg{width:22px;height:22px;fill:var(--lantern)}
+.said{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.said span{padding:12px 18px;border-radius:999px;border:1px solid rgba(242,232,214,.22);font-size:16px;transition:border-color .4s,background-color .4s}
+.said span:hover{border-color:var(--beige);background:rgba(222,204,181,.06)}
+.award{margin-top:30px;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:15px}
+.award svg{width:40px;height:40px;flex:none}
+@media (max-width:760px){.opiniones .grid{grid-template-columns:1fr}}
+
+/* ---------- galeria ---------- */
+.galeria .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,22px);align-items:start}
+.galeria .col{display:grid;gap:clamp(12px,1.6vw,22px);will-change:transform}
+.galeria .col:nth-child(2){margin-top:120px}
+.galeria .col:nth-child(3){margin-top:40px}
+.galeria img{width:100%;border-radius:4px;aspect-ratio:2/3;object-fit:cover;filter:saturate(.95)}
+.galeria .head{display:flex;justify-content:space-between;gap:30px;align-items:end;flex-wrap:wrap;margin-bottom:56px}
+@media (max-width:720px){.galeria .cols{grid-template-columns:1fr 1fr}.galeria .col:nth-child(3){display:none}.galeria .col:nth-child(2){margin-top:60px}}
+
+/* ---------- en casa ---------- */
+.casa{border-block:1px solid rgba(242,232,214,.1)}
+.casa .grid{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(24px,4vw,60px);align-items:center}
+.casa img{width:clamp(120px,14vw,180px);aspect-ratio:1;object-fit:cover;border-radius:50%}
+.casa h2{font-family:var(--f-display);font-size:clamp(28px,3vw,40px);margin:0 0 6px;line-height:1.1}
+.casa p{margin:0;color:var(--muted)}
+.casa .row{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.casa .grid{grid-template-columns:1fr}}
+
+/* ---------- reservar ---------- */
+.reservar .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px)}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:14px 26px;margin:34px 0 0}
+.info dt{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--jade-soft);padding-top:4px}
+.info dd{margin:0}
+.info a{text-decoration-color:rgba(222,204,181,.4);text-underline-offset:4px}
+.form{background:var(--ink-2);border:1px solid rgba(242,232,214,.1);border-radius:10px;padding:clamp(24px,4vw,44px);position:relative;overflow:hidden}
+.form h3{font-family:var(--f-display);font-size:30px;margin:0 0 6px}
+.form .sub{color:var(--muted);margin:0 0 24px;font-size:15.5px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fields .wide{grid-column:span 3}
+.fields .half{grid-column:span 3}
+@media (min-width:560px){.fields .half{grid-column:span 1}.fields .half2{grid-column:span 2}}
+label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:8px;border:1px solid rgba(242,232,214,.28);background:rgba(15,27,25,.6);color:var(--paper);font:400 16px/1.3 var(--f-body);transition:border-color .3s}
+input:focus,select:focus,textarea:focus{border-color:var(--beige);outline:none}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin:18px 0 22px}
+.check input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--lacquer)}
+.form .ok{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:var(--ink-2);opacity:0;pointer-events:none;transition:opacity .6s var(--ease-out)}
+.form.sent .ok{opacity:1;pointer-events:auto}
+.ok .stamp{opacity:.95;transform:rotate(-8deg) scale(1);margin:0 auto 18px;--c:var(--lacquer-glow);box-shadow:inset 0 0 0 5px var(--ink-2),inset 0 0 0 6.5px var(--c)}
+.ok p{color:var(--muted);max-width:36ch;margin:8px auto 0}
+@media (max-width:860px){.reservar .grid{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+footer{padding:70px 0 120px;border-top:1px solid rgba(242,232,214,.1);color:var(--muted);font-size:14.5px}
+footer .grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+footer img{height:22px;width:auto;margin-bottom:16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--paper)}
+footer .h{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--jade-soft);margin-bottom:12px}
+.demo-note{margin-top:46px;padding-top:20px;border-top:1px dashed rgba(242,232,214,.15);font-size:13px}
+@media (max-width:760px){footer .grid{grid-template-columns:1fr}}
+
+/* ---------- mobile action bar ---------- */
+.mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:55;display:none;grid-template-columns:1fr 1fr 1.2fr;gap:6px;padding:6px;border-radius:16px;background:rgba(15,27,25,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 40px -10px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .5s var(--ease-out)}
+.mbar.show{transform:none}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border-radius:11px;text-decoration:none;font-weight:600;font-size:14.5px;background:var(--ink-3)}
+.mbar a:last-child{background:var(--lacquer);color:var(--on-lacquer)}
+.mbar svg{width:18px;height:18px}
+@media (max-width:820px){.mbar{display:grid}}
+
+/* ---------- cookies ---------- */
+.cookies{position:fixed;left:16px;bottom:16px;z-index:70;max-width:420px;padding:20px;border-radius:12px;background:var(--page);color:var(--page-ink);box-shadow:0 20px 60px -20px rgba(0,0,0,.7);font-size:14.5px;transform:translateY(20px);opacity:0;pointer-events:none;transition:transform .5s var(--ease-out),opacity .5s var(--ease-out)}
+.cookies.show{transform:none;opacity:1;pointer-events:auto}
+.cookies p{margin:0 0 14px}
+.cookies a{color:var(--lacquer-ink)}
+.cookies .row{display:flex;gap:8px;flex-wrap:wrap}
+.cookies button{flex:1;min-width:110px;padding:11px 12px;border-radius:999px;border:1.5px solid var(--page-ink);background:transparent;color:var(--page-ink);font:600 14px/1 var(--f-body);cursor:pointer;min-height:44px}
+.cookies button.yes{background:var(--page-ink);color:var(--page)}
+@media (max-width:820px){.cookies{left:10px;right:10px;bottom:76px;max-width:none;padding:14px;font-size:13px}.cookies p{margin-bottom:10px}.cookies .row{flex-wrap:nowrap;gap:6px}.cookies button{min-width:0;padding:10px 6px;font-size:13px}}
+
+/* living elements pause off-screen and on hidden tabs */
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused !important}
+
+@media (max-height:560px) and (min-width:721px){.cue{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;transition-delay:0s !important;scroll-behavior:auto !important}
+  .reveal .r{opacity:1;transform:none}
+  .stamp{opacity:.92;transform:rotate(var(--rot)) scale(1)}
+  .lotus li{opacity:1;filter:none}
+  .lotus .after{opacity:1;transform:none}
+  .big-stamp{opacity:.95;transform:rotate(var(--rot)) scale(1)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="env" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Principal">
+  <a class="logo" href="#top" aria-label="Boa-Bao, inicio"><img src="assets/logo.webp" alt="Boa-Bao" width="600" height="78"></a>
+  <ul>
+    <li><a href="#carta">Carta</a></li>
+    <li><a href="#cocteles">Cócteles</a></li>
+    <li><a href="#grupos">Grupos</a></li>
+    <li><a href="#visitanos">Visítanos</a></li>
+  </ul>
+  <span class="lang" aria-label="Idioma"><b>ES</b> · <a href="#" aria-label="English" style="text-decoration:none">EN</a></span>
+  <a class="btn" href="#reservar">Reservar mesa</a>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<!-- HERO: a scroll journey from the street, through the door, into the room, onto the plate -->
+<section class="journey" id="top" aria-label="Entrada">
+  <div class="stage">
+    <div class="scene" id="s1" aria-hidden="true"><img src="assets/hero-fachada.webp" alt="" width="1600" height="2000" fetchpriority="high"></div>
+    <div class="scene" id="s2" aria-hidden="true"><img src="assets/hero-sala.webp" alt="" width="1920" height="1536"></div>
+    <div class="scene" id="s3" aria-hidden="true"><img src="assets/hero-padthai.webp" alt="" width="1920" height="1536"></div>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="band" id="b0">
+      <div class="scrim" aria-hidden="true"></div>
+      <h1><span class="sr">Boa-Bao Barcelona</span><img class="logo-xl" src="assets/logo.webp" alt="" width="600" height="78"></h1>
+      <p>Cocina panasiática y cócteles de autor en el corazón del Eixample.</p>
+      <div class="cue" aria-hidden="true">Desliza para entrar<i></i></div>
+    </div>
+    <div class="band" id="b1">
+      <div class="scrim" aria-hidden="true"></div>
+      <span class="kicker">Plaça del Dr. Letamendi, 1</span>
+      <h2>Cruza la puerta. Al otro lado empieza Asia.</h2>
+    </div>
+    <div class="band" id="b2">
+      <div class="scrim" aria-hidden="true"></div>
+      <span class="kicker">Dos plantas · antigua galería de arte</span>
+      <h2>Bienvenido al Sudeste Asiático de los años 20.</h2>
+      <p>Farolillos, escaleras rojas y una barra llena de historias. Mira a tu alrededor: los detalles no se acaban.</p>
+    </div>
+    <div class="band" id="b3">
+      <div class="scrim" aria-hidden="true"></div>
+      <span class="kicker">El icónico de la casa</span>
+      <h2>Pad Thai, al momento y para ti.</h2>
+      <p>Recetas de Tailandia, Vietnam, Malasia, Corea y más, cocinadas al instante con producto fresco. Opciones veganas y sin gluten.</p>
+      <div class="row">
+        <a class="btn" href="#reservar">Reservar mesa</a>
+        <a class="btn ghost" href="#carta">Ver la carta</a>
+      </div>
+    </div>
+    <div class="loadbar" id="loadbar" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section class="historia pad reveal" id="historia">
+  <div class="wrap grid">
+    <div>
+      <span class="kicker r">Oh darling, let's be adventurers</span>
+      <h2 class="display r" style="margin-top:16px">Una maleta llena de recetas.</h2>
+      <p class="r" style="margin-top:26px">Boa-Bao nació en <strong>Lisboa en 2016</strong>. En 2019 hicimos nuestro primer viaje internacional y aterrizamos en Barcelona con recetas, inspiración y piezas de decoración icónicas, como las golondrinas de Bordalo Pinheiro.</p>
+      <p class="r">Hoy ocupamos los dos pisos de una antigua galería de arte, muy cerca de Passeig de Gràcia. Dim sums, baos, currys, sopas y woks para compartir, siguiendo el recetario original.</p>
+      <svg class="route r" id="route" viewBox="0 0 520 210" role="img" aria-label="Ruta de Boa-Bao: Lisboa 2016, Oporto, Barcelona 2019">
+        <path class="trail" d="M60 160 C 90 90, 120 60, 150 52 C 260 30, 360 60, 450 120"/>
+        <path class="ink" id="routeInk" d="M60 160 C 90 90, 120 60, 150 52 C 260 30, 360 60, 450 120"/>
+        <g class="city" data-at="0"><circle cx="60" cy="160" r="7"/><text x="60" y="192" text-anchor="middle">Lisboa</text><text class="yr" x="60" y="207" text-anchor="middle">2016</text></g>
+        <g class="city" data-at=".3"><circle cx="150" cy="52" r="7"/><text x="150" y="28" text-anchor="middle">Oporto</text></g>
+        <g class="city" data-at=".99"><circle cx="450" cy="120" r="7"/><text x="450" y="152" text-anchor="middle">Barcelona</text><text class="yr" x="450" y="167" text-anchor="middle">2019</text></g>
+        <path class="bird" id="bird" d="M-14 -2 C-8 -5 -3 -6 2 -5 C6 -11 12 -14 20 -15 C15 -10 11 -6 9 -3 C13 -3 17 -2 20 0 L28 7 L18 3 L24 11 L14 4 C9 4 4 3 0 1 C-6 2 -10 1 -14 -2 Z" transform="translate(60 160)"/>
+      </svg>
+    </div>
+    <figure class="r">
+      <img id="parallaxImg" src="assets/sala-escalera.webp" alt="La sala de Boa-Bao Barcelona: escalera roja, pared verde jade y farolillos de mimbre" width="1100" height="1375" loading="lazy">
+      <figcaption>Planta baja · Eixample</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PASAPORTE: the light page -->
+<section class="pasaporte pad reveal" id="viaje">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker r">Tu pasaporte</span>
+        <h2 class="display r" style="margin-top:16px">Tres paradas, un solo viaje.</h2>
+      </div>
+      <p class="lede r">Una carta de temporada que cambia para que siempre haya algo nuevo que descubrir. Elige ruta.</p>
+    </div>
+    <div class="visas">
+      <article class="visa r">
+        <div class="stamp" aria-hidden="true"><span>Visado<b>TAILANDIA</b>Vietnam · Laos</span></div>
+        <h3>Aromáticos y frescos</h3>
+        <p class="mood">Hierbas, lima, citronela y ese picante que despierta.</p>
+        <ul>
+          <li><span>Pad Thai</span><span>desde 18,00</span></li>
+          <li><span>Eddy's Phở, 10 horas de caldo</span><span>desde 17,25</span></li>
+          <li><span>Tom Yam Kung</span><span>19,50</span></li>
+        </ul>
+      </article>
+      <article class="visa r">
+        <div class="stamp" aria-hidden="true"><span>Visado<b>MALASIA</b>Indonesia</span></div>
+        <h3>Intensos y reconfortantes</h3>
+        <p class="mood">Coco, especias lentas y platos para no compartir.</p>
+        <ul>
+          <li><span>Karipap</span><span>9,15</span></li>
+          <li><span>Nasi Goreng</span><span>19,00</span></li>
+          <li><span>Rendang de ternera</span><span>21,00</span></li>
+        </ul>
+      </article>
+      <article class="visa r">
+        <div class="stamp" aria-hidden="true"><span>Visado<b>COREA</b>China · Taiwán</span></div>
+        <h3>Puro umami</h3>
+        <p class="mood">Vapor, sésamo y salsas caseras que piden otro bocado.</p>
+        <ul>
+          <li><span>Dim Sum clásico</span><span>9,95</span></li>
+          <li><span>Japchae</span><span>desde 17,25</span></li>
+          <li><span>Salmón "Bulgogi"</span><span>22,00</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section class="carta pad reveal" id="carta">
+  <div class="wrap grid">
+    <div class="photo r" id="cartaPhoto">
+      <img data-for="compartir" class="on" src="assets/dimsum.webp" alt="Cestas de bambú con dim sum al vapor" width="1000" height="1250" loading="lazy">
+      <img data-for="bao" src="assets/palillos.webp" alt="Palillos sobre una bandeja de cerámica verde" width="900" height="1350" loading="lazy">
+      <img data-for="sopas" src="assets/tomyam.webp" alt="Sopa tailandesa servida en cuenco verde" width="900" height="1125" loading="lazy">
+      <img data-for="wok" src="assets/curry.webp" alt="Cuenco de fideos con hierbas frescas y lima" width="900" height="1125" loading="lazy">
+      <img data-for="postres" src="assets/postre.webp" alt="Carpaccio de piña con rollito de chocolate y helado de vainilla" width="900" height="1125" loading="lazy">
+      <span class="tag" id="cartaTag">Para compartir</span>
+    </div>
+    <div>
+      <span class="kicker r">La carta</span>
+      <h2 class="display r" style="margin-top:16px">Hecho en casa. Cocinado al momento.</h2>
+      <div class="tabs r" role="tablist" aria-label="Secciones de la carta">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-compartir" id="t-compartir" data-k="compartir">Para compartir</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-bao" id="t-bao" data-k="bao" tabindex="-1">Gua Bao</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-sopas" id="t-sopas" data-k="sopas" tabindex="-1">Sopas y currys</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-wok" id="t-wok" data-k="wok" tabindex="-1">Wok</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-postres" id="t-postres" data-k="postres" tabindex="-1">Postres</button>
+      </div>
+
+      <div class="panel on" role="tabpanel" id="p-compartir" aria-labelledby="t-compartir">
+        <div class="dish"><h3>Dim Sum</h3><span class="price">9,95 · 11,25</span><p>Dumplings al vapor con receta auténtica. Surtido clásico, Har Gow XL de langostino o vegetal.</p><div class="tags"><span class="chip">Opción vegetariana</span></div></div>
+        <div class="dish"><h3>Karipap</h3><span class="price">9,15</span><p>Hojaldre dorado relleno de patata, guisantes y curry. Un clásico de los mercados de Malasia.</p><div class="tags"><span class="chip fav">El favorito de los clientes</span><span class="chip">Vegetariano</span></div></div>
+        <div class="dish"><h3>Wonton con aceite de chili crujiente</h3><span class="price">11,25</span><p>Langostino y cerdo, fritos o al vapor, con nuestro famoso aceite de chili.</p></div>
+        <div class="dish"><h3>Goi Cuon, rollitos vietnamitas</h3><span class="price">9,95</span><p>Papel de arroz, langostino tigre, fideos y hierbas frescas con hoisin casera.</p></div>
+        <div class="dish"><h3>Boa Bao Delight</h3><span class="price">19,95</span><p>¿No sabes qué elegir? Diez frituras de Asia con salsas variadas, para compartir.</p></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-bao" aria-labelledby="t-bao" hidden>
+        <div class="dish"><h3>Bao de Lubina</h3><span class="price">11,25</span><p>Lubina crujiente, brócoli chino y mayonesa picante. Solo en Boa-Bao.</p><div class="tags"><span class="chip fav">El favorito de los chefs</span></div></div>
+        <div class="dish"><h3>Bao de Pato Pekín</h3><span class="price">10,25</span><p>Pato Pekín con hoisin casera, cacahuete, pepino y encurtidos.</p></div>
+        <div class="dish"><h3>Bao de Pollo Crujiente</h3><span class="price">9,70</span><p>Pollo frito, boniato asado, setas y chutney de tamarindo.</p></div>
+        <div class="dish"><h3>Bao Clásico de Panceta</h3><span class="price">9,95</span><p>Panceta caramelizada a fuego lento, encurtidos, hoisin y cacahuete.</p></div>
+        <div class="dish"><h3>Bao Vegano de Berenjena China</h3><span class="price">9,20</span><p>Berenjena crujiente, seta eryngii, rábano encurtido y salsa de ajo y chili.</p><div class="tags"><span class="chip">Vegano</span></div></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-sopas" aria-labelledby="t-sopas" hidden>
+        <div class="dish"><h3>Eddy's Phở</h3><span class="price">17,25 · 19,50</span><p>Caldo cocinado durante 10 horas con especias asiáticas y fideos de arroz. Ternera, langostino tigre o pollo.</p><div class="tags"><span class="chip fav">El favorito de los clientes</span></div></div>
+        <div class="dish"><h3>Tom Yam Kung</h3><span class="price">19,50</span><p>La sopa tailandesa picante y cítrica, con langostino tigre, citronela y lima kaffir.</p></div>
+        <div class="dish"><h3>Curry Massaman de Coco</h3><span class="price">a elegir proteína</span><p>Suave y cremoso, con patata y cacahuete tostado. Arroz incluido.</p><div class="tags"><span class="chip fav">El favorito de los clientes</span></div></div>
+        <div class="dish"><h3>Curry Verde Thai</h3><span class="price">a elegir proteína</span><p>Intenso y picante, con chili verde, albahaca tailandesa y leche de coco.</p></div>
+        <div class="dish"><h3>Tom Kha</h3><span class="price">18,00 · 20,55</span><p>Caldo de coco con citronela, galanga, setas y lima kaffir. Pollo, langostino o tofu.</p></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-wok" aria-labelledby="t-wok" hidden>
+        <div class="dish"><h3>Pad Thai</h3><span class="price">18,00 · 22,40</span><p>Fideos de arroz con salsa de tamarindo, brotes de soja, cacahuete y lima. El best-seller de la casa.</p><div class="tags"><span class="chip">Posible sin gluten</span><span class="chip">Posible vegano</span></div></div>
+        <div class="dish"><h3>Japchae</h3><span class="price">17,25 · 20,35</span><p>Fideos de boniato salteados con verduras y salsa de sésamo, soja y ostras.</p></div>
+        <div class="dish"><h3>Phuket Hokkien Mee</h3><span class="price">21,55</span><p>De las calles de Phuket: langostino tigre y panceta crujiente a fuego lento.</p></div>
+        <div class="dish"><h3>Nasi Goreng</h3><span class="price">19,00</span><p>Arroz frito indonesio con huevo frito, crackers de camarón, satay de pollo y sambal.</p></div>
+        <div class="dish"><h3>Salmón "Bulgogi"</h3><span class="price">22,00</span><p>A la parrilla, marinado con pera coreana y glaseado dulce y salado.</p><div class="tags"><span class="chip fav">El favorito del equipo</span></div></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-postres" aria-labelledby="t-postres" hidden>
+        <div class="dish"><h3>Crème Brûlée de la casa</h3><span class="price">7,90</span><p>Crema de albahaca y citronela con costra crujiente de azúcar y coco.</p></div>
+        <div class="dish"><h3>Pastel de chocolate a las 5 especias</h3><span class="price">8,90</span><p>Fondant intenso con helado de vainilla. El postre favorito del CEO.</p></div>
+        <div class="dish"><h3>Delicia de Piña</h3><span class="price">8,65</span><p>Piña en láminas finas, rollito de chocolate y helado de vainilla.</p></div>
+      </div>
+      <p class="note r">Precios en euros, IVA incluido. Todos los platos pueden contener trazas de alérgenos: pregúntanos y adaptamos tu plato. <a href="#">Carta completa con alérgenos</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- COCTELES -->
+<section class="cocteles pad reveal" id="cocteles">
+  <div class="wrap grid">
+    <figure class="r"><img src="assets/coctel.webp" alt="Cóctel dorado preparado en la barra de Boa-Bao" width="1000" height="1250" loading="lazy"></figure>
+    <div>
+      <span class="kicker r">Cócteles de autor</span>
+      <p class="same r" style="margin-top:16px">Same same, <em>but different.</em></p>
+      <p class="r" style="color:var(--muted);max-width:46ch;margin-top:18px">Lo escucharás por todo el Sudeste Asiático. Nuestros clásicos, con un giro que solo encontrarás en Boa-Bao.</p>
+      <div class="drinks">
+        <div class="drink r"><span class="n">01</span><h3>Thai'quiri</h3><span class="price">10</span><p><span class="flavour">Cítrico y tropical</span> · Ron con coco, piña y cardamomo verde.</p></div>
+        <div class="drink r"><span class="n">02</span><h3>Kumkuat Tonic</h3><span class="price">12</span><p><span class="flavour">Refrescante</span> · Gin, kumquat, flor de cerezo y salvia. También sin alcohol.</p></div>
+        <div class="drink r"><span class="n">03</span><h3>Young Fashion</h3><span class="price">13</span><p><span class="flavour">Sour y especiado</span> · Rye con plátano, sake, sichuan y angostura.</p></div>
+        <div class="drink r"><span class="n">04</span><h3>Canton Mule</h3><span class="price">14</span><p><span class="flavour">Dulce y ácido</span> · Vodka de matcha, pomelo y ginger beer.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRUPOS: the one interactive moment -->
+<section class="grupos pad" id="grupos">
+  <div class="wrap">
+    <div class="card" id="grupoCard">
+      <div class="left">
+        <span class="kicker">Grupos y celebraciones</span>
+        <h2 class="display" style="margin-top:16px">Viajar en grupo sabe mejor.</h2>
+        <p style="margin-top:20px">Cumpleaños, cenas de empresa o una noche con amigos. El Menú Lotus está pensado para compartir y tiene opciones vegetarianas y veganas.</p>
+        <button class="hold" id="hold" type="button" aria-describedby="holdHint">
+          <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" id="holdRing" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1"/></svg>
+          <span>Sella tu pasaporte<small id="holdHint">Mantén pulsado para ver el menú</small></span>
+        </button>
+      </div>
+      <div class="right lotus">
+        <div class="stamp big-stamp" aria-hidden="true"><span>Grupos<b>LOTUS</b>Barcelona</span></div>
+        <h3>Menú Lotus</h3>
+        <p class="pp">47 € por persona · bebidas aparte</p>
+        <ol>
+          <li><b>Entrante</b>Dim sum, rollitos de pato Pekín, satay de pollo o samosas</li>
+          <li><b>Principal</b>Curry amarillo de Malasia, massaman de langostino, japchae o pad thai</li>
+          <li><b>Postre</b>Crème brûlée de coco o carpaccio de piña con helado</li>
+          <li><b>Para todos</b>Opciones vegetarianas, veganas y ajustes por alergias</li>
+        </ol>
+        <div class="after"><a class="btn" href="#reservar" data-grupo>Pedir menú para grupos</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<!-- NOTA PROPUESTA: nota y número de reseñas según agregadores públicos (nov. 2026); verificar en Google Business Profile antes de publicar -->
+<section class="opiniones pad reveal" id="opiniones">
+  <div class="wrap grid">
+    <div class="r">
+      <div class="score" aria-label="4,5 de 5 en Google">4,5<small>en Google · más de 4.000 opiniones</small></div>
+      <div class="stars" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg><svg viewBox="0 0 24 24" style="opacity:.5"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg>
+      </div>
+    </div>
+    <div>
+      <span class="kicker r">Lo que más repiten nuestros viajeros</span>
+      <div class="said r">
+        <span>El pad thai</span><span>Los dumplings</span><span>El curry verde</span><span>Cócteles creativos</span><span>Un equipo que sabe recomendar</span><span>El ambiente</span>
+      </div>
+      <div class="award r">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#deccb5" stroke-width="1.5"/><circle cx="14" cy="20" r="5" fill="none" stroke="#deccb5" stroke-width="1.5"/><circle cx="26" cy="20" r="5" fill="none" stroke="#deccb5" stroke-width="1.5"/><circle cx="14" cy="20" r="1.8" fill="#deccb5"/><circle cx="26" cy="20" r="1.8" fill="#deccb5"/></svg>
+        <span>Tripadvisor Travellers' Choice</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="galeria pad reveal" id="galeria">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display r">Los detalles no se acaban.</h2>
+      <p class="lede r">Caligrafía, farolillos de mimbre y un mono de plata que vigila la barra. Ven a buscarlos.</p>
+    </div>
+    <div class="cols" id="cols">
+      <div class="col" data-speed="-0.06">
+        <img src="assets/retrato.webp" alt="Retrato pintado en la pared del comedor" width="900" height="1350" loading="lazy">
+        <img src="assets/caligrafia.webp" alt="Panel con caligrafía china" width="900" height="1350" loading="lazy">
+      </div>
+      <div class="col" data-speed="0.05">
+        <img src="assets/mono.webp" alt="Mono de plata colgado entre vigas rojas" width="900" height="1350" loading="lazy">
+        <img src="assets/barra.webp" alt="La barra de Boa-Bao con farolillos" width="1100" height="1375" loading="lazy">
+      </div>
+      <div class="col" data-speed="-0.03">
+        <img src="assets/ventanal.webp" alt="Mesa junto al ventanal rojo" width="900" height="1350" loading="lazy">
+        <img src="assets/rincon.webp" alt="Rincón con farolillos y pared verde" width="900" height="1125" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EN CASA -->
+<section class="casa" style="padding:56px 0" aria-label="Boa-Bao en casa">
+  <div class="wrap grid">
+    <img src="assets/delivery.webp" alt="Currys y arroz en envases para llevar" width="1000" height="1000" loading="lazy">
+    <div>
+      <h2>Boa-Bao en casa.</h2>
+      <p>Pide por Glovo o llámanos y recógelo en el restaurante.</p>
+    </div>
+    <div class="row">
+      <a class="btn ghost" href="https://glovoapp.com/en/bcn/store/boa-bao-barcelona/" target="_blank" rel="noopener">Pedir en Glovo</a>
+      <a class="btn ghost" href="tel:+34676092974">Take-away: 676 09 29 74</a>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVAR + VISITANOS -->
+<section class="reservar pad reveal" id="reservar">
+  <div class="wrap grid">
+    <div class="info" id="visitanos">
+      <span class="kicker r">Visítanos</span>
+      <h2 class="display r" style="margin-top:16px">Tu mesa te espera.</h2>
+      <dl class="r">
+        <dt>Dónde</dt><dd><a href="https://maps.google.com/?q=Boa-Bao+Barcelona+Plaça+del+Dr.+Letamendi+1" target="_blank" rel="noopener">Plaça del Dr. Letamendi, 1<br>08007 Barcelona</a></dd>
+        <dt>Horario</dt><dd>Lunes a jueves · 19:00 a 23:30<br>Viernes y sábado · 13:00 a 00:30<br>Domingo · 13:00 a 00:00</dd>
+        <dt>Teléfono</dt><dd><a href="tel:+34930340986">93 034 09 86</a></dd>
+        <dt>WhatsApp</dt><dd><a href="https://wa.me/34676092974" target="_blank" rel="noopener">676 09 29 74</a></dd>
+        <dt>Email</dt><dd><a href="mailto:reservas@boabao.es">reservas@boabao.es</a></dd>
+      </dl>
+    </div>
+    <form class="form r" id="form" novalidate>
+      <h3 id="formTitle">Reservar mesa</h3>
+      <p class="sub">Confirmación al momento y recordatorio por WhatsApp.</p>
+      <div class="fields">
+        <div class="half"><label for="f-pax">Personas</label><select id="f-pax" name="pax"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option value="7+">7 o más (grupo)</option></select></div>
+        <div class="half"><label for="f-date">Día</label><input id="f-date" name="date" type="date" required></div>
+        <div class="half"><label for="f-time">Hora</label><select id="f-time" name="time"><option>13:30</option><option>14:00</option><option>14:30</option><option>19:30</option><option selected>20:30</option><option>21:00</option><option>21:30</option><option>22:30</option></select></div>
+        <div class="wide"><label for="f-name">Nombre</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="wide"><label for="f-tel">Teléfono</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      </div>
+      <label class="check"><input type="checkbox" required> <span>Acepto la <a href="#">política de privacidad</a>. Usamos tus datos solo para gestionar tu reserva.</span></label>
+      <button class="btn" type="submit" style="width:100%">Confirmar reserva</button>
+      <div class="ok" role="status" aria-live="polite">
+        <div>
+          <div class="stamp" aria-hidden="true"><span>Reserva<b>OK</b>Boa-Bao</span></div>
+          <h3>¡Pasaporte sellado!</h3>
+          <p>Vista de demostración. En la web real, este formulario es el widget de reservas conectado a vuestra agenda, a Google y a Instagram.</p>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <img src="assets/logo.webp" alt="Boa-Bao" width="600" height="78" loading="lazy">
+        <p style="max-width:36ch;margin:0">Un viaje gastronómico por Asia. Barcelona, Lisboa y Oporto.</p>
+      </div>
+      <div>
+        <div class="h">Boa-Bao</div>
+        <ul><li><a href="#">Lisboa</a></li><li><a href="#">Oporto</a></li><li><a href="#">Prensa</a></li><li><a href="#">Empleo</a></li></ul>
+      </div>
+      <div>
+        <div class="h">Legal</div>
+        <ul><li><a href="#">Aviso legal</a></li><li><a href="#">Política de privacidad</a></li><li><a href="#">Política de cookies</a></li><li><a href="#" id="cookieSettings">Configurar cookies</a></li></ul>
+      </div>
+    </div>
+    <p class="demo-note">Propuesta de rediseño · borrador de demostración, no es la web oficial de Boa-Bao. Fotos y textos: boabao.es.</p>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Acciones rápidas">
+  <a href="tel:+34930340986"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a>
+  <a href="https://wa.me/34676092974" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>WhatsApp</a>
+  <a href="#reservar">Reservar</a>
+</nav>
+
+<div class="cookies" id="cookies" role="dialog" aria-labelledby="ckTitle" aria-modal="false">
+  <p id="ckTitle"><strong>Cookies.</strong> Usamos cookies técnicas para que la web funcione. Las de medición y publicidad solo se activan si las aceptas. <a href="#">Más información</a></p>
+  <div class="row"><button type="button" data-ck="no">Rechazar</button><button type="button" data-ck="cfg">Configurar</button><button type="button" class="yes" data-ck="yes">Aceptar</button></div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const span = (p, a, b) => clamp((p - a) / (b - a));
+  // caption band: long plateau with short eased ramps
+  const band = (p, a, b, r = .035) => p < a || p > b ? 0 : Math.min(easeInOut(span(p, a, a + r)), easeInOut(1 - span(p, b - r, b)));
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------------- hero journey ---------------- */
+  const journey = $('.journey'), s1 = $('#s1'), s2 = $('#s2'), s3 = $('#s3'), flash = $('#flash');
+  const b = { b0: $('#b0'), b1: $('#b1'), b2: $('#b2'), b3: $('#b3') };
+  const cache = new Map();
+  const put = (el, key, val) => { const k = el.id + key; if (cache.get(k) === val) return; cache.set(k, val); el.style[key] = val; };
+  let target = 0, shown = 0, raf = null, heroOn = false;
+
+  function heroProgress() {
+    const r = journey.getBoundingClientRect();
+    return clamp(-r.top / (journey.offsetHeight - innerHeight));
+  }
+  function render(p) {
+    // act 1: push through the door
+    const a1 = span(p, 0, .36);
+    put(s1, 'transform', `scale(${(1 + easeInOut(a1) * .9).toFixed(4)})`);
+    put(s1, 'opacity', (1 - span(p, .315, .355)).toFixed(3));
+    // the boundary crossing: a warm flash of lantern light at the threshold
+    const f = p < .335 ? span(p, .28, .335) : 1 - span(p, .335, .40);
+    put(flash, 'opacity', (easeInOut(f) * .9).toFixed(3));
+    // act 2: inside, the camera descends the two floors
+    const a2 = span(p, .30, .74);
+    put(s2, 'opacity', (span(p, .325, .365) * (1 - span(p, .67, .72))).toFixed(3));
+    put(s2, 'transform', `translate3d(0, ${lerp(9, -9, easeInOut(a2)).toFixed(3)}%, 0) scale(${lerp(1.32, 1.2, a2).toFixed(4)})`);
+    // act 3: onto the plate, the settle
+    const a3 = span(p, .66, .96);
+    put(s3, 'opacity', span(p, .67, .72).toFixed(3));
+    put(s3, 'transform', `scale(${lerp(1.38, 1, easeInOut(a3)).toFixed(4)})`);
+    // captions
+    setBand(b.b0, band(p, -1, .13, .05), 0);
+    setBand(b.b1, band(p, .12, .30), 1);
+    setBand(b.b2, band(p, .41, .64), 2);
+    setBand(b.b3, p >= .86 ? 1 : band(p, .80, 2, .06), 3);
+  }
+  function setBand(el, o, i) {
+    const v = o.toFixed(3);
+    put(el, 'opacity', v);
+    const y = ((1 - o) * 18).toFixed(2);
+    const base = i === 0 ? 'translate(-50%,-50%) ' : (i === 3 && innerWidth > 720 ? 'translateY(-50%) ' : '');
+    put(el, 'transform', `${base}translateY(${y}px)`);
+    el.classList.toggle('live', o > .5);
+  }
+  function loop() {
+    shown += (target - shown) * .14;
+    if (Math.abs(target - shown) < .0004) shown = target;
+    render(shown);
+    raf = shown === target ? null : requestAnimationFrame(loop);
+  }
+  function onScroll() { target = heroProgress(); if (raf === null) raf = requestAnimationFrame(loop); }
+  function heroEnable() {
+    if (heroOn) return; heroOn = true;
+    document.documentElement.classList.remove('static-hero');
+    cache.clear();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    shown = target = heroProgress(); render(shown);
+  }
+  function heroDisable() {
+    if (!heroOn && document.documentElement.classList.contains('static-hero')) return;
+    heroOn = false;
+    removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll);
+    if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+    document.documentElement.classList.add('static-hero');
+    [s1, s2, s3, flash, ...Object.values(b)].forEach(el => el.removeAttribute('style'));
+    b.b3.classList.add('live');
+  }
+  const applyHero = () => RM.matches ? heroDisable() : heroEnable();
+
+  /* the image journey can't start until its three frames are decoded: honest load bar */
+  const loadbar = $('#loadbar');
+  const heroImgs = [s1, s2, s3].map(s => s.querySelector('img'));
+  let loaded = 0;
+  heroImgs.forEach(img => {
+    const done = () => { loaded++; loadbar.style.transform = `scaleX(${loaded / 3})`; if (loaded === 3) setTimeout(() => loadbar.style.opacity = 0, 400); };
+    img.complete ? done() : (img.addEventListener('load', done, { once: true }), img.addEventListener('error', done, { once: true }));
+  });
+
+  /* ---------------- embers: whisper-level lantern dust ---------------- */
+  const cv = $('#embers'), cx = cv.getContext('2d');
+  let W = 0, H = 0, motes = [], emberRaf = null, heroVisible = true;
+  function sizeCanvas() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    const n = Math.round(Math.min(46, W / 32));
+    motes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .4, v: Math.random() * .25 + .08, w: Math.random() * Math.PI * 2, a: Math.random() * .5 + .15 }));
+  }
+  function drawEmbers(t) {
+    cx.clearRect(0, 0, W, H);
+    for (const m of motes) {
+      m.y -= m.v; m.x += Math.sin(t / 2400 + m.w) * .18;
+      if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+      const g = m.a * (.6 + .4 * Math.sin(t / 900 + m.w));
+      cx.beginPath(); cx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      cx.fillStyle = `rgba(240,169,74,${g.toFixed(3)})`; cx.fill();
+    }
+    emberRaf = requestAnimationFrame(drawEmbers);
+  }
+  function embersRun(on) {
+    if (on && emberRaf === null && !RM.matches && !document.hidden) emberRaf = requestAnimationFrame(drawEmbers);
+    if (!on && emberRaf !== null) { cancelAnimationFrame(emberRaf); emberRaf = null; }
+  }
+  sizeCanvas(); addEventListener('resize', sizeCanvas);
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; embersRun(heroVisible); }).observe($('.stage'));
+
+  /* ---------------- reveals ---------------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    setTimeout(() => e.target.classList.add('done'), 1400);
+  }), { threshold: .18, rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  /* living elements only while visible */
+  const alive = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('alive', e.isIntersecting)));
+  alive.observe($('#cocteles'));
+
+  /* ---------------- scroll-driven details: route, parallax ---------------- */
+  const route = $('#route'), ink = $('#routeInk'), bird = $('#bird'), cities = $$('.city', route);
+  const LEN = ink.getTotalLength();
+  ink.style.strokeDasharray = LEN; ink.style.strokeDashoffset = LEN;
+  const pImg = $('#parallaxImg'), cols = $$('#cols .col');
+  let lastRoute = -1, detailRaf = null;
+  function details() {
+    detailRaf = null;
+    const vh = innerHeight;
+    const rr = route.getBoundingClientRect();
+    const rp = clamp((vh * .9 - rr.top) / (vh * .55));
+    if (Math.abs(rp - lastRoute) > .001) {
+      lastRoute = rp;
+      const e = easeInOut(rp);
+      ink.style.strokeDashoffset = (LEN * (1 - e)).toFixed(1);
+      const pt = ink.getPointAtLength(LEN * e), pt2 = ink.getPointAtLength(Math.min(LEN, LEN * e + 1));
+      const ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
+      bird.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+      cities.forEach(c => c.classList.toggle('on', e >= +c.dataset.at));
+    }
+    const ir = pImg.parentElement.getBoundingClientRect();
+    if (ir.bottom > 0 && ir.top < vh) pImg.style.transform = `translate3d(0, ${(((ir.top + ir.height / 2) - vh / 2) * -.08 - ir.height * .07).toFixed(1)}px, 0)`;
+    cols.forEach(c => {
+      const r = c.getBoundingClientRect();
+      if (r.bottom > -200 && r.top < vh + 200) c.style.transform = `translate3d(0, ${(((r.top + r.height / 2) - vh / 2) * +c.dataset.speed).toFixed(1)}px, 0)`;
+    });
+  }
+  const detailsTick = () => { if (detailRaf === null) detailRaf = requestAnimationFrame(details); };
+  function detailsEnable() { addEventListener('scroll', detailsTick, { passive: true }); details(); }
+  function detailsPin() {
+    removeEventListener('scroll', detailsTick);
+    ink.style.strokeDashoffset = 0; cities.forEach(c => c.classList.add('on'));
+    const end = ink.getPointAtLength(LEN); bird.setAttribute('transform', `translate(${end.x} ${end.y})`);
+    pImg.style.transform = ''; cols.forEach(c => c.style.transform = '');
+  }
+
+  /* ---------------- carta tabs ---------------- */
+  const tabs = $$('.tab'), photos = $$('#cartaPhoto img'), tag = $('#cartaTag');
+  function selectTab(t, focus) {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; const p = $('#' + x.getAttribute('aria-controls')); p.hidden = !on; p.classList.toggle('on', on); });
+    photos.forEach(img => img.classList.toggle('on', img.dataset.for === t.dataset.k));
+    tag.textContent = t.textContent;
+    if (focus) t.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  /* ---------------- the one interactive moment: hold to stamp ---------------- */
+  const hold = $('#hold'), ring = $('#holdRing'), card = $('#grupos');
+  const C = 113.1, NEED = 1100;
+  let prog = 0, holding = false, last = 0, hRaf = null, stamped = false;
+  function hTick(t) {
+    const dt = Math.min(64, t - (last || t)); last = t;
+    prog = holding ? prog + dt / NEED : prog - dt / (NEED * .7);
+    prog = clamp(prog);
+    ring.style.strokeDashoffset = (C * (1 - prog)).toFixed(1);
+    hold.style.transform = holding ? `scale(${(1 - prog * .04).toFixed(3)})` : '';
+    if (prog >= 1 && !stamped) return stamp();
+    hRaf = (prog > 0 || holding) ? requestAnimationFrame(hTick) : null;
+    if (hRaf === null) last = 0;
+  }
+  function stamp() {
+    stamped = true; holding = false; hRaf = null; last = 0;
+    card.classList.add('stamped');
+    hold.style.transform = '';
+    $('#holdHint').textContent = 'Pasaporte sellado';
+    hold.querySelector('span').firstChild.textContent = 'Menú desbloqueado ';
+  }
+  const start = e => { if (stamped) return; if (e) e.preventDefault(); if (RM.matches) return stamp(); holding = true; if (hRaf === null) hRaf = requestAnimationFrame(hTick); };
+  const stop = () => { holding = false; };
+  hold.addEventListener('pointerdown', start);
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => hold.addEventListener(ev, stop));
+  hold.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) start(e); });
+  hold.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') stop(); });
+  hold.addEventListener('contextmenu', e => e.preventDefault());
+
+  /* group CTA preselects a group booking */
+  $('[data-grupo]').addEventListener('click', () => { $('#f-pax').value = '7+'; $('#formTitle').textContent = 'Reserva para grupo'; });
+
+  /* ---------------- reservation form (demo: success state only) ---------------- */
+  const form = $('#form');
+  const d = new Date(); d.setDate(d.getDate() + 1);
+  $('#f-date').value = d.toISOString().slice(0, 10); $('#f-date').min = new Date().toISOString().slice(0, 10);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    form.classList.add('sent');
+  });
+
+  /* ---------------- nav + mobile bar ---------------- */
+  const nav = $('#nav'), mbar = $('#mbar');
+  const navTick = () => {
+    const past = journey.getBoundingClientRect().bottom < innerHeight * .6;
+    nav.classList.toggle('solid', past || scrollY > innerHeight * (heroOn ? 3.6 : .6));
+    mbar.classList.toggle('show', scrollY > innerHeight * .5);
+  };
+  addEventListener('scroll', navTick, { passive: true }); navTick();
+
+  /* ---------------- cookies (choice kept per browser) ---------------- */
+  const ck = $('#cookies');
+  let choice = null; try { choice = localStorage.getItem('bb-cookies'); } catch (e) {}
+  if (!choice) setTimeout(() => ck.classList.add('show'), 1800);
+  $$('[data-ck]', ck).forEach(btn => btn.addEventListener('click', () => {
+    try { localStorage.setItem('bb-cookies', btn.dataset.ck); } catch (e) {}
+    ck.classList.remove('show');
+  }));
+  $('#cookieSettings').addEventListener('click', e => { e.preventDefault(); ck.classList.add('show'); });
+
+  /* ---------------- pause on hidden tab ---------------- */
+  document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('paused', document.hidden);
+    embersRun(!document.hidden && heroVisible);
+  });
+
+  /* ---------------- reduced motion, live in both directions ---------------- */
+  function applyMotion() {
+    applyHero();
+    if (RM.matches) { detailsPin(); embersRun(false); if (!stamped) stamp(); }
+    else { detailsEnable(); embersRun(heroVisible); }
+  }
+  RM.addEventListener('change', applyMotion);
+  applyMotion();
+})();
+</script>
+</body>
+</html>
