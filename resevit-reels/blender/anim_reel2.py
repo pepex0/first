@@ -117,8 +117,8 @@ confetti(5.58, (-0.2, -0.3, 0.3), n=30, seed=21)
 # ---------------------------------------------------------------- occupancy ring behind the phone + card (8 - 11 s)
 track = mat_principled("RingTrack", "#26262c", rough=0.5, coat=0.2)
 orange = mat_principled("RingOrange", "#F07A3F", rough=0.25, coat=0.6, emit="#F2702E", emit_strength=1.3)
-tr, _ = ring("RingTrackO", 0.98, 0.03, track, (0, 0.45, -0.05), full=True)
-ro, rc = ring("RingOcc", 0.98, 0.038, orange, (0, 0.449, -0.05))
+tr, _ = ring("RingTrackO", 0.8, 0.03, track, (0, 0.45, -0.16), full=True)
+ro, rc = ring("RingOcc", 0.8, 0.038, orange, (0, 0.449, -0.16))
 for t, v in ((0, 0.0), (8.1, 0.0), (10.7, 0.86)):
     rc.bevel_factor_end = v
     rc.keyframe_insert("bevel_factor_end", frame=F(t))
@@ -138,8 +138,8 @@ show_between(c412, 12.9, 14.72)
 
 # ---------------------------------------------------------------- no-show ring (green) + card + confetti (14.6 - 17 s)
 green = mat_principled("RingGreen", "#2FCB7A", rough=0.25, coat=0.6, emit="#35D481", emit_strength=1.2)
-tr2, _ = ring("RingTrackG", 0.98, 0.03, track, (0, 0.45, -0.05), full=True)
-rg, gc = ring("RingNoShow", 0.98, 0.038, green, (0, 0.449, -0.05))
+tr2, _ = ring("RingTrackG", 0.8, 0.03, track, (0, 0.45, -0.16), full=True)
+rg, gc = ring("RingNoShow", 0.8, 0.038, green, (0, 0.449, -0.16))
 for t, v in ((0, 0.0), (15.0, 0.0), (16.3, 0.982)):
     gc.bevel_factor_end = v
     gc.keyframe_insert("bevel_factor_end", frame=F(t))

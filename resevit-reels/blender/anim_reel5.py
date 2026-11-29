@@ -38,7 +38,7 @@ def crumble(t0, center, color, n=18, size=(0.5, 0.25), seed=1):
     for i in range(n):
         c = rounded_box(f"PropCrumb{seed}_{i}", 0.032, 0.032, 0.032, 0.009, mat, 2)
         p0 = (center[0] + r.uniform(-size[0], size[0]) / 2, center[1] + r.uniform(-0.03, 0.03), center[2] + r.uniform(-size[1], size[1]) / 2)
-        p1 = (p0[0] + r.uniform(0.3, 1.4), p0[1] + r.uniform(-0.6, 0.3), p0[2] + r.uniform(-0.2, 0.5))
+        p1 = (p0[0] + r.uniform(0.3, 1.4), p0[1] + r.uniform(-0.6, 0.3), p0[2] + r.uniform(-0.35, 0.12))
         p2 = (p1[0] + r.uniform(0.6, 1.4), p1[1], p1[2] - r.uniform(0.4, 1.0))
         kf(c, "location", [(0, p0), (t0 + r.uniform(0, 0.1), p0), (t0 + 0.4, p1), (t0 + 0.8, p2)], easing="EASE_IN")
         kf(c, "rotation_euler", [(t0, (0, 0, 0)), (t0 + 1.1, (r.uniform(-500, 500), r.uniform(-500, 500), r.uniform(-500, 500)))], interp="LINEAR", deg=True)
@@ -69,15 +69,15 @@ noise(ph, "location", 0.025, 60, 0, DURATION, index=2)
 # ---------------------------------------------------------------- chaos: chat bubbles, spreadsheet, sticky notes -> crumble (0 - 2.6 s)
 wa = candy(solid_gradient_material("BubbleGreen", "#1FA855"))
 props = []
-for i, (png, loc, rot) in enumerate([("lbl_bubble_a.png", (-0.26, -0.75, 0.48), (4, 0, 8)), ("lbl_bubble_b.png", (0.28, -0.85, 0.2), (4, 0, -8)),
-                                     ("lbl_bubble_c.png", (-0.24, -0.95, -0.35), (4, 0, 6))]):
+for i, (png, loc, rot) in enumerate([("lbl_bubble_a.png", (-0.26, -0.75, 0.3), (4, 0, 8)), ("lbl_bubble_b.png", (0.28, -0.85, 0.05), (4, 0, -8)),
+                                     ("lbl_bubble_c.png", (-0.24, -0.95, -0.42), (4, 0, 6))]):
     root = bpy.data.objects.new(f"PropChat{i}", None); sc.collection.objects.link(root)
     b = rounded_box(f"PropChatBody{i}", 0.52, 0.06, 0.16, 0.045, wa, 10); b.parent = root
     tail = rounded_box(f"PropChatTail{i}", 0.08, 0.05, 0.08, 0.02, wa, 4); tail.parent = root; tail.location = (-0.21, 0, -0.085); tail.rotation_euler = (0, D2R(45), 0)
     decal(f"PropChatLbl{i}", os.path.join(TEX, png), 0.49, 0.137, (0, -0.031, 0), root, strength=1.5)
     root.location, root.rotation_euler = loc, tuple(D2R(a) for a in rot)
     props.append((root, "#1FA855", (0.52, 0.16)))
-xl = chunky_icon("IconSheet", "#1D6F42", "sheet", (0.42, -0.7, 0.6), (6, -14, -10), size=0.3)
+xl = chunky_icon("IconSheet", "#1D6F42", "sheet", (0.4, -0.7, 0.36), (6, -14, -10), size=0.3)
 props.append((xl, "#1D6F42", (0.3, 0.3)))
 for i, (png, loc, rot) in enumerate([("sticky_a.png", (0.42, -0.6, -0.45), (4, -10, -9)), ("sticky_b.png", (-0.42, -0.6, -0.72), (4, 12, 8))]):
     st = bpy.data.objects.new(f"PropSticky{i}", None); sc.collection.objects.link(st)

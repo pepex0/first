@@ -63,8 +63,8 @@ hand_pivot = bpy.data.objects.new("PropHandPivot", None); sc.collection.objects.
 hand_pivot.location = (0, -0.1, 0); hand_pivot.parent = sw
 hand = rounded_box("PropHand", 0.024, 0.012, 0.3, 0.01, orange, 4); hand.location = (0, 0, 0.13); hand.parent = hand_pivot
 hub = disc_badge("PropHub", "#F07A3F", None, (0, -0.105, 0), r=0.035); hub.parent = sw
-sw.location = (0, -1.6, 0.2)
-kf(sw, "location", [(0, (0, -1.6, 0.2)), (1.75, (0, -1.6, 0.2)), (2.1, (0, -5.3, 0.22))], interp="EXPO", easing="EASE_IN")
+sw.location = (0, -1.6, -0.12)
+kf(sw, "location", [(0, (0, -1.6, -0.12)), (1.75, (0, -1.6, -0.12)), (2.1, (0, -5.3, 0.15))], interp="EXPO", easing="EASE_IN")
 kf(sw, "scale", [(0, (0.4, 0.4, 0.4)), (0.4, (1.05, 1.05, 1.05)), (0.6, (1, 1, 1)), (1.75, (1.06, 1.06, 1.06))], easing="EASE_OUT")
 kf(sw, "rotation_euler", [(0, (8, 0, -20)), (0.6, (4, 0, -6)), (1.75, (2, 0, 4))], easing="EASE_OUT", deg=True)
 kf(hand_pivot, "rotation_euler", [(0, (0, 0, 0)), (0.55, (0, 0, 0)), (0.68, (0, 6, 0))], interp="BACK", easing="EASE_OUT", deg=True)
@@ -99,8 +99,8 @@ def ring(name, r, thick, mat, loc, full=False):
     return ob, cu
 
 
-tr, _ = ring("RingTrackY", 0.98, 0.03, track, (0, 0.45, -0.05), full=True)
-ry, yc = ring("RingMonth", 0.98, 0.038, yellow, (0, 0.449, -0.05))
+tr, _ = ring("RingTrackY", 0.8, 0.03, track, (0, 0.45, -0.16), full=True)
+ry, yc = ring("RingMonth", 0.8, 0.038, yellow, (0, 0.449, -0.16))
 for t, v in ((0, 0.0), (6.5, 0.0), (8.4, 0.81)):
     yc.bevel_factor_end = v; yc.keyframe_insert("bevel_factor_end", frame=F(t))
 for o in (tr, ry):
