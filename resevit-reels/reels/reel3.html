@@ -1,0 +1,247 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Reel 3 · The Chef's View</title>
+<link rel="stylesheet" href="../lib/base.css">
+<style>
+  .watch { position:absolute; left:250px; top:820px; width:580px; height:580px; }
+  .watch .face { position:absolute; inset:0; border-radius:50%; background: radial-gradient(circle at 40% 35%, #2a2a31, #141417 70%);
+    border: 10px solid #2e2e36; box-shadow: 0 50px 120px rgba(0,0,0,.6), inset 0 0 60px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.04); }
+  .watch .crown { position:absolute; left:250px; top:-70px; width:80px; height:56px; border-radius:14px; background: linear-gradient(#3a3a42,#24242a); border:2px solid #44444c; }
+  .watch .crown::after { content:''; position:absolute; left:28px; top:52px; width:24px; height:26px; background:#2e2e36; }
+  .watch .hand { position:absolute; left:286px; top:70px; width:8px; height:220px; border-radius:6px; background: var(--orange); transform-origin: 50% 220px; box-shadow: 0 0 24px var(--orange); }
+  .watch .hub { position:absolute; left:266px; top:266px; width:48px; height:48px; border-radius:50%; background: var(--orange); box-shadow: 0 0 30px var(--orange); }
+  .watch .digits { position:absolute; left:0; right:0; top:360px; text-align:center; font-size:64px; font-weight:800; letter-spacing:-1px; color:#fff; }
+  .watch .pulse { position:absolute; inset:-30px; border-radius:50%; border: 4px solid var(--orange); opacity:0; }
+
+  .kpis { display:grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 10px 30px 30px; }
+  .kpi { position:relative; background: var(--card2); border:1.5px solid var(--line); border-radius: 24px; padding: 26px 28px; height: 196px; }
+  .kpi .row { display:flex; align-items:center; gap:14px; }
+  .kpi .big { margin-top: 18px; font-size: 66px; }
+  .kpi .mini { position:absolute; right:22px; bottom:22px; }
+  .live { margin-left:auto; display:flex; align-items:center; gap:10px; font-size:24px; font-weight:700; color: var(--green); }
+  .live i { width:12px; height:12px; border-radius:50%; background: var(--green); box-shadow:0 0 12px var(--green); }
+
+  .month { display:flex; gap: 22px; padding: 10px 30px 30px; align-items: stretch; }
+  .month .kpi { flex:1; height: 250px; }
+  .month .ringbox { width: 300px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; }
+  .month .ringbox .val { position:absolute; top: 64px; font-size: 42px; font-weight:800; }
+
+  .chart { padding: 0 34px; }
+  .legend { display:flex; gap:16px; padding: 0 34px 10px; }
+  .axis { display:flex; justify-content:space-between; padding: 8px 34px 0; font-size: 22px; color: var(--muted); }
+
+  .sumbig { padding: 6px 36px 0; }
+  .sumbig .big { font-size: 128px; letter-spacing: -4px; }
+  .split { position:relative; margin: 26px 36px 0; height: 54px; }
+  .split .seg { position:absolute; top:0; height:54px; border-radius: 16px; }
+  .split .lab { position:absolute; top: 70px; font-size: 26px; color: var(--muted); }
+  .split .lab b { display:block; color: var(--text); font-size: 44px; font-weight: 800; margin-top: 6px; }
+  .minis { display:flex; gap: 22px; padding: 0 30px 30px; margin-top: 160px; }
+  .minis .kpi { flex:1; height: 200px; }
+
+  .res-row { display:flex; justify-content:space-between; align-items:center; padding: 18px 40px; font-size: 38px; font-weight: 600; }
+  .res-row b { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .res-total { padding: 24px 40px 40px; }
+  .res-total .big { font-size: 150px; letter-spacing: -5px; color: var(--green); text-shadow: 0 0 60px rgba(61,214,140,.35); }
+  .arrow { position:absolute; right: 50px; bottom: 70px; }
+</style></head>
+<body>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/ui.js"></script>
+<script>
+const { $, $$, eur, num } = RV;
+UI.skeleton();
+const R = RV.Reel({ duration: 23 });
+const { tl, POP } = R;
+UI.drift(R, 1);
+
+/* ---------- data (El Santo, November 2026) ---------- */
+const guests = [74,40,57,59,69,111,132,81,45,56,62,71,107,116,74,46,61,65,77,107,125,79,44,62,66,69,119,118,78,40];
+const staff  = [520,270,410,420,480,760,950,570,320,400,440,490,750,810,510,310,430,440,520,750,830,550,310,420,470,470,790,812,550,280];
+const resv   = [13,6,9,9,12,21,27,14,7,9,10,12,20,23,13,7,10,11,13,21,24,14,6,10,11,12,22,26,14,6];
+const weekend = (d) => [6,7,13,14,20,21,27,28].includes(d);
+
+/* ---------- shot 1: stopwatch ---------- */
+const watch = UI.el(`<div class="watch"><div class="pulse"></div><div class="crown"></div><div class="face"></div>
+  <div class="hand"></div><div class="hub"></div><div class="digits tnum">00:00</div></div>`);
+// ticks around the face
+for (let i = 0; i < 60; i++) {
+  const big = i % 5 === 0;
+  UI.el(`<div style="position:absolute;left:${290 - (big ? 4 : 2)}px;top:22px;width:${big ? 8 : 4}px;height:${big ? 34 : 18}px;border-radius:3px;background:${big ? '#cfcfd6' : '#55555e'};transform-origin:50% 268px;transform:rotate(${i * 6}deg)"></div>`, watch);
+}
+tl.fromTo(watch, { scale: .5, autoAlpha: 0, rotation: -12 }, { scale: 1, autoAlpha: 1, rotation: 0, duration: .5, ease: POP }, 0);
+tl.to(watch, { scale: 1.06, duration: 1.4, ease: 'sine.inOut' }, .5);
+tl.fromTo($('.hand', watch), { rotation: 0 }, { rotation: 6, duration: .12, ease: 'back.out(3)' }, .55);
+R.at((t) => { $('.digits', watch).textContent = t < .55 ? '00:00' : '00:01'; });
+tl.fromTo($('.pulse', watch), { scale: .9, autoAlpha: .9 }, { scale: 1.35, autoAlpha: 0, duration: .7, ease: 'power2.out' }, .55);
+tl.fromTo($('.pulse', watch), { scale: .9, autoAlpha: .9 }, { scale: 1.35, autoAlpha: 0, duration: .7, ease: 'power2.out' }, 1.2);
+R.sfx(.55, 'stopwatch', 1); R.sfx(1.2, 'hit', .7);
+// zoom through the watch into the dashboard
+tl.to(watch, { scale: 4.5, autoAlpha: 0, duration: .45, ease: 'power3.in' }, 1.85);
+R.sfx(1.8, 'whoosh', .9);
+
+/* ---------- shot 2: Chef Dashboard, Today ---------- */
+const today = UI.el(`<div class="card" style="left:60px;top:640px;width:960px;height:560px">
+  <div class="hd">${UI.iconBox('layout', 'var(--orange)', 52)} Chef Dashboard <div class="live"><i></i> Today · Sat, Nov 28</div></div>
+  <div class="kpis">
+    <div class="kpi"><div class="row">${UI.iconBox('euro', 'var(--orange)', 50)}<span class="label">Revenue</span></div><div class="big orange" id="k1">€0</div></div>
+    <div class="kpi"><div class="row">${UI.iconBox('briefcase', 'var(--purple)', 50)}<span class="label">Staff costs</span></div><div class="big" id="k2">€0</div></div>
+    <div class="kpi"><div class="row">${UI.iconBox('users', 'var(--green)', 50)}<span class="label">Guests</span></div><div class="big" id="k3">0</div></div>
+    <div class="kpi"><div class="row">${UI.iconBox('percent', 'var(--yellow)', 50)}<span class="label">Occupancy</span></div><div class="big" id="k4">0%</div>
+      <div class="mini" id="r4">${UI.ring(96, 12, 'var(--yellow)')}</div></div>
+  </div></div>`);
+tl.fromTo(today, { scale: .55, autoAlpha: 0, rotationX: 25, z: -400 }, { scale: 1, autoAlpha: 1, rotationX: 6, z: 0, y: 150, duration: .6, ease: 'power3.out' }, 2.0);
+tl.to(today, { rotationX: 3, rotationY: -4, duration: 3.4, ease: 'sine.inOut' }, 2.6);
+$$('.kpi', today).forEach((k, i) => {
+  tl.fromTo(k, { scale: .6, autoAlpha: 0, y: 40 }, { scale: 1, autoAlpha: 1, y: 0, duration: .4, ease: POP }, 2.35 + i * .2);
+  R.sfx(2.35 + i * .2, 'pop', .8);
+});
+R.count($('#k1'), { to: 3420, start: 2.4, dur: 1.4, fmt: (v) => eur(Math.round(v)) });
+R.count($('#k2'), { to: 812, start: 2.6, dur: 1.4, fmt: (v) => eur(Math.round(v)), ticks: 6 });
+R.count($('#k3'), { to: 118, start: 2.8, dur: 1.4, ticks: 6 });
+R.count($('#k4'), { to: 86, start: 3.0, dur: 1.4, fmt: (v) => Math.round(v) + '%', ticks: 6 });
+UI.ringAnim(R, $('#r4'), 0, 86, 3.0, 1.4);
+
+/* ---------- shot 3: month row ---------- */
+const month = UI.el(`<div class="card" style="left:60px;top:1215px;width:960px;height:400px">
+  <div class="hd">${UI.iconBox('calendar', 'var(--purple)', 52)} This month <span class="sub">November 2026</span></div>
+  <div class="month">
+    <div class="kpi"><div class="row">${UI.iconBox('users', 'var(--green)', 50)}<span class="label">Total guests</span></div><div class="big" id="m1">0</div></div>
+    <div class="kpi"><div class="row">${UI.iconBox('calendar', 'var(--orange)', 50)}<span class="label">Reservations</span></div><div class="big" id="m2">0</div></div>
+    <div class="kpi ringbox"><div id="r5">${UI.ring(170, 18, 'var(--orange)')}</div><div class="val" id="m3">0%</div><div class="label" style="margin-top:14px">Occupancy</div></div>
+  </div></div>`);
+tl.to(today, { y: -40, duration: .5, ease: 'power3.inOut' }, 5.9);
+tl.fromTo(month, { y: 700, autoAlpha: 0, rotationX: -20 }, { y: -40, autoAlpha: 1, rotationX: 4, duration: .6, ease: 'power3.out' }, 6.0);
+tl.to(month, { rotationX: 0, rotationY: 3, duration: 3.2, ease: 'sine.inOut' }, 6.6);
+R.sfx(5.95, 'whoosh', .7);
+R.count($('#m1'), { to: 2310, start: 6.4, dur: 1.5 });
+R.count($('#m2'), { to: 412, start: 6.6, dur: 1.5, ticks: 7 });
+R.count($('#m3'), { to: 81, start: 6.8, dur: 1.6, fmt: (v) => Math.round(v) + '%', ticks: 0 });
+UI.ringAnim(R, $('#r5'), 0, 81, 6.8, 1.6); R.sfx(6.8, 'sweep', .6);
+// slow push in during the month shot
+tl.fromTo('#shake', { scale: 1 }, { scale: 1.05, duration: 4, ease: 'sine.inOut' }, 6.0);
+
+/* ---------- shot 4: chart ---------- */
+const W = 892, H = 430, bw = 18;
+const step = W / 30;
+const smax = 1000, gmax = 140;
+let bars = '', pts = [], rpts = [];
+for (let i = 0; i < 30; i++) {
+  const x = i * step + (step - bw) / 2, h = staff[i] / smax * H;
+  bars += `<rect class="bar" data-i="${i}" x="${x}" y="${H - h}" width="${bw}" height="${h}" rx="6" fill="${weekend(i + 1) ? 'url(#gOr)' : 'url(#gPu)'}"/>`;
+  pts.push([i * step + step / 2, H - guests[i] / gmax * H]);
+  rpts.push([i * step + step / 2, 190 - resv[i] / 30 * 170]);
+}
+const path = (p) => p.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+const chart = UI.el(`<div class="card" style="left:60px;top:600px;width:960px;height:1010px">
+  <div class="hd">${UI.iconBox('chart', 'var(--purple)', 52)} Staff Costs &amp; Guests <span class="sub">November 2026</span></div>
+  <div class="legend"><span class="chip purple">■ Staff costs</span><span class="chip green">● Guests</span><span class="chip orange">■ Fri / Sat</span></div>
+  <div class="chart"><svg width="${W}" height="${H + 10}" style="overflow:visible">
+    <defs><linearGradient id="gPu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9B7BFF"/><stop offset="1" stop-color="#9B7BFF" stop-opacity=".25"/></linearGradient>
+    <linearGradient id="gOr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A5C"/><stop offset="1" stop-color="#F07A3F" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="gRs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9B7BFF" stop-opacity=".45"/><stop offset="1" stop-color="#9B7BFF" stop-opacity="0"/></linearGradient></defs>
+    ${[0, .25, .5, .75, 1].map((f) => `<line x1="0" x2="${W}" y1="${H * f}" y2="${H * f}" stroke="rgba(255,255,255,.06)"/>`).join('')}
+    <g id="bars">${bars}</g>
+    <path id="gline" d="${path(pts)}" fill="none" stroke="#3DD68C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 10px rgba(61,214,140,.6))"/>
+    ${pts.map((p, i) => weekend(i + 1) && [6, 13, 20, 27].includes(i) ? `<circle class="peak" cx="${(p[0] + pts[i + 1][0]) / 2}" cy="${Math.min(p[1], pts[i + 1][1]) - 34}" r="16" fill="#F07A3F" style="filter:drop-shadow(0 0 14px #F07A3F)"/>` : '').join('')}
+  </svg></div>
+  <div class="axis"><span>Nov 1</span><span>Nov 8</span><span>Nov 15</span><span>Nov 22</span><span>Nov 30</span></div>
+  <div class="hd" style="padding-top:34px;font-size:30px">Reservation Trend <span class="sub">412 this month</span></div>
+  <div class="chart"><svg width="${W}" height="200" style="overflow:visible">
+    <path id="rarea" d="${path(rpts)} L ${rpts[29][0]} 200 L ${rpts[0][0]} 200 Z" fill="url(#gRs)"/>
+    <path id="rline" d="${path(rpts)}" fill="none" stroke="#9B7BFF" stroke-width="5" stroke-linejoin="round"/>
+  </svg></div></div>`);
+tl.to([today, month], { x: -1250, rotationY: 30, autoAlpha: 0, duration: .55, ease: 'power3.in', stagger: .05 }, 9.9);
+tl.fromTo(chart, { x: 1250, rotationY: -35, autoAlpha: 0 }, { x: 0, rotationY: -5, autoAlpha: 1, duration: .6, ease: 'power3.out' }, 10.1);
+tl.to(chart, { rotationY: 4, rotationX: 3, duration: 3.4, ease: 'sine.inOut' }, 10.7);
+tl.to('#shake', { scale: 1, duration: .6, ease: 'power3.inOut' }, 9.9);
+R.sfx(9.9, 'whoosh', .9);
+$$('.bar', chart).forEach((b, i) => {
+  b.style.transformOrigin = `0 ${H}px`; b.style.transformBox = 'view-box';
+  tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: .45, ease: 'back.out(1.6)' }, 10.45 + i * .045);
+});
+for (let i = 0; i < 30; i += 3) R.sfx(10.45 + i * .045, 'tick', .35);
+const gl = $('#gline', chart), glen = gl.getTotalLength();
+gl.style.strokeDasharray = glen;
+R.at((t) => { gl.style.strokeDashoffset = glen * (1 - RV.easeInOut((t - 10.9) / 1.5)); });
+R.sfx(10.9, 'sweep', .6);
+$$('.peak', chart).forEach((p, i) => {
+  p.style.transformOrigin = 'center'; p.style.transformBox = 'fill-box';
+  tl.fromTo(p, { scale: 0 }, { scale: 1, duration: .35, ease: 'back.out(3)' }, 12.4 + i * .15);
+  R.sfx(12.4 + i * .15, 'pop', .5);
+});
+const rl = $('#rline', chart), rlen = rl.getTotalLength();
+rl.style.strokeDasharray = rlen;
+R.at((t) => { rl.style.strokeDashoffset = rlen * (1 - RV.easeInOut((t - 11.6) / 1.4)); });
+tl.fromTo('#rarea', { autoAlpha: 0 }, { autoAlpha: 1, duration: .8 }, 12.6);
+
+/* ---------- shot 5: monthly summary ---------- */
+const sum = UI.el(`<div class="card" style="left:60px;top:700px;width:960px;height:800px">
+  <div class="hd">${UI.iconBox('euro', 'var(--orange)', 52)} Monthly Summary <span class="sub">November 2026</span></div>
+  <div class="sumbig"><div class="label">Total revenue</div><div class="big" id="s1">€0</div></div>
+  <div class="split">
+    <div class="seg" id="segA" style="left:0;width:888px;background:linear-gradient(90deg,#F07A3F,#FF9A5C)"></div>
+    <div class="seg" id="segB" style="left:0;width:0;background:linear-gradient(90deg,#9B7BFF,#b7a0ff)"></div>
+    <div class="lab" id="labA" style="left:0">${UI.icon('cash', 26, 'var(--orange)')} Cash<b id="s2">€0</b></div>
+    <div class="lab" id="labB" style="right:0;text-align:right">${UI.icon('card', 26, 'var(--purple)')} Card<b id="s3">€0</b></div>
+  </div>
+  <div class="minis">
+    <div class="kpi" id="tips"><div class="row">${UI.iconBox('coins', 'var(--green)', 50)}<span class="label">Tips</span></div><div class="big green" id="s4">€0</div></div>
+    <div class="kpi" id="pg"><div class="row">${UI.iconBox('user', 'var(--orange)', 50)}<span class="label">Per guest</span></div><div class="big" id="s5">€0.00</div></div>
+  </div></div>`);
+tl.to(chart, { scale: .7, z: -600, y: -200, autoAlpha: 0, duration: .5, ease: 'power3.in' }, 13.9);
+tl.fromTo(sum, { scale: 1.25, autoAlpha: 0, y: 200, rotationX: -14 }, { scale: 1, autoAlpha: 1, y: 0, rotationX: 4, duration: .6, ease: 'power3.out' }, 14.05);
+tl.to(sum, { rotationX: 0, rotationY: -3, duration: 3, ease: 'sine.inOut' }, 14.6);
+R.sfx(13.9, 'whoosh', .8);
+R.count($('#s1'), { to: 68450, start: 14.3, dur: 1.1, fmt: (v) => eur(Math.round(v)), ticks: 9 });
+// split: one orange bar becomes cash (31%) + card (69%)
+const cashW = 888 * 21300 / 68450;
+tl.fromTo('#segA', { width: 888 }, { width: cashW - 8, duration: .5, ease: 'power3.inOut' }, 15.45);
+tl.fromTo('#segB', { left: 888, width: 0 }, { left: cashW + 8, width: 888 - cashW - 8, duration: .5, ease: 'power3.inOut' }, 15.45);
+tl.fromTo(['#labA', '#labB'], { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .35, ease: POP, stagger: .1 }, 15.6);
+R.sfx(15.45, 'pop', .9);
+R.count($('#s2'), { to: 21300, start: 15.6, dur: .8, fmt: (v) => eur(Math.round(v)), ticks: 4 });
+R.count($('#s3'), { to: 47150, start: 15.7, dur: .8, fmt: (v) => eur(Math.round(v)), ticks: 4 });
+tl.fromTo('#tips', { scale: .5, autoAlpha: 0, y: 60 }, { scale: 1, autoAlpha: 1, y: 0, duration: .5, ease: 'back.out(2.6)' }, 16.2);
+tl.fromTo('#pg', { scale: .5, autoAlpha: 0, y: 60 }, { scale: 1, autoAlpha: 1, y: 0, duration: .5, ease: 'back.out(2.2)' }, 16.4);
+R.sfx(16.2, 'ping', .45); R.sfx(16.4, 'pop', .7);
+R.count($('#s4'), { to: 2940, start: 16.3, dur: .9, fmt: (v) => eur(Math.round(v)), ticks: 4 });
+R.count($('#s5'), { to: 29.63, start: 16.5, dur: .9, fmt: (v) => eur(v, 2), ticks: 4 });
+
+/* ---------- shot 6: result ---------- */
+const res = UI.el(`<div class="card" style="left:60px;top:700px;width:960px;height:820px;overflow:hidden">
+  <div class="hd">${UI.iconBox('trend', 'var(--green)', 52)} Result <span class="sub">Income – Expenses</span></div>
+  <div class="res-row" style="margin-top:16px"><span>${UI.icon('trend', 30, 'var(--green)')}&nbsp; Income</span><b class="green">€68,450</b></div>
+  <div class="res-row"><span>${UI.icon('file', 30, 'var(--yellow)')}&nbsp; Purchase costs</span><b class="yellow">– €19,800</b></div>
+  <div style="height:2px;margin:18px 40px;background:var(--line)"></div>
+  <div class="res-total"><div class="label">Result · November 2026</div><div class="big" id="r1">€0</div></div>
+  <svg class="arrow" width="190" height="190" viewBox="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 18px #3DD68C)">
+    <polyline points="2 18 9 11 13 15 22 6"/><polyline points="16 6 22 6 22 12"/></svg>
+  </div>`);
+tl.to(sum, { y: -900, rotationX: 30, autoAlpha: 0, duration: .5, ease: 'power3.in' }, 17.4);
+tl.fromTo(res, { y: 900, rotationX: -25, autoAlpha: 0 }, { y: 0, rotationX: 4, autoAlpha: 1, duration: .55, ease: 'power3.out' }, 17.5);
+tl.to(res, { rotationX: 0, rotationY: 3, scale: 1.03, duration: 2.0, ease: 'sine.inOut' }, 18.05);
+tl.fromTo($$('.res-row', res), { x: -60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .35, stagger: .12 }, 17.8);
+R.sfx(17.4, 'whoosh', .8); R.sfx(17.8, 'rise', .8);
+R.count($('#r1'), { to: 48650, start: 18.0, dur: 1.4, fmt: (v) => eur(Math.round(v)), ticks: 8, tickGain: .35 });
+tl.fromTo($('.arrow', res), { x: -120, y: 120, scale: .3, autoAlpha: 0 }, { x: 0, y: 0, scale: 1, autoAlpha: 1, duration: .45, ease: 'back.out(2)' }, 19.35);
+tl.fromTo(res, { boxShadow: '0 40px 90px rgba(0,0,0,.55)' }, { boxShadow: '0 0 120px rgba(61,214,140,.45)', duration: .4 }, 19.35);
+R.sfx(19.4, 'cash', 1);
+R.confetti(19.4, 160, 1560, 26, 3, .55); R.confetti(19.45, 920, 1560, 26, 5, .55);
+
+/* ---------- end card ---------- */
+tl.to(res, { scale: 1.7, autoAlpha: 0, filter: 'blur(12px)', duration: .45, ease: 'power3.in' }, 20.0);
+R.endcard(20.15);
+
+/* ---------- captions ---------- */
+R.brand(.1, 2.0);
+R.caption("How's your restaurant doing <em>today?</em>", .05, 1.15, true);
+R.caption('Know it in <em>1 second.</em>', 1.15, 2.0, true);
+R.caption('Today, *live.*', 2.15, 5.95);
+R.caption('The whole month, *too.*', 6.05, 9.95);
+R.caption('Busy days. *Clear patterns.*', 10.1, 13.95);
+R.caption('Revenue. Tips. *Per guest.*', 14.1, 17.45);
+R.caption('Result: *€48,650*', 17.6, 20.05);
+R.finish();
+</script>
+</body></html>
