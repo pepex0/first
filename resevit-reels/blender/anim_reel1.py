@@ -267,9 +267,9 @@ for i in range(n):
     h = 0.06 + 0.9 * env * (0.35 + 0.65 * abs(math.sin(i * 0.9) * math.sin(i * 0.37 + 1.0)))
     bar = capsule_bar(f"Bar{i}", x, h, 0.42, -0.08, wave_mat, r=0.017)
     t0 = 11.3 + abs(x) * 0.25
-    kf(bar, "scale", [(0, (1, 1, 0.001)), (t0, (1, 1, 0.001)), (t0 + 0.35, (1, 1, 1)), (14.8, (1, 1, 1)), (15.15, (1, 1, 0.001))], easing="EASE_OUT")
+    kf(bar, "scale", [(0, (1, 1, 0.12)), (t0, (1, 1, 0.12)), (t0 + 0.35, (1, 1, 1)), (14.8, (1, 1, 1)), (15.08, (1, 1, 0.12))], easing="EASE_OUT")
     noise(bar, "scale", 0.55, 4.0, t0 + 0.35, 14.8, index=2, blend=0.2)
-    show_between(bar, 11.25, 15.2)
+    show_between(bar, t0, 15.08)
 
 # ---- call log card slides in from the right (13.6 s)
 cl = glass_card("CallLog", 0.72, 0.22, (0.14, -0.8, -0.62), (4, 0, -8), os.path.join(TEX, "card_calllog.png"))
@@ -297,7 +297,7 @@ disc.parent = ckr
 g = glyph3d.build_glyph("CheckGlyph", "check", 0.17, -0.031, reel1_lib._mats.get("GlyphWhite") or candy(mat_principled("GlyphWhite", "#FFFFFF", emit="#FFFFFF", emit_strength=0.65), sss=0.04), stroke=1.6)
 g.parent = ckr
 ckr.location = (0.33, -0.12, 0.62)
-kf(ckr, "scale", [(0, (0, 0, 0)), (17.05, (0, 0, 0)), (17.35, (1.2, 1.2, 1.2)), (17.55, (1, 1, 1)), (18.45, (1, 1, 1)), (18.8, (0, 0, 0))], easing="EASE_OUT")
+kf(ckr, "scale", [(0, (0, 0, 0)), (17.05, (0, 0, 0)), (17.35, (1.2, 1.2, 1.2)), (17.55, (1, 1, 1)), (18.15, (1, 1, 1)), (18.4, (0, 0, 0))], easing="EASE_OUT")
 kf(ckr, "rotation_euler", [(17.05, (0, 0, -40)), (17.55, (0, 0, 0))], easing="EASE_OUT", deg=True)
 
 conf_cols = ["#F07A3F", "#3DD68C", "#F5C451", "#8B6CFF", "#FFFFFF", "#4F8BFF"]
@@ -333,17 +333,17 @@ show_between(logo, 18.6, 30)
 cam = camera((0, -7.4, 0.23), (0, 0, 0.23), focal=85, fstop=2.0, focus=ph)
 tgt = bpy.data.objects["CamTarget"]
 kf(cam, "location", [(0, (0, -7.4, 0.23)), (4.5, (0, -6.5, 0.23)), (6.2, (0, -5.6, 0.12)), (7.0, (0, -1.55, -0.02)),
-                     (7.35, (0, -1.55, -0.02)), (8.4, (-0.42, -6.0, 0.20)), (11.0, (-0.38, -5.8, 0.20)),
-                     (11.7, (0.40, -6.0, 0.22)), (15.0, (0.36, -5.8, 0.22)), (15.7, (0, -6.4, 0.22)),
-                     (18.45, (0, -6.1, 0.22)), (19.5, (0, -6.0, 0.25)), (22, (0, -5.7, 0.25))], easing="EASE_IN_OUT")
+                     (7.35, (0, -1.55, -0.02)), (8.4, (-0.40, -5.5, 0.17)), (11.0, (-0.36, -5.35, 0.17)),
+                     (11.7, (0.38, -5.5, 0.19)), (15.0, (0.34, -5.35, 0.19)), (15.7, (0, -5.9, 0.20)),
+                     (18.45, (0, -5.7, 0.20)), (19.5, (0, -6.0, 0.25)), (22, (0, -5.7, 0.25))], easing="EASE_IN_OUT")
 kf(tgt, "location", [(0, (0, 0, 0.23)), (4.5, (0, 0, 0.23)), (6.2, (0, 0, 0.12)), (7.0, (0, 0, -0.02)),
-                     (7.35, (0, 0, -0.02)), (8.4, (0, 0, 0.20)), (11.0, (0, 0, 0.20)), (11.7, (0, 0, 0.22)),
-                     (15.7, (0, 0, 0.22)), (18.45, (0, 0, 0.22)), (19.5, (0, 0, 0.10)), (22, (0, 0, 0.10))], easing="EASE_IN_OUT")
+                     (7.35, (0, 0, -0.02)), (8.4, (0, 0, 0.17)), (11.0, (0, 0, 0.17)), (11.7, (0, 0, 0.19)),
+                     (15.7, (0, 0, 0.20)), (18.45, (0, 0, 0.20)), (19.5, (0, 0, 0.10)), (22, (0, 0, 0.10))], easing="EASE_IN_OUT")
 # hand-held feel during the flood + gentle breathing throughout
 noise(cam, "location", 0.02, 3.0, 2.0, 4.6, index=0)
 noise(cam, "location", 0.015, 3.4, 2.0, 4.6, index=2)
 cam.data.dof.focus_object = None
-for t, v in [(0, 7.4), (4.5, 6.5), (6.2, 5.6), (7.0, 1.55), (7.35, 1.55), (8.4, 6.0), (15.7, 6.4), (18.45, 6.1), (19.5, 5.9), (22, 5.6)]:
+for t, v in [(0, 7.4), (4.5, 6.5), (6.2, 5.6), (7.0, 1.55), (7.35, 1.55), (8.4, 5.5), (15.7, 5.9), (18.45, 5.7), (19.5, 5.9), (22, 5.6)]:
     cam.data.dof.focus_distance = v
     cam.data.keyframe_insert("dof.focus_distance", frame=F(t))
 
@@ -360,6 +360,6 @@ if STILL is not None:
     bpy.ops.render.render(write_still=True)
 else:
     sc.frame_start, sc.frame_end = F0, F1
-    sc.render.filepath = OUT.replace("####", "")
+    sc.render.filepath = OUT.replace("####.png", "").replace("####", "")
     bpy.ops.render.render(animation=True)
 print("DONE", OUT)

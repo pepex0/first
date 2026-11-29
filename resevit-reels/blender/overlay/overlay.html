@@ -28,7 +28,7 @@ R.brand(.1, 2.0);
 R.caption('Bookings from <em>5 channels?</em>', .05, 2.0, true);
 R.caption('Missed calls. *Unread DMs.*', 2.1, 4.6);
 R.caption('*One* inbox.', 4.7, 6.3, true);
-R.caption('Every channel. *One place.*', 7.5, 10.95);
+R.caption('Every channel. *One place.*', 8.15, 10.95);
 R.caption('The AI *answers the phone.*', 11.15, 14.95);
 R.caption('Booked. *Automatically.*', 15.15, 18.5);
 
@@ -55,6 +55,12 @@ R.sfx(13.6, 'whoosh', .5); R.sfx(14.1, 'ping', .6); R.sfx(14.8, 'whoosh', .5);
 R.sfx(15.0, 'whoosh', .9); R.sfx(15.75, 'whoosh', .6); R.sfx(16.25, 'pop', .9);
 R.sfx(16.75, 'whoosh', .6); R.sfx(17.1, 'ping', 1); R.sfx(17.1, 'confetti', .8); R.sfx(17.12, 'cash', .5);
 R.sfx(18.45, 'whoosh', 1); R.sfx(19.1, 'logo', 1);
+// real white flash for the dive into the screen (and a softer one when the icons land in the phone)
+const flash = UI.el('<div style="position:absolute;inset:0;background:#fff;opacity:0"></div>', $('#frame'));
+tl.fromTo(flash, { opacity: 0 }, { opacity: .92, duration: .07, ease: 'none' }, 6.95);
+tl.to(flash, { opacity: 0, duration: .3, ease: 'power2.out' }, 7.05);
+tl.to(flash, { opacity: .35, duration: .06, ease: 'none' }, 5.93);
+tl.to(flash, { opacity: 0, duration: .3, ease: 'power2.out' }, 6.0);
 R.finish();
 </script>
 </body></html>
