@@ -239,8 +239,11 @@ def channel_tile(kind, loc, rot, size=0.36):
     body = app_icon_body(f"TileBody_{kind}", size, depth, _mats[kind])
     body.parent = root
     if "GlyphWhite" not in _mats:
-        gm = candy(mat_principled("GlyphWhite", "#FFFFFF", emit="#FFFFFF", emit_strength=0.22), sss=0.3)   # glossy porcelain, lifted
-        gm.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.22
+        # glossy porcelain: AgX compresses diffuse white to grey, so lift it with a soft self-glow
+        gm = candy(mat_principled("GlyphWhite", "#FFFFFF", emit="#FFFFFF", emit_strength=0.65), sss=0.04)
+        gp = gm.node_tree.nodes["Principled BSDF"]
+        gp.inputs["Roughness"].default_value = 0.12
+        gp.inputs["Coat Roughness"].default_value = 0.02
         _mats["GlyphWhite"] = gm
     g = glyph3d.build_glyph(f"TileGlyph_{kind}", kind, size * 0.64, -depth / 2 + size * 0.004, _mats["GlyphWhite"], stroke=1.3)
     g.parent = root
