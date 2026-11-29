@@ -206,7 +206,8 @@ class AuditRunner:
 
     def _save_snapshot(self, biz_id: int, snap: dict, domain: str | None = None) -> Path:
         path = self.settings.snapshots_dir / f"{biz_id}.json"
-        text = json.dumps(snap, ensure_ascii=False)
+        # Kaputte Emojis (einzelne Surrogate) aus fremdem HTML würden das Schreiben abbrechen
+        text = json.dumps(snap, ensure_ascii=False).encode("utf-8", "replace").decode("utf-8")
         path.write_text(text, encoding="utf-8")
         cache = self._cache_path(domain)
         if cache and not snap.get("from_cache") and snap.get("robots_allowed", True) and not snap.get("unreachable"):

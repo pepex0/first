@@ -234,7 +234,8 @@ def upsell_plan(tags: list[str], cfg: AppConfig, finding_ids: set[str] | None = 
     offers = [o for o in offers if not o.get("for_industries") or industry_key in o["for_industries"]]
     offers.sort(key=lambda o: o["priority"])
     bundle = [{**o, "why": o.get("start_why", "")} for o in offers if o.get("month1_bundle")]
-    offers = [o for o in offers if not o.get("month1_bundle")]
+    replaced = {r for o in bundle for r in o.get("replaces") or []}
+    offers = [o for o in offers if not o.get("month1_bundle") and o["key"] not in replaced]
     start = []
     for o in offers:
         hit = set(o.get("start_when") or []) & finding_ids
@@ -387,8 +388,15 @@ def render_dossier(entries: list[dict], cfg: AppConfig, path: Path, embed_screen
         excl = "Ausgeschlossen: Anwaltskanzleien und Firmen ohne Telefonnummer."
     else:
         headline = f"Top {len(entries)} Leads: Websites mit Budget und Verbesserungsbedarf"
-        legend = [("A", "Can Pay ≥ 70, Schwäche 40–85"), ("B", "knapp darunter")]
+        a = cfg.scoring["segments"]["A"]
+        legend = [("A", f"Can Pay ≥ {a['can_pay_min']}, Schwäche {a['weakness_min']}–{a['weakness_max']}"),
+                  ("B", "knapp darunter")]
         excl = "Ausgeschlossen: Anwaltskanzleien und Firmen ohne Telefon und Firmen-E-Mail."
+        if cfg.scoring.get("only_cities"):
+            names = " und ".join(c.title() for c in cfg.scoring["only_cities"])
+            headline = f"Top {len(entries)} Gastro-Leads in {names}"
+            excl = ("Nur Restaurants, Bars und Cafeterías in " + names + ". Ausgeschlossen: Ketten, Gastro-Gruppen, "
+                    "Vororte und Lokale ohne Telefon und Firmen-E-Mail. resev.it ist im ersten Monat inklusive.")
     counts: dict[str, int] = {}
     for e in entries:
         if e.get("design_type"):
@@ -398,7 +406,7 @@ def render_dossier(entries: list[dict], cfg: AppConfig, path: Path, embed_screen
         labels = ", ".join(cfg.industries.get(i, {}).get("label", i) for i in t.get("for", []))
         dts.append({**t, "key": k, "for_labels": labels, "count": counts.get(k, 0)})
     html = _env().get_template("dossier.html.j2").render(
-        design_types=dts,
+        design_types=dts, speed_measured=any(e.get("psi_mobile") is not None for e in entries),
         entries=entries, generated=date.today().strftime("%d.%m.%Y"),
         headline=headline, legend=legend, exclusion_note=excl,
         page_title=cfg.scoring.get("title") or ("Lead-Dossier Agent 2" if cfg.profile else "Lead-Dossier Webs Mejorables"),

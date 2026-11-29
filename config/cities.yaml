@@ -1,6 +1,8 @@
 madrid:
   tier: 1
   tourist: true
+  # Postleitzahlen der Stadt Madrid (Vororte wie Pozuelo 28223 fallen raus, nur mit only_cities)
+  postal_codes: "^280([0-4][0-9]|5[0-5])$"
   districts:
   - Salamanca
   - Chamberí
@@ -15,6 +17,7 @@ madrid:
 barcelona:
   tier: 1
   tourist: true
+  postal_codes: "^080(0[1-9]|[1-3][0-9]|4[0-2])$"
   districts:
   - Eixample
   - Gràcia

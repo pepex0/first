@@ -46,7 +46,9 @@ def test_gastro_lead_gets_resevit_in_month1(gcfg):
 def test_month1_bundle_does_not_take_start_slots(gcfg):
     plan = upsell_plan(["resevit", "legal_compliance", "booking", "seo"], gcfg, {"no_cookie_banner", "no_booking"},
                        {"ads": []}, {"tier": 1}, "restaurante")
-    assert [o["key"] for o in plan["start"]] == ["resevit", "legal_compliance", "booking"]
+    # resev.it ersetzt das separate Buchungstool
+    assert [o["key"] for o in plan["start"]] == ["resevit", "legal_compliance"]
+    assert all(o["key"] != "booking" for o in plan["month2"] + plan["month3"] + plan["later"])
     # Nicht-Gastronomie bekommt resev.it nicht
     plan = upsell_plan(["resevit", "seo"], gcfg, set(), None, None, "reformas")
     assert all(o["key"] != "resevit" for o in plan["start"] + plan["month2"] + plan["month3"])
@@ -98,3 +100,14 @@ def test_deep_url_on_own_domain_is_not_a_subpage(gcfg):
     hotel = gastro_biz(name="Abba mia", website="https://www.abbahoteles.com/es/destinos/abba-sants/restaurante.html",
                        domain="abbahoteles.com", website_kind="own")
     assert "subpágina" in exclusion_reason(hotel, gcfg)
+
+
+def test_suburbs_and_groups_excluded(gcfg):
+    from leadagent.scoring.pipeline import exclusion_reason
+    pozuelo = gastro_biz(address="Avenida de Europa 27, 28223 Madrid")
+    assert "código postal 28223" in exclusion_reason(pozuelo, gcfg)
+    assert exclusion_reason(gastro_biz(address="Calle Mayor 1, 28013 Madrid"), gcfg) is None
+    assert exclusion_reason(gastro_biz(stadt="Barcelona", city="Barcelona", postal_code="08007"), gcfg) is None
+    grupo = gastro_biz(name="Bodega La Puntual", website="https://grupovarela.es/bodega-la-puntual-barcelona/",
+                       domain="grupovarela.es", website_kind="own", stadt="Barcelona", city="Barcelona")
+    assert "grupo" in exclusion_reason(grupo, gcfg)

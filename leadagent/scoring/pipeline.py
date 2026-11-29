@@ -44,6 +44,14 @@ def exclusion_reason(biz: dict, cfg: AppConfig) -> str | None:
     only = [norm(c) for c in cfg.scoring.get("only_cities") or []]
     if only and not any(norm(biz.get(k) or "") in only for k in ("stadt", "city")):
         return f"fuera de las ciudades objetivo ({biz.get('city') or biz.get('stadt') or '?'})"
+    if only:
+        city_cfg = cfg.city(biz.get("stadt")) or cfg.city(biz.get("city")) or {}
+        cp_rx, cp = city_cfg.get("postal_codes"), (biz.get("postal_code") or "").strip()
+        if not cp:
+            m = re.search(r"\b(\d{5})\b", biz.get("address") or "")
+            cp = m.group(1) if m else ""
+        if cp_rx and cp and not re.match(cp_rx, cp):
+            return f"código postal {cp} fuera del municipio ({biz.get('stadt')})"
     pattern = cfg.industries.get(industry_key, {}).get("exclude_name")
     if pattern and re.search(pattern, norm(biz.get("name") or "")):
         return f"fuera de objetivo por nombre ({cfg.industries[industry_key].get('label', industry_key)})"
@@ -55,6 +63,8 @@ def exclusion_reason(biz: dict, cfg: AppConfig) -> str | None:
     if chain:
         return f"cadena o franquicia ({chain}): la web la gestiona la central"
     depth = len([p for p in urlsplit(url).path.split("/") if p])
+    if biz.get("website_kind") == "own" and depth >= 1 and re.match(r"(www\.)?(grupo|group|gruppo)", domain):
+        return f"pertenece a un grupo ({domain}): la web la gestiona el grupo"
     label = re.sub(r"[^a-z0-9]", "", domain.split(":")[0].removeprefix("www.").rsplit(".", 1)[0])
     own_domain = len(label) >= 4 and len(name_c) >= 4 and (label in name_c or name_c in label)
     if biz.get("website_kind") == "own" and depth > ex.get("max_path_depth", 99) and not own_domain:

@@ -127,7 +127,7 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
     <div class="legend">
       {% for code, text in legend %}<span><span class="seg {{ code }}">{{ code }}</span> {{ text }}</span>{% endfor %}
       <span>Quelle Firmen: OpenStreetMap (ODbL), Bewertungen nicht enthalten</span>
-      <span>Geschwindigkeit: Google Lighthouse (lokal gemessen)</span>
+      {% if speed_measured %}<span>Geschwindigkeit: Google Lighthouse (lokal gemessen)</span>{% else %}<span>Geschwindigkeit: nicht gemessen</span>{% endif %}
     </div>
   </header>
 

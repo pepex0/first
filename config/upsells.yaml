@@ -5,6 +5,7 @@
 #   start_when_signal: Website-Signal (z. B. google_ads), das "ab Start" auslöst
 #   month1_bundle: true = gehört fest zum Paket im ersten Monat (zählt nicht gegen das Limit "ab Start")
 #   for_industries: nur für diese Branchen (Schlüssel aus industries.yaml)
+#   replaces: Pakete, die durch dieses Paket überflüssig werden
 resevit:
   name: "resev.it"
   what: "Upscaling-App für Gastronomen, verbindet sich mit allem: Website, Google, Instagram, WhatsApp, Reservierungsportale und Kasse in einer App"
@@ -14,6 +15,7 @@ resevit:
   priority: 0
   month1_bundle: true
   for_industries: [restaurante, bar_cafeteria]
+  replaces: [booking]   # Reservierungen laufen über resev.it, kein zweites Buchungstool
   start_why: "Fester Bestandteil des Startpakets für Gastronomen – im ersten Monat inklusive"
 legal_compliance:
   name: "Legal & Cookies Pro"
