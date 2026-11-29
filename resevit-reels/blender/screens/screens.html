@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  /* iPhone display texture, 1206 x 2622 (native 3x). Resev.it mobile UI. */
+  :root { --bg:#0E0E10; --card:#18181B; --card2:#202024; --line:#2A2A30; --text:#F4F4F6; --muted:#9A9AA6;
+    --orange:#F26B2A; --green:#3DD68C; --yellow:#F5C451; --purple:#8B6CFF; --red:#FF453A; --blue:#4F8BFF; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1206px; height:2622px; overflow:hidden; background:var(--bg); font-family:"Inter", system-ui, sans-serif; color:var(--text); -webkit-font-smoothing:antialiased; }
+  .scr { position:absolute; inset:0; display:none; }
+  .status { position:absolute; left:0; right:0; top:0; height:150px; display:flex; justify-content:space-between; align-items:center; padding: 30px 110px 0; font-size:50px; font-weight:600; }
+  .status .r { display:flex; gap:22px; align-items:center; }
+  .bat { width:76px; height:36px; border-radius:11px; border:3px solid rgba(255,255,255,.5); padding:3px; } .bat i { display:block; height:100%; width:78%; background:#fff; border-radius:6px; }
+  /* lock screen */
+  #lock { background: radial-gradient(120% 70% at 50% 0%, #3a2214 0%, #160f0c 45%, #0b0b0d 75%); }
+  #lock .time { position:absolute; left:0; right:0; top:330px; text-align:center; font-size:300px; font-weight:600; letter-spacing:-8px; line-height:1; }
+  #lock .date { position:absolute; left:0; right:0; top:255px; text-align:center; font-size:58px; font-weight:600; color:rgba(255,255,255,.85); }
+  .notes { position:absolute; left:48px; right:48px; top:820px; display:flex; flex-direction:column; gap:26px; }
+  .note { height:200px; border-radius:60px; background:rgba(60,56,54,.55); backdrop-filter: blur(20px); display:flex; align-items:center; gap:34px; padding:0 40px; border:1.5px solid rgba(255,255,255,.08); }
+  .note .ic { width:120px; height:120px; border-radius:30px; display:grid; place-items:center; flex:none; }
+  .note .t { font-size:46px; font-weight:700; } .note .s { font-size:42px; color:rgba(255,255,255,.75); margin-top:6px; }
+  .note .tm { margin-left:auto; align-self:flex-start; margin-top:44px; font-size:38px; color:rgba(255,255,255,.55); }
+  /* app chrome */
+  .app { background: var(--bg); }
+  .hdr { position:absolute; left:0; right:0; top:150px; padding: 40px 64px 0; }
+  .hdr h1 { font-size:96px; font-weight:800; letter-spacing:-3px; } .hdr p { font-size:44px; color:var(--muted); margin-top:10px; }
+  .tabbar { position:absolute; left:0; right:0; bottom:0; height:250px; background:rgba(20,20,22,.96); border-top:1.5px solid var(--line); display:flex; justify-content:space-around; align-items:flex-start; padding-top:34px; }
+  .tabbar div { display:flex; flex-direction:column; align-items:center; gap:12px; font-size:30px; color:var(--muted); font-weight:600; } .tabbar div.on { color:var(--orange); }
+  .chips { display:flex; gap:22px; padding: 0 64px; } .chip { padding:20px 40px; border-radius:999px; font-size:40px; font-weight:700; background:var(--card2); border:1.5px solid var(--line); }
+  .chip.on { background:var(--orange); border-color:var(--orange); color:#fff; }
+  .row { display:flex; align-items:center; gap:36px; padding: 40px 64px; border-bottom:1.5px solid var(--line); }
+  .row .av { width:150px; height:150px; border-radius:42px; display:grid; place-items:center; flex:none; }
+  .row .nm { font-size:52px; font-weight:700; } .row .pv { font-size:42px; color:var(--muted); margin-top:8px; }
+  .row .tm { margin-left:auto; align-self:flex-start; margin-top:20px; font-size:36px; color:var(--muted); text-align:right; }
+  .un { display:inline-grid; place-items:center; width:64px; height:64px; border-radius:50%; background:var(--orange); color:#fff; font-size:34px; font-weight:800; margin-top:16px; }
+  .bubble { display:inline-block; padding:44px 54px; border-radius:60px 60px 60px 16px; background:#24272b; font-size:60px; font-weight:600; line-height:1.3; }
+  .card { background:var(--card); border:1.5px solid var(--line); border-radius:56px; }
+  .wave { display:flex; align-items:center; justify-content:center; gap:16px; height:420px; }
+  .wave b { width:20px; border-radius:12px; background:linear-gradient(180deg,#FF9A5C,var(--orange)); }
+  .log { display:flex; align-items:center; gap:30px; padding: 36px 54px; border-top:1.5px solid var(--line); font-size:46px; }
+  .log .mut { font-size:36px; color:var(--muted); margin-top:6px; }
+  .pill { margin-left:auto; padding:14px 30px; border-radius:999px; font-size:34px; font-weight:700; }
+  .pill.g { color:var(--green); background:rgba(61,214,140,.14); border:1.5px solid rgba(61,214,140,.4); }
+  .pill.n { color:var(--muted); background:var(--card2); border:1.5px solid var(--line); }
+  .days { display:flex; gap:16px; padding:0 64px; }
+  .day { flex:1; height:200px; border-radius:40px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:64px; font-weight:800; }
+  .day small { font-size:32px; color:var(--muted); font-weight:600; }
+  .wk { display:flex; align-items:center; gap:30px; padding: 22px 64px; font-size:44px; }
+  .wk .bar { flex:1; height:24px; border-radius:12px; background:rgba(255,255,255,.07); overflow:hidden; } .wk .bar i { display:block; height:100%; border-radius:12px; background:var(--orange); }
+  .wk .n { width:330px; text-align:right; color:var(--muted); font-size:38px; }
+  .logo { width:300px; height:300px; border-radius:84px; display:grid; place-items:center; background:linear-gradient(160deg,#2a2a30,#0c0c0e); border:4px solid rgba(255,255,255,.15); }
+  .home { position:absolute; left:50%; bottom:24px; width:420px; height:15px; margin-left:-210px; border-radius:10px; background:rgba(255,255,255,.85); }
+</style></head><body>
+<script>
+const P = {
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  wa: '<path d="M3 21l1.65-4.5A8.5 8.5 0 1 1 8 20.1L3 21z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1-1.2 1.8.8c-.3 1-1 1.6-2 1.6-3 0-6-3-6-6 0-1 .6-1.7 1.6-2l.8 1.8L9 9.5z" fill="#fff" stroke="none"/>',
+  ig: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/>',
+  ms: '<path d="M12 2.5C6.5 2.5 2.5 6.5 2.5 11.5c0 2.8 1.3 5.2 3.4 6.8V22l3.3-1.8c.9.3 1.8.4 2.8.4 5.5 0 9.5-4 9.5-9.1S17.5 2.5 12 2.5z"/><path d="M6.5 14l3.5-3.7 2.5 2 4.5-3.5-3.5 3.7-2.5-2z" fill="#fff"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/>',
+  inbox: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+};
+const BG = { phone: '#22C55E', wa: '#25D366', ig: 'linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4)', ms: 'linear-gradient(135deg,#00B2FF,#A033FF)', mail: '#4F8BFF' };
+const ico = (n, s, c = '#fff', w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const tile = (n, s) => `<div class="ic" style="width:${s}px;height:${s}px;border-radius:${s * .27}px;background:${BG[n]};display:grid;place-items:center;flex:none">${ico(n, s * .56)}</div>`;
+const LOGO = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22 H58 a18 18 0 0 1 0 36 H36"/><path d="M30 22 V84"/><path d="M52 58 L74 84"/></svg>`;
+const status = (t = '20:14') => `<div class="status"><span>${t}</span><span class="r">▪▪▪ <span style="font-size:40px">5G</span> <span class="bat"><i></i></span></span></div>`;
+const tabbar = (on) => `<div class="tabbar">${[['grid', 'Dashboard'], ['inbox', 'Messages'], ['cal', 'Calendar'], ['mic', 'Assistant']].map(([i, l]) => `<div class="${l === on ? 'on' : ''}">${ico(i, 74, l === on ? '#F26B2A' : '#9A9AA6', 1.8)}${l}</div>`).join('')}</div><div class="home"></div>`;
+
+const html = {
+  lock: `${status('')}<div class="date">Saturday, 28 November</div><div class="time">20:14</div>
+    <div class="notes">${[['phone', 'Missed call', '+34 612 ··· 104', 'now'], ['wa', 'WhatsApp', 'Table for tonight?', '1m'], ['ig', 'Instagram', 'Do you have space at 9?', '2m'],
+      ['ms', 'Messenger', 'Booking for 6 people', '4m'], ['mail', 'Mail', 'Christmas dinner request', '6m'], ['phone', 'Missed call', '+34 655 ··· 377', '9m']]
+      .map(([i, t, s, tm]) => `<div class="note">${tile(i, 120)}<div><div class="t">${t}</div><div class="s">${s}</div></div><div class="tm">${tm}</div></div>`).join('')}</div><div class="home"></div>`,
+  logo: `<div style="position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 40% at 50% 50%, #3a1c0c, #0b0b0d 70%)"><div style="display:flex;flex-direction:column;align-items:center;gap:60px"><div class="logo">${LOGO(200)}</div><div style="font-size:110px;font-weight:900;letter-spacing:-3px">Resev.it</div></div></div>`,
+  inbox: `${status()}<div class="hdr"><h1>Messages</h1><p>All requests in one inbox</p></div>
+    <div style="position:absolute;left:0;right:0;top:470px"><div class="chips"><span class="chip on">All</span><span class="chip">WhatsApp</span><span class="chip">Instagram</span><span class="chip">Mail</span></div>
+    <div style="margin-top:40px;border-top:1.5px solid var(--line)">
+      <div class="row">${tile('wa', 150)}<div><div class="nm">Meyer family</div><div class="pv" style="color:#fff">Hi, table for 4 on Saturday 8 PM?</div></div><div class="tm">20:14<br><span class="un">1</span></div></div>
+      <div class="row">${tile('ig', 150)}<div><div class="nm">Laura G.</div><div class="pv">Do you have vegan options?</div></div><div class="tm">19:58</div></div>
+      <div class="row">${tile('mail', 150)}<div><div class="nm">Tom Becker</div><div class="pv">Group dinner for 12 next Friday</div></div><div class="tm">19:41</div></div>
+      <div class="row">${tile('ms', 150)}<div><div class="nm">Carlos M.</div><div class="pv">Is the terrace open tonight?</div></div><div class="tm">19:22</div></div>
+      <div class="row">${tile('phone', 150)}<div><div class="nm">+34 655 ··· 377</div><div class="pv">Call answered by AI · 0:48</div></div><div class="tm">18:57</div></div>
+    </div>
+    <div style="padding:60px 64px"><div style="font-size:38px;color:var(--muted);margin-bottom:26px">Meyer family · WhatsApp</div><div class="bubble">Hi, table for 4 on<br>Saturday 8 PM?</div></div></div>${tabbar('Messages')}`,
+  assistant: `${status('20:16')}<div class="hdr"><h1>Phone Assistant</h1><p>Live call · <span style="color:var(--green)">0:12</span></p></div>
+    <div class="card" style="position:absolute;left:48px;right:48px;top:470px;padding:40px 0">
+      <div class="wave">${Array.from({ length: 34 }, (_, i) => `<b style="height:${60 + 300 * Math.abs(Math.sin(i * .9) * Math.sin(i * .37 + 1))}px"></b>`).join('')}</div>
+      <div style="text-align:center;padding:20px 50px 30px"><div class="bubble" style="border-radius:60px;background:rgba(242,107,42,.14);border:2px solid rgba(242,107,42,.45)">Hello, El Santo!<br>How can I help?</div></div></div>
+    <div class="card" style="position:absolute;left:48px;right:48px;top:1420px;overflow:hidden">
+      <div style="padding:40px 54px 20px;font-size:50px;font-weight:800">Call Logs</div>
+      <div class="log" style="background:rgba(61,214,140,.08)">${ico('phone', 54, '#3DD68C')}<div>+34 699 ··· 218<div class="mut">Today 20:16 · 1:42</div></div><span class="pill g">Booking · 4</span></div>
+      <div class="log">${ico('phone', 54, '#9A9AA6')}<div>+34 655 ··· 377<div class="mut">Today 19:52 · 0:48</div></div><span class="pill n">Opening hours</span></div>
+      <div class="log">${ico('phone', 54, '#9A9AA6')}<div>+34 612 ··· 104<div class="mut">Today 19:30 · 2:10</div></div><span class="pill g">Booking · 2</span></div></div>${tabbar('Assistant')}`,
+  calendar: `${status('20:17')}<div class="hdr"><h1>Calendar</h1><p>Nov 30 – Dec 6, 2026</p></div>
+    <div style="position:absolute;left:0;right:0;top:470px"><div class="days">${[['Mo', 30], ['Tu', 1], ['We', 2], ['Th', 3], ['Fr', 4], ['Sa', 5], ['Su', 6]].map(([d, n], i) => `<div class="day" style="${i === 5 ? 'background:#F26B2A;color:#fff' : ''}"><small style="${i === 5 ? 'color:#fff' : ''}">${d}</small>${n}</div>`).join('')}</div>
+    <div style="margin:60px 48px 0;padding:44px 40px;border-radius:56px;background:rgba(61,214,140,.10);border:2px solid rgba(61,214,140,.5);display:flex;align-items:center;gap:34px">${tile('wa', 120)}<div style="flex:1"><div style="font-size:50px;font-weight:800">Meyer family · 4 guests</div><div style="font-size:42px;color:var(--muted);margin-top:6px">Saturday · 8:00 PM · Table 1</div></div>
+      <div style="width:110px;height:110px;border-radius:50%;background:var(--green);display:grid;place-items:center">${ico('check', 64, '#0E0E10', 3.2)}</div></div>
+    <div style="padding:70px 64px 20px;font-size:54px;font-weight:800">Weekly overview</div>
+    ${[['Mon', 28, '6 · 18'], ['Tue', 34, '8 · 24'], ['Wed', 38, '9 · 27'], ['Thu', 50, '12 · 38'], ['Fri', 82, '21 · 74'], ['Sat', 97, '26 · 90'], ['Sun', 55, '14 · 45']].map(([d, w, n]) => `<div class="wk"><span style="width:110px;font-weight:700">${d}</span><div class="bar"><i style="width:${w}%"></i></div><span class="n" style="${d === 'Sat' ? 'color:#3DD68C' : ''}">${n} guests</span></div>`).join('')}</div>${tabbar('Calendar')}`,
+};
+const which = (location.hash || '#lock').slice(1);
+document.body.innerHTML = `<div id="${which}" class="scr ${which === 'lock' ? '' : 'app'}" style="display:block">${html[which]}</div>`;
+window.__ready = true;
+</script></body></html>
