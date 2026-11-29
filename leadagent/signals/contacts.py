@@ -51,11 +51,18 @@ def is_business_email(email: str, site_domain: str | None, business_name: str | 
     if any(dom.endswith(d) for d in IGNORE_EMAIL_DOMAINS) or re.search(r"\.(png|jpe?g|gif|webp|svg)$", dom):
         return False
     base_local = re.sub(r"[\d._-]+$", "", local)
-    if base_local in ROLE_LOCAL_PARTS:
-        return True
-    # Lokaler Teil entspricht Domain bzw. Firmennamen (z. B. clinicaruzafa@gmail.com)
     label = _compact((site_domain or "").split(":")[0].rsplit(".", 1)[0])
     name = _compact(business_name or "")
+    dom_label = _compact(dom.rsplit(".", 1)[0])
+    site_host = (site_domain or "").split(":")[0].lower()
+    # Gehört die Adress-Domain zur Firma? (eigene Domain, Freemail, oder Domain enthält Namen/Website-Label)
+    own_domain = bool(site_host) and (site_host == dom or site_host.endswith("." + dom) or dom.endswith("." + site_host)
+                                      or (label and (label in dom_label or dom_label in label)))
+    name_domain = bool(name) and len(dom_label) >= 5 and (dom_label in name or name in dom_label)
+    if base_local in ROLE_LOCAL_PARTS:
+        # info@ einer FREMDEN Domain (Partner, andere Praxis) zählt nicht
+        return own_domain or name_domain or dom in FREEMAIL or not site_host
+    # Lokaler Teil entspricht Domain bzw. Firmennamen (z. B. clinicaruzafa@gmail.com)
     loc = _compact(local)
     if len(loc) >= 5 and ((label and (loc in label or label in loc)) or (name and loc in name)):
         return True

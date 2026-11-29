@@ -70,6 +70,8 @@ def normalize_phone(phone: str | None) -> str | None:
     if not digits:
         return None
     if raw.startswith("+"):
+        if digits.startswith("00"):  # "+0034..." -> "+34..."
+            digits = digits[2:]
         return "+" + digits
     if digits.startswith("0034"):
         digits = digits[4:]

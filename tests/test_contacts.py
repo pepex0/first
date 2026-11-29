@@ -74,3 +74,14 @@ def test_whatsapp_without_country_code():
 def test_facebook_profile_id_kept():
     c = extract_contacts(ParsedSite('<a href="https://www.facebook.com/profile.php?id=1000123">fb</a>', BASE))
     assert c["social"]["facebook"] == "https://www.facebook.com/profile.php?id=1000123"
+
+
+def test_foreign_role_email_rejected():
+    assert is_business_email("info@tuclinicadelpie.com", "tuclinicadelpie.com", "Clinica del Pie")
+    assert not is_business_email("info@reyeslasanta.com", "tuclinicadelpie.com", "Clinica del Pie")
+    assert is_business_email("administracion@clinicadentalhortanord.es", "clinicahortanord.es", "Clínica dental Horta Nord")
+
+
+def test_plus_double_zero_phone():
+    from leadagent.discovery.dedupe import normalize_phone
+    assert normalize_phone("+0034639661254") == "+34639661254"
