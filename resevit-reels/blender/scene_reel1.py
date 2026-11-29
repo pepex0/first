@@ -58,7 +58,7 @@ sc.render.film_transparent = False
 sc.render.image_settings.file_format = "PNG"
 sc.render.image_settings.color_depth = "16"
 sc.view_settings.view_transform = "AgX"
-for look in ("AgX - Medium High Contrast", "Medium High Contrast", "AgX - Base Contrast"):
+for look in ("AgX - Punchy", "Punchy", "AgX - Medium High Contrast", "Medium High Contrast"):
     try:
         sc.view_settings.look = look
         break
@@ -168,7 +168,11 @@ def channel_tile(kind, loc, rot, size=0.36):
     """Soft, glossy app-style tile with an emissive glyph."""
     col, grad = CHAN[kind]
     if kind not in _mats:
-        _mats[kind] = gradient_material(f"Tile_{kind}", grad, rough=0.28) if grad else mat_principled(f"Tile_{kind}", col, rough=0.28, coat=1.0, coat_rough=0.06)
+        _mats[kind] = gradient_material(f"Tile_{kind}", grad, rough=0.38) if grad else mat_principled(f"Tile_{kind}", col, rough=0.38, coat=0.55, coat_rough=0.14)
+        if grad:
+            pp = _mats[kind].node_tree.nodes["Principled BSDF"]
+            pp.inputs["Coat Weight"].default_value = 0.55
+            pp.inputs["Coat Roughness"].default_value = 0.14
     root = bpy.data.objects.new(f"Tile_{kind}", None)
     sc.collection.objects.link(root)
     body = rounded_box(f"TileBody_{kind}", size, size * 0.26, size, size * 0.24, _mats[kind], 12)
@@ -182,7 +186,7 @@ def channel_tile(kind, loc, rot, size=0.36):
 def badge(loc, number, r=0.13):
     root = bpy.data.objects.new("Badge", None)
     sc.collection.objects.link(root)
-    m = mat_principled("BadgeRed", "#FF3B30", rough=0.22, coat=1.0, coat_rough=0.03, emit="#FF3B30", emit_strength=0.25)
+    m = mat_principled("BadgeRed", "#E3241B", rough=0.3, coat=0.5, coat_rough=0.08)
     bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=r * 0.42, vertices=96, rotation=(math.radians(90), 0, 0))
     disc = bpy.context.active_object
     disc.name = "BadgeDisc"
@@ -216,35 +220,61 @@ def camera(loc, target, focal=85, fstop=2.2, focus=None):
 
 
 def environment(glow_hex="#F07A3F", glow=1.0):
-    ip.studio(dark="#060608", key=1.0)
+    ip.studio(dark="#050506", key=0.75)
     for ob in bpy.data.objects:
         if ob.type == "LIGHT":
             ob.visible_camera = False
-            ob.visible_glossy = True
-    # backdrop: large soft wall far behind the phone, warm glow in the middle
-    bd = mat_principled("Backdrop", "#0d0d10", rough=0.85, coat=0.0)
-    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 9, 0), rotation=(math.radians(90), 0, 0))
-    bpy.context.active_object.data.materials.append(bd)
-    bpy.ops.object.light_add(type="AREA", location=(0, 5.5, -0.2), rotation=(math.radians(-90), 0, 0))
-    g = bpy.context.active_object
-    g.name = "BackGlow"
-    g.data.shape, g.data.size, g.data.size_y = "ELLIPSE", 3.2, 4.2
-    g.data.energy = 2600 * glow
-    g.data.color = lin(glow_hex)[:3]
-    g.visible_camera = False
-    # orange rim from behind-right for warm edges on glass/titanium
+            if ob.name == "Top":
+                ob.data.energy *= 0.35      # avoids a hot streak across the display
+    # backdrop: emissive radial gradient = soft warm halo behind the subject, charcoal edges
+    m = bpy.data.materials.new("Backdrop")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (0.11, 0.085, 1.0)
+    gr = nt.nodes.new("ShaderNodeTexGradient"); gr.gradient_type = "SPHERICAL"
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    e = ramp.color_ramp.elements
+    e[0].position, e[0].color = 0.0, lin("#060607")
+    e[1].position, e[1].color = 0.62, lin("#2a1206")
+    mid = e.new(0.88); mid.color = lin("#5a2a10")
+    e2 = e.new(1.0); e2.color = lin("#6b3414")
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], gr.inputs["Vector"])
+    nt.links.new(gr.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], em.inputs["Color"])
+    em.inputs["Strength"].default_value = 1.0 * glow
+    nt.links.new(em.outputs[0], out.inputs["Surface"])
+    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 9, -0.2), rotation=(math.radians(90), 0, 0))
+    bpy.context.active_object.data.materials.append(m)
+    # warm rim from behind-right for orange edges on glass/titanium
     bpy.ops.object.light_add(type="AREA", location=(2.2, 1.6, 0.8), rotation=(math.radians(-70), 0, math.radians(125)))
     r = bpy.context.active_object
     r.name = "WarmRim"
     r.data.size, r.data.size_y, r.data.energy = 0.6, 3.0, 520 * glow
     r.data.color = lin("#FF9A5C")[:3]
     r.visible_camera = False
+    bpy.ops.object.light_add(type="AREA", location=(-2.4, 1.2, -0.6), rotation=(math.radians(-80), 0, math.radians(-120)))
+    r2 = bpy.context.active_object
+    r2.name = "WarmRimL"
+    r2.data.size, r2.data.size_y, r2.data.energy = 0.5, 2.5, 260 * glow
+    r2.data.color = lin("#FF8A45")[:3]
+    r2.visible_camera = False
 
 
 def phone(screen, loc=(0, 0, 0), rot=(0, 0, 0), finish="black"):
     root = ip.build_iphone(screen=os.path.join(TEX, f"screen_{screen}.png"), finish=finish)
     root.location = loc
     root.rotation_euler = tuple(math.radians(a) for a in rot)
+    d = bpy.data.materials.get("Display")
+    if d:   # softer cover-glass reflection so the UI stays readable
+        p = d.node_tree.nodes["Principled BSDF"]
+        p.inputs["Coat Weight"].default_value = 0.45
+        p.inputs["Coat Roughness"].default_value = 0.06
     return root
 
 
@@ -261,10 +291,10 @@ def capsule_bar(name, x, h, y, z, mat, r=0.035):
 def glass_card(name, w, h, loc, rot, label_png, tint="#1c1f24"):
     root = bpy.data.objects.new(name, None)
     sc.collection.objects.link(root)
-    m = mat_principled(name + "Glass", tint, rough=0.18, coat=1.0, coat_rough=0.02, trans=0.55, ior=1.45)
-    body = rounded_box(name + "Body", w, 0.05, h, min(w, h) * 0.18, m, 12)
+    m = mat_principled(name + "Glass", tint, rough=0.35, coat=0.8, coat_rough=0.05)
+    body = rounded_box(name + "Body", w, 0.035, h, min(w, h) * 0.2, m, 12)
     body.parent = root
-    decal(name + "Label", label_png, w * 0.96, h * 0.96, (0, -0.027, 0), root, strength=1.5)
+    decal(name + "Label", label_png, w * 0.94, h * 0.94, (0, -0.019, 0), root, strength=1.4)
     root.location = loc
     root.rotation_euler = tuple(math.radians(a) for a in rot)
     return root
@@ -274,43 +304,44 @@ def glass_card(name, w, h, loc, rot, label_png, tint="#1c1f24"):
 environment()
 if SHOT == 1:
     # Hook: lock screen floods with requests from 5 channels; badge shows 41
-    ph = phone("lock", (0, 0, -0.05), (4, 0, -9))
-    channel_tile("wa", (-0.62, -0.55, 0.62), (8, -14, 18))
-    channel_tile("ig", (0.68, -0.75, 0.35), (-6, 12, -16))
-    channel_tile("ms", (-0.70, -0.35, -0.42), (12, 20, -10))
-    channel_tile("mail", (0.55, -0.95, -0.72), (-10, -18, 12), size=0.34)
-    channel_tile("phone", (0.10, -1.25, 1.02), (16, 8, 26), size=0.3)
-    channel_tile("wa", (-0.25, -1.6, -1.05), (-20, 30, -24), size=0.28)
-    channel_tile("ig", (0.85, 0.6, 0.95), (10, -10, 30), size=0.3)
-    badge((0.40, -0.10, 0.80), 41)
+    ph = phone("lock", (0, 0, -0.05), (4, 0, -8))
+    channel_tile("wa", (-0.60, -0.55, 0.42), (8, -16, 16), size=0.30)
+    channel_tile("ig", (0.60, -0.75, 0.18), (-6, 14, -14), size=0.30)
+    channel_tile("ms", (-0.62, -0.5, -0.52), (12, 22, -10), size=0.28)
+    channel_tile("mail", (0.55, -0.95, -0.72), (-10, -18, 12), size=0.30)
+    channel_tile("phone", (-0.42, -2.3, -0.95), (16, 8, 26), size=0.22)
+    channel_tile("ig", (-0.55, 0.9, 0.58), (10, -10, 30), size=0.26)
+    channel_tile("wa", (0.62, 1.1, -0.35), (-8, 20, -20), size=0.24)
+    badge((0.33, -0.12, 0.64), 41, r=0.11)
     camera((0, -6.3, 0.18), (0, 0, 0.1), focal=85, fstop=2.0, focus=ph)
 elif SHOT == 2:
-    # One inbox: phone 3/4 close-up, the WhatsApp request floats out of the screen as a glass card
+    # One inbox: phone 3/4 close-up, the WhatsApp request floats out of the screen as a smoked-glass card
     ph = phone("inbox", (0.08, 0, -0.12), (2, 0, 18))
-    glass_card("Bubble", 1.02, 0.42, (-0.32, -0.75, -0.05), (0, 0, 12), os.path.join(TEX, "card_bubble.png"))
-    channel_tile("wa", (-0.78, -0.9, 0.42), (6, -12, 14), size=0.26)
-    camera((-0.35, -4.6, 0.25), (0.0, 0, 0.05), focal=85, fstop=1.8, focus=ph)
+    glass_card("Bubble", 0.70, 0.29, (-0.12, -0.72, -0.52), (4, 0, 10), os.path.join(TEX, "card_bubble.png"))
+    camera((-0.35, -4.6, 0.25), (0.0, 0, 0.05), focal=85, fstop=2.0, focus=ph)
 elif SHOT == 3:
-    # The AI answers: phone turned the other way, orange voice wave rises beside it
-    ph = phone("assistant", (-0.12, 0, -0.1), (2, 0, -20))
-    wave = mat_principled("Wave", "#F07A3F", rough=0.15, coat=1.0, emit="#FF7A33", emit_strength=4.0)
-    for i in range(26):
-        x = -1.15 + i * 0.092
-        h = 0.12 + 0.95 * abs(math.sin(i * 0.82) * math.sin(i * 0.31 + 1.0))
-        capsule_bar(f"Bar{i}", x, h, 0.55, -0.05, wave)
-    glass_card("CallLog", 1.0, 0.3, (0.42, -0.85, -0.62), (0, 0, -10), os.path.join(TEX, "card_calllog.png"))
+    # The AI answers: phone turned the other way, an orange voice wave pulses behind it
+    ph = phone("assistant", (-0.08, 0, -0.1), (2, 0, -20))
+    wave = mat_principled("Wave", "#E8621F", rough=0.25, coat=0.6, emit="#F06A25", emit_strength=1.4)
+    n = 44
+    for i in range(n):
+        x = -1.05 + i * (2.1 / (n - 1))
+        env = math.exp(-(x / 0.8) ** 2)
+        h = 0.06 + 0.9 * env * (0.35 + 0.65 * abs(math.sin(i * 0.9) * math.sin(i * 0.37 + 1.0)))
+        capsule_bar(f"Bar{i}", x, h, 0.42, -0.08, wave, r=0.017)
+    glass_card("CallLog", 0.72, 0.22, (0.12, -0.8, -0.55), (4, 0, -8), os.path.join(TEX, "card_calllog.png"))
     camera((0.35, -5.2, 0.2), (0, 0, 0.0), focal=85, fstop=2.0, focus=ph)
 elif SHOT == 4:
     # End card: the Resev.it mark as a glossy 3D tile in warm light
-    m = mat_principled("LogoTile", "#141417", rough=0.22, coat=1.0, coat_rough=0.02, metallic=0.2)
+    m = mat_principled("LogoTile", "#121215", rough=0.28, coat=0.9, coat_rough=0.06, metallic=0.1)
     root = bpy.data.objects.new("Logo", None)
     sc.collection.objects.link(root)
-    body = rounded_box("LogoBody", 1.0, 0.24, 1.0, 0.26, m, 14)
+    body = rounded_box("LogoBody", 0.9, 0.22, 0.9, 0.24, m, 14)
     body.parent = root
-    decal("LogoGlyph", os.path.join(TEX, "glyph_logo.png"), 0.82, 0.82, (0, -0.121, 0), root, strength=2.6)
-    root.location = (0, 0, 0.35)
-    root.rotation_euler = (math.radians(6), 0, math.radians(-14))
-    camera((0, -6.0, 0.35), (0, 0, 0.1), focal=85, fstop=2.4, focus=root)
+    decal("LogoGlyph", os.path.join(TEX, "glyph_logo.png"), 0.74, 0.74, (0, -0.111, 0), root, strength=2.4)
+    root.location = (0, 0, 0.42)
+    root.rotation_euler = (math.radians(4), 0, math.radians(-8))
+    camera((0, -6.0, 0.25), (0, 0, 0.1), focal=85, fstop=2.4, focus=root)
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 sc.render.filepath = OUT
