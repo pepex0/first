@@ -1,0 +1,184 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Reel 1 app UI</title>
+<style>
+  /* Animated phone UI for the display texture. 1080 x 2313 css px, rendered at 2x = 2160 x 4626 (display aspect of iphone.py). */
+  :root { --bg:#0D0D0F; --card:#17171A; --card2:#1F1F23; --line:#28282E; --text:#F5F5F7; --muted:#8E8E98;
+    --orange:#F26B2A; --green:#34D07F; --yellow:#F5C451; --purple:#8B6CFF; --blue:#4F8BFF; --red:#FF453A; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:2313px; overflow:hidden; background:var(--bg); font-family:"Inter", system-ui, sans-serif; color:var(--text); -webkit-font-smoothing:antialiased; }
+  .abs { position:absolute; }
+  .layer { position:absolute; inset:0; overflow:hidden; }
+  .status { position:absolute; left:0; right:0; top:0; height:150px; display:flex; justify-content:space-between; align-items:center; padding:34px 92px 0; font-size:44px; font-weight:600; z-index:20; }
+  .bat { display:inline-block; width:66px; height:32px; border-radius:10px; border:3px solid rgba(255,255,255,.5); padding:3px; vertical-align:middle; } .bat i { display:block; height:100%; width:80%; background:#fff; border-radius:5px; }
+  /* lock screen */
+  #lock { background: radial-gradient(120% 60% at 50% 0%, #3b2214 0%, #160f0c 48%, #0a0a0c 80%); }
+  #lock .date { position:absolute; left:0; right:0; top:250px; text-align:center; font-size:50px; font-weight:600; color:rgba(255,255,255,.86); }
+  #lock .time { position:absolute; left:0; right:0; top:310px; text-align:center; font-size:270px; font-weight:600; letter-spacing:-8px; line-height:1; }
+  .note { position:absolute; left:44px; right:44px; height:176px; border-radius:52px; background:rgba(58,54,52,.62); border:1.5px solid rgba(255,255,255,.08); display:flex; align-items:center; gap:30px; padding:0 36px; }
+  .note .t { font-size:41px; font-weight:700; } .note .s { font-size:37px; color:rgba(255,255,255,.76); margin-top:4px; } .note .tm { margin-left:auto; align-self:flex-start; margin-top:38px; font-size:33px; color:rgba(255,255,255,.55); }
+  .ic { border-radius:27%; display:grid; place-items:center; flex:none; }
+  .pillnew { position:absolute; left:50%; top:1890px; transform:translateX(-50%); padding:26px 54px; border-radius:999px; background:#FF3B30; font-size:44px; font-weight:800; box-shadow:0 20px 60px rgba(255,59,48,.45); white-space:nowrap; }
+  /* app chrome */
+  .app { background: radial-gradient(90% 28% at 50% 0%, rgba(242,107,42,.16), transparent 70%), var(--bg); }
+  .hd { position:absolute; left:64px; right:64px; top:200px; }
+  .hd .k { font-size:38px; color:var(--orange); font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .hd h1 { font-size:92px; font-weight:800; letter-spacing:-3px; margin-top:8px; } .hd p { font-size:40px; color:var(--muted); margin-top:6px; }
+  .chips { position:absolute; left:64px; right:0; top:520px; display:flex; gap:18px; white-space:nowrap; }
+  .chip { padding:18px 34px; border-radius:999px; font-size:36px; font-weight:700; background:var(--card2); border:1.5px solid var(--line); display:flex; align-items:center; gap:14px; }
+  .chip.on { background:var(--orange); border-color:var(--orange); }
+  .list { position:absolute; left:0; right:0; top:660px; }
+  .row { display:flex; align-items:center; gap:32px; height:178px; padding:0 64px; border-bottom:1.5px solid var(--line); position:relative; }
+  .row .nm { font-size:46px; font-weight:700; } .row .pv { font-size:37px; color:var(--muted); margin-top:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:640px; }
+  .row .tm { margin-left:auto; align-self:flex-start; margin-top:44px; font-size:33px; color:var(--muted); text-align:right; }
+  .un { display:inline-grid; place-items:center; min-width:56px; height:56px; border-radius:28px; background:var(--orange); color:#fff; font-size:30px; font-weight:800; margin-top:14px; }
+  .tabbar { position:absolute; left:0; right:0; bottom:0; height:220px; background:rgba(18,18,20,.97); border-top:1.5px solid var(--line); display:flex; justify-content:space-around; padding-top:30px; z-index:15; }
+  .tabbar div { display:flex; flex-direction:column; align-items:center; gap:10px; font-size:28px; color:var(--muted); font-weight:600; } .tabbar div.on { color:var(--orange); }
+  /* chat */
+  .bub { position:absolute; max-width:780px; padding:38px 46px; border-radius:56px; font-size:48px; line-height:1.3; font-weight:500; }
+  .bub.in { left:64px; background:#24272b; border-bottom-left-radius:14px; }
+  .bub.out { right:64px; background:linear-gradient(160deg, #F58A4E, #E8601F); border-bottom-right-radius:14px; }
+  .tag { display:inline-flex; align-items:center; gap:10px; font-size:30px; font-weight:700; color:rgba(255,255,255,.85); margin-top:16px; padding:8px 20px; border-radius:999px; background:rgba(0,0,0,.18); }
+  .sys { position:absolute; left:64px; right:64px; padding:40px 44px; border-radius:48px; background:rgba(52,208,127,.12); border:2.5px solid rgba(52,208,127,.55); display:flex; align-items:center; gap:30px; }
+  .ok { width:96px; height:96px; border-radius:50%; background:var(--green); display:grid; place-items:center; flex:none; }
+  .dots i { display:inline-block; width:18px; height:18px; border-radius:50%; background:#bbb; margin:0 6px; }
+  /* assistant */
+  .live { position:absolute; left:48px; right:48px; top:500px; height:520px; border-radius:60px; background:var(--card); border:1.5px solid var(--line); overflow:hidden; }
+  .wave { position:absolute; left:0; right:0; top:120px; height:250px; display:flex; align-items:center; justify-content:center; gap:13px; }
+  .wave b { width:16px; border-radius:10px; background:linear-gradient(180deg,#FF9A5C,var(--orange)); }
+  .tr { position:absolute; left:64px; right:64px; font-size:44px; line-height:1.3; }
+  .tr .who { font-size:30px; font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; }
+  /* calendar */
+  .days { position:absolute; left:48px; right:48px; top:500px; display:flex; gap:12px; }
+  .day { flex:1; height:184px; border-radius:40px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:60px; font-weight:800; background:var(--card); }
+  .day small { font-size:30px; color:var(--muted); font-weight:600; }
+  .slot { position:absolute; left:64px; right:64px; height:150px; display:flex; align-items:center; gap:30px; border-radius:40px; padding:0 40px; background:var(--card); border:1.5px solid var(--line); font-size:42px; }
+  .slot .tme { width:200px; font-weight:800; color:var(--muted); font-size:38px; white-space:nowrap; }
+  .slot span { white-space:nowrap; }
+  .bar { height:22px; border-radius:12px; background:rgba(255,255,255,.07); overflow:hidden; } .bar i { display:block; height:100%; border-radius:12px; background:var(--orange); }
+</style></head><body>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+const P = {
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  wa: '<path d="M3 21l1.65-4.5A8.5 8.5 0 1 1 8 20.1L3 21z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1-1.2 1.8.8c-.3 1-1 1.6-2 1.6-3 0-6-3-6-6 0-1 .6-1.7 1.6-2l.8 1.8L9 9.5z" fill="#fff" stroke="none"/>',
+  ig: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/>',
+  ms: '<path d="M12 2.5C6.5 2.5 2.5 6.5 2.5 11.5c0 2.8 1.3 5.2 3.4 6.8V22l3.3-1.8c.9.3 1.8.4 2.8.4 5.5 0 9.5-4 9.5-9.1S17.5 2.5 12 2.5z"/><path d="M6.5 14l3.5-3.7 2.5 2 4.5-3.5-3.5 3.7-2.5-2z" fill="#fff"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/>',
+  inbox: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  bot: '<rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/>',
+};
+const BG = { phone: '#22C55E', wa: '#25D366', ig: 'linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4)', ms: 'linear-gradient(135deg,#00B2FF,#A033FF)', mail: '#4F8BFF' };
+const ico = (n, s, c = '#fff', w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const tile = (n, s) => `<div class="ic" style="width:${s}px;height:${s}px;background:${BG[n]}">${ico(n, s * .56)}</div>`;
+const status = (t) => `<div class="status"><span>${t}</span><span>▪▪▪ <span style="font-size:36px">5G</span> <span class="bat"><i></i></span></span></div>`;
+const tabbar = (on) => `<div class="tabbar">${[['grid', 'Dashboard'], ['inbox', 'Inbox'], ['cal', 'Calendar'], ['mic', 'Assistant']].map(([i, l]) => `<div class="${l === on ? 'on' : ''}">${ico(i, 66, l === on ? '#F26B2A' : '#8E8E98', 1.8)}${l}</div>`).join('')}</div>`;
+const el = (html, parent = document.body) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const n = d.firstElementChild; parent.appendChild(n); return n; };
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out', duration: .45 } });
+const SPRING = 'back.out(1.5)';
+const updaters = [];
+
+/* ---------------- lock screen (0 - 3.1 s) ---------------- */
+const lock = el(`<div class="layer" id="lock">${status('')}<div class="date">Saturday, 28 November</div><div class="time">20:14</div></div>`);
+const notes = [['phone', 'Missed call', '+34 612 ··· 104', 'now'], ['wa', 'WhatsApp', 'Table for tonight?', '1m'], ['ig', 'Instagram', 'Do you have space at 9?', '2m'],
+  ['ms', 'Messenger', 'Booking for 6 people', '4m'], ['mail', 'Mail', 'Christmas dinner request', '6m'], ['phone', 'Missed call', '+34 655 ··· 377', '9m']];
+notes.forEach((n, i) => {
+  const d = el(`<div class="note" style="top:${640 + i * 196}px">${tile(n[0], 108)}<div><div class="t">${n[1]}</div><div class="s">${n[2]}</div></div><div class="tm">${n[3]}</div></div>`, lock);
+  tl.fromTo(d, { y: -120, opacity: 0, scale: .94 }, { y: 0, opacity: 1, scale: 1, duration: .5, ease: SPRING }, .25 + i * .3);
+});
+const pill = el(`<div class="pillnew">41 new requests</div>`, lock);
+tl.fromTo(pill, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .45, ease: 'back.out(2.2)' }, 2.1);
+// unlock: everything glides up and away, the app rises in
+tl.to(lock, { yPercent: -16, opacity: 0, duration: .55, ease: 'power3.in' }, 2.75);
+
+/* ---------------- inbox (3.0 - 7.5 s) ---------------- */
+const inbox = el(`<div class="layer app">${status('20:14')}
+  <div class="hd"><div class="k">El Santo</div><h1>Inbox</h1><p>5 channels · 41 new</p></div>
+  <div class="chips"><span class="chip on">All</span><span class="chip">${ico('wa', 40, '#25D366')} WhatsApp</span><span class="chip">${ico('ig', 40, '#E1306C')} Instagram</span><span class="chip">${ico('phone', 40, '#22C55E')} Calls</span></div>
+  <div class="list" id="list"></div>${tabbar('Inbox')}</div>`);
+const rows = [['ig', 'Laura G.', 'Do you have vegan options?', '19:58', 2], ['mail', 'Tom Becker', 'Group dinner for 12 next Friday', '19:41', 1], ['ms', 'Carlos M.', 'Is the terrace open tonight?', '19:22', 3],
+  ['phone', '+34 655 ··· 377', 'Answered by AI · booking for 2', '18:57', 0], ['wa', 'Sofia R.', 'Can we move to 9:30?', '18:40', 1], ['ig', 'Daniel K.', 'Birthday dinner for 8 people', '18:12', 2],
+  ['mail', 'Ana M.', 'Christmas menu request', '17:50', 1], ['wa', 'Pablo', 'Table by the window please', '17:31', 0], ['ms', 'Elena', 'Do you take dogs?', '17:02', 1]];
+const list = document.getElementById('list');
+const meyer = el(`<div class="row" style="background:rgba(242,107,42,.10)">${tile('wa', 128)}<div><div class="nm">Meyer family</div><div class="pv" style="color:#fff">Hi, table for 4 on Saturday 8 PM?</div></div><div class="tm">20:14<br><span class="un">1</span></div></div>`, list);
+rows.forEach((r) => el(`<div class="row">${tile(r[0], 128)}<div><div class="nm">${r[1]}</div><div class="pv">${r[2]}</div></div><div class="tm">${r[3]}${r[4] ? `<br><span class="un" style="background:#3a3a42">${r[4]}</span>` : ''}</div></div>`, list));
+tl.set(inbox, { opacity: 0 }, 0);
+tl.fromTo(inbox, { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: .6, ease: 'power3.out' }, 2.9);
+// the Meyer request arrives at the top: row grows in, everything below glides down
+tl.fromTo(meyer, { height: 0, opacity: 0 }, { height: 178, opacity: 1, duration: .55, ease: 'power3.inOut' }, 4.6);
+tl.fromTo(meyer, { backgroundColor: 'rgba(242,107,42,.35)' }, { backgroundColor: 'rgba(242,107,42,.10)', duration: 1.2 }, 5.1);
+// gentle continuous scroll, then back to the new message
+tl.fromTo(list, { y: 0 }, { y: -150, duration: 1.4, ease: 'sine.inOut' }, 3.2);
+tl.to(list, { y: 0, duration: .5, ease: 'power2.out' }, 4.6);
+tl.to(list, { y: -40, duration: 2.2, ease: 'sine.inOut' }, 5.2);
+// tap on Meyer
+const tap = el(`<div class="abs" style="left:300px;top:${660 + 89 - 60}px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.35);opacity:0"></div>`, inbox);
+tl.fromTo(tap, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1.3, duration: .25 }, 7.05);
+tl.to(tap, { opacity: 0, duration: .2 }, 7.3);
+
+/* ---------------- chat (7.4 - 10.7 s) ---------------- */
+const chat = el(`<div class="layer app">${status('20:14')}
+  <div class="hd" style="display:flex;align-items:center;gap:34px">${tile('wa', 130)}<div><h1 style="font-size:70px;margin:0">Meyer family</h1><p>WhatsApp · via Resev.it Inbox</p></div></div>
+  <div class="abs" style="left:0;right:0;top:470px;height:1.5px;background:var(--line)"></div></div>`);
+const b1 = el(`<div class="bub in" style="top:560px">Hi, table for 4 on<br>Saturday 8 PM?</div>`, chat);
+const typing = el(`<div class="bub out" style="top:820px;padding:44px 50px"><span class="dots"><i></i><i></i><i></i></span></div>`, chat);
+const b2 = el(`<div class="bub out" style="top:820px">Hi Meyer family! Saturday<br>8 PM for 4 is free.<br>Shall I book it for you?<div class="tag">${ico('bot', 30, '#fff')} AI reply · 3 s</div></div>`, chat);
+const b3 = el(`<div class="bub in" style="top:1250px">Yes please!</div>`, chat);
+const sys = el(`<div class="sys" style="top:1470px"><div class="ok">${ico('check', 60, '#0D0D0F', 3)}</div><div><div style="font-size:48px;font-weight:800">Booked · Table 1</div><div style="font-size:38px;color:var(--muted);margin-top:6px">Sat 5 Dec · 8:00 PM · 4 guests</div></div></div>`, chat);
+tl.set(chat, { xPercent: 100 }, 0);
+tl.to(inbox, { xPercent: -28, duration: .55, ease: 'power3.inOut' }, 7.35);
+tl.to(chat, { xPercent: 0, duration: .55, ease: 'power3.inOut' }, 7.35);
+tl.fromTo(b1, { opacity: 0, y: 30, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .4, ease: SPRING }, 7.8);
+tl.fromTo(typing, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .25 }, 8.15);
+tl.to(typing, { opacity: 0, duration: .1 }, 8.75);
+tl.fromTo(b2, { opacity: 0, y: 30, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .45, ease: SPRING }, 8.8);
+tl.fromTo(b3, { opacity: 0, y: 30, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .4, ease: SPRING }, 9.45);
+tl.fromTo(sys, { opacity: 0, y: 40, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: SPRING }, 10.0);
+updaters.push((t) => typing.querySelectorAll('i').forEach((d, i) => { d.style.transform = `translateY(${Math.sin(t * 12 - i) * 8}px)`; }));
+
+/* ---------------- phone assistant (10.8 - 14.3 s) ---------------- */
+let bars = ''; for (let i = 0; i < 34; i++) bars += '<b></b>';
+const asst = el(`<div class="layer app">${status('20:16')}
+  <div class="hd"><div class="k">Phone Assistant</div><h1>Live call</h1><p>+34 699 ··· 218 · <span id="ctime" style="color:var(--green)">0:00</span></p></div>
+  <div class="live"><div class="abs" style="left:44px;top:40px;display:flex;align-items:center;gap:16px;font-size:34px;font-weight:700;color:var(--green)"><span style="width:20px;height:20px;border-radius:50%;background:var(--green);display:inline-block"></span> AI is talking</div>
+    <div class="wave" id="wave">${bars}</div></div></div>`);
+const lines = [['Caller', '#8E8E98', 'Hi, do you have a table<br>tonight at nine?', 11.3], ['Resev.it AI', '#F26B2A', 'Yes! For how many guests?', 11.95],
+  ['Caller', '#8E8E98', 'Two people.', 12.55], ['Resev.it AI', '#F26B2A', 'Done: table for 2 at 9 PM.<br>See you tonight!', 13.1]];
+const trs = lines.map(([w, c, txt, t], i) => { const d = el(`<div class="tr" style="top:${1100 + i * 210}px"><div class="who" style="color:${c}">${w}</div>${txt}</div>`, asst); tl.fromTo(d, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4 }, t); return d; });
+tl.set(asst, { xPercent: 100 }, 0);
+tl.to(chat, { xPercent: -28, duration: .55, ease: 'power3.inOut' }, 10.75);
+tl.to(asst, { xPercent: 0, duration: .55, ease: 'power3.inOut' }, 10.75);
+const wb = asst.querySelectorAll('#wave b');
+updaters.push((t) => {
+  wb.forEach((b, i) => { const c = 1 - Math.abs(i - 16.5) / 17; const v = .2 + .8 * Math.abs(Math.sin(t * 8 + i * .7) * Math.sin(t * 3.7 + i * .29)); b.style.height = (24 + 200 * v * (.35 + .65 * c)) + 'px'; });
+  const s = Math.max(0, Math.floor((t - 10.9) * 1.6)); document.getElementById('ctime').textContent = `0:${String(Math.min(59, s)).padStart(2, '0')}`;
+});
+
+/* ---------------- calendar (14.3 - 22 s) ---------------- */
+const cal = el(`<div class="layer app">${status('20:17')}
+  <div class="hd"><div class="k">Calendar</div><h1>This week</h1><p>Nov 30 – Dec 6</p></div>
+  <div class="days">${[['Mo', 30], ['Tu', 1], ['We', 2], ['Th', 3], ['Fr', 4], ['Sa', 5], ['Su', 6]].map(([d, n], i) => `<div class="day" id="d${i}"><small>${d}</small>${n}</div>`).join('')}</div>
+  <div class="abs" style="left:64px;top:760px;font-size:48px;font-weight:800">Saturday, 5 Dec</div>
+  <div class="abs" style="left:64px;top:822px;font-size:36px;color:var(--muted)">26 bookings · 90 guests</div></div>`);
+const slots = [['7:00 PM', 'Laura G. · 2 guests', 'ig'], ['7:30 PM', 'Tom Becker · 12 guests', 'mail'], ['8:30 PM', 'Sofia R. · 3 guests', 'wa'], ['9:00 PM', '+34 699 ··· 218 · 2 guests', 'phone']];
+const slotEls = slots.map(([tm, nm, ch], i) => el(`<div class="slot" style="top:${920 + i * 172 + (i >= 2 ? 190 : 0)}px"><span class="tme">${tm}</span>${tile(ch, 84)}<span>${nm}</span></div>`, cal));
+const newSlot = el(`<div class="slot" style="top:${920 + 2 * 172}px;background:rgba(52,208,127,.12);border:2.5px solid rgba(52,208,127,.6)"><span class="tme" style="color:var(--green)">8:00 PM</span>${tile('wa', 84)}<span style="font-weight:800">Meyer family · 4</span><span style="margin-left:auto" class="ok">${ico('check', 56, '#0D0D0F', 3)}</span></div>`, cal);
+tl.set(cal, { xPercent: 100 }, 0);
+tl.to(asst, { xPercent: -28, duration: .55, ease: 'power3.inOut' }, 14.25);
+tl.to(cal, { xPercent: 0, duration: .55, ease: 'power3.inOut' }, 14.25);
+tl.fromTo('#d5', { backgroundColor: '#17171A' }, { backgroundColor: '#F26B2A', duration: .3 }, 14.85);
+// the two later slots make room, the new booking drops into its place
+tl.fromTo(slotEls.slice(2), { y: -190 }, { y: 0, duration: .5, ease: 'power3.inOut' }, 15.1);
+tl.fromTo(newSlot, { opacity: 0, scale: 1.12, y: -60 }, { opacity: 1, scale: 1, y: 0, duration: .55, ease: SPRING }, 15.3);
+tl.fromTo(newSlot.querySelector('.ok'), { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(3)' }, 15.75);
+// slow drift so the screen never stands still
+tl.fromTo(cal.querySelectorAll('.slot'), { x: 0 }, { x: 0, duration: 0 }, 0);
+
+tl.set({}, {}, 22);
+window.__seek = (t) => { tl.seek(t, true); updaters.forEach((u) => u(t)); };
+window.__seek(0);
+window.__ready = true;
+</script></body></html>
