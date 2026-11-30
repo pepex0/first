@@ -1,0 +1,172 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Resev.it Reel 2 v4 · Table booked in 3 seconds</title>
+<link rel="stylesheet" href="../lib/base.css">
+<link rel="stylesheet" href="../lib/v4.css">
+<style>
+  .plate { position:absolute; width:860px; height:1000px; border-radius:56px; background:#17171B; border:2px solid #2A2A31;
+    background-image: linear-gradient(rgba(255,255,255,.035) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.035) 2px, transparent 2px); background-size: 86px 86px; background-position: -1px -1px;
+    box-shadow: 0 80px 160px rgba(0,0,0,.6); transform-style:preserve-3d; }
+  .plate .rn { position:absolute; left:44px; top:-86px; font-size:44px; font-weight:800; color:#fff; }
+  .tb { position:absolute; display:grid; place-items:center; align-content:center; background:#24242A; border:3px solid #383840; border-radius:34px; color:#fff;
+    box-shadow: 0 30px 40px rgba(0,0,0,.45); }
+  .tb.round { border-radius:50%; }
+  .tb .n { font-size:64px; font-weight:900; line-height:1; } .tb .p { font-size:26px; font-weight:800; color:#8A8A92; margin-top:6px; }
+  .tb .ch { position:absolute; width:58px; height:22px; border-radius:11px; background:#2E2E35; }
+  .tb.booked { background:#163323; border-color:#34D07F; } .tb.booked .p { color:#34D07F; }
+  .res { position:absolute; width:620px; padding:30px 34px; border-radius:40px; background:#fff; color:#141416; display:flex; align-items:center; gap:26px;
+    box-shadow: 0 0 0 4px rgba(240,122,63,.9), 0 0 90px rgba(240,122,63,.65), 0 50px 90px rgba(0,0,0,.5); }
+  .sw { position:absolute; right:70px; top:120px; display:flex; align-items:center; gap:18px; padding:18px 30px 18px 18px; border-radius:999px; background:#1B1B1F; border:2px solid #34343C; color:#fff; font-size:52px; font-weight:900; }
+  .occ { position:absolute; left:90px; right:90px; bottom:150px; }
+  .bar { height:34px; border-radius:17px; background:#26262C; overflow:hidden; } .bar i { display:block; height:100%; width:0; border-radius:17px; background:linear-gradient(90deg,#F07A3F,#34D07F); }
+  .rl { display:flex; align-items:center; gap:24px; padding:24px 34px; border-top:2px solid #EFEDEA; font-size:34px; }
+  .rl .nm { font-weight:800; font-size:36px; } .rl .pv { color:#8A8A92; font-size:28px; margin-top:4px; }
+</style></head>
+<body>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/ui.js"></script>
+<script src="../lib/v4.js"></script>
+<script>
+const { $, $$ } = RV;
+document.body.innerHTML = '<div id="frame"><div id="shake"><div id="stage"></div></div><div id="fx"></div></div>';
+const R = RV.Reel({ duration: 20.5 });
+const { tl, sc, show, slam, out, pop, svg, tileI, hand, tap, count, iris, vo, endcard } = V4(R);
+
+/* =================== ONE continuous 3D floor-plan world (0 - 11.6) =================== */
+const S = sc('bg-d sc3d', `<div class="glow" style="top:56%;opacity:.55"></div><div class="world" id="w"></div><div id="ui" style="position:absolute;inset:0"></div>`);
+show(S, 0, 11.75);
+const W = $('#w', S), UIL = $('#ui', S);
+// a room plate with tables; tables: [n, seats, x, y, w, h, round]
+const room = (name, x, y, tables) => {
+  const p = UI.el(`<div class="plate" style="left:${x}px;top:${y}px"><div class="rn">${name}</div></div>`, W);
+  const els = tables.map(([n, seats, tx, ty, w, h, round]) => {
+    let chairs = ''; const cs = seats === 2 ? [[.5, -.2]] .concat([[.5, 1.2]]) : seats === 4 ? [[.5, -.2], [.5, 1.2], [-.2, .5], [1.2, .5]] : [[.25, -.2], [.75, -.2], [.25, 1.2], [.75, 1.2], [-.14, .5], [1.14, .5]];
+    cs.forEach(([cx, cy]) => { const vert = cx < 0 || cx > 1; chairs += `<i class="ch" style="left:${cx * w - (vert ? 11 : 29)}px;top:${cy * h - (vert ? 29 : 11)}px;${vert ? 'width:22px;height:58px' : ''}"></i>`; });
+    return UI.el(`<div class="tb ${round ? 'round' : ''}" style="left:${tx}px;top:${ty}px;width:${w}px;height:${h}px">${chairs}<div class="n">${n}</div><div class="p">0/${seats}P</div></div>`, p);
+  });
+  return { p, els };
+};
+const R1 = room('Room 1', 110, 460, [[1, 4, 110, 150, 210, 210], [2, 2, 540, 160, 180, 180, 1], [3, 6, 90, 470, 310, 200], [4, 4, 530, 460, 210, 210], [5, 2, 140, 790, 180, 180, 1], [6, 4, 530, 760, 210, 210]]);
+const R2 = room('Room 2', 110, -760, [[7, 4, 120, 140, 210, 210], [8, 4, 530, 140, 210, 210], [9, 6, 280, 450, 310, 200], [10, 2, 140, 780, 180, 180, 1], [11, 2, 540, 780, 180, 180, 1]]);
+const R3 = room('Terrace', 110, 1680, [[12, 2, 120, 130, 180, 180, 1], [13, 2, 540, 130, 180, 180, 1], [14, 4, 110, 440, 210, 210], [15, 4, 530, 440, 210, 210], [16, 6, 280, 760, 310, 200]]);
+[R2, R3].forEach((r) => tl.set(r.p, { opacity: 0 }, 0));
+
+// camera: slow orbit over room 1, dolly in for the booking, big pull-back for "three rooms"
+tl.fromTo(W, { rotationX: 52, rotationZ: -10, z: -260, y: 140 }, { rotationX: 44, rotationZ: -3, z: -120, y: 80, duration: 2.5, ease: 'sine.inOut' }, 0);
+tl.to(W, { rotationX: 38, rotationZ: 2, z: 120, y: 40, duration: 3.0, ease: 'sine.inOut' }, 2.5);
+tl.to(W, { rotationX: 36, rotationZ: 0, z: 220, y: 60, x: 60, duration: 4.0, ease: 'sine.inOut' }, 5.5);
+tl.to(W, { rotationX: 34, rotationZ: -6, z: -2700, y: -60, x: 0, duration: 1.1, ease: 'power3.inOut' }, 9.35);
+tl.to(W, { rotationZ: -2, z: -2550, duration: 1.4, ease: 'none' }, 10.45);
+// 11.55: everything tilts up and away
+tl.to(W, { rotationX: 70, z: -3600, y: -900, opacity: 0, duration: .45, ease: 'power3.in' }, 11.3);
+
+// tables pop in one by one with a bounce (0.15 s apart)
+R1.els.forEach((e, i) => { tl.fromTo(e, { z: 260, scale: .5, opacity: 0 }, { z: 0, scale: 1, opacity: 1, duration: .55, ease: 'back.out(2)' }, .1 + i * .15); R.sfx(.1 + i * .15, 'pop', .55); });
+
+// kinetic headline layer (2D, above the world)
+const say = (txt, t, t1, cls = 'c-w', top = 230, size = 120) => {
+  const h = UI.el(`<div class="head ${cls}" style="top:${top}px;font-size:${size}px">${txt}</div>`, UIL);
+  tl.set(h, { opacity: 0 }, 0); slam(h, t, 'up'); if (t1) out(h, t1); return h;
+};
+say('Empty tables?', .15, 1.15); vo(.15, 0); R.sfx(.15, 'hit', .6);
+say('Not for long.', 1.25, 2.4, 'c-o'); vo(1.25, 1); R.sfx(1.25, 'hit', .6);
+
+// 2.5 the booking drops in, glowing
+const res = UI.el(`<div class="res" style="left:230px;top:330px">${tileI('wa', 92)}<div><div style="font-size:42px;font-weight:900">Meyer family</div>
+  <div style="font-size:31px;color:#8A8A92;margin-top:4px">4 guests · Sat 8:00 PM</div></div><span class="chip" style="margin-left:auto;background:#FDEEE6;color:#F07A3F">New</span></div>`, W);
+const rhand = hand(res); rhand.style.left = '470px'; rhand.style.top = '60px'; rhand.style.opacity = 0;
+tl.set(res, { opacity: 0 }, 0);
+tl.fromTo(res, { z: 900, rotationX: -40, opacity: 0, scale: .6 }, { z: 260, rotationX: -40, opacity: 1, scale: 1, duration: .7, ease: 'back.out(1.4)' }, 2.5);
+tl.to(res, { z: 240, y: 24, duration: 2.4, ease: 'sine.inOut' }, 3.2);
+say('New booking.', 2.5, 5.45); vo(2.5, 2); R.sfx(2.5, 'whoosh', .6); R.sfx(2.75, 'ping', .6);
+
+// stopwatch badge
+const sw = UI.el(`<div class="sw">${svg('clock', 56, '#F07A3F', 2.6)}<span id="swn">0.0 s</span></div>`, UIL);
+tl.set(sw, { opacity: 0 }, 0); pop(sw, 5.55, { z0: 0, y: -30 });
+R.at((t) => { const v = RV.clamp((t - 5.7) / 1.7) * 3; $('#swn').textContent = v.toFixed(1) + ' s'; });
+for (let i = 0; i < 6; i++) R.sfx(5.75 + i * .28, 'tick', .4);
+
+// 5.7 Drag. 6.54 Drop. 7.37 Booked.  (card follows a trail onto table 1)
+// drag trail: a dotted path from the card to table 1 that draws itself
+const tp = document.createElementNS('http://www.w3.org/2000/svg', 'path'); tp.setAttribute('d', 'M 430 -40 C 420 80, 250 120, 215 255');
+const tsv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tsv.appendChild(tp); document.body.appendChild(tsv);
+const tL = tp.getTotalLength(); const dots = [];
+for (let i = 0; i <= 26; i++) { const q = tp.getPointAtLength(tL * i / 26); dots.push(UI.el(`<i style="position:absolute;left:${q.x - 9}px;top:${q.y - 9}px;width:18px;height:18px;border-radius:50%;background:#F07A3F;opacity:0;box-shadow:0 0 20px rgba(240,122,63,.8)"></i>`, R1.p)); }
+tsv.remove();
+R.at((t) => { const k = RV.easeInOut((t - 5.8) / .8), f = t > 7.5 ? Math.max(0, 1 - (t - 7.5) / .35) : 1; dots.forEach((d, i) => { d.style.opacity = (i / 26 <= k ? 1 : 0) * f; }); });
+tl.to(rhand, { opacity: 1, duration: .15 }, 5.6);
+tap(rhand, 5.72);
+tl.to(res, { x: -215, y: 270, z: 200, rotationX: -25, scale: .8, duration: .8, ease: 'power2.inOut' }, 5.8);
+tl.to(res, { z: 30, rotationX: 0, scale: .35, opacity: 0, duration: .3, ease: 'power3.in' }, 6.56);
+tl.to(rhand, { opacity: 0, duration: .1 }, 6.56);
+say('Drag.', 5.7, 6.5, 'c-w', 230, 150); vo(5.7, 3); R.sfx(5.72, 'tick', .8); R.sfx(5.8, 'whoosh', .8);
+say('Drop.', 6.54, 7.33, 'c-w', 230, 150); R.sfx(6.6, 'thud', .7);
+const T1 = R1.els[0];
+tl.to(T1, { scale: 1.12, duration: .12, yoyo: true, repeat: 1, ease: 'power2.out' }, 6.62);
+R.at((t) => { const b = t >= 7.37; T1.classList.toggle('booked', b); $('.p', T1).textContent = b ? '4/4P' : '0/4P'; });
+tl.fromTo(T1, { z: 0 }, { z: 60, duration: .3, ease: 'back.out(3)', yoyo: true, repeat: 1 }, 7.37);
+say('Booked.', 7.37, 7.9, 'c-g', 230, 150); R.sfx(7.37, 'cash', .9);
+R.confetti(7.4, 360, 980, 36, 3, .8);
+
+// 7.95 "In three seconds." – the stopwatch becomes the hero
+tl.to(sw, { x: -300, y: 60, scale: 1.5, duration: .45, ease: 'back.out(1.6)' }, 7.95);
+say('In 3 seconds.', 7.95, 9.3, 'c-w', 360, 120); vo(7.95, 4); R.sfx(7.95, 'whoosh', .6); R.sfx(8.3, 'ping', .8);
+tl.to(sw, { x: -300, y: -300, scale: .6, opacity: 0, duration: .3, ease: 'power3.in' }, 9.25);
+
+// 9.5 "Three rooms. One view." – pull back, the other rooms fill up in rhythm
+[R2, R3].forEach((r, k) => tl.to(r.p, { opacity: 1, duration: .4 }, 9.4 + k * .1));
+const fills = [...R1.els.slice(1), ...R2.els, ...R3.els].sort((a, b) => (a.offsetLeft + a.parentNode.offsetLeft) - (b.offsetLeft + b.parentNode.offsetLeft) || 0);
+const order = [2, 9, 13, 5, 0, 11, 7, 3, 14, 1, 8, 12, 4, 10, 6]; // a lively, non-linear order
+order.forEach((idx, j) => { const e = fills[idx]; if (!e) return; const t = 9.75 + j * .1;
+  tl.fromTo(e, { z: 0 }, { z: 70, duration: .16, yoyo: true, repeat: 1, ease: 'power2.out' }, t);
+  R.at((tt) => { const b = tt >= t; e.classList.toggle('booked', b); const s = $('.p', e).textContent.split('/')[1]; $('.p', e).textContent = (b ? s.replace('P', '') : '0') + '/' + s; });
+  if (j % 2 === 0) R.sfx(t, 'pop', .45); });
+say('Three rooms.', 9.53, 10.6); vo(9.5, 5);
+say('One view.', 10.67, 11.5, 'c-o');
+const occ = UI.el(`<div class="occ"><div style="display:flex;justify-content:space-between;align-items:baseline;color:#fff;margin-bottom:18px"><span style="font-size:40px;font-weight:800">Occupancy today</span><span id="occn" class="big" style="font-size:84px;color:#34D07F">0%</span></div><div class="bar"><i></i></div></div>`, UIL);
+tl.set(occ, { opacity: 0 }, 0); pop(occ, 9.7, { z0: 0, y: 80 });
+tl.fromTo($('.bar i', occ), { width: '0%' }, { width: '86%', duration: 1.5, ease: 'power2.out' }, 9.8);
+count($('#occn'), 9.8, 1.5, 0, 86, { suf: '%' });
+tl.to(occ, { y: 300, opacity: 0, duration: .3, ease: 'power3.in' }, 11.3);
+
+/* =================== 11.6 white iris: reservations list =================== */
+iris(11.45, 540, 960, '#F6F5F3', .4);
+const L = sc('bg-w sc3d', `<div class="world" id="wl">
+  <div style="position:absolute;left:0;right:0;top:250px;text-align:center"><div id="n412" class="big" style="font-size:300px;letter-spacing:-14px;color:#141416;line-height:1">0</div>
+    <div style="font-size:60px;font-weight:800;color:#141416;margin-top:6px">reservations <span style="color:#F07A3F">this month</span></div></div>
+  <div class="card" id="lst" style="left:100px;top:830px;width:880px;transform-style:preserve-3d"></div></div>`);
+show(L, 11.85, 14.15);
+const rows = [['Meyer family', '4 guests · Sat 8:00 PM', 'Confirmed', '#34D07F', '#E5F8EE'], ['Laura G.', '2 guests · Sat 7:30 PM', 'Pending', '#F07A3F', '#FDEEE6'],
+  ['Tom Becker', '12 guests · Fri 8:30 PM', 'Confirmed', '#34D07F', '#E5F8EE'], ['Sofia R.', '6 guests · Fri 9:00 PM', 'Completed', '#6B6B73', '#EEEEF0'], ['Carlos M.', '2 guests · Thu 8:00 PM', 'Completed', '#6B6B73', '#EEEEF0']];
+$('#lst', L).innerHTML = rows.map(([a, b, s, c, bg], i) => `<div class="rl" style="${i === 0 ? 'border-top:none' : ''}">${tileI('cal', 76, '#F07A3F')}<div><div class="nm">${a}</div><div class="pv">${b}</div></div>
+  <span class="chip" style="margin-left:auto;background:${bg};color:${c}">${s}</span></div>`).join('');
+count($('#n412', L), 11.9, 1.4, 0, 412);
+tl.fromTo($('#wl', L), { rotationX: 14, rotationY: -10, z: -80 }, { rotationX: 4, rotationY: 4, z: 0, duration: 2.4, ease: 'sine.inOut' }, 11.85);
+pop($('#lst', L), 12.05, { rx: -40, z0: -400, d: .6 });
+$$('.rl', L).forEach((r, i) => { pop(r, 12.25 + i * .12, { rx: -70, z0: 0, y: 30, d: .5, ease: 'back.out(1.6)' }); R.sfx(12.25 + i * .12, 'tick', .35); });
+vo(11.75, 6); for (let i = 0; i < 10; i++) R.sfx(11.9 + i * .13, 'tick', .3);
+
+/* =================== 14.1 no-shows ring (whip in from the right) =================== */
+const N = sc('bg-w sc3d', `<div class="world" id="wn">
+  <div class="head c-d" style="top:300px;font-size:104px">Almost <span style="color:#F07A3F">no</span><br>no-shows.</div>
+  <div class="card" id="rc" style="left:190px;top:760px;width:700px;height:700px;border-radius:60px;display:grid;place-items:center">
+    <svg width="520" height="520" viewBox="0 0 520 520" style="position:absolute;left:90px;top:90px;transform:rotate(-90deg)"><circle cx="260" cy="260" r="220" fill="none" stroke="#EFEDEA" stroke-width="44"/>
+      <circle id="ring" cx="260" cy="260" r="220" fill="none" stroke="#F07A3F" stroke-width="44" stroke-linecap="round"/></svg>
+    <div style="text-align:center;position:relative"><div id="ns" class="big" style="font-size:170px;letter-spacing:-8px;line-height:1">10%</div><div class="lbl" style="font-size:38px;margin-top:8px">No-show rate</div></div>
+    <div id="party" style="position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:44px;background:#34D07F;display:grid;place-items:center;box-shadow:0 30px 60px rgba(52,208,127,.4)">${svg('party', 84, '#0F0F11', 2.4)}</div></div></div>`);
+show(N, 14.1, 16.6);
+tl.fromTo($('#wn', N), { x: 1100, rotationY: -40 }, { x: 0, rotationY: -6, duration: .5, ease: 'power3.out' }, 14.1);
+tl.to($('#wn', N), { rotationY: 4, rotationX: 3, duration: 2, ease: 'none' }, 14.6);
+const ring = $('#ring', N), RC = 2 * Math.PI * 220;
+R.at((t) => { const draw = RV.easeOut((t - 14.3) / .6), down = RV.easeInOut((t - 14.95) / 1.0); const v = 10 - 8.2 * down;
+  ring.style.strokeDasharray = `${RC * v / 100 * draw} ${RC}`; $('#ns', N).textContent = (t < 14.95 ? 10 : v).toFixed(1).replace('10.0', '10') + '%'; });
+pop($('#party', N), 16.0, { z0: 200, rz: -30, d: .5, ease: 'back.out(2.4)' });
+vo(14.15, 7); R.sfx(14.1, 'whoosh', .9); R.sfx(14.3, 'sweep', .6); R.sfx(16.0, 'ping', .8);
+for (let i = 0; i < 8; i++) R.sfx(14.95 + i * .12, 'tick', .3);
+
+/* =================== 16.5 shared end card =================== */
+tl.to(N, { scale: 1.6, opacity: 0, duration: .3, ease: 'power3.in' }, 16.3);
+endcard(16.5);
+R.finish();
+</script>
+</body></html>

@@ -1,0 +1,21 @@
+/* v4 kinetic + 3D style (reference: Jiwa+ / Gojek promos) in the Resev.it design system. 1080x1920 css, rendered at 2x = 4K. */
+:root { --dark:#0F0F11; --ink:#141416; --orange:#F07A3F; --orange2:#FF9A5C; --white:#FFFFFF; --paper:#F6F5F3; --green:#34D07F; --yellow:#F5C451; --red:#FF5A5F; }
+body, #frame { background: var(--dark); }
+.sc { position:absolute; inset:0; overflow:hidden; visibility:hidden; }
+.bg-o { background: var(--orange); } .bg-d { background: var(--dark); } .bg-w { background: var(--paper); }
+.word { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; font-weight:900; letter-spacing:-8px; line-height:.95; }
+.w-xl { font-size:250px; } .w-l { font-size:190px; } .w-m { font-size:130px; letter-spacing:-5px; }
+.c-w { color:#fff; } .c-d { color:var(--ink); } .c-o { color:var(--orange); } .c-g { color:var(--green); }
+.head { position:absolute; left:0; right:0; text-align:center; font-size:104px; font-weight:900; letter-spacing:-4px; line-height:1.02; }
+.glow { position:absolute; left:50%; top:52%; width:1500px; height:1500px; transform:translate(-50%,-50%); background: radial-gradient(closest-side, rgba(240,122,63,.55), rgba(240,122,63,.12) 55%, transparent 75%); }
+.card { position:absolute; background:#fff; border-radius:44px; box-shadow:0 40px 90px rgba(20,20,22,.18), 0 6px 18px rgba(20,20,22,.08); color:var(--ink); }
+.card.dark { background:#1B1B1F; color:#fff; box-shadow:0 40px 90px rgba(0,0,0,.45); border:1.5px solid #2C2C33; }
+.lbl { font-size:30px; font-weight:700; color:#8A8A92; letter-spacing:.5px; }
+.card.dark .lbl { color:#9A9AA3; }
+.big { font-weight:900; letter-spacing:-3px; }
+.chip { display:inline-flex; align-items:center; gap:10px; padding:10px 22px; border-radius:999px; font-size:28px; font-weight:800; }
+.hand { position:absolute; left:0; top:0; width:120px; height:120px; z-index:30; }
+.sc3d { perspective: 2000px; perspective-origin: 50% 50%; }
+.world { position:absolute; inset:0; transform-style:preserve-3d; }
+.p3 { transform-style:preserve-3d; }
+.arc { position:absolute; border-radius:50%; border-style:solid; border-color:var(--orange); }

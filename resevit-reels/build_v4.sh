@@ -8,9 +8,15 @@ mkdir -p out_v4/tmp
 [ "${SKIPRENDER:-0}" = 1 ] || node render.mjs reels_v4/reel$n.html out_v4/tmp/reel$n.mp4 --workers 4 --scale 2
 python3 audio.py out_v4/tmp/reel$n.sfx.json out_v4/tmp/reel$n.bed.wav --key $key --bpm 120
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out_v4/tmp/reel$n.mp4)
-if [ -f vo/r$n/place.json ]; then
+VOSRC=vo/r$n; PLACE=vo/r$n/place.json
+if python3 -c "import json,sys;sys.exit(0 if json.load(open('out_v4/tmp/reel$n.sfx.json')).get('vo') else 1)"; then
+  # voice-over cues declared in the reel itself (shared batch vo/b2)
+  VOSRC=vo/b2; PLACE=out_v4/tmp/reel$n.place.json
+  python3 -c "import json;json.dump(json.load(open('out_v4/tmp/reel$n.sfx.json'))['vo'],open('$PLACE','w'))"
+fi
+if [ -f $PLACE ]; then
   # voice-over: placed lines, music + sfx ducked under the voice
-  python3 vo_track.py vo/r$n vo/r$n/place.json out_v4/tmp/reel$n.vo.wav $D
+  python3 vo_track.py $VOSRC $PLACE out_v4/tmp/reel$n.vo.wav $D
   ffmpeg -loglevel error -y -i out_v4/tmp/reel$n.bed.wav -i out_v4/tmp/reel$n.vo.wav -filter_complex \
     "[1:a]aformat=channel_layouts=stereo,highpass=f=80,acompressor=threshold=0.1:ratio=3:attack=5:release=80:makeup=1.6,asplit[v1][v2];[0:a][v1]sidechaincompress=threshold=0.02:ratio=6:attack=8:release=280[duck];[duck][v2]amix=inputs=2:normalize=0:weights='0.75 1.0'[m]" \
     -map "[m]" -ar 48000 out_v4/tmp/reel$n.wav

@@ -1,0 +1,166 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Resev.it Reel 3 v4 · The Chef's View</title>
+<link rel="stylesheet" href="../lib/base.css">
+<link rel="stylesheet" href="../lib/v4.css">
+<style>
+  .kl { position:absolute; left:0; right:0; text-align:center; font-size:56px; font-weight:800; letter-spacing:-1px; }
+  .kn { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; font-weight:900; font-size:250px; letter-spacing:-13px; line-height:1; }
+  .kc { position:absolute; width:400px; height:330px; padding:36px; border-radius:44px; background:#1B1B1F; border:1.5px solid #2C2C33; color:#fff; box-shadow:0 40px 80px rgba(0,0,0,.45); }
+  .kc .v { font-size:92px; font-weight:900; letter-spacing:-4px; margin-top:26px; line-height:1; }
+  .kc .lbl { display:flex; align-items:center; gap:14px; }
+  .mc { position:absolute; width:250px; padding:30px 26px; border-radius:36px; background:#fff; color:#141416; box-shadow:0 30px 60px rgba(0,0,0,.35); }
+  .mc .v { font-size:66px; font-weight:900; letter-spacing:-3px; margin-top:14px; line-height:1; }
+  .sb { position:absolute; left:0; top:0; height:330px; } /* stripe */
+  .hb { height:70px; border-radius:22px; }
+</style></head>
+<body>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/ui.js"></script>
+<script src="../lib/v4.js"></script>
+<script>
+const { $, $$ } = RV;
+document.body.innerHTML = '<div id="frame"><div id="shake"><div id="stage"></div></div><div id="fx"></div></div>';
+const R = RV.Reel({ duration: 21.2 });
+const { tl, sc, show, slam, out, pop, svg, tileI, count, vo, endcard, drift } = V4(R);
+
+/* =================== 0 - 3.2  stopwatch: "How's your restaurant doing today?" / "Know it in one second." =================== */
+const A = sc('bg-d', `<div class="glow" style="top:58%;opacity:.6"></div>
+  <div class="head c-w q1" style="top:250px;font-size:96px">How's your restaurant<br><span style="color:#F07A3F">doing today?</span></div>
+  <div class="head c-w q2" style="top:250px;font-size:110px">Know it in<br><span style="color:#F07A3F">1 second.</span></div>
+  <div id="sw" style="position:absolute;left:240px;top:760px;width:600px;height:600px">
+    <div style="position:absolute;left:255px;top:-70px;width:90px;height:70px;border-radius:18px;background:#2A2A30"></div>
+    <div style="position:absolute;inset:0;border-radius:50%;background:#1B1B1F;border:22px solid #F07A3F;box-shadow:0 0 120px rgba(240,122,63,.45), inset 0 0 60px rgba(0,0,0,.6)"></div>
+    ${Array.from({ length: 12 }, (_, i) => `<i style="position:absolute;left:293px;top:50px;width:14px;height:${i % 3 ? 30 : 50}px;border-radius:7px;background:${i % 3 ? '#4A4A52' : '#fff'};transform-origin:7px 250px;transform:rotate(${i * 30}deg)"></i>`).join('')}
+    <i id="swh" style="position:absolute;left:291px;top:90px;width:18px;height:220px;border-radius:9px;background:#F07A3F;transform-origin:9px 210px"></i>
+    <i style="position:absolute;left:270px;top:270px;width:60px;height:60px;border-radius:50%;background:#fff"></i>
+    <div id="swt" style="position:absolute;left:0;right:0;top:390px;text-align:center;font-size:64px;font-weight:900;color:#fff">0.0 s</div></div>`);
+show(A, 0, 3.25);
+tl.set($('.q2', A), { opacity: 0 }, 0);
+tl.fromTo($('.q1', A), { y: 80, opacity: 0, filter: 'blur(12px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .35 }, .12);
+out($('.q1', A), 1.62); slam($('.q2', A), 1.8);
+pop($('#sw', A), .05, { s0: .3, z0: 0, y: 200, d: .7 });
+R.at((t) => { const k = t < 1.8 ? 0 : RV.clamp((t - 1.8) / .45); const wob = t < 1.8 ? Math.sin(t * 9) * 4 * (1 - t / 1.8) : 0;
+  $('#swh').style.transform = `rotate(${(k >= 1 ? 6 : RV.easeOut(k) * 6) + wob}deg)`; $('#swt').textContent = (k * 1).toFixed(1) + ' s'; });
+tl.to($('#sw', A), { scale: 1.08, duration: 1.3, ease: 'none' }, .75);
+// zoom THROUGH the stopwatch face into the first number
+tl.to($('#sw', A), { scale: 9, duration: .5, ease: 'power3.in' }, 2.75);
+tl.to($('.q2', A), { scale: 2.4, opacity: 0, filter: 'blur(16px)', duration: .4, ease: 'power3.in' }, 2.8);
+vo(.15, 8); vo(1.8, 9); R.sfx(.05, 'rise', .5); R.sfx(1.8, 'tick', 1); R.sfx(2.25, 'stopwatch', .7); R.sfx(2.75, 'whoosh', 1);
+
+/* =================== 3.2 - 6.8  TODAY: one huge number per beat, zooming through each =================== */
+const K = [['Revenue today', '€', 3420, '', 'bg-o', 'c-w', 3.2, 3.35, 10, 'euro'], ['Staff costs today', '€', 812, '', 'bg-d', 'c-w', 4.08, 4.15, 11, 'users'],
+           ['Guests today', '', 118, '', 'bg-w', 'c-d', 5.2, 5.3, 12, 'user'], ['Occupancy today', '', 86, '%', 'bg-d', 'c-o', 5.98, 6.05, 13, 'grid']];
+K.forEach(([lab, pre, v, suf, bg, c, t0, tv, li, ic], i) => {
+  const t1 = i < 3 ? K[i + 1][6] : 6.9;
+  const s = sc(bg, `<div class="kl ${c === 'c-d' ? 'c-d' : 'c-w'}" style="top:${i === 3 ? 440 : 640}px;opacity:.85">${lab}</div><div class="kn ${c}" id="kn${i}" style="${i === 3 ? 'font-size:190px;letter-spacing:-9px' : ''}">${pre}0${suf}</div>
+    ${i === 3 ? `<svg style="position:absolute;left:190px;top:610px" width="700" height="700" viewBox="0 0 700 700"><circle cx="350" cy="350" r="320" fill="none" stroke="#26262C" stroke-width="34"/><circle id="occr" cx="350" cy="350" r="320" fill="none" stroke="#F07A3F" stroke-width="34" stroke-linecap="round" transform="rotate(-90 350 350)"/></svg>` : ''}`);
+  show(s, t0, t1 + .02);
+  const n = $('#kn' + i, s);
+  tl.fromTo(n, { scale: .25, opacity: 0, filter: 'blur(20px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: .3, ease: 'power3.out' }, t0);
+  tl.to(n, { scale: 1.07, duration: t1 - t0 - .3, ease: 'none' }, t0 + .3);
+  tl.fromTo($('.kl', s), { y: 40, opacity: 0 }, { y: 0, opacity: .85, duration: .3 }, t0 + .05);
+  count(n, t0 + .05, .55, 0, v, { pre, suf });
+  if (i < 3) { tl.to(n, { scale: 7, opacity: 0, filter: 'blur(24px)', duration: .22, ease: 'power3.in' }, t1 - .2); tl.to($('.kl', s), { opacity: 0, duration: .15 }, t1 - .2); }
+  vo(tv, li); R.sfx(t0, 'hit', .7); R.sfx(t1 - .2, 'whoosh', .5); for (let k = 0; k < 5; k++) R.sfx(t0 + .08 + k * .1, 'tick', .3);
+});
+const occr = document.getElementById('occr'), OC = 2 * Math.PI * 320;
+R.at((t) => { occr.style.strokeDasharray = `${OC * .86 * RV.easeOut((t - 6.05) / .6)} ${OC}`; });
+
+/* =================== 6.8 - 9.0  the four numbers become the dashboard, month row slides in (3D) =================== */
+const D = sc('bg-d sc3d', `<div class="glow" style="top:50%;opacity:.5"></div><div class="world" id="wd">
+  <div class="chip" id="live" style="position:absolute;left:100px;top:300px;background:#1E3A2B;color:#34D07F;font-size:34px"><i style="width:16px;height:16px;border-radius:50%;background:#34D07F"></i> Today · live</div>
+  ${[['Revenue', '€3,420', 'euro', 100, 380], ['Staff costs', '€812', 'users', 580, 380], ['Guests', '118', 'user', 100, 750], ['Occupancy', '86%', 'grid', 580, 750]]
+    .map(([l, v, ic, x, y]) => `<div class="kc" style="left:${x}px;top:${y}px"><div class="lbl">${tileI(ic, 64, '#2A2A30')} ${l}</div><div class="v">${v}</div></div>`).join('')}
+  <div class="head c-w mlab" style="top:1180px;font-size:76px;text-align:left;left:100px">The whole <span style="color:#F07A3F">month</span>, too.</div>
+  ${[['Total guests', '2,310', 90], ['Reservations', '412', 380], ['Occupancy', '81%', 670]].map(([l, v, x]) => `<div class="mc" style="left:${x}px;top:1300px"><div class="lbl" style="font-size:28px">${l}</div><div class="v" data-v="${v}">${v}</div></div>`).join('')}
+</div>`);
+show(D, 6.88, 9.3);
+const wd = $('#wd', D);
+tl.fromTo(wd, { rotationX: 30, rotationY: -26, rotationZ: 6, z: -300, y: 200 }, { rotationX: 14, rotationY: -8, rotationZ: 2, z: -60, y: 60, duration: 1.0, ease: 'power2.out' }, 6.88);
+tl.to(wd, { rotationX: 20, rotationY: 8, rotationZ: -2, z: 0, y: -170, duration: 1.4, ease: 'sine.inOut' }, 7.88);
+$$('.kc', D).forEach((c, i) => { pop(c, 6.9 + i * .1, { s0: 2.2, z0: 600, d: .55, ease: 'back.out(1.3)' }); R.sfx(6.9 + i * .1, 'pop', .5); });
+pop($('#live', D), 7.3, { z0: 0, y: -20, d: .4 });
+tl.fromTo($('.mlab', D), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .35, ease: 'back.out(2)' }, 7.4);
+$$('.mc', D).forEach((c, i) => { pop(c, 7.6 + i * .14, { rx: -80, z0: 0, y: 140, d: .6 }); R.sfx(7.6 + i * .14, 'pop', .55);
+  const v = $('.v', c), tgt = +v.dataset.v.replace(/[^0-9]/g, ''), suf = v.dataset.v.includes('%') ? '%' : ''; count(v, 7.65 + i * .14, .8, 0, tgt, { suf }); });
+vo(7.35, 14); R.sfx(6.88, 'whoosh', .8);
+
+/* =================== 9.0 - 11.7  cube turn to the chart: "Busy days. Clear patterns." =================== */
+// November 2026 (1 Nov = Sunday): daily guests with Friday/Saturday peaks, summing to 2,310
+const base = [60, 58, 62, 66, 70, 104, 112, 58, 60, 64, 68, 72, 108, 116, 60, 62, 66, 70, 74, 110, 118, 62, 64, 68, 72, 76, 112, 120, 66, 0];
+const sum0 = base.reduce((a, b) => a + b, 0); base[29] = 2310 - sum0;  // day 30 closes the month on the exact total
+const C = sc('bg-w sc3d', `<div class="world" id="wc">
+  <div class="head c-d" style="top:250px;font-size:104px"><span class="h1">Busy days.</span><br><span class="h2" style="color:#F07A3F">Clear patterns.</span></div>
+  <div class="card" style="left:70px;top:700px;width:940px;height:760px;padding:40px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:44px;font-weight:900">Guests · November 2026</span><span class="lbl">2,310 total</span></div>
+    <div id="bars" style="position:absolute;left:40px;right:40px;bottom:120px;height:440px;display:flex;align-items:flex-end;gap:7px">
+      ${base.map((g, i) => { const wd2 = (i + 0) % 7; const wk = wd2 === 5 || wd2 === 6; return `<b data-wk="${wk ? 1 : 0}" style="flex:1;height:${g / 130 * 100}%;border-radius:8px 8px 3px 3px;background:${wk ? '#F07A3F' : '#E2DFDA'};transform-origin:50% 100%"></b>`; }).join('')}</div>
+    <svg id="ln" style="position:absolute;left:40px;bottom:120px" width="860" height="440" viewBox="0 0 860 440"><path id="lnp" fill="none" stroke="#141416" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div style="position:absolute;left:40px;right:40px;bottom:60px;display:flex;justify-content:space-between" class="lbl"><span>1 Nov</span><span>15 Nov</span><span>30 Nov</span></div></div></div>`);
+show(C, 9.0, 12.0);
+// cube: dashboard turns away, chart turns in
+tl.to(D, { rotationY: -90, transformOrigin: '50% 50% -540px', duration: .45, ease: 'power2.in' }, 9.0);
+tl.fromTo(C, { rotationY: 90, transformOrigin: '50% 50% -540px' }, { rotationY: 0, duration: .45, ease: 'power2.out' }, 9.2);
+tl.fromTo($('#wc', C), { rotationX: 18, rotationY: 14 }, { rotationX: 4, rotationY: -4, duration: 2.7, ease: 'sine.inOut' }, 9.2);
+tl.fromTo($('.h1', C), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3, ease: 'back.out(2)' }, 9.3);
+tl.fromTo($('.h2', C), { opacity: 0, y: 40, display: 'inline-block' }, { opacity: 1, y: 0, duration: .3, ease: 'back.out(2)' }, 10.53);
+$$('#bars b', C).forEach((b, i) => tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: .45, ease: 'back.out(1.6)' }, 9.45 + i * .035));
+$$('#bars b', C).forEach((b) => { if (b.dataset.wk === '1') tl.fromTo(b, { boxShadow: '0 0 0 rgba(240,122,63,0)' }, { boxShadow: '0 0 26px rgba(240,122,63,.7)', duration: .3, yoyo: true, repeat: 1 }, 10.55); });
+const pts = base.map((g, i) => [i * (860 / 29.6) + 14, 440 - g / 130 * 440 - 30]);
+const lp = $('#lnp', C); lp.setAttribute('d', 'M' + pts.map((p) => p.join(' ')).join(' L'));
+const lpl = lp.getTotalLength();
+R.at((t) => { const k = RV.easeInOut((t - 9.9) / 1.3); lp.style.strokeDasharray = `${lpl * k} ${lpl}`; });
+vo(9.3, 15); R.sfx(9.0, 'whoosh', 1); R.sfx(9.9, 'sweep', .6); for (let i = 0; i < 10; i++) R.sfx(9.45 + i * .1, 'tick', .25);
+
+/* =================== 11.8 - 15.0  blinds to orange: "Cash, card, tips. All in one place." =================== */
+const BL = UI.el(`<div style="position:absolute;inset:0;pointer-events:none">${Array.from({ length: 6 }, (_, i) => `<div class="sb" style="top:${i * 320}px;width:1080px;background:#F07A3F;height:322px"></div>`).join('')}</div>`, $('#fx'));
+$$('.sb', BL).forEach((b, i) => { tl.set(b, { x: i % 2 ? 1100 : -1100 }, 0); tl.to(b, { x: 0, duration: .32, ease: 'power3.inOut' }, 11.55 + i * .03); tl.set(b, { x: 2000 }, 12.0); });
+R.sfx(11.55, 'whoosh', .9);
+const M = sc('bg-o sc3d', `<div class="world" id="wm">
+  <div style="position:absolute;left:0;right:0;top:250px;text-align:center;color:#fff"><div class="lbl" style="color:rgba(255,255,255,.85);font-size:44px">Revenue · November</div>
+    <div id="mrev" class="big" style="font-size:200px;letter-spacing:-10px;line-height:1.05">€0</div></div>
+  <div class="card" id="cash" style="left:90px;top:640px;width:900px;padding:34px 40px">
+    <div style="display:flex;justify-content:space-between;font-size:40px;font-weight:800"><span>Cash</span><span id="vcash">€21,300</span></div><div class="hb" style="margin-top:18px;background:#EFEDEA"><div class="hb" id="bcash" style="width:31%;background:#141416"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:40px;font-weight:800;margin-top:30px"><span>Card</span><span id="vcard">€47,150</span></div><div class="hb" style="margin-top:18px;background:#EFEDEA"><div class="hb" id="bcard" style="width:69%;background:#F07A3F"></div></div></div>
+  <div class="card" id="tips" style="left:90px;top:1150px;width:430px;padding:34px;background:#34D07F;color:#0F0F11"><div style="font-size:34px;font-weight:800">Tips</div><div class="big" style="font-size:96px;margin-top:10px">€2,940</div></div>
+  <div class="card" id="pg" style="left:560px;top:1150px;width:430px;padding:34px"><div style="font-size:34px;font-weight:800">Per guest</div><div class="big" style="font-size:96px;margin-top:10px">€29.63</div></div>
+  <div class="head c-w" id="aio" style="top:1560px;font-size:92px">All in one place.</div></div>`);
+show(M, 11.75, 15.15);
+tl.fromTo($('#wm', M), { rotationX: 10, rotationY: -12, z: -60 }, { rotationX: 2, rotationY: 6, z: 0, duration: 3.4, ease: 'sine.inOut' }, 11.75);
+count($('#mrev', M), 11.8, .9, 0, 68450, { pre: '€' });
+pop($('#cash', M), 11.85, { rx: -60, z0: -300, d: .6 });
+tl.fromTo($('#bcash', M), { width: '0%' }, { width: '31%', duration: .5, ease: 'power3.out' }, 11.95);
+tl.fromTo($('#bcard', M), { width: '0%' }, { width: '69%', duration: .6, ease: 'power3.out' }, 12.55);
+tl.fromTo($('#vcard', M), { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .3 }, 12.55);
+pop($('#tips', M), 13.25, { s0: .3, z0: 300, rz: -10, d: .6, ease: 'back.out(2.2)' });
+pop($('#pg', M), 13.5, { s0: .3, z0: 300, rz: 10, d: .6, ease: 'back.out(2.2)' });
+slam($('#aio', M), 13.95, 'up');
+vo(11.85, 16); R.sfx(11.85, 'cash', .6); R.sfx(12.55, 'pop', .7); R.sfx(13.25, 'pop', .8); R.sfx(13.5, 'pop', .7); R.sfx(13.95, 'hit', .6);
+
+/* =================== 15.1 - 17.4  whip to the result =================== */
+const RS = sc('bg-d sc3d', `<div class="glow" style="top:56%"></div><div class="world" id="wr">
+  <div class="head c-w" style="top:260px;font-size:104px"><span class="r1">Your result,</span><br><span class="r2" style="color:#F07A3F">at a glance.</span></div>
+  <div class="card dark" id="rc" style="left:110px;top:760px;width:860px;padding:50px 54px">
+    <div class="lbl" style="font-size:38px">Income – Expenses · November</div>
+    <div style="display:flex;align-items:center;gap:30px;margin-top:24px"><span id="res" class="big" style="font-size:140px;letter-spacing:-7px;color:#fff;line-height:1">€0</span>
+      <span id="arr" style="width:110px;height:110px;border-radius:34px;flex:none;background:#34D07F;display:grid;place-items:center">${svg('up', 80, '#0F0F11', 3)}</span></div>
+    <div style="display:flex;gap:20px;margin-top:34px"><span class="chip" style="background:#26262C;color:#fff">€68,450 income</span><span class="chip" style="background:#26262C;color:#fff">€19,800 costs</span></div></div></div>`);
+show(RS, 15.12, 17.45);
+tl.to(M, { x: -1200, filter: 'blur(20px)', duration: .25, ease: 'power3.in' }, 14.95);
+tl.fromTo($('#wr', RS), { x: 1200, rotationY: -30 }, { x: 0, rotationY: -6, duration: .45, ease: 'power3.out' }, 15.12);
+tl.to($('#wr', RS), { rotationY: 6, rotationX: 4, duration: 1.9, ease: 'none' }, 15.57);
+tl.fromTo($('.r1', RS), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3 }, 15.25);
+tl.fromTo($('.r2', RS), { opacity: 0, y: 40, display: 'inline-block' }, { opacity: 1, y: 0, duration: .3, ease: 'back.out(2)' }, 16.3);
+count($('#res', RS), 15.5, 1.1, 0, 48650, { pre: '€' });
+tl.fromTo($('#arr', RS), { y: 120, opacity: 0, scale: .4 }, { y: 0, opacity: 1, scale: 1, duration: .5, ease: 'back.out(2.6)' }, 16.55);
+tl.fromTo($('#rc', RS), { boxShadow: '0 0 0 rgba(52,208,127,0)' }, { boxShadow: '0 0 120px rgba(52,208,127,.35)', duration: .6 }, 16.55);
+vo(15.3, 17); R.sfx(14.95, 'whoosh', 1); R.sfx(15.5, 'rise', .8); R.sfx(16.6, 'cash', 1);
+for (let i = 0; i < 8; i++) R.sfx(15.5 + i * .13, 'tick', .3);
+
+/* =================== end card =================== */
+tl.to(RS, { scale: 1.5, opacity: 0, duration: .3, ease: 'power3.in' }, 17.25);
+endcard(17.45);
+R.finish();
+</script>
+</body></html>

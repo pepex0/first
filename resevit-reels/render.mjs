@@ -27,6 +27,7 @@ async function openPage() {
 const page0 = await openPage();
 const duration = await page0.evaluate(() => window.__duration);
 const sfx = await page0.evaluate(() => window.__sfx);
+const vo = await page0.evaluate(() => window.__vo || null);
 
 if (stills) {
   // contact sheet stills for checking
@@ -39,7 +40,7 @@ if (stills) {
   process.exit(0);
 }
 
-fs.writeFileSync(out.replace(/\.mp4$/, '.sfx.json'), JSON.stringify({ duration, sfx }, null, 1));
+fs.writeFileSync(out.replace(/\.mp4$/, '.sfx.json'), JSON.stringify({ duration, sfx, vo }, null, 1));
 const total = Math.round(duration * 30);
 const chunk = Math.ceil(total / workers);
 const t0 = Date.now();

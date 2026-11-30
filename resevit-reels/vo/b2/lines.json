@@ -1,0 +1,544 @@
+[
+ {
+  "i": 0,
+  "t": "Empty tables?",
+  "start": 0,
+  "on": 0.1,
+  "off": 1.01,
+  "speech": 0.91,
+  "groups": [
+   [
+    0.0,
+    0.89
+   ]
+  ]
+ },
+ {
+  "i": 1,
+  "t": "Not for long.",
+  "start": 1.149388,
+  "on": 0.05,
+  "off": 0.97,
+  "speech": 0.92,
+  "groups": [
+   [
+    0.01,
+    0.9
+   ]
+  ]
+ },
+ {
+  "i": 2,
+  "t": "New booking. Meyer family, four guests.",
+  "start": 2.45551,
+  "on": 0.08,
+  "off": 3.03,
+  "speech": 2.95,
+  "groups": [
+   [
+    0.0,
+    0.63
+   ],
+   [
+    1.04,
+    1.76
+   ],
+   [
+    2.25,
+    2.93
+   ]
+  ]
+ },
+ {
+  "i": 3,
+  "t": "Drag. Drop. Booked.",
+  "start": 5.694694,
+  "on": 0.07,
+  "off": 2.27,
+  "speech": 2.2,
+  "groups": [
+   [
+    0.01,
+    0.43
+   ],
+   [
+    0.88,
+    1.34
+   ],
+   [
+    1.75,
+    2.18
+   ]
+  ]
+ },
+ {
+  "i": 4,
+  "t": "In three seconds.",
+  "start": 8.124082,
+  "on": 0.1,
+  "off": 1.32,
+  "speech": 1.22,
+  "groups": [
+   [
+    0.0,
+    0.2
+   ],
+   [
+    0.33,
+    1.2
+   ]
+  ]
+ },
+ {
+  "i": 5,
+  "t": "Three rooms. One view.",
+  "start": 9.613061,
+  "on": 0.1,
+  "off": 2.07,
+  "speech": 1.97,
+  "groups": [
+   [
+    0.03,
+    0.82
+   ],
+   [
+    1.23,
+    1.96
+   ]
+  ]
+ },
+ {
+  "i": 6,
+  "t": "412 reservations this month.",
+  "start": 11.885714,
+  "on": 0.15,
+  "off": 2.36,
+  "speech": 2.21,
+  "groups": [
+   [
+    0.0,
+    2.14
+   ]
+  ]
+ },
+ {
+  "i": 7,
+  "t": "And almost no no-shows.",
+  "start": 14.471837,
+  "on": 0.1,
+  "off": 2.2,
+  "speech": 2.1,
+  "groups": [
+   [
+    0.0,
+    2.08
+   ]
+  ]
+ },
+ {
+  "i": 8,
+  "t": "How's your restaurant doing today?",
+  "start": 16.901224,
+  "on": 0.04,
+  "off": 1.53,
+  "speech": 1.49,
+  "groups": [
+   [
+    0.0,
+    1.48
+   ]
+  ]
+ },
+ {
+  "i": 9,
+  "t": "Know it in one second.",
+  "start": 18.625306,
+  "on": 0.06,
+  "off": 1.45,
+  "speech": 1.39,
+  "groups": [
+   [
+    0.0,
+    1.38
+   ]
+  ]
+ },
+ {
+  "i": 10,
+  "t": "Revenue.",
+  "start": 20.349388,
+  "on": 0.06,
+  "off": 0.69,
+  "speech": 0.63,
+  "groups": [
+   [
+    0.0,
+    0.62
+   ]
+  ]
+ },
+ {
+  "i": 11,
+  "t": "Staff costs.",
+  "start": 21.185306,
+  "on": 0.08,
+  "off": 1.14,
+  "speech": 1.06,
+  "groups": [
+   [
+    0.01,
+    1.04
+   ]
+  ]
+ },
+ {
+  "i": 12,
+  "t": "Guests.",
+  "start": 22.491429,
+  "on": 0.06,
+  "off": 0.74,
+  "speech": 0.68,
+  "groups": [
+   [
+    0.0,
+    0.65
+   ]
+  ]
+ },
+ {
+  "i": 13,
+  "t": "Occupancy.",
+  "start": 23.405714,
+  "on": 0.11,
+  "off": 0.88,
+  "speech": 0.77,
+  "groups": [
+   [
+    0.0,
+    0.76
+   ]
+  ]
+ },
+ {
+  "i": 14,
+  "t": "The whole month, too.",
+  "start": 24.476735,
+  "on": 0.07,
+  "off": 1.61,
+  "speech": 1.54,
+  "groups": [
+   [
+    0.0,
+    0.97
+   ],
+   [
+    1.12,
+    1.52
+   ]
+  ]
+ },
+ {
+  "i": 15,
+  "t": "Busy days. Clear patterns.",
+  "start": 26.279184,
+  "on": 0.06,
+  "off": 2.4,
+  "speech": 2.34,
+  "groups": [
+   [
+    0.0,
+    0.88
+   ],
+   [
+    1.35,
+    2.33
+   ]
+  ]
+ },
+ {
+  "i": 16,
+  "t": "Cash, card, tips. All in one place.",
+  "start": 28.865306,
+  "on": 0.06,
+  "off": 3.35,
+  "speech": 3.29,
+  "groups": [
+   [
+    0.0,
+    0.48
+   ],
+   [
+    0.78,
+    1.17
+   ],
+   [
+    1.52,
+    1.95
+   ],
+   [
+    2.31,
+    3.27
+   ]
+  ]
+ },
+ {
+  "i": 17,
+  "t": "Your result, at a glance.",
+  "start": 32.417959,
+  "on": 0.1,
+  "off": 1.9,
+  "speech": 1.8,
+  "groups": [
+   [
+    0.0,
+    0.67
+   ],
+   [
+    1.11,
+    1.79
+   ]
+  ]
+ },
+ {
+  "i": 18,
+  "t": "Drowning in paperwork?",
+  "start": 34.533878,
+  "on": 0.08,
+  "off": 1.41,
+  "speech": 1.33,
+  "groups": [
+   [
+    0.0,
+    1.3
+   ]
+  ]
+ },
+ {
+  "i": 19,
+  "t": "Scan it.",
+  "start": 36.179592,
+  "on": 0.08,
+  "off": 0.66,
+  "speech": 0.58,
+  "groups": [
+   [
+    0.0,
+    0.55
+   ]
+  ]
+ },
+ {
+  "i": 20,
+  "t": "The AI reads it.",
+  "start": 37.01551,
+  "on": 0.06,
+  "off": 1.35,
+  "speech": 1.29,
+  "groups": [
+   [
+    0.0,
+    1.26
+   ]
+  ]
+ },
+ {
+  "i": 21,
+  "t": "Filed in seconds.",
+  "start": 38.582857,
+  "on": 0.08,
+  "off": 1.5,
+  "speech": 1.42,
+  "groups": [
+   [
+    0.06,
+    1.41
+   ]
+  ]
+ },
+ {
+  "i": 22,
+  "t": "No gaps. Every day closed.",
+  "start": 40.306939,
+  "on": 0.05,
+  "off": 2.45,
+  "speech": 2.4,
+  "groups": [
+   [
+    0.0,
+    0.76
+   ],
+   [
+    1.12,
+    2.38
+   ]
+  ]
+ },
+ {
+  "i": 23,
+  "t": "Payslips? Sorted automatically.",
+  "start": 42.997551,
+  "on": 0.1,
+  "off": 2.43,
+  "speech": 2.33,
+  "groups": [
+   [
+    0.0,
+    0.57
+   ],
+   [
+    0.93,
+    1.42
+   ],
+   [
+    1.55,
+    2.31
+   ]
+  ]
+ },
+ {
+  "i": 24,
+  "t": "Your accountant will love you.",
+  "start": 45.583673,
+  "on": 0.08,
+  "off": 2.02,
+  "speech": 1.94,
+  "groups": [
+   [
+    0.0,
+    1.93
+   ]
+  ]
+ },
+ {
+  "i": 25,
+  "t": "Shift planning by WhatsApp and Excel?",
+  "start": 47.777959,
+  "on": 0.08,
+  "off": 2.37,
+  "speech": 2.29,
+  "groups": [
+   [
+    0.0,
+    2.28
+   ]
+  ]
+ },
+ {
+  "i": 26,
+  "t": "Not anymore.",
+  "start": 50.364082,
+  "on": 0.08,
+  "off": 0.94,
+  "speech": 0.86,
+  "groups": [
+   [
+    0.01,
+    0.84
+   ]
+  ]
+ },
+ {
+  "i": 27,
+  "t": "Plan the week in seconds.",
+  "start": 51.670204,
+  "on": 0.08,
+  "off": 1.74,
+  "speech": 1.66,
+  "groups": [
+   [
+    0.0,
+    1.64
+   ]
+  ]
+ },
+ {
+  "i": 28,
+  "t": "Clock in with a PIN.",
+  "start": 53.629388,
+  "on": 0.06,
+  "off": 1.33,
+  "speech": 1.27,
+  "groups": [
+   [
+    0.01,
+    1.24
+   ]
+  ]
+ },
+ {
+  "i": 29,
+  "t": "Every hour counted.",
+  "start": 55.275102,
+  "on": 0.07,
+  "off": 1.68,
+  "speech": 1.61,
+  "groups": [
+   [
+    0.0,
+    0.41
+   ],
+   [
+    0.55,
+    1.59
+   ]
+  ]
+ },
+ {
+  "i": 30,
+  "t": "Sick note? Covered.",
+  "start": 57.312653,
+  "on": 0.08,
+  "off": 1.58,
+  "speech": 1.5,
+  "groups": [
+   [
+    0.0,
+    0.56
+   ],
+   [
+    1.06,
+    1.46
+   ]
+  ]
+ },
+ {
+  "i": 31,
+  "t": "Your whole team, in one place.",
+  "start": 59.115102,
+  "on": 0.08,
+  "off": 2.29,
+  "speech": 2.21,
+  "groups": [
+   [
+    0.01,
+    0.92
+   ],
+   [
+    1.2,
+    2.19
+   ]
+  ]
+ },
+ {
+  "i": 32,
+  "t": "Resev.it. Your restaurant. One app.",
+  "start": 61.622857,
+  "on": 0.07,
+  "off": 3.48,
+  "speech": 3.41,
+  "groups": [
+   [
+    0.0,
+    1.13
+   ],
+   [
+    1.59,
+    2.32
+   ],
+   [
+    2.78,
+    3.3
+   ]
+  ]
+ }
+]
