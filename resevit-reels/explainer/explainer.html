@@ -54,11 +54,11 @@ const { $, $$ } = RV;
 document.body.innerHTML = '<div id="frame"><div id="shake"><div id="stage"></div></div><div id="fx"></div></div>';
 
 /* ---------------- voice-over timeline: every scene is timed to these onsets ---------------- */
-const SPEECH = [3.01, 4.12, 3.57, 3.49, 5.77, 2.63, .86, 4.01, 2.90, 3.82, 4.95, .69, 2.52, 6.62, 4.96, 1.39, 5.08, 5.35, 3.53, 1.56, 6.14, 2.18, 3.36, 3.44];
+const SPEECH = [3.01, 4.12, 3.23, 6.36, 5.77, 2.63, .86, 4.01, 2.90, 3.82, 4.95, .69, 2.52, 6.62, 4.96, 1.39, 5.08, 5.35, 3.53, 1.56, 6.14, 2.18, 3.36, 3.44];
 const GAP = [.6, .5, 1.2, 1.4, 1.4, 1.0, 1.4, .8, 1.6, 1.2, 1.2, 1.8, .8, 1.0, 1.6, 1.8, .8, 1.4, 1.4, 1.8, .8, 1.4, 1.8, 1.4];
-const GROUPS = [[0], [0, .85, 1.8, 2.57, 3.47], [0, 1.65], [0, .99, 1.91], [0, .78, 1.7, 4.05], [0, 1.33], [0], [0], [0, .94], [0, 1.06], [0, 2.37], [0], [0], [0, 1.01, 3.79], [0, 1.92, 3.57],
+const GROUPS = [[0], [0, .85, 1.8, 2.57, 3.47], [0, 1.27], [0, 2.61, 4.44, 5.39], [0, .78, 1.7, 4.05], [0, 1.33], [0], [0], [0, .94], [0, 1.06], [0, 2.37], [0], [0], [0, 1.01, 3.79], [0, 1.92, 3.57],
   [0, .75], [0, .71, 1.48, 3.69, 4.38], [0, 1.49], [0], [0], [0, 2.12, 4.14], [0, 1.2], [0, 1.11, 2.16], [0, .89, 1.58, 2.81]];
-const TEXT = ["Running a restaurant means doing ten jobs at once.", "Calls. Messages. Orders. Shifts. Paperwork.", "Resev.it starts with a beautiful website for your restaurant.", "But behind it, there's a complete app that runs everything.",
+const TEXT = ["Running a restaurant means doing ten jobs at once.", "Calls. Messages. Orders. Shifts. Paperwork.", "It all starts with a beautiful website for your restaurant.", "Your website connects to Resev.it, the app that runs your restaurant. Two products, working as one.",
   "Bookings, the chatbot, the AI phone assistant and your ads all flow into one place.", "Let's see what that means for everyone in your restaurant.", "Your guests.", "They find you through your ads, and book a table on your website in seconds.",
   "Late at night, the chatbot answers their questions.", "And when they call, the AI assistant picks up and takes the reservation.", "Every booking is confirmed automatically, so no-shows drop to almost zero.", "Your team.",
   "Every waiter has their own area in the app.", "Pick the table, tap the drinks and dishes from your menu with photos, and the tickets print right in the kitchen and at the bar.", "Shifts are planned in seconds, staff clock in with a PIN, and sick days are covered.",
@@ -69,7 +69,7 @@ const G = (i, k) => T[i] + GROUPS[i][k];
 const END = T[23] + SPEECH[23] + 2.6;
 const R = RV.Reel({ duration: +END.toFixed(2) });
 const { tl, sc, show, slam, out, pop, svg, tileI, hand, tap, count, vo } = V4(R);
-T.forEach((t, i) => vo(t, i, 1.0, 'vo/b4'));
+T.forEach((t, i) => (i === 2 || i === 3) ? vo(t, i - 2, 1.0, 'vo/b5') : vo(t, i, 1.0, 'vo/b4'));
 const IMG = (n) => `../assets/food/${n}.jpg`;
 const W = 1920, HH = 1080;
 
@@ -109,28 +109,40 @@ JOBS.forEach((k, i) => { const a = -Math.PI / 2 + i * Math.PI * 2 / 10, x = 1480
   R.sfx(t0, 'hit', .7); R.sfx(t0, 'whoosh', .3);
 });
 
-/* =================== 1  THE WEBSITE ... and the app behind it =================== */
+/* =================== 1  YOUR WEBSITE + RESEV.IT: two products that connect =================== */
 const B = sc('bg-d sc3d', `<div class="glow" style="opacity:.55"></div><div class="world" id="wb"></div>`);
 show(B, T[2] - .3, T[4] - .45);
 const wb = $('#wb', B);
-head(B, '<span style="color:#F07A3F">Resev.it</span> starts with<br>a beautiful website.', 110, 120, 66, T[2]);
+const hB1 = head(B, 'It all starts with<br>a <span style="color:#F07A3F">beautiful website.</span>', 110, 110, 66, T[2]);
 const BR = browser(wb, 580, 250, 1220, 680, 'elsanto-calpe.com', `<div id="scroll" style="position:absolute;left:0;right:0;top:0;height:1400px">${siteHome}</div>`);
 tl.fromTo(BR, { z: -700, rotationY: -28, rotationX: 10, opacity: 0 }, { z: 0, rotationY: -10, rotationX: 4, opacity: 1, duration: .8, ease: 'power3.out' }, T[2] - .2);
 tl.to(BR, { rotationY: -4, rotationX: 2, duration: T[3] - T[2], ease: 'sine.inOut' }, T[2] + .6);
-tl.to($('#scroll', B), { y: -560, duration: 1.6, ease: 'power2.inOut' }, G(2, 1) + .2);
-R.sfx(T[2] - .2, 'whoosh', .7); R.sfx(G(2, 1) + .2, 'sweep', .4);
-// "But behind it..." the website turns around: the app is on its back
-const back = UI.el(`<div style="position:absolute;left:580px;top:250px;width:1220px;height:680px;border-radius:26px;background:#141417;border:2px solid #2C2C33;transform:rotateY(180deg);backface-visibility:hidden;overflow:hidden;transform-style:preserve-3d">
-  <div style="position:absolute;left:60px;top:60px;font-size:30px;font-weight:800;color:#9A9AA3">Resev.it · El Santo</div>
-  ${[['Reservations', '412', 'cal'], ['Guests today', '118', 'users'], ['Inbox', '41 new', 'ms'], ['Revenue today', '€3,420', 'euro'], ['Shifts', '8 staff', 'clock'], ['Ads', '102 bookings', 'up']].map(([l, v, ic], i) =>
-    `<div class="kp bk" style="left:${50 + (i % 3) * 380}px;top:${120 + Math.floor(i / 3) * 260}px;width:350px;height:235px"><div style="display:flex;align-items:center;gap:14px;font-size:26px;font-weight:700;color:#9A9AA3">${tileI(ic, 56, '#2A2A30')} ${l}</div><div class="v" style="font-size:56px;white-space:nowrap">${v}</div></div>`).join('')}</div>`, wb);
-BR.style.backfaceVisibility = 'hidden';
-tl.to([BR, back], { rotationY: '+=180', duration: .9, ease: 'power3.inOut' }, T[3] - .1);
-tl.set(back, { rotationY: 180 }, 0);
-$$('.bk', back).forEach((k, i) => pop(k, T[3] + .7 + i * .08, { z0: 120, d: .45 }));
-const h2 = head(B, 'And behind it,<br>a complete <span style="color:#F07A3F">app.</span>', 110, 120, 66, G(3, 1));
-tl.set(B.querySelectorAll('.H')[0], { opacity: 0 }, G(3, 1) - .05);
-R.sfx(T[3] - .1, 'whoosh', .9);
+tl.to($('#scroll', B), { y: -560, duration: 1.6, ease: 'power2.inOut' }, G(2, 1) + .1);
+R.sfx(T[2] - .2, 'whoosh', .7); R.sfx(G(2, 1) + .1, 'sweep', .4);
+// "Your website connects to Resev.it": the site steps left, the Resev.it app arrives on the right, a live link joins them
+tl.to(BR, { x: -620, y: -40, scale: .55, rotationY: 6, rotationX: 0, duration: .8, ease: 'power3.inOut' }, T[3] - .2);
+tl.to(hB1, { opacity: 0, y: -30, duration: .25 }, T[3] - .2);
+const lblW = UI.el(`<div class="chip" style="position:absolute;left:240px;top:770px;background:#1B1B1F;border:2px solid #34343C;color:#fff;font-size:32px;padding:14px 28px">${svg('grid', 34, '#fff', 2.4)} Your website</div>`, B);
+const APP = UI.el(`<div style="position:absolute;left:1180px;top:200px;width:640px;height:640px;border-radius:56px;background:#141417;border:2px solid #2C2C33;box-shadow:0 0 140px rgba(240,122,63,.25), 0 60px 120px rgba(0,0,0,.5);padding:40px">
+  <div style="display:flex;align-items:center;gap:18px">${RV.LOGO(70)}<span style="font-size:44px;font-weight:900;color:#fff">Resev.it</span><span class="chip" style="margin-left:auto;background:#1E3A2B;color:#34D07F;font-size:22px">app</span></div>
+  ${[['Reservations', '412', 'cal'], ['Inbox', '41 new', 'ms'], ['Revenue today', '€3,420', 'euro'], ['Shifts', '8 staff', 'clock']].map(([l, v, ic], i) =>
+    `<div class="kp ak" style="left:${40 + (i % 2) * 290}px;top:${150 + Math.floor(i / 2) * 230}px;width:270px;height:210px;padding:24px"><div style="display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;color:#9A9AA3">${tileI(ic, 46, '#2A2A30')} ${l}</div><div class="v" style="font-size:52px;white-space:nowrap">${v}</div></div>`).join('')}</div>`, B);
+tl.set([APP, lblW], { opacity: 0 }, 0);
+pop(APP, T[3] + .2, { z0: -500, x: 120, y: 0, d: .65, ease: 'back.out(1.4)' });
+$$('.ak', APP).forEach((k, i) => pop(k, T[3] + .6 + i * .08, { z0: 100, d: .4 }));
+pop(lblW, T[3] + .5, { z0: 0, y: 30, d: .4 });
+R.sfx(T[3] + .2, 'whoosh', .8); R.sfx(T[3] + .6, 'pop', .5);
+// the connection: a glowing cable with data pulses flowing both ways + a "connected" badge
+const link = UI.el(`<svg style="position:absolute;inset:0;pointer-events:none" width="1920" height="1080"><path id="lk" d="M 915 550 C 1010 550, 1080 520, 1180 520" fill="none" stroke="#F07A3F" stroke-width="8" stroke-linecap="round"/></svg>`, B);
+const lk = $('#lk', link), lkL = lk.getTotalLength();
+R.at((t) => { const k = RV.easeInOut((t - (T[3] + 1.0)) / .7); lk.style.strokeDasharray = `${lkL * k} ${lkL}`; });
+const pulses = Array.from({ length: 6 }, (_, j) => UI.el(`<i style="position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:${j % 2 ? '#34D07F' : '#fff'};box-shadow:0 0 20px ${j % 2 ? '#34D07F' : '#F07A3F'};opacity:0"></i>`, B));
+R.at((t) => { pulses.forEach((d, j) => { const u = t - (T[3] + 1.7) - j * .25; if (u < 0 || t > T[4] - .45) { d.style.opacity = 0; return; } let f = (u % 1.5) / 1.5; if (j % 2) f = 1 - f;
+  const q = lk.getPointAtLength(lkL * f); d.style.opacity = 1; d.style.transform = `translate(${q.x}px,${q.y}px)`; }); });
+const badge = UI.el(`<div class="chip" style="position:absolute;left:960px;top:440px;background:#F07A3F;color:#fff;font-size:28px;padding:12px 24px">${svg('check', 30, '#fff', 3)} Connected</div>`, B);
+tl.set(badge, { opacity: 0 }, 0); pop(badge, T[3] + 1.6, { s0: .4, z0: 0, y: 20, d: .45, ease: 'back.out(2.4)' });
+R.sfx(T[3] + 1.0, 'sweep', .5); R.sfx(T[3] + 1.6, 'ping', .8);
+head(B, 'Two products.<br><span style="color:#F07A3F">Working as one.</span>', 110, 110, 70, G(3, 2));
 
 /* =================== 2  EVERYTHING FLOWS INTO ONE APP =================== */
 const C = sc('bg-d', `<div class="glow" style="left:70%;opacity:.5"></div>

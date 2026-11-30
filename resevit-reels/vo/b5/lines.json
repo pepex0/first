@@ -1,0 +1,46 @@
+[
+ {
+  "i": 0,
+  "t": "It all starts with a beautiful website for your restaurant.",
+  "start": 0,
+  "on": 0.08,
+  "off": 3.31,
+  "speech": 3.23,
+  "groups": [
+   [
+    0.0,
+    1.14
+   ],
+   [
+    1.27,
+    3.13
+   ]
+  ]
+ },
+ {
+  "i": 1,
+  "t": "Your website connects to Resev.it, the app that runs your restaurant. Two products, working as one.",
+  "start": 3.474286,
+  "on": 0.09,
+  "off": 6.45,
+  "speech": 6.36,
+  "groups": [
+   [
+    0.0,
+    2.31
+   ],
+   [
+    2.61,
+    3.97
+   ],
+   [
+    4.44,
+    5.18
+   ],
+   [
+    5.39,
+    6.31
+   ]
+  ]
+ }
+]
