@@ -1,0 +1,126 @@
+[
+ {
+  "i": 0,
+  "t": "Still taking orders on paper?",
+  "start": 0,
+  "on": 0.06,
+  "off": 1.79,
+  "speech": 1.73,
+  "groups": [
+   [
+    0.01,
+    1.72
+   ]
+  ]
+ },
+ {
+  "i": 1,
+  "t": "Scan your whole menu.",
+  "start": 1.959184,
+  "on": 0.07,
+  "off": 1.52,
+  "speech": 1.45,
+  "groups": [
+   [
+    0.01,
+    1.43
+   ]
+  ]
+ },
+ {
+  "i": 2,
+  "t": "Photos included.",
+  "start": 3.683265,
+  "on": 0.14,
+  "off": 1.16,
+  "speech": 1.02,
+  "groups": [
+   [
+    0.01,
+    0.99
+   ]
+  ]
+ },
+ {
+  "i": 3,
+  "t": "Your team takes orders in their own app.",
+  "start": 4.989388,
+  "on": 0.09,
+  "off": 2.4,
+  "speech": 2.31,
+  "groups": [
+   [
+    0.0,
+    2.12
+   ]
+  ]
+ },
+ {
+  "i": 4,
+  "t": "Pick the table.",
+  "start": 7.497143,
+  "on": 0.12,
+  "off": 0.89,
+  "speech": 0.77,
+  "groups": [
+   [
+    0.01,
+    0.75
+   ]
+  ]
+ },
+ {
+  "i": 5,
+  "t": "Drinks. Food. Send.",
+  "start": 8.568163,
+  "on": 0.05,
+  "off": 2.17,
+  "speech": 2.12,
+  "groups": [
+   [
+    0.0,
+    0.53
+   ],
+   [
+    0.93,
+    1.29
+   ],
+   [
+    1.72,
+    2.11
+   ]
+  ]
+ },
+ {
+  "i": 6,
+  "t": "The tickets print in the kitchen and at the bar.",
+  "start": 10.919184,
+  "on": 0.09,
+  "off": 2.61,
+  "speech": 2.52,
+  "groups": [
+   [
+    0.0,
+    2.51
+   ]
+  ]
+ },
+ {
+  "i": 7,
+  "t": "And the bill? Same thing.",
+  "start": 13.766531,
+  "on": 0.1,
+  "off": 1.66,
+  "speech": 1.56,
+  "groups": [
+   [
+    0.0,
+    0.56
+   ],
+   [
+    0.98,
+    1.55
+   ]
+  ]
+ }
+]

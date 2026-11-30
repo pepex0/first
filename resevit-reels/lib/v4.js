@@ -55,7 +55,7 @@
     };
     // voice-over cue: line i of the shared batch, spoken at t (speech onset)
     window.__vo = window.__vo || [];
-    const vo = (t, i, tempo = 1.05) => window.__vo.push({ i, t: +t.toFixed(3), tempo });
+    const vo = (t, i, tempo = 1.05, src = 'vo/b2') => window.__vo.push({ i, t: +t.toFixed(3), tempo, src });
     // shared end card, timed to "Resev.it. / Your restaurant. / One app." (line 32 of the batch)
     const endcard = (t0) => {
       const e = sc('bg-d', `<div class="glow" style="top:48%;opacity:.7"></div>
