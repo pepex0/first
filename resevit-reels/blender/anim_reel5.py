@@ -89,7 +89,8 @@ for i, (png, loc, rot) in enumerate([("sticky_a.png", (0.42, -0.6, -0.45), (4, -
 for k, (o, col, sz) in enumerate(props):
     t_in = 0.05 + k * 0.1
     end = tuple(o.location)
-    kf(o, "location", [(0, (end[0] * 0.3, end[1], end[2] + 1.8)), (t_in, (end[0] * 0.3, end[1], end[2] + 1.8)), (t_in + 0.45, end)], interp="BACK", easing="EASE_OUT")
+    side = (1.6 if end[0] >= 0 else -1.6, end[1], end[2] - 0.15)
+    kf(o, "location", [(0, side), (t_in, side), (t_in + 0.45, end)], interp="BACK", easing="EASE_OUT")
     noise(o, "location", 0.05, 2.2, 0.7, 1.45, index=0, blend=0.1)
     noise(o, "rotation_euler", 0.12, 2.0, 0.7, 1.45, index=1, blend=0.1)
     show_between(o, t_in, 1.46)
@@ -120,12 +121,12 @@ kf(clk, "scale", [(0, (0, 0, 0)), (7.65, (0, 0, 0)), (7.95, (1.2, 1.2, 1.2)), (8
 kf(clk, "rotation_euler", [(7.65, (0, 0, -60)), (8.1, (0, 0, 0)), (9.1, (0, 0, 8))], easing="EASE_OUT", deg=True)
 
 # ---------------------------------------------------------------- hours bar fills red -> green (9.5 - 12.8 s)
-track = rounded_box("BarTrack", 1.0, 0.09, 0.11, 0.045, candy(solid_gradient_material("TrackDark", "#2a2a30")), 10)
+track = rounded_box("BarTrack", 0.84, 0.09, 0.11, 0.045, candy(solid_gradient_material("TrackDark", "#2a2a30")), 10)
 track.location = (0, -0.95, -0.55)
 fills = []
 for nm, col in (("BarFillRed", "#FF5A5F"), ("BarFillGreen", "#2FCB7A")):
-    piv = bpy.data.objects.new(nm + "Pivot", None); sc.collection.objects.link(piv); piv.location = (-0.49, -0.955, -0.55)
-    f = rounded_box(nm, 0.98, 0.095, 0.096, 0.045, candy(solid_gradient_material(nm + "Mat", col)), 10); f.parent = piv; f.location = (0.49, 0, 0)
+    piv = bpy.data.objects.new(nm + "Pivot", None); sc.collection.objects.link(piv); piv.location = (-0.41, -0.955, -0.55)
+    f = rounded_box(nm, 0.82, 0.095, 0.096, 0.045, candy(solid_gradient_material(nm + "Mat", col)), 10); f.parent = piv; f.location = (0.41, 0, 0)
     fills.append(piv)
 kf(fills[0], "scale", [(0, (0.05, 1, 1)), (10.2, (0.05, 1, 1)), (11.15, (0.62, 1, 1))], easing="EASE_IN_OUT")
 kf(fills[1], "scale", [(11.15, (0.62, 1, 1)), (11.85, (1, 1, 1))], easing="EASE_OUT")
