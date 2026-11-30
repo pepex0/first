@@ -267,7 +267,8 @@ def main():
         s = cache[name] * c.get('gain', 1)
         add(fx, int(c['t'] * SR), s)
     fx = fx[:n]
-    bed = music(dur, key=key)
+    bpm = float(sys.argv[sys.argv.index('--bpm') + 1]) if '--bpm' in sys.argv else 115
+    bed = music(dur, bpm=bpm, key=key)
     mix = fx * .75 + bed * .55
     mix = np.tanh(mix * 1.2) / 1.2  # soft clip
     st = np.stack([mix, mix], 1)

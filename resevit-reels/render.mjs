@@ -12,11 +12,12 @@ const out = path.resolve(args[1]);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const stills = opt('--stills', null);
 const workers = +opt('--workers', 4);
+const scale = +opt('--scale', 1);
 fs.mkdirSync(path.dirname(out), { recursive: true });
 
 const browser = await chromium.launch();
 async function openPage() {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: scale });
   await page.goto('file://' + src);
   await page.waitForFunction(() => window.__ready === true);
   await page.evaluate(() => document.fonts.ready);

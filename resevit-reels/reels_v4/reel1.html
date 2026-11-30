@@ -1,0 +1,224 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Resev.it Reel 1 v4 · kinetic</title>
+<link rel="stylesheet" href="../lib/base.css">
+<style>
+  /* Kinetic-type style (reference: Jiwa+ / Gojek promos) in the Resev.it design system. 1080x1920 css, rendered at 2x = 4K. */
+  :root { --dark:#0F0F11; --ink:#141416; --orange:#F07A3F; --orange2:#FF9A5C; --white:#FFFFFF; --paper:#F6F5F3; }
+  body, #frame { background: var(--dark); }
+  .sc { position:absolute; inset:0; overflow:hidden; visibility:hidden; }
+  .bg-o { background: var(--orange); } .bg-d { background: var(--dark); } .bg-w { background: var(--paper); }
+  .word { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; font-weight:900; letter-spacing:-8px; line-height:.95; }
+  .w-xl { font-size:250px; } .w-l { font-size:190px; } .w-m { font-size:130px; letter-spacing:-5px; }
+  .c-w { color:#fff; } .c-d { color:var(--ink); } .c-o { color:var(--orange); }
+  .glow { position:absolute; left:50%; top:52%; width:1500px; height:1500px; transform:translate(-50%,-50%); background: radial-gradient(closest-side, rgba(240,122,63,.55), rgba(240,122,63,.12) 55%, transparent 75%); }
+  .phone { position:absolute; left:50%; top:50%; width:500px; height:1054px; margin-left:-250px; margin-top:-510px; border-radius:92px; padding:16px; background:linear-gradient(160deg,#3a3a40,#121215 60%);
+    box-shadow: 0 80px 160px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.08); }
+  .phone .scr { position:relative; width:100%; height:100%; border-radius:78px; overflow:hidden; background:#000; }
+  .phone .scr img { width:100%; height:100%; object-fit:cover; display:block; }
+  .phone .isl { position:absolute; left:50%; top:22px; width:150px; height:42px; margin-left:-75px; border-radius:24px; background:#000; z-index:3; }
+  .side { position:absolute; top:50%; font-size:62px; font-weight:800; letter-spacing:-1.5px; transform:translateY(-50%); }
+  .card { position:absolute; background:#fff; border-radius:44px; box-shadow:0 40px 90px rgba(20,20,22,.18), 0 6px 18px rgba(20,20,22,.08); color:var(--ink); }
+  .card.dark { background:#1B1B1F; color:#fff; box-shadow:0 40px 90px rgba(0,0,0,.45); border:1.5px solid #2C2C33; }
+  .chan { position:absolute; display:flex; align-items:center; gap:22px; padding:22px 40px 22px 22px; border-radius:999px; background:#fff; font-size:42px; font-weight:800; color:var(--ink);
+    box-shadow:0 24px 60px rgba(20,20,22,.16); white-space:nowrap; }
+  .row { display:flex; align-items:center; gap:28px; padding:26px 34px; border-top:2px solid #EFEDEA; font-size:36px; }
+  .row:first-child { border-top:none; }
+  .row .nm { font-weight:800; font-size:38px; } .row .pv { color:#8A8A92; font-size:30px; margin-top:4px; white-space:nowrap; }
+  .row .tm { margin-left:auto; color:#8A8A92; font-size:28px; align-self:flex-start; margin-top:10px; }
+  .bub { position:absolute; padding:34px 44px; border-radius:48px; font-size:46px; font-weight:600; line-height:1.25; max-width:760px; }
+  .hand { position:absolute; width:120px; height:120px; z-index:30; }
+  .pill { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:24px; padding:36px 64px; border-radius:999px; background:var(--orange); color:#fff;
+    font-size:64px; font-weight:800; white-space:nowrap; box-shadow:0 30px 80px rgba(240,122,63,.45); }
+  .arc { position:absolute; border-radius:50%; border-style:solid; border-color:var(--orange); }
+</style></head>
+<body>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/ui.js"></script>
+<script>
+const { $, $$ } = RV;
+document.body.innerHTML = '<div id="frame"><div id="shake"><div id="stage"></div></div><div id="fx"></div></div>';
+const R = RV.Reel({ duration: 20 });
+const { tl } = R;
+const stage = $('#stage');
+const sc = (cls, html = '') => { const d = document.createElement('div'); d.className = 'sc ' + cls; d.innerHTML = html; stage.appendChild(d); return d; };
+const show = (el, t0, t1) => { tl.set(el, { visibility: 'visible' }, t0); if (t1 != null) tl.set(el, { visibility: 'hidden' }, t1); };
+const drift = (el, t0, t1, s0 = 1, s1 = 1.05) => tl.fromTo(el, { scale: s0 }, { scale: s1, duration: t1 - t0, ease: 'none' }, t0);
+// kinetic word: slams in with motion blur, keeps creeping, leaves with a quick blur
+const slam = (el, t, dur, from = 'up') => {
+  const y = from === 'up' ? 140 : from === 'down' ? -140 : 0, x = from === 'left' ? 260 : from === 'right' ? -260 : 0;
+  tl.fromTo(el, { y, x, scale: 1.18, filter: 'blur(18px)', opacity: 0 }, { y: 0, x: 0, scale: 1, filter: 'blur(0px)', opacity: 1, duration: .2, ease: 'power3.out' }, t);
+  tl.to(el, { scale: 1.05, duration: dur - .2, ease: 'none' }, t + .2);
+};
+const ICON = { phone: '#22C55E', wa: '#25D366', ig: 'linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4)', ms: 'linear-gradient(135deg,#00B2FF,#A033FF)', mail: '#4F8BFF' };
+const IP = {
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  wa: '<path d="M3 21l1.65-4.5A8.5 8.5 0 1 1 8 20.1L3 21z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1-1.2 1.8.8c-.3 1-1 1.6-2 1.6-3 0-6-3-6-6 0-1 .6-1.7 1.6-2l.8 1.8L9 9.5z" fill="#fff" stroke="none"/>',
+  ig: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/>',
+  ms: '<path d="M12 2.5C6.5 2.5 2.5 6.5 2.5 11.5c0 2.8 1.3 5.2 3.4 6.8V22l3.3-1.8c.9.3 1.8.4 2.8.4 5.5 0 9.5-4 9.5-9.1S17.5 2.5 12 2.5z"/><path d="M6.5 14l3.5-3.7 2.5 2 4.5-3.5-3.5 3.7-2.5-2z" fill="#fff"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>', arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+  bot: '<rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/>',
+};
+const svg = (n, s, c = '#fff', w = 2.2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${IP[n]}</svg>`;
+const tileI = (n, s) => `<span style="width:${s}px;height:${s}px;border-radius:${s * .27}px;background:${ICON[n]};display:inline-grid;place-items:center;flex:none">${svg(n, s * .56)}</span>`;
+const HAND = `<svg viewBox="0 0 64 64" width="120" height="120"><path d="M26 6c3 0 5 2 5 5v17l2-1c2-1 5 0 6 2l1 1 2-1c2-1 5 0 6 2l1 1 2-1c3-1 6 1 6 4v12c0 9-7 17-16 17h-4c-6 0-10-3-13-8L12 41c-2-3 0-6 3-7 2-1 4 0 6 2l1 2V11c0-3 2-5 4-5z" fill="#fff" stroke="#141416" stroke-width="3" stroke-linejoin="round"/></svg>`;
+
+/* ---------- 0.0 - 2.0  four channels, one word per beat ---------- */
+[['bg-o', 'Calls.', 'c-w', 0], ['bg-d', 'DMs.', 'c-w', .5], ['bg-w', 'Emails.', 'c-d', 1.0], ['bg-o', 'WhatsApp.', 'c-w', 1.5]].forEach(([bg, w, c, t], i) => {
+  const s = sc(bg, `<div class="word ${w.length > 7 ? 'w-l' : 'w-xl'} ${c}">${w}</div>`);
+  show(s, t, t + .5); slam($('.word', s), t, .5, ['up', 'left', 'down', 'right'][i]);
+  R.sfx(t, 'hit', .7); R.sfx(t, 'whoosh', .35);
+});
+
+/* ---------- 2.0 - 3.4  the question ---------- */
+const q = sc('bg-w', `<div class="word w-m c-d" style="line-height:1.05"><span class="qa">Too many</span><br><span class="qb c-o">bookings?</span></div>`);
+show(q, 2.0, 3.45);
+tl.fromTo($('.qa', q), { y: 80, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .3 }, 2.0);
+tl.fromTo($('.qb', q), { y: 80, opacity: 0, filter: 'blur(10px)', display: 'inline-block' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .3, ease: 'back.out(2)' }, 2.35);
+drift($('.word', q), 2.0, 3.45, 1, 1.06);
+R.sfx(2.0, 'pop', .6); R.sfx(2.35, 'pop', .8);
+
+/* ---------- 3.4 - 4.6  whip to the brand: "Resev.it solved it." ---------- */
+const br = sc('bg-w', `<div class="word" style="display:flex;align-items:center;justify-content:center;gap:40px">
+  <span class="lg">${RV.LOGO(190)}</span><span class="w-l c-d" style="font-weight:900;letter-spacing:-7px">Resev.it</span></div>
+  <div class="sol" style="position:absolute;left:0;right:0;top:1120px;text-align:center;font-size:96px;font-weight:800;letter-spacing:-3px;color:var(--orange)">solved it.</div>`);
+show(br, 3.4, 4.75);
+tl.fromTo($('.word', br), { x: 900, filter: 'blur(30px)' }, { x: 0, filter: 'blur(0px)', duration: .35, ease: 'power4.out' }, 3.4);
+tl.fromTo('.lg', { rotation: -90, scale: .4 }, { rotation: 0, scale: 1, duration: .5, ease: 'back.out(2)' }, 3.45);
+tl.fromTo($('.sol', br), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: 'back.out(2)' }, 3.9);
+drift(br, 3.4, 4.75, 1, 1.04);
+tl.to($('.word', br), { x: -1100, filter: 'blur(30px)', duration: .25, ease: 'power3.in' }, 4.5);
+tl.to($('.sol', br), { x: -1100, filter: 'blur(30px)', duration: .25, ease: 'power3.in' }, 4.53);
+R.sfx(3.38, 'whoosh', 1); R.sfx(3.5, 'logo', .9); R.sfx(4.5, 'whoosh', .8);
+
+/* ---------- 4.6 - 6.5  the app: one inbox ---------- */
+const ap = sc('bg-d', `<div class="glow"></div>
+  <div class="side c-w" style="left:0;right:0;top:250px;text-align:center;font-size:104px;font-weight:900;letter-spacing:-4px">Every channel.</div>
+  <div class="side c-o" style="left:0;right:0;top:1690px;text-align:center;font-size:104px;font-weight:900;letter-spacing:-4px">One inbox.</div>
+  <div class="phone"><div class="isl"></div><div class="scr"><img src="../blender/tex/screen_inbox.png"></div></div>`);
+show(ap, 4.65, 6.6);
+tl.fromTo($('.phone', ap), { y: 900, rotation: 8 }, { y: 0, rotation: 0, duration: .6, ease: 'power3.out' }, 4.65);
+tl.fromTo($('.glow', ap), { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .8 }, 4.75);
+tl.fromTo($$('.side', ap), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .35, stagger: .25, ease: 'back.out(2)' }, 5.25);
+tl.to($('.phone', ap), { scale: 1.05, duration: 1.4, ease: 'none' }, 5.25);
+R.sfx(4.65, 'rise', .6); R.sfx(5.25, 'pop', .6); R.sfx(5.5, 'pop', .6);
+// orange swoosh wipe into the next scene
+const sw = UI.el(`<div style="position:absolute;left:-600px;top:-300px;width:2400px;height:2500px;pointer-events:none;visibility:hidden"><svg width="2400" height="2500" viewBox="0 0 2400 2500">
+  <path id="swp" d="M-300 2500 C 500 1700, 1100 900, 2700 0" fill="none" stroke="#F07A3F" stroke-width="2600" stroke-linecap="butt"/></svg></div>`, $('#fx'));
+const swp = $('#swp'); const swl = swp.getTotalLength();
+// head sweeps in (6.2-6.6), scene swaps under full cover at 6.6, tail leaves (6.6-7.0)
+R.at((t) => { const h = RV.easeInOut((t - 6.2) / .4), tl2 = RV.easeInOut((t - 6.62) / .4);
+  if (t < 6.2 || t > 7.05) { sw.style.visibility = 'hidden'; return; } sw.style.visibility = 'visible';
+  const a = swl * tl2, b = swl * h; swp.style.strokeDasharray = `${Math.max(0, b - a)} ${swl * 3}`; swp.style.strokeDashoffset = -a; });
+R.sfx(6.2, 'whoosh', 1);
+
+/* ---------- 6.5 - 8.6  five channels merge into one card ---------- */
+const ch = sc('bg-w', `<div class="card" id="inboxCard" style="left:120px;top:640px;width:840px;height:640px;overflow:hidden"></div>`);
+show(ch, 6.6, 10.55);
+const chans = [['wa', 'WhatsApp', 120, 520], ['ig', 'Instagram', 560, 600], ['ms', 'Messenger', 90, 1320], ['mail', 'Email', 600, 1260], ['phone', 'Calls', 340, 1460]];
+chans.forEach(([k, n, x, y], i) => {
+  const c = UI.el(`<div class="chan" style="left:${x}px;top:${y}px">${tileI(k, 84)} ${n}</div>`, ch);
+  tl.fromTo(c, { scale: 0, opacity: 0, rotation: (i % 2 ? 8 : -8) }, { scale: 1, opacity: 1, rotation: 0, duration: .35, ease: 'back.out(2.2)' }, 6.7 + i * .12);
+  tl.to(c, { x: 540 - x - 200, y: 960 - y - 60, scale: .3, opacity: 0, duration: .45, ease: 'power3.in' }, 7.6 + i * .05);
+  R.sfx(6.7 + i * .12, 'pop', .55);
+});
+const card = $('#inboxCard', ch);
+card.innerHTML = `<div style="padding:34px 34px 18px;display:flex;align-items:baseline;gap:18px"><span style="font-size:58px;font-weight:900;letter-spacing:-2px">Inbox</span><span style="font-size:32px;color:#8A8A92;font-weight:600">5 channels · 41 new</span></div>
+  <div id="rows">${[['wa', 'Meyer family', 'Hi, table for 4 on Saturday 8 PM?', '20:14'], ['ig', 'Laura G.', 'Do you have vegan options?', '19:58'], ['mail', 'Tom Becker', 'Group dinner for 12 next Friday', '19:41'], ['ms', 'Carlos M.', 'Is the terrace open tonight?', '19:22'], ['phone', '+34 655 ··· 377', 'Answered by AI · 2 guests', '18:57']]
+    .map(([k, a, b, t], i) => `<div class="row" ${i === 0 ? 'id="meyer"' : ''}>${tileI(k, 80)}<div><div class="nm">${a}</div><div class="pv">${b}</div></div><div class="tm">${t}</div></div>`).join('')}</div>`;
+tl.fromTo(card, { scale: .2, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: 0, duration: .5, ease: 'back.out(1.6)' }, 7.85);
+tl.fromTo($$('.row', card), { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: .3, stagger: .07 }, 8.1);
+tl.to(card, { scale: 1.07, duration: 2.3, ease: 'none' }, 8.35);
+R.sfx(7.85, 'pop', .9); R.sfx(8.1, 'whoosh', .4);
+// hand taps the Meyer request
+const hand = UI.el(`<div class="hand">${HAND}</div>`, ch);
+tl.fromTo(hand, { x: 900, y: 1500, opacity: 0 }, { x: 640, y: 780, opacity: 1, duration: .5, ease: 'power3.out' }, 9.3);
+tl.to(hand, { scale: .85, duration: .08, yoyo: true, repeat: 1 }, 9.85);
+tl.fromTo('#meyer', { backgroundColor: 'rgba(240,122,63,0)' }, { backgroundColor: 'rgba(240,122,63,.16)', duration: .15 }, 9.88);
+R.sfx(9.88, 'tick', 1);
+
+/* ---------- 10.0 - 13.0  circle zoom from the tap into the chat: replies in seconds ---------- */
+const iris = UI.el(`<div style="position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:var(--orange);visibility:hidden"></div>`, $('#fx'));
+tl.set(iris, { visibility: 'visible', x: 700, y: 830, scale: 0 }, 10.0);
+tl.to(iris, { scale: 26, duration: .5, ease: 'power3.in' }, 10.0);
+tl.set(iris, { visibility: 'hidden' }, 10.56);
+R.sfx(10.0, 'whoosh', .9);
+const chat = sc('bg-o', `<div style="position:absolute;left:0;right:0;top:380px;text-align:center;font-size:96px;font-weight:900;letter-spacing:-3px;color:#fff" class="lab">Replies in seconds.</div>
+  <div class="bub b1" style="left:80px;top:760px;background:#fff;color:#141416;border-bottom-left-radius:12px">Hi, table for 4 on<br>Saturday 8 PM?</div>
+  <div class="bub b2" style="right:80px;top:1010px;background:#141416;color:#fff;border-bottom-right-radius:12px">Saturday 8 PM for 4<br>is free. Booked! ${'✨'.replace('✨', '')}
+    <div style="display:flex;align-items:center;gap:12px;margin-top:16px;font-size:30px;font-weight:700;color:#FF9A5C">${svg('bot', 34, '#FF9A5C')} AI reply · 3 s</div></div>
+  <div class="ok card" style="left:160px;top:1380px;width:760px;padding:34px 40px;display:flex;align-items:center;gap:28px">
+    <span style="width:96px;height:96px;border-radius:50%;background:#34D07F;display:grid;place-items:center;flex:none">${svg('check', 58, '#0F0F11', 3)}</span>
+    <div><div style="font-size:46px;font-weight:900">Booked · Table 1</div><div style="font-size:32px;color:#8A8A92;margin-top:4px">Sat 5 Dec · 8:00 PM · 4 guests</div></div></div>`);
+show(chat, 10.5, 13.05);
+tl.fromTo($('.lab', chat), { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: 'back.out(2)' }, 10.55);
+tl.fromTo($('.b1', chat), { scale: .6, opacity: 0, transformOrigin: '0% 100%' }, { scale: 1, opacity: 1, duration: .35, ease: 'back.out(2)' }, 10.8);
+tl.fromTo($('.b2', chat), { scale: .6, opacity: 0, transformOrigin: '100% 100%' }, { scale: 1, opacity: 1, duration: .35, ease: 'back.out(2)' }, 11.45);
+tl.fromTo($('.ok', chat), { y: 120, opacity: 0, scale: .9 }, { y: 0, opacity: 1, scale: 1, duration: .45, ease: 'back.out(1.8)' }, 12.05);
+drift(chat, 10.5, 13.05, 1, 1.05);
+R.sfx(10.8, 'pop', .8); R.sfx(11.45, 'pop', .8); R.sfx(12.05, 'ping', .9);
+
+/* ---------- 13.0 - 15.0  wave wipe: the AI answers the phone ---------- */
+const wave = UI.el(`<svg style="position:absolute;left:0;top:0;visibility:hidden" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="wv" fill="#0F0F11"/></svg>`, $('#fx'));
+const wv = $('#wv');
+R.at((t) => { const k = RV.clamp((t - 12.8) / .4), k2 = RV.clamp((t - 13.2) / .4); if (t < 12.8 || t >= 13.2) { wave.style.visibility = 'hidden'; return; } wave.style.visibility = 'visible';
+  const top = 1920 * (1 - RV.easeInOut(k)) - 120, bot = 1920 * (1 - RV.easeInOut(k2)) + 0; const a = 90 * Math.sin(t * 9);
+  wv.setAttribute('d', `M0 ${top} C 360 ${top - a - 80}, 720 ${top + a + 80}, 1080 ${top} L1080 ${bot} C 720 ${bot + 80}, 360 ${bot - 80}, 0 ${bot} Z`); });
+R.sfx(12.8, 'whoosh', 1);
+let bars = ''; for (let i = 0; i < 30; i++) bars += `<b style="display:block;width:22px;border-radius:12px;background:linear-gradient(180deg,#FF9A5C,#F07A3F)"></b>`;
+const call = sc('bg-d', `<div class="glow" style="top:58%"></div>
+  <div style="position:absolute;left:0;right:0;top:380px;text-align:center;font-size:96px;font-weight:900;letter-spacing:-3px;color:#fff;line-height:1.05" class="lab">The AI <span style="color:#F07A3F">answers<br>the phone.</span></div>
+  <div class="card dark" style="left:120px;top:800px;width:840px;height:620px">
+    <div style="display:flex;align-items:center;gap:20px;padding:40px 44px 0;font-size:40px;font-weight:800">${tileI('phone', 84)} Incoming call<span style="margin-left:auto;color:#34D07F;font-size:32px" id="ct">0:00</span></div>
+    <div id="wbars" style="display:flex;align-items:center;justify-content:center;gap:12px;height:250px;margin-top:20px">${bars}</div>
+    <div class="tr" style="margin:0 44px;padding:28px 34px;border-radius:30px;background:rgba(240,122,63,.14);border:2px solid rgba(240,122,63,.45);font-size:38px;font-weight:600">"Table for 2 at 9 PM, done. See you tonight!"</div></div>`);
+show(call, 13.15, 15.05);
+tl.fromTo($('.lab', call), { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: 'back.out(2)' }, 13.2);
+tl.fromTo($('.card', call), { y: 200, opacity: 0, scale: .9 }, { y: 0, opacity: 1, scale: 1, duration: .45, ease: 'back.out(1.6)' }, 13.3);
+tl.fromTo($('.tr', call), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .35 }, 14.15);
+drift(call, 13.15, 15.05, 1, 1.05);
+const wb = $$('#wbars b', call);
+R.at((t) => { wb.forEach((b, i) => { const c = 1 - Math.abs(i - 14.5) / 15; const v = .2 + .8 * Math.abs(Math.sin(t * 9 + i * .7) * Math.sin(t * 3.9 + i * .3)); b.style.height = (30 + 200 * v * (.4 + .6 * c)) + 'px'; });
+  $('#ct').textContent = '0:' + String(Math.max(0, Math.min(59, Math.floor((t - 13.4) * 3)))).padStart(2, '0'); });
+R.sfx(13.4, 'pop', .7); R.sfx(13.5, 'sweep', .6); R.sfx(14.15, 'ping', .7);
+
+/* ---------- 15.0 - 16.6  Ask. Book. Done. ---------- */
+[['bg-o', 'Ask.', 'c-w', 15.05], ['bg-d', 'Book.', 'c-w', 15.55], ['bg-w', 'Done.', 'c-o', 16.05]].forEach(([bg, w, c, t], i) => {
+  const s = sc(bg, `<div class="word w-xl ${c}">${w}</div>`);
+  show(s, t, t + .5); slam($('.word', s), t, .5, ['up', 'up', 'up'][i]);
+  R.sfx(t, 'hit', .8);
+});
+
+/* ---------- 16.55 - 17.6  button morphs into the logo ---------- */
+const cta = sc('bg-d', `<div class="pill">Try Resev.it ${svg('arrow', 64, '#fff', 3)}</div><div class="hand" style="left:0;top:0">${HAND}</div>`);
+show(cta, 16.55, 17.7);
+tl.fromTo($('.pill', cta), { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, duration: .3, ease: 'back.out(2)' }, 16.55);
+tl.fromTo($('.hand', cta), { x: 820, y: 1400 }, { x: 600, y: 990, duration: .35, ease: 'power3.out' }, 16.7);
+tl.to($('.hand', cta), { scale: .85, duration: .07, yoyo: true, repeat: 1 }, 17.05);
+tl.to($('.hand', cta), { opacity: 0, duration: .15 }, 17.2);
+tl.to($('.pill', cta), { width: 200, height: 200, padding: 0, fontSize: 0, borderRadius: 100, duration: .3, ease: 'power3.inOut' }, 17.1);
+tl.to($('.pill svg', cta), { opacity: 0, duration: .12 }, 17.1);
+tl.to($('.pill', cta), { y: -125, width: 220, height: 220, borderRadius: 62, backgroundColor: '#1B1B1F', boxShadow: '0 30px 80px rgba(240,122,63,.0)', duration: .25, ease: 'power3.inOut' }, 17.32);
+R.sfx(16.55, 'pop', .8); R.sfx(17.07, 'tick', 1); R.sfx(17.15, 'whoosh', .6);
+
+/* ---------- 17.6 - 20  end card ---------- */
+const end = sc('bg-d', `<div class="glow" style="top:48%;opacity:.7"></div>
+  <div class="arc" style="left:-520px;top:1300px;width:1100px;height:1100px;border-width:70px;opacity:.12"></div>
+  <div class="arc" style="right:-600px;top:-500px;width:1200px;height:1200px;border-width:70px;opacity:.12"></div>
+  <div style="position:absolute;left:0;right:0;top:720px;display:flex;flex-direction:column;align-items:center;gap:44px">
+    <div class="lg2">${RV.LOGO(220)}</div>
+    <div class="t1" style="font-size:110px;font-weight:900;letter-spacing:-4px;color:#fff;line-height:1">Your restaurant.</div>
+    <div class="t2" style="font-size:110px;font-weight:900;letter-spacing:-4px;color:#F07A3F;line-height:1">One app.</div>
+    <div class="p" style="margin-top:30px;padding:28px 70px;border-radius:999px;background:#fff;color:#141416;font-size:54px;font-weight:800">resev.it</div></div>`);
+show(end, 17.55, 99);
+tl.fromTo($('.lg2', end), { scale: .9 }, { scale: 1, duration: .5, ease: 'back.out(2)' }, 17.55);
+tl.fromTo($('.t1', end), { y: 70, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .35 }, 17.9);
+tl.fromTo($('.t2', end), { y: 70, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .35 }, 18.15);
+tl.fromTo($('.p', end), { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: .4, ease: 'back.out(2)' }, 18.5);
+tl.fromTo($$('.arc', end), { rotation: 0 }, { rotation: 25, duration: 2.5, ease: 'none' }, 17.55);
+drift($('div[style*="flex-direction:column"]', end), 17.55, 20, 1, 1.04);
+R.sfx(17.55, 'logo', 1); R.sfx(17.9, 'pop', .6); R.sfx(18.15, 'pop', .6); R.sfx(18.5, 'pop', .8);
+R.finish();
+</script>
+</body></html>
