@@ -1,0 +1,114 @@
+[
+ {
+  "i": 0,
+  "t": "Calls.",
+  "start": 0,
+  "on": 0.07,
+  "off": 0.6,
+  "speech": 0.53
+ },
+ {
+  "i": 1,
+  "t": "DMs.",
+  "start": 0.835918,
+  "on": 0.06,
+  "off": 0.82,
+  "speech": 0.76
+ },
+ {
+  "i": 2,
+  "t": "Emails.",
+  "start": 1.828571,
+  "on": 0.06,
+  "off": 0.7,
+  "speech": 0.64
+ },
+ {
+  "i": 3,
+  "t": "WhatsApp.",
+  "start": 2.742857,
+  "on": 0.06,
+  "off": 0.61,
+  "speech": 0.55
+ },
+ {
+  "i": 4,
+  "t": "Too many bookings?",
+  "start": 3.657143,
+  "on": 0.08,
+  "off": 1.3,
+  "speech": 1.22
+ },
+ {
+  "i": 5,
+  "t": "Resev.it solved it.",
+  "start": 5.146122,
+  "on": 0.08,
+  "off": 1.68,
+  "speech": 1.6
+ },
+ {
+  "i": 6,
+  "t": "Every channel. One inbox.",
+  "start": 7.026939,
+  "on": 0.08,
+  "off": 2.29,
+  "speech": 2.21
+ },
+ {
+  "i": 7,
+  "t": "Replies in seconds.",
+  "start": 9.534694,
+  "on": 0.09,
+  "off": 1.67,
+  "speech": 1.58
+ },
+ {
+  "i": 8,
+  "t": "And the AI answers the phone.",
+  "start": 11.41551,
+  "on": 0.1,
+  "off": 2.07,
+  "speech": 1.97
+ },
+ {
+  "i": 9,
+  "t": "Ask.",
+  "start": 13.688163,
+  "on": 0.06,
+  "off": 0.6,
+  "speech": 0.54
+ },
+ {
+  "i": 10,
+  "t": "Book.",
+  "start": 14.445714,
+  "on": 0.06,
+  "off": 0.53,
+  "speech": 0.47
+ },
+ {
+  "i": 11,
+  "t": "Done.",
+  "start": 15.124898,
+  "on": 0.06,
+  "off": 0.55,
+  "speech": 0.49
+ },
+ {
+  "i": 12,
+  "t": "Try Resev.it.",
+  "start": 15.804082,
+  "on": 0.06,
+  "off": 1.75,
+  "speech": 1.69
+ },
+ {
+  "i": 13,
+  "t": "Your restaurant. One app.",
+  "start": 17.763265,
+  "on": 0.06,
+  "off": 2.06,
+  "speech": 2.0
+ }
+]

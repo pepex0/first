@@ -38,8 +38,22 @@
 <script>
 const { $, $$ } = RV;
 document.body.innerHTML = '<div id="frame"><div id="shake"><div id="stage"></div></div><div id="fx"></div></div>';
-const R = RV.Reel({ duration: 20 });
-const { tl } = R;
+const R = RV.Reel({ duration: 22 });
+// ---- time warp: the timeline below is authored in "old" seconds; each scene is stretched to fit the voice-over.
+// [oldStart, oldEnd, slope]  -> new duration = (oldEnd - oldStart) * slope
+const SEG = [[0, 3.4, 1], [3.4, 4.65, 1.4], [4.65, 6.6, 1.18], [6.6, 10.5, .9], [10.5, 12.8, 1], [12.8, 15.05, 1.1], [15.05, 16.55, 1], [16.55, 17.55, 1.6], [17.55, 99, 1.2]];
+const ANCH = []; { let n = 0; for (const [a, b, k] of SEG) { ANCH.push([a, n, k]); n += (b - a) * k; } }
+const W = (t) => { let r = ANCH[0]; for (const x of ANCH) if (t >= x[0]) r = x; return r[1] + (t - r[0]) * r[2]; };
+const Wi = (t) => { let r = ANCH[0]; for (const x of ANCH) if (t >= x[1]) r = x; return r[0] + (t - r[1]) / r[2]; };
+const slope = (t) => { let r = ANCH[0]; for (const x of ANCH) if (t >= x[0]) r = x; return r[2]; };
+const T0 = R.tl;
+const warpV = (v, p) => { v = { ...v }; const d = v.duration ?? .35; v.duration = W(p + d) - W(p); if (typeof v.stagger === 'number') v.stagger *= slope(p); return v; };
+const tl = {
+  set: (el, v, p) => { T0.set(el, v, W(p)); return tl; },
+  to: (el, v, p) => { T0.to(el, warpV(v, p), W(p)); return tl; },
+  fromTo: (el, a, b, p) => { T0.fromTo(el, a, warpV(b, p), W(p)); return tl; },
+};
+{ const s0 = R.sfx, a0 = R.at; R.sfx = (t, n, g) => s0(W(t), n, g); R.at = (fn) => a0((t) => fn(Wi(t))); }
 const stage = $('#stage');
 const sc = (cls, html = '') => { const d = document.createElement('div'); d.className = 'sc ' + cls; d.innerHTML = html; stage.appendChild(d); return d; };
 const show = (el, t0, t1) => { tl.set(el, { visibility: 'visible' }, t0); if (t1 != null) tl.set(el, { visibility: 'hidden' }, t1); };
@@ -75,9 +89,9 @@ const HAND = `<svg viewBox="0 0 64 64" width="120" height="120"><path d="M26 6c3
 const q = sc('bg-w', `<div class="word w-m c-d" style="line-height:1.05"><span class="qa">Too many</span><br><span class="qb c-o">bookings?</span></div>`);
 show(q, 2.0, 3.45);
 tl.fromTo($('.qa', q), { y: 80, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .3 }, 2.0);
-tl.fromTo($('.qb', q), { y: 80, opacity: 0, filter: 'blur(10px)', display: 'inline-block' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .3, ease: 'back.out(2)' }, 2.35);
+tl.fromTo($('.qb', q), { y: 80, opacity: 0, filter: 'blur(10px)', display: 'inline-block' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .3, ease: 'back.out(2)' }, 2.56);
 drift($('.word', q), 2.0, 3.45, 1, 1.06);
-R.sfx(2.0, 'pop', .6); R.sfx(2.35, 'pop', .8);
+R.sfx(2.0, 'pop', .6); R.sfx(2.56, 'pop', .8);
 
 /* ---------- 3.4 - 4.6  whip to the brand: "Resev.it solved it." ---------- */
 const br = sc('bg-w', `<div class="word" style="display:flex;align-items:center;justify-content:center;gap:40px">
@@ -86,7 +100,7 @@ const br = sc('bg-w', `<div class="word" style="display:flex;align-items:center;
 show(br, 3.4, 4.75);
 tl.fromTo($('.word', br), { x: 900, filter: 'blur(30px)' }, { x: 0, filter: 'blur(0px)', duration: .35, ease: 'power4.out' }, 3.4);
 tl.fromTo('.lg', { rotation: -90, scale: .4 }, { rotation: 0, scale: 1, duration: .5, ease: 'back.out(2)' }, 3.45);
-tl.fromTo($('.sol', br), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: 'back.out(2)' }, 3.9);
+tl.fromTo($('.sol', br), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: 'back.out(2)' }, 4.0);
 drift(br, 3.4, 4.75, 1, 1.04);
 tl.to($('.word', br), { x: -1100, filter: 'blur(30px)', duration: .25, ease: 'power3.in' }, 4.5);
 tl.to($('.sol', br), { x: -1100, filter: 'blur(30px)', duration: .25, ease: 'power3.in' }, 4.53);
@@ -100,9 +114,9 @@ const ap = sc('bg-d', `<div class="glow"></div>
 show(ap, 4.65, 6.6);
 tl.fromTo($('.phone', ap), { y: 900, rotation: 8 }, { y: 0, rotation: 0, duration: .6, ease: 'power3.out' }, 4.65);
 tl.fromTo($('.glow', ap), { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .8 }, 4.75);
-tl.fromTo($$('.side', ap), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .35, stagger: .25, ease: 'back.out(2)' }, 5.25);
+$$('.side', ap).forEach((e, i) => tl.fromTo(e, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3, ease: 'back.out(2)' }, [4.8, 5.79][i]));
 tl.to($('.phone', ap), { scale: 1.05, duration: 1.4, ease: 'none' }, 5.25);
-R.sfx(4.65, 'rise', .6); R.sfx(5.25, 'pop', .6); R.sfx(5.5, 'pop', .6);
+R.sfx(4.65, 'rise', .6); R.sfx(4.8, 'pop', .6); R.sfx(5.79, 'pop', .6);
 // orange swoosh wipe into the next scene
 const sw = UI.el(`<div style="position:absolute;left:-600px;top:-300px;width:2400px;height:2500px;pointer-events:none;visibility:hidden"><svg width="2400" height="2500" viewBox="0 0 2400 2500">
   <path id="swp" d="M-300 2500 C 500 1700, 1100 900, 2700 0" fill="none" stroke="#F07A3F" stroke-width="2600" stroke-linecap="butt"/></svg></div>`, $('#fx'));
@@ -214,11 +228,11 @@ const end = sc('bg-d', `<div class="glow" style="top:48%;opacity:.7"></div>
 show(end, 17.55, 99);
 tl.fromTo($('.lg2', end), { scale: .9 }, { scale: 1, duration: .5, ease: 'back.out(2)' }, 17.55);
 tl.fromTo($('.t1', end), { y: 70, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .35 }, 17.9);
-tl.fromTo($('.t2', end), { y: 70, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .35 }, 18.15);
-tl.fromTo($('.p', end), { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: .4, ease: 'back.out(2)' }, 18.5);
-tl.fromTo($$('.arc', end), { rotation: 0 }, { rotation: 25, duration: 2.5, ease: 'none' }, 17.55);
-drift($('div[style*="flex-direction:column"]', end), 17.55, 20, 1, 1.04);
-R.sfx(17.55, 'logo', 1); R.sfx(17.9, 'pop', .6); R.sfx(18.15, 'pop', .6); R.sfx(18.5, 'pop', .8);
+tl.fromTo($('.t2', end), { y: 70, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .35 }, 18.88);
+tl.fromTo($('.p', end), { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: .4, ease: 'back.out(2)' }, 19.3);
+tl.fromTo($$('.arc', end), { rotation: 0 }, { rotation: 25, duration: 2.7, ease: 'none' }, 17.55);
+drift($('div[style*="flex-direction:column"]', end), 17.55, 20.25, 1, 1.04);
+R.sfx(17.55, 'logo', 1); R.sfx(17.9, 'pop', .6); R.sfx(18.88, 'pop', .6); R.sfx(19.3, 'pop', .8);
 R.finish();
 </script>
 </body></html>
