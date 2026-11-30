@@ -13,13 +13,14 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const stills = opt('--stills', null);
 const workers = +opt('--workers', 4);
 const scale = +opt('--scale', 1);
+const VW = +opt('--w', 1080), VH = +opt('--h', 1920);   // viewport (css px); 1920x1080 for 16:9
 fs.mkdirSync(path.dirname(out), { recursive: true });
 
 // Force the compositor to finish every stage (raster included) before a frame is drawn: no half-rasterised
 // tiles ("checkerboarding" = single-frame flicker) when several workers render big 3D scenes in parallel.
 const browser = await chromium.launch({ args: ['--run-all-compositor-stages-before-draw', '--disable-checker-imaging', '--disable-partial-raster'] });
 async function openPage() {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: scale });
+  const page = await browser.newPage({ viewport: { width: VW, height: VH }, deviceScaleFactor: scale });
   await page.goto('file://' + src);
   await page.waitForFunction(() => window.__ready === true);
   await page.evaluate(() => document.fonts.ready);

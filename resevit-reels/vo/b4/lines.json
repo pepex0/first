@@ -1,0 +1,470 @@
+[
+ {
+  "i": 0,
+  "t": "Running a restaurant means doing ten jobs at once.",
+  "start": 0,
+  "on": 0.09,
+  "off": 3.1,
+  "speech": 3.01,
+  "groups": [
+   [
+    0.0,
+    2.99
+   ]
+  ]
+ },
+ {
+  "i": 1,
+  "t": "Calls. Messages. Orders. Shifts. Paperwork.",
+  "start": 3.317551,
+  "on": 0.08,
+  "off": 4.2,
+  "speech": 4.12,
+  "groups": [
+   [
+    0.0,
+    0.53
+   ],
+   [
+    0.85,
+    1.55
+   ],
+   [
+    1.8,
+    2.32
+   ],
+   [
+    2.57,
+    3.18
+   ],
+   [
+    3.47,
+    4.09
+   ]
+  ]
+ },
+ {
+  "i": 2,
+  "t": "Resev.it starts with a beautiful website for your restaurant.",
+  "start": 7.68,
+  "on": 0.08,
+  "off": 3.65,
+  "speech": 3.57,
+  "groups": [
+   [
+    0.0,
+    1.52
+   ],
+   [
+    1.65,
+    3.55
+   ]
+  ]
+ },
+ {
+  "i": 3,
+  "t": "But behind it, there's a complete app that runs everything.",
+  "start": 11.546122,
+  "on": 0.1,
+  "off": 3.59,
+  "speech": 3.49,
+  "groups": [
+   [
+    0.0,
+    0.84
+   ],
+   [
+    0.99,
+    1.76
+   ],
+   [
+    1.91,
+    3.46
+   ]
+  ]
+ },
+ {
+  "i": 4,
+  "t": "Bookings, the chatbot, the AI phone assistant and your ads all flow into one place.",
+  "start": 15.333878,
+  "on": 0.07,
+  "off": 5.84,
+  "speech": 5.77,
+  "groups": [
+   [
+    0.0,
+    0.63
+   ],
+   [
+    0.78,
+    1.53
+   ],
+   [
+    1.7,
+    3.88
+   ],
+   [
+    4.05,
+    5.74
+   ]
+  ]
+ },
+ {
+  "i": 5,
+  "t": "Let's see what that means for everyone in your restaurant.",
+  "start": 21.368163,
+  "on": 0.07,
+  "off": 2.7,
+  "speech": 2.63,
+  "groups": [
+   [
+    0.0,
+    1.19
+   ],
+   [
+    1.33,
+    2.59
+   ]
+  ]
+ },
+ {
+  "i": 6,
+  "t": "Your guests.",
+  "start": 24.293878,
+  "on": 0.1,
+  "off": 0.96,
+  "speech": 0.86,
+  "groups": [
+   [
+    0.0,
+    0.83
+   ]
+  ]
+ },
+ {
+  "i": 7,
+  "t": "They find you through your ads, and book a table on your website in seconds.",
+  "start": 25.443265,
+  "on": 0.07,
+  "off": 4.08,
+  "speech": 4.01,
+  "groups": [
+   [
+    0.0,
+    4.0
+   ]
+  ]
+ },
+ {
+  "i": 8,
+  "t": "Late at night, the chatbot answers their questions.",
+  "start": 29.727347,
+  "on": 0.06,
+  "off": 2.96,
+  "speech": 2.9,
+  "groups": [
+   [
+    0.0,
+    0.72
+   ],
+   [
+    0.94,
+    2.88
+   ]
+  ]
+ },
+ {
+  "i": 9,
+  "t": "And when they call, the AI assistant picks up and takes the reservation.",
+  "start": 32.888163,
+  "on": 0.09,
+  "off": 3.91,
+  "speech": 3.82,
+  "groups": [
+   [
+    0.0,
+    0.92
+   ],
+   [
+    1.06,
+    3.76
+   ]
+  ]
+ },
+ {
+  "i": 10,
+  "t": "Every booking is confirmed automatically, so no-shows drop to almost zero.",
+  "start": 36.937143,
+  "on": 0.09,
+  "off": 5.04,
+  "speech": 4.95,
+  "groups": [
+   [
+    0.0,
+    2.19
+   ],
+   [
+    2.37,
+    4.87
+   ]
+  ]
+ },
+ {
+  "i": 11,
+  "t": "Your team.",
+  "start": 42.083265,
+  "on": 0.1,
+  "off": 0.79,
+  "speech": 0.69,
+  "groups": [
+   [
+    0.0,
+    0.68
+   ]
+  ]
+ },
+ {
+  "i": 12,
+  "t": "Every waiter has their own area in the app.",
+  "start": 42.997551,
+  "on": 0.05,
+  "off": 2.57,
+  "speech": 2.52,
+  "groups": [
+   [
+    0.01,
+    2.51
+   ]
+  ]
+ },
+ {
+  "i": 13,
+  "t": "Pick the table, tap the drinks and dishes from your menu with photos, and the tickets print right in the kitchen and at the bar.",
+  "start": 45.766531,
+  "on": 0.11,
+  "off": 6.73,
+  "speech": 6.62,
+  "groups": [
+   [
+    0.0,
+    0.75
+   ],
+   [
+    1.01,
+    3.52
+   ],
+   [
+    3.79,
+    6.58
+   ]
+  ]
+ },
+ {
+  "i": 14,
+  "t": "Shifts are planned in seconds, staff clock in with a PIN, and sick days are covered.",
+  "start": 52.68898,
+  "on": 0.08,
+  "off": 5.04,
+  "speech": 4.96,
+  "groups": [
+   [
+    0.01,
+    1.65
+   ],
+   [
+    1.92,
+    3.42
+   ],
+   [
+    3.57,
+    4.94
+   ]
+  ]
+ },
+ {
+  "i": 15,
+  "t": "You, the owner.",
+  "start": 57.939592,
+  "on": 0.02,
+  "off": 1.41,
+  "speech": 1.39,
+  "groups": [
+   [
+    0.0,
+    0.42
+   ],
+   [
+    0.75,
+    1.38
+   ]
+  ]
+ },
+ {
+  "i": 16,
+  "t": "Revenue, guests, staff costs and occupancy. Live, at a glance.",
+  "start": 59.585306,
+  "on": 0.07,
+  "off": 5.15,
+  "speech": 5.08,
+  "groups": [
+   [
+    0.0,
+    0.55
+   ],
+   [
+    0.71,
+    1.28
+   ],
+   [
+    1.48,
+    3.31
+   ],
+   [
+    3.69,
+    4.04
+   ],
+   [
+    4.38,
+    5.06
+   ]
+  ]
+ },
+ {
+  "i": 17,
+  "t": "Every message from WhatsApp, Instagram, email and the phone lands in one inbox.",
+  "start": 64.914286,
+  "on": 0.1,
+  "off": 5.45,
+  "speech": 5.35,
+  "groups": [
+   [
+    0.0,
+    1.35
+   ],
+   [
+    1.49,
+    5.33
+   ]
+  ]
+ },
+ {
+  "i": 18,
+  "t": "And the ads dashboard shows exactly what your campaigns bring in.",
+  "start": 70.556735,
+  "on": 0.09,
+  "off": 3.62,
+  "speech": 3.53,
+  "groups": [
+   [
+    0.01,
+    3.51
+   ]
+  ]
+ },
+ {
+  "i": 19,
+  "t": "And even your tax advisor.",
+  "start": 74.34449,
+  "on": 0.07,
+  "off": 1.63,
+  "speech": 1.56,
+  "groups": [
+   [
+    0.0,
+    1.55
+   ]
+  ]
+ },
+ {
+  "i": 20,
+  "t": "Invoices are scanned by AI, every daily closing is complete, and payslips are sorted automatically.",
+  "start": 76.146939,
+  "on": 0.09,
+  "off": 6.23,
+  "speech": 6.14,
+  "groups": [
+   [
+    0.0,
+    1.85
+   ],
+   [
+    2.12,
+    3.81
+   ],
+   [
+    4.14,
+    6.09
+   ]
+  ]
+ },
+ {
+  "i": 21,
+  "t": "The books are ready, without the paperwork.",
+  "start": 82.573061,
+  "on": 0.07,
+  "off": 2.25,
+  "speech": 2.18,
+  "groups": [
+   [
+    0.01,
+    0.89
+   ],
+   [
+    1.2,
+    2.04
+   ]
+  ]
+ },
+ {
+  "i": 22,
+  "t": "One website. One app. Everything connected.",
+  "start": 85.002449,
+  "on": 0.06,
+  "off": 3.42,
+  "speech": 3.36,
+  "groups": [
+   [
+    0.0,
+    0.81
+   ],
+   [
+    1.11,
+    1.6
+   ],
+   [
+    1.75,
+    1.77
+   ],
+   [
+    2.16,
+    3.26
+   ]
+  ]
+ },
+ {
+  "i": 23,
+  "t": "Resev.it. Your restaurant. One app.",
+  "start": 88.633469,
+  "on": 0.08,
+  "off": 3.52,
+  "speech": 3.44,
+  "groups": [
+   [
+    0.01,
+    0.76
+   ],
+   [
+    0.89,
+    1.13
+   ],
+   [
+    1.58,
+    2.33
+   ],
+   [
+    2.81,
+    3.43
+   ]
+  ]
+ }
+]

@@ -5,7 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 n=$1; key=${2:-0}
 mkdir -p out_v4/tmp
-[ "${SKIPRENDER:-0}" = 1 ] || node render.mjs reels_v4/reel$n.html out_v4/tmp/reel$n.mp4 --workers 4 --scale 2
+PAGE=${PAGE:-reels_v4/reel$n.html}
+[ "${SKIPRENDER:-0}" = 1 ] || node render.mjs $PAGE out_v4/tmp/reel$n.mp4 --workers 4 --scale 2 ${RENDER_ARGS:-}
 python3 audio.py out_v4/tmp/reel$n.sfx.json out_v4/tmp/reel$n.bed.wav --key $key --bpm 120
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out_v4/tmp/reel$n.mp4)
 VOSRC=vo/r$n; PLACE=vo/r$n/place.json
