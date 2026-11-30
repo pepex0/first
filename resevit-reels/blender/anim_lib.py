@@ -232,7 +232,7 @@ def confetti(t0, origin, n=34, spread=1.0, seed=3):
         piece = rounded_box(f"Conf{seed}_{i}", 0.05, 0.012, 0.028, 0.006, mats[i % len(mats)], 3)
         a = r.uniform(0, 2 * math.pi)
         sp = r.uniform(0.6, 1.4) * spread
-        dx, dz = math.cos(a) * sp, abs(math.sin(a)) * sp + 0.3
+        dx, dz = math.cos(a) * sp * 1.15, abs(math.sin(a)) * sp * 0.4 + 0.08   # sideways + down: stays out of the caption zone
         dy = r.uniform(-0.9, -0.1)
         p1 = (origin[0] + dx * 0.55, origin[1] + dy * 0.5, origin[2] + dz * 0.55)
         p2 = (origin[0] + dx * 0.95, origin[1] + dy, origin[2] + dz * 0.3 - 1.0)
