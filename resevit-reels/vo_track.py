@@ -9,7 +9,7 @@ ends = [l['start'] for l in L][1:] + [1e9]
 mix = np.zeros(int((dur + 1) * SR))
 for p in json.load(open(place)):
     l = L[p['i']]; a = l['start'] + l['on'] - .03; b = min(l['start'] + l['off'] + .18, ends[p['i']])
-    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', f'{a:.3f}', '-to', f'{b:.3f}', '-i', f'{d}/full.wav',
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', f'{a:.3f}', '-to', f'{b:.3f}', '-i', f'{d}/full.mp3',
                           '-af', f"atempo={p.get('tempo', 1.1)},afade=t=in:d=0.01",
                           '-ar', str(SR), '-ac', '1', '-f', 's16le', '-'], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.int16) / 32768
