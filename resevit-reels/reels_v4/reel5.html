@@ -1,0 +1,185 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Resev.it Reel 5 v4 · Shifts without the chaos</title>
+<link rel="stylesheet" href="../lib/base.css">
+<link rel="stylesheet" href="../lib/v4.css">
+<style>
+  .gr { position:absolute; left:50px; top:560px; width:980px; border-radius:40px; background:#1B1B1F; border:1.5px solid #2C2C33; color:#fff; padding:26px 22px 22px; transform-style:preserve-3d; box-shadow:0 60px 120px rgba(0,0,0,.55); }
+  .gh, .gw { display:grid; grid-template-columns: 220px repeat(7, 1fr); gap:8px; align-items:center; }
+  .gh div { font-size:22px; font-weight:800; color:#8A8A92; text-align:center; line-height:1.15; } .gh div b { display:block; color:#fff; font-size:26px; }
+  .gw { height:96px; transform-style:preserve-3d; } .gw .nm { display:flex; align-items:center; gap:12px; font-size:26px; font-weight:800; white-space:nowrap; }
+  .sb { height:76px; border-radius:18px; display:grid; place-items:center; font-size:21px; font-weight:800; position:relative; }
+  .av { width:52px; height:52px; border-radius:50%; display:grid; place-items:center; font-size:24px; font-weight:900; color:#0F0F11; flex:none; }
+  .key { width:220px; height:132px; border-radius:36px; background:rgba(255,255,255,.18); display:grid; place-items:center; font-size:64px; font-weight:800; color:#fff; }
+  .dot { width:44px; height:44px; border-radius:50%; border:5px solid #fff; }
+  .bub { padding:18px 26px; border-radius:30px; font-size:30px; font-weight:600; margin-top:14px; max-width:420px; }
+  .te { display:grid; grid-template-columns: 1.3fr 1.5fr .8fr 1fr; padding:20px 30px; border-top:2px solid #EFEDEA; font-size:30px; font-weight:700; }
+  .px { position:absolute; width:22px; height:22px; border-radius:4px; }
+</style></head>
+<body>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/ui.js"></script>
+<script src="../lib/v4.js"></script>
+<script>
+const { $, $$ } = RV;
+document.body.innerHTML = '<div id="frame"><div id="shake"><div id="stage"></div></div><div id="fx"></div></div>';
+const R = RV.Reel({ duration: 20.9 });
+const { tl, sc, show, slam, out, pop, svg, tileI, count, vo, endcard, hand, tap, drift } = V4(R);
+
+/* =================== 0 - 3.5  the chaos (WhatsApp, Excel, sticky notes) crumbles into pixels =================== */
+const C = sc('bg-d sc3d', `<div class="glow" style="opacity:.4"></div><div class="world" id="wc"></div>
+  <div class="head c-w" id="q" style="top:230px;font-size:92px">Shift planning by<br><span style="color:#25D366">WhatsApp</span> and <span style="color:#1D9A5B">Excel?</span></div>
+  <div class="word w-xl c-o" id="na" style="font-size:200px;letter-spacing:-9px">Not anymore.</div>`);
+show(C, 0, 3.6);
+const wc = $('#wc', C);
+const items = [
+  [`<div style="width:470px;padding:26px;border-radius:40px;background:#0B141A;color:#fff"><div style="display:flex;align-items:center;gap:16px;font-size:32px;font-weight:800">${tileI('wa', 64)} Team El Santo</div>
+    <div class="bub" style="background:#1F2C33">Who can do Saturday?</div><div class="bub" style="background:#005C4B;margin-left:auto">I'm sick today</div><div class="bub" style="background:#1F2C33">Swap Tue with me??</div></div>`, 60, 560, -8, '#1F2C33'],
+  [`<div style="width:480px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.4)"><div style="background:#1D9A5B;color:#fff;font-size:30px;font-weight:800;padding:18px 24px">shifts_FINAL_v7.xlsx</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr)">${Array.from({ length: 24 }, (_, i) => `<div style="height:52px;border:1px solid #DADCE0;font-size:20px;display:grid;place-items:center;color:#5F6368;${i % 7 === 3 ? 'background:#FFF59D' : ''}">${['', 'Mon', 'Tue', 'Wed'][i % 4] || ''}${i > 4 && i % 5 === 0 ? '??' : ''}</div>`).join('')}</div></div>`, 550, 620, 7, '#1D9A5B'],
+  [`<div style="width:300px;height:280px;padding:30px;background:#F5C451;color:#3A2A00;font-size:40px;font-weight:800;line-height:1.2;box-shadow:0 30px 50px rgba(0,0,0,.35);font-family:'Comic Sans MS','Marker Felt',cursive">Marco<br>Fri late?</div>`, 110, 1240, -10, '#F5C451'],
+  [`<div style="width:300px;height:280px;padding:30px;background:#FF9A5C;color:#3A1500;font-size:40px;font-weight:800;line-height:1.2;box-shadow:0 30px 50px rgba(0,0,0,.35);font-family:'Comic Sans MS','Marker Felt',cursive">Ana off<br>Sunday!!</div>`, 640, 1300, 9, '#FF9A5C'],
+];
+const rnd = RV.rng(11);
+items.forEach(([html, x, y, rz, col], i) => {
+  const el = UI.el(`<div style="position:absolute;left:${x}px;top:${y}px">${html}</div>`, wc);
+  pop(el, .1 + i * .12, { z0: -500, rz, d: .6 }); tl.to(el, { rotationZ: rz, duration: .01 }, .75);
+  tl.to(el, { x: 8, duration: .05, yoyo: true, repeat: 15, ease: 'none' }, 1.6);
+  tl.set(el, { opacity: 0 }, 2.62);
+  // pixel crumble: a grid of squares in the item's colour blows away up and to the right
+  const w = el.firstElementChild.offsetWidth || 400, h = el.firstElementChild.offsetHeight || 300;
+  const parts = [];
+  for (let gy = 0; gy < h; gy += 34) for (let gx = 0; gx < w; gx += 34) {
+    const p = UI.el(`<i class="px" style="left:${x + gx}px;top:${y + gy}px;background:${rnd() < .25 ? '#fff' : col};opacity:0"></i>`, wc);
+    parts.push({ p, vx: 300 + rnd() * 900, vy: -300 - rnd() * 700, d: (gx / w) * .35 + rnd() * .15, r: rnd() * 720 });
+  }
+  R.at((t) => { const u = t - 2.62; parts.forEach((q) => { const k = u - q.d * .6; if (u < 0) { q.p.style.opacity = 0; return; }
+    const kk = Math.max(0, k); q.p.style.opacity = Math.max(0, 1 - kk / .7);
+    q.p.style.transform = `translate(${q.vx * kk + 60 * kk * kk}px,${q.vy * kk}px) rotate(${q.r * kk}deg) scale(${1 - kk * .6})`; }); });
+});
+tl.fromTo($('#q', C), { y: 70, opacity: 0, filter: 'blur(12px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .35 }, .2);
+out($('#q', C), 2.5);
+tl.set($('#na', C), { opacity: 0 }, 0); slam($('#na', C), 2.62);
+tl.to($('#na', C), { scale: 1.06, duration: .8, ease: 'none' }, 2.85);
+tl.to($('#na', C), { scale: 3, opacity: 0, filter: 'blur(20px)', duration: .25, ease: 'power3.in' }, 3.38);
+vo(.2, 25); vo(2.62, 26); R.sfx(.1, 'pop', .5); R.sfx(.22, 'pop', .5); R.sfx(.34, 'pop', .5); R.sfx(.46, 'pop', .5); R.sfx(1.6, 'buzz', .5);
+R.sfx(2.62, 'crumple', 1); R.sfx(2.66, 'whoosh', .8); R.sfx(2.62, 'hit', .7); R.shake(1.6, 2.4, 5);
+
+/* =================== 3.5 - 17  ONE 3D shift planner the camera keeps coming back to =================== */
+const P = sc('bg-d sc3d', `<div class="glow" style="top:56%;opacity:.5"></div><div class="world" id="wp"><div class="gr" id="grid"></div></div><div id="pui" style="position:absolute;inset:0"></div>`);
+show(P, 3.45, 6.45); show(P, 12.05, 17.3);
+const wp = $('#wp', P), grid = $('#grid', P), pui = $('#pui', P);
+const DAYS = [['Mon', '30.11'], ['Tue', '01.12'], ['Wed', '02.12'], ['Thu', '03.12'], ['Fri', '04.12'], ['Sat', '05.12'], ['Sun', '06.12']];
+const EMP = [['Max M.', '#F07A3F'], ['Lucia', '#34D07F'], ['Marco', '#9B7BFF'], ['Sofia', '#F5C451'], ['Daniel', '#4F8BFF'], ['Ana', '#FF7EB6'], ['Pablo', '#2DD4BF'], ['Elena', '#FF9A5C']];
+const SH = { M: ['9–17', '#FFD9C2', '#3A1500'], E: ['17–1', '#F07A3F', '#fff'], D: ['12–20', '#FF9A5C', '#2A0F00'] };
+const PLAN = ['MMMME--', 'EE-EEDD', 'D-MMEE-', 'MM-EDD-', '-DDMMEE', 'E-EE-MM', '-MMDDEE', 'DD-M-ME'];
+grid.innerHTML = `<div class="gh"><div style="text-align:left;padding-left:8px;color:#fff;font-size:30px">Week 49</div>${DAYS.map(([d, n]) => `<div><b>${d}</b>${n}</div>`).join('')}</div>` +
+  EMP.map(([n, c], r) => `<div class="gw"><div class="nm"><span class="av" style="background:${c}">${n[0]}</span>${n}</div>${PLAN[r].split('').map((k, d) => k === '-' ? '<div class="sb" style="background:#232328"></div>' :
+    `<div class="sb blk" data-d="${d}" id="c${r}_${d}" style="background:${SH[k][1]};color:${SH[k][2]}">${SH[k][0]}</div>`).join('')}</div>`).join('');
+// build: rows slide in, blocks pop by day from left to right
+tl.fromTo(wp, { rotationX: 38, rotationZ: -12, z: -500, y: 120 }, { rotationX: 26, rotationZ: -4, z: -120, y: 40, duration: 2.8, ease: 'power2.out' }, 3.45);
+$$('.gw', grid).forEach((r, i) => tl.fromTo(r, { x: -300, opacity: 0, z: 120 }, { x: 0, opacity: 1, z: 0, duration: .45, ease: 'power3.out' }, 3.5 + i * .06));
+$$('.blk', grid).forEach((b) => { const d = +b.dataset.d; tl.fromTo(b, { scale: 0, z: 140, opacity: 0 }, { scale: 1, z: 0, opacity: 1, duration: .45, ease: 'back.out(2)' }, 3.95 + d * .13 + RV.rng(+b.id.slice(1, 2) + d)() * .08); });
+for (let d = 0; d < 7; d++) R.sfx(3.95 + d * .13, 'pop', .5);
+const say = (html, t, t1, top = 230, size = 104) => { const h = UI.el(`<div class="head c-w" style="top:${top}px;font-size:${size}px">${html}</div>`, pui); tl.set(h, { opacity: 0 }, 0); slam(h, t); if (t1) out(h, t1); return h; };
+say('Plan the week<br><span style="color:#F07A3F">in seconds.</span>', 3.7, 6.0);
+vo(3.7, 27); R.sfx(3.45, 'whoosh', .8);
+// 6.0 dive INTO Max's Monday cell (orange) -> becomes the full screen
+const cell = $('#c0_0', grid);
+tl.to(wp, { rotationX: 0, rotationZ: 0, z: 1700, x: 420, y: 950, duration: .5, ease: 'power3.in' }, 6.0);
+R.sfx(6.0, 'whoosh', 1);
+
+/* =================== 6.4 - 9.3  PIN time clock (inside the orange cell) =================== */
+const K = sc('bg-o sc3d', `<div class="world" id="wk">
+  <div class="head c-w" style="top:200px;font-size:104px" id="kh">Clock in<br>with a PIN.</div>
+  <div class="card" id="mx" style="left:120px;top:520px;width:840px;height:170px;transform-style:preserve-3d">
+    <div class="fa" style="position:absolute;inset:0;padding:30px 36px;display:flex;align-items:center;gap:24px;backface-visibility:hidden"><span class="av" style="width:100px;height:100px;font-size:44px;background:#F07A3F">M</span>
+      <div><div style="font-size:44px;font-weight:900">Max Mustermann</div><div class="lbl" style="font-size:30px">Not clocked in</div></div></div>
+    <div class="fb" style="position:absolute;inset:0;padding:30px 36px;display:flex;align-items:center;gap:24px;border-radius:44px;background:#34D07F;color:#0F0F11;transform:rotateX(180deg);backface-visibility:hidden"><span class="av" style="width:100px;height:100px;font-size:44px;background:#0F0F11;color:#34D07F">M</span>
+      <div><div style="font-size:44px;font-weight:900">Working since</div><div id="tmr" style="font-size:40px;font-weight:800">0:00 h</div></div>
+      <div style="margin-left:auto;width:70px;height:70px;border-radius:50%;background:#0F0F11;display:grid;place-items:center">${svg('clock', 42, '#34D07F', 2.6)}</div></div></div>
+  <div id="dots" style="position:absolute;left:0;right:0;top:780px;display:flex;justify-content:center;gap:36px">${'<i class="dot"></i>'.repeat(4)}</div>
+  <div id="pad" style="position:absolute;left:150px;top:900px;display:grid;grid-template-columns:repeat(3,220px);gap:20px">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((k) => `<div class="key" data-k="${k}" style="${k ? '' : 'background:none'}">${k}</div>`).join('')}</div></div>`);
+show(K, 6.42, 9.35);
+tl.fromTo($('#wk', K), { z: -600, rotationX: 10 }, { z: 0, rotationX: 3, duration: .5, ease: 'power3.out' }, 6.42);
+tl.to($('#wk', K), { rotationX: -2, rotationY: 3, duration: 2.4, ease: 'none' }, 6.92);
+tl.set($('#kh', K), { opacity: 0 }, 0); slam($('#kh', K), 6.45);
+const kh = hand(K); tl.set(kh, { opacity: 0 }, 0);
+const keyAt = (k) => { const i = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].indexOf(k); return [150 + (i % 3) * 240 + 95, 900 + Math.floor(i / 3) * 152 + 60]; };
+tl.fromTo(kh, { x: 900, y: 1900, opacity: 1 }, { x: keyAt('1')[0], y: keyAt('1')[1], duration: .3, ease: 'power3.out' }, 6.75);
+['1', '9', '0', '4'].forEach((k, i) => { const t = 7.0 + i * .26, [x, y] = keyAt(k);
+  if (i) tl.to(kh, { x, y, duration: .16, ease: 'power2.inOut' }, t - .18);
+  tap(kh, t); const key = $(`.key[data-k="${k}"]`, K);
+  tl.fromTo(key, { backgroundColor: 'rgba(255,255,255,.18)' }, { backgroundColor: 'rgba(255,255,255,.55)', duration: .08, yoyo: true, repeat: 1 }, t);
+  tl.to($$('.dot', K)[i], { backgroundColor: '#fff', scale: 1.15, duration: .1, ease: 'back.out(3)' }, t + .02); R.sfx(t, 'key', .9); });
+tl.to(kh, { y: 2100, duration: .35, ease: 'power2.in' }, 8.05);
+tl.to($('#mx', K), { rotationX: 180, duration: .55, ease: 'back.out(1.3)' }, 8.05);
+R.at((t) => { const k = RV.clamp((t - 8.5) / .8); const m = Math.floor(k * 8 * 60); $('#tmr').textContent = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} h`; });
+vo(6.45, 28); R.sfx(8.1, 'ping', 1); R.sfx(8.5, 'stopwatch', .6);
+
+/* =================== 9.3 - 12.1  page flip to hours & pay =================== */
+tl.to(K, { rotationY: -90, transformOrigin: '0% 50%', duration: .32, ease: 'power2.in' }, 9.05);
+const H = sc('bg-w sc3d', `<div class="world" id="wh">
+  <div class="head c-d" style="top:230px;font-size:104px"><span class="a">Every hour</span><br><span class="b" style="color:#F07A3F">counted.</span></div>
+  <div class="card" style="left:90px;top:560px;width:900px;padding:40px 44px">
+    <div style="display:flex;align-items:center;gap:22px"><span class="av" style="width:84px;height:84px;font-size:38px;background:#F07A3F">M</span><div><div style="font-size:42px;font-weight:900">Max Mustermann</div><div class="lbl">Hours balance · November</div></div>
+      <div id="def" class="big" style="margin-left:auto;font-size:64px;color:#FF5A5F">-160.0h</div></div>
+    <div style="height:56px;border-radius:28px;background:#EFEDEA;margin-top:34px;overflow:hidden"><div id="hb" style="height:100%;width:0;border-radius:28px;background:#FF5A5F"></div></div>
+    <div style="display:flex;justify-content:space-between;margin-top:16px" class="lbl"><span id="hv">0h / 160h</span><span>€12.50 / h</span></div></div>
+  <div class="card" id="te" style="left:90px;top:1000px;width:900px;overflow:hidden">
+    <div class="te" style="border-top:none;color:#8A8A92;font-size:26px"><span>Day</span><span>In – Out</span><span>Hours</span><span style="text-align:right">Pay</span></div>
+    ${[['Mon 30.11', '09:00 – 17:00', '8.0h', 100], ['Tue 01.12', '09:00 – 17:00', '8.0h', 100], ['Wed 02.12', '12:00 – 20:00', '8.0h', 100], ['Thu 03.12', '09:00 – 17:30', '8.5h', 106.25]]
+      .map(([d, io, h, p], i) => `<div class="te tr"><span>${d}</span><span style="color:#55555C">${io}</span><span>${h}</span><span class="pay" data-p="${p}" style="text-align:right">€0.00</span></div>`).join('')}
+    <div class="te" style="background:#141416;color:#fff"><span>November</span><span></span><span>160h</span><span id="tot" style="text-align:right;color:#34D07F">€0.00</span></div></div></div>`);
+show(H, 9.2, 12.15);
+tl.fromTo(H, { rotationY: 90, transformOrigin: '100% 50%' }, { rotationY: 0, duration: .38, ease: 'power2.out' }, 9.2);
+tl.fromTo($('#wh', H), { rotationX: 8, rotationY: -8 }, { rotationX: 2, rotationY: 5, duration: 2.9, ease: 'sine.inOut' }, 9.2);
+tl.fromTo($('.a', H), { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .3 }, 9.4);
+tl.fromTo($('.b', H), { opacity: 0, y: 50, display: 'inline-block' }, { opacity: 1, y: 0, duration: .3, ease: 'back.out(2)' }, 9.9);
+R.at((t) => { const k = RV.easeInOut((t - 9.6) / 1.5); const h = 160 * k;
+  $('#hb').style.width = (k * 100) + '%'; const col = k < 1 ? `rgb(${255 - (255 - 52) * k | 0},${90 + (208 - 90) * k | 0},${95 + (127 - 95) * k | 0})` : '#34D07F';
+  $('#hb').style.background = col; $('#hv').textContent = `${Math.round(h)}h / 160h`;
+  const d = -160 + h; $('#def').textContent = (d < -0.05 ? d.toFixed(1) : '0.0') + 'h'; $('#def').style.color = k >= 1 ? '#34D07F' : '#FF5A5F'; });
+$$('.tr', H).forEach((r, i) => { pop(r, 10.3 + i * .12, { rx: -70, z0: 0, y: 20, d: .45 }); count($('.pay', r), 10.4 + i * .12, .5, 0, +$('.pay', r).dataset.p, { pre: '€', dec: 2 }); R.sfx(10.3 + i * .12, 'tick', .4); });
+count($('#tot', H), 10.9, .9, 0, 2000, { pre: '€', dec: 2 });
+vo(9.4, 29); R.sfx(9.05, 'whoosh', .9); R.sfx(11.1, 'ping', .9);
+
+/* =================== 12.1 - 14.4  back to the planner: "Sick note? Covered." =================== */
+tl.to(H, { scale: .2, opacity: 0, duration: .35, ease: 'power3.in' }, 11.85);
+tl.fromTo(wp, { rotationX: 20, rotationZ: 6, z: -1400, x: 0, y: 0 }, { rotationX: 16, rotationZ: 2, z: 80, x: 0, y: 60, duration: .6, ease: 'power3.out' }, 12.05);
+tl.to(wp, { rotationX: 12, rotationZ: -2, z: 200, y: 20, duration: 2.0, ease: 'sine.inOut' }, 12.65);
+say('Sick note?', 12.4, 13.3, 230, 120);
+say('<span style="color:#34D07F">Covered.</span>', 13.41, 14.5, 230, 140);
+const sick = $('#c3_3', grid);   // Sofia, Thursday
+const th = UI.el(`<div style="position:absolute;right:-30px;top:-44px;width:70px;height:70px;border-radius:50%;background:#FF5A5F;display:grid;place-items:center;box-shadow:0 10px 30px rgba(255,90,95,.5)">${svg('thermo', 40, '#fff', 2.6)}</div>`, sick);
+tl.set(th, { scale: 0 }, 0); tl.to(th, { scale: 1, duration: .4, ease: 'back.out(3)' }, 12.55);
+tl.to(sick, { backgroundColor: '#F5C451', color: '#3A2A00', z: 80, scale: 1.15, duration: .3 }, 12.6);
+R.at((t) => { sick.firstChild.nodeValue = t < 12.6 ? '17–1' : t < 13.41 ? 'Sick' : 'Daniel'; });
+tl.to(th, { scale: 0, duration: .2 }, 13.35);
+tl.to(sick, { backgroundColor: '#34D07F', color: '#0F0F11', duration: .25 }, 13.41);
+const rep = UI.el(`<div class="chip" style="position:absolute;left:-200px;top:-80px;background:#4F8BFF;color:#fff;white-space:nowrap;font-size:24px">Daniel takes over</div>`, sick);
+tl.fromTo(rep, { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: .4, ease: 'back.out(2)' }, 13.45);
+vo(12.4, 30); R.sfx(12.55, 'pop', .8); R.sfx(13.41, 'ping', 1); R.sfx(13.45, 'whoosh', .5);
+
+/* =================== 14.5 - 17.2  the team flies out of the rows: "Your whole team, in one place." =================== */
+tl.to(wp, { rotationX: 30, z: -900, y: 420, opacity: .25, duration: .7, ease: 'power3.inOut' }, 14.4);
+tl.to(rep, { opacity: 0, duration: .2 }, 14.4);
+say('Your whole team,<br><span style="color:#F07A3F">in one place.</span>', 14.6, null, 230, 100);
+EMP.forEach(([n, c], i) => {
+  const a = Math.PI * 2 * i / 8 - Math.PI / 2, x = 540 + Math.cos(a) * 330, y = 1080 + Math.sin(a) * 330;
+  const e = UI.el(`<div style="position:absolute;left:${x - 75}px;top:${y - 75}px;width:150px;text-align:center"><span class="av" style="width:150px;height:150px;font-size:64px;background:${c};box-shadow:0 20px 50px rgba(0,0,0,.45)">${n[0]}</span>
+    <div style="color:#fff;font-size:28px;font-weight:800;margin-top:10px">${n.replace(' M.', '')}</div></div>`, pui);
+  tl.fromTo(e, { x: 0, y: 500, scale: .3, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: .6, ease: 'back.out(1.6)' }, 14.75 + i * .07);
+  tl.to(e, { y: (i % 2 ? -1 : 1) * 16, x: Math.cos(a) * 24, duration: 1.9, ease: 'sine.inOut' }, 15.35);
+  R.sfx(14.75 + i * .07, 'pop', .4);
+});
+const cnt = UI.el(`<div style="position:absolute;left:0;right:0;top:1010px;text-align:center"><div class="big" style="font-size:120px;color:#fff;line-height:1">8</div><div class="lbl" style="font-size:34px">employees</div></div>`, pui);
+pop(cnt, 15.3, { z0: 0, s0: .3, y: 0, d: .5, ease: 'back.out(2.4)' });
+vo(14.6, 31);
+
+/* =================== end card =================== */
+tl.to(P, { scale: 1.4, opacity: 0, duration: .3, ease: 'power3.in' }, 17.0);
+endcard(17.25);
+R.finish();
+</script>
+</body></html>
