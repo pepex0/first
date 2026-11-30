@@ -89,7 +89,7 @@ const IP = {
 };
 const svg = (n, s, c = '#fff', w = 2.2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${IP[n]}</svg>`;
 const tileI = (n, s) => `<span style="width:${s}px;height:${s}px;border-radius:${s * .27}px;background:${ICON[n]};display:inline-grid;place-items:center;flex:none">${svg(n, s * .56)}</span>`;
-const HANDX = 640, HANDY = 760;
+const HANDX = 670, HANDY = 640;
 const HAND = `<svg viewBox="0 0 64 64" width="120" height="120"><path d="M26 6c3 0 5 2 5 5v17l2-1c2-1 5 0 6 2l1 1 2-1c2-1 5 0 6 2l1 1 2-1c3-1 6 1 6 4v12c0 9-7 17-16 17h-4c-6 0-10-3-13-8L12 41c-2-3 0-6 3-7 2-1 4 0 6 2l1 2V11c0-3 2-5 4-5z" fill="#fff" stroke="#141416" stroke-width="3" stroke-linejoin="round"/></svg>`;
 
 /* ---------- 0.0 - 2.0  four channels, one word per beat ---------- */
@@ -153,39 +153,55 @@ R.at((t) => { const h = RV.easeInOut((t - 6.2) / .4), tl2 = RV.easeInOut((t - 6.
   const a = swl * tl2, b = swl * h; swp.style.strokeDasharray = `${Math.max(0, b - a)} ${swl * 3}`; swp.style.strokeDashoffset = -a; });
 R.sfx(6.2, 'whoosh', 1);
 
-/* ---------- 6.6 - 10.5  3D: channels pop into space, dive into the inbox card, rows land one by one, the request lifts up ---------- */
-const ch = sc('bg-w sc3d', `<div class="world" id="wB"><div class="card" id="inboxCard" style="left:120px;top:600px;width:840px;transform-style:preserve-3d"></div></div>`);
+/* ---------- 6.6 - 10.5  3D: the inbox card lands, every message flies into its slot and stays, a short scroll shows how many more there are,
+   flick back up, the Meyer request lifts out and gets tapped ---------- */
+const CARD_T = 500, HEAD = 120, ROWH = 132, WIN = 780;          // card top, header height, row pitch, visible list height
+const ch = sc('bg-w sc3d', `<div class="world" id="wB">
+  <div class="card" id="inboxCard" style="left:120px;top:${CARD_T}px;width:840px;height:${HEAD + WIN}px;transform-style:preserve-3d">
+    <div class="hd" style="padding:34px 34px 18px;display:flex;align-items:baseline;gap:18px"><span style="font-size:58px;font-weight:900;letter-spacing:-2px">Inbox</span><span style="font-size:32px;color:#8A8A92;font-weight:600">5 channels · 41 new</span></div>
+  </div></div>`);
 show(ch, 6.6, 10.55);
-const wB = $('#wB');
-tl.fromTo(wB, { rotationX: 30, rotationY: -24, rotationZ: 7, z: -120 }, { rotationX: 6, rotationY: -5, rotationZ: 1, z: 0, duration: 3.3, ease: 'sine.inOut' }, 6.6);
+const wB = $('#wB'), card = $('#inboxCard', ch);
+tl.fromTo(wB, { rotationX: 26, rotationY: -20, rotationZ: 6, z: -120 }, { rotationX: 6, rotationY: -5, rotationZ: 1, z: 0, duration: 3.3, ease: 'sine.inOut' }, 6.6);
 tl.to(wB, { rotationX: 3, rotationY: -2, rotationZ: 0, z: 40, duration: .9, ease: 'none' }, 9.9);
-const chans = [['wa', 'WhatsApp', -210, -560, 220], ['ig', 'Instagram', 220, -440, 320], ['ms', 'Messenger', -90, 470, 280], ['mail', 'Email', 250, 600, 200], ['phone', 'Calls', 110, 760, 360]];
-chans.forEach(([k, n, x, y, z], i) => {
-  const c = UI.el(`<div class="chan" style="left:50%;top:50%;transform:translate(-50%,-50%)">${tileI(k, 84)} ${n}</div>`, wB);
-  tl.fromTo(c, { xPercent: -50, yPercent: -50, x: x * .5, y: y * .5, z: -300, scale: .3, opacity: 0 }, { x, y, z, scale: 1, opacity: 1, duration: .6, ease: 'back.out(1.6)' }, 6.7 + i * .12);
-  tl.to(c, { y: y - 20, duration: .8, ease: 'sine.inOut' }, 7.0 + i * .12);
-  tl.to(c, { x: 0, y: -40, z: 0, scale: .3, opacity: 0, duration: .42, ease: 'power3.in' }, 7.6 + i * .05);
-  R.sfx(6.7 + i * .12, 'pop', .55);
+tl.fromTo(card, { z: -500, scale: .6, opacity: 0, rotationX: -25 }, { z: 0, scale: 1, opacity: 1, rotationX: 0, duration: .6, ease: 'back.out(1.4)' }, 6.62);
+R.sfx(6.62, 'pop', .9);
+const ROWS = [['wa', 'Meyer family', 'Hi, table for 4 on Saturday 8 PM?', '20:14'], ['ig', 'Laura G.', 'Do you have vegan options?', '19:58'],
+  ['mail', 'Tom Becker', 'Group dinner for 12 next Friday', '19:41'], ['ms', 'Carlos M.', 'Is the terrace open tonight?', '19:22'],
+  ['phone', '+34 655 ··· 377', 'Answered by AI · 2 guests', '18:57'], ['ig', 'Sofia R.', 'Birthday dinner for 6 on Friday?', '18:40'],
+  ['wa', 'Jonas K.', 'Can we bring our dog?', '18:22'], ['mail', 'Emma L.', 'Window table for two, please', '18:05'],
+  ['ms', 'Marco P.', 'Lunch for 3 tomorrow at 1?', '17:49'], ['wa', 'Anna S.', 'Can we move to 7:30 PM?', '17:31'],
+  ['phone', '+49 151 ··· 204', 'Answered by AI · 4 guests', '17:12'], ['ig', 'David H.', 'Is the menu gluten-free?', '16:58']];
+// where each message flies in from (x, y, z offset and a little spin); only the rows visible at first fly in
+const FROM = [[-520, -420, 420, -30], [560, -260, 360, 25], [-600, 120, 480, -20], [580, 300, 400, 30], [-480, 640, 360, -25], [520, 760, 440, 20]];
+const rowEls = ROWS.map(([k, a, b, t], i) => {
+  const o = UI.el(`<div style="position:absolute;left:0;right:0;top:0;transform-style:preserve-3d"><div class="row" ${i === 0 ? 'id="meyer"' : ''} style="background:#fff;border-radius:24px;border-top:none">${tileI(k, 80)}<div><div class="nm">${a}</div><div class="pv">${b}</div></div><div class="tm">${t}</div></div></div>`, card);
+  const r = o.firstChild;
+  if (i < FROM.length) {
+    const [x, y, z, ry] = FROM[i];
+    tl.fromTo(r, { x, y, z, rotationY: ry, rotationZ: ry * .3, scale: .75, opacity: 0 }, { x: 0, y: 0, z: 0, rotationY: 0, rotationZ: 0, scale: 1, opacity: 1, duration: .62, ease: 'back.out(1.3)' }, 6.85 + i * .15);
+    R.sfx(6.85 + i * .15, 'whoosh', .25); R.sfx(7.3 + i * .15, 'pop', .45);
+  }
+  return o;
 });
-const card = $('#inboxCard', ch);
-card.innerHTML = `<div class="hd" style="padding:34px 34px 18px;display:flex;align-items:baseline;gap:18px"><span style="font-size:58px;font-weight:900;letter-spacing:-2px">Inbox</span><span style="font-size:32px;color:#8A8A92;font-weight:600">5 channels · 41 new</span></div>
-  <div id="rows" style="transform-style:preserve-3d">${[['wa', 'Meyer family', 'Hi, table for 4 on Saturday 8 PM?', '20:14'], ['ig', 'Laura G.', 'Do you have vegan options?', '19:58'], ['mail', 'Tom Becker', 'Group dinner for 12 next Friday', '19:41'], ['ms', 'Carlos M.', 'Is the terrace open tonight?', '19:22'], ['phone', '+34 655 ··· 377', 'Answered by AI · 2 guests', '18:57']]
-    .map(([k, a, b, t], i) => `<div class="row" ${i === 0 ? 'id="meyer"' : ''} style="background:#fff;border-radius:24px">${tileI(k, 80)}<div><div class="nm">${a}</div><div class="pv">${b}</div></div><div class="tm">${t}</div></div>`).join('')}</div>`;
-tl.fromTo(card, { z: -500, scale: .6, opacity: 0, rotationX: -25 }, { z: 0, scale: 1, opacity: 1, rotationX: 0, duration: .65, ease: 'back.out(1.4)' }, 7.85);
-tl.fromTo($('.hd', card), { z: 120, opacity: 0 }, { z: 0, opacity: 1, duration: .45, ease: 'power3.out' }, 8.0);
-$$('.row', card).forEach((r, i) => tl.fromTo(r, { z: 220, y: -40, opacity: 0, scale: .92 }, { z: 0, y: 0, opacity: 1, scale: 1, duration: .55, ease: 'back.out(1.6)' }, 8.1 + i * .09));
-R.sfx(7.85, 'pop', .9); [0, 1, 2, 3, 4].forEach((i) => R.sfx(8.15 + i * .09, 'tick', .35));
+// list scroll (positions + soft fade at the window edges instead of a clip, so the 3D stays intact)
+const scrollAt = (t) => t < 8.3 ? 0 : t < 9.0 ? 620 * RV.easeInOut((t - 8.3) / .7) : t < 9.05 ? 620 : 620 * (1 - RV.easeInOut((t - 9.05) / .35));
+R.at((t) => { const sy = scrollAt(t);
+  rowEls.forEach((o, i) => { const y = HEAD + i * ROWH - sy;
+    const fadeB = RV.clamp((HEAD + WIN - 20 - (y + ROWH)) / 90 + 1), fadeT = RV.clamp((y - HEAD + 50) / 40);
+    o.style.transform = `translateY(${y}px)`; o.style.opacity = Math.min(fadeB, fadeT); }); });
+R.sfx(8.3, 'sweep', .4); R.sfx(9.05, 'whoosh', .4);
 // the Meyer request lifts out of the list, the hand taps it
-tl.to('#meyer', { z: 110, scale: 1.05, boxShadow: '0 40px 70px rgba(20,20,22,.22)', duration: .5, ease: 'back.out(1.6)' }, 9.35);
+tl.to('#meyer', { z: 110, scale: 1.05, boxShadow: '0 40px 70px rgba(20,20,22,.22)', duration: .5, ease: 'back.out(1.6)' }, 9.42);
 const hand = UI.el(`<div class="hand">${HAND}</div>`, ch);
-tl.fromTo(hand, { x: 900, y: 1500, opacity: 0 }, { x: HANDX, y: HANDY, opacity: 1, duration: .5, ease: 'power3.out' }, 9.3);
+tl.fromTo(hand, { x: 900, y: 1500, opacity: 0 }, { x: HANDX, y: HANDY, opacity: 1, duration: .45, ease: 'power3.out' }, 9.4);
 tl.to(hand, { scale: .85, duration: .08, yoyo: true, repeat: 1 }, 9.85);
 tl.to('#meyer', { backgroundColor: '#FDEEE6', duration: .15 }, 9.88);
-R.sfx(9.4, 'whoosh', .35); R.sfx(9.88, 'tick', 1);
+R.sfx(9.42, 'pop', .5); R.sfx(9.88, 'tick', 1);
 
 /* ---------- 10.0 - 13.0  circle zoom from the tap into the chat: replies in seconds ---------- */
 const iris = UI.el(`<div style="position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:var(--orange);visibility:hidden"></div>`, $('#fx'));
-tl.set(iris, { visibility: 'visible', x: 700, y: 830, scale: 0 }, 10.0);
+tl.set(iris, { visibility: 'visible', x: 720, y: 655, scale: 0 }, 10.0);
 tl.to(iris, { scale: 26, duration: .5, ease: 'power3.in' }, 10.0);
 tl.set(iris, { visibility: 'hidden' }, 10.56);
 R.sfx(10.0, 'whoosh', .9);
