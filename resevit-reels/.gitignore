@@ -4,3 +4,4 @@ out/
 out_build*.log
 out_v4/tmp/
 vo/*/full.wav
+out_v4/rerender.log

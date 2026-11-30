@@ -75,7 +75,7 @@ const D = sc('bg-d sc3d', `<div class="glow" style="top:50%;opacity:.5"></div><d
   <div class="head c-w mlab" style="top:1180px;font-size:76px;text-align:left;left:100px">The whole <span style="color:#F07A3F">month</span>, too.</div>
   ${[['Total guests', '2,310', 90], ['Reservations', '412', 380], ['Occupancy', '81%', 670]].map(([l, v, x]) => `<div class="mc" style="left:${x}px;top:1300px"><div class="lbl" style="font-size:28px">${l}</div><div class="v" data-v="${v}">${v}</div></div>`).join('')}
 </div>`);
-show(D, 6.88, 9.3);
+show(D, 6.88, 9.5);
 const wd = $('#wd', D);
 tl.fromTo(wd, { rotationX: 30, rotationY: -26, rotationZ: 6, z: -300, y: 200 }, { rotationX: 14, rotationY: -8, rotationZ: 2, z: -60, y: 60, duration: 1.0, ease: 'power2.out' }, 6.88);
 tl.to(wd, { rotationX: 20, rotationY: 8, rotationZ: -2, z: 0, y: -170, duration: 1.4, ease: 'sine.inOut' }, 7.88);

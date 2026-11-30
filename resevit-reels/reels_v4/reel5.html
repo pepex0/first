@@ -100,7 +100,7 @@ const K = sc('bg-o sc3d', `<div class="world" id="wk">
       <div style="margin-left:auto;width:70px;height:70px;border-radius:50%;background:#0F0F11;display:grid;place-items:center">${svg('clock', 42, '#34D07F', 2.6)}</div></div></div>
   <div id="dots" style="position:absolute;left:0;right:0;top:780px;display:flex;justify-content:center;gap:36px">${'<i class="dot"></i>'.repeat(4)}</div>
   <div id="pad" style="position:absolute;left:150px;top:900px;display:grid;grid-template-columns:repeat(3,220px);gap:20px">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((k) => `<div class="key" data-k="${k}" style="${k ? '' : 'background:none'}">${k}</div>`).join('')}</div></div>`);
-show(K, 6.42, 9.35);
+show(K, 6.42, 9.42);
 tl.fromTo($('#wk', K), { z: -600, rotationX: 10 }, { z: 0, rotationX: 3, duration: .5, ease: 'power3.out' }, 6.42);
 tl.to($('#wk', K), { rotationX: -2, rotationY: 3, duration: 2.4, ease: 'none' }, 6.92);
 tl.set($('#kh', K), { opacity: 0 }, 0); slam($('#kh', K), 6.45);

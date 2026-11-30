@@ -15,7 +15,9 @@ const workers = +opt('--workers', 4);
 const scale = +opt('--scale', 1);
 fs.mkdirSync(path.dirname(out), { recursive: true });
 
-const browser = await chromium.launch();
+// Force the compositor to finish every stage (raster included) before a frame is drawn: no half-rasterised
+// tiles ("checkerboarding" = single-frame flicker) when several workers render big 3D scenes in parallel.
+const browser = await chromium.launch({ args: ['--run-all-compositor-stages-before-draw', '--disable-checker-imaging', '--disable-partial-raster'] });
 async function openPage() {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: scale });
   await page.goto('file://' + src);
@@ -55,6 +57,7 @@ await Promise.all(Array.from({ length: workers }, async (_, w) => {
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', '30', part], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = a; f < b; f++) {
     await page.evaluate((t) => window.__seek(t), f / 30);
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     const buf = await page.screenshot({ type: 'png' });
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
     if (w === 0 && f % 60 === 0) process.stdout.write(`frame ${f}/${b} ${((Date.now() - t0) / 1000).toFixed(0)}s\n`);
