@@ -137,9 +137,9 @@ for ic, t0 in ((fi, 6.4), (ci, 6.6)):
 # ---------------------------------------------------------------- daily closings: yellow pill flips to green (9.5 - 13 s)
 def pill(name, hexc, png):
     root = bpy.data.objects.new(name, None); sc.collection.objects.link(root)
-    body = rounded_box(name + "Body", 1.02, 0.12, 0.22, 0.059, candy(solid_gradient_material(name + "Mat", hexc)), 12)
+    body = rounded_box(name + "Body", 0.86, 0.11, 0.19, 0.052, candy(solid_gradient_material(name + "Mat", hexc)), 12)
     body.parent = root
-    decal(name + "Lbl", os.path.join(TEX, png), 0.96, 0.208, (0, -0.0615, 0), root, strength=1.4)
+    decal(name + "Lbl", os.path.join(TEX, png), 0.81, 0.176, (0, -0.0565, 0), root, strength=1.4)
     return root
 
 
@@ -178,7 +178,8 @@ tab = rounded_box("PropFolderTab", 0.32, 0.05, 0.12, 0.03, fdark, 6); tab.locati
 for k in range(3):
     pk = paper(f"PaperIn{k}", kinds[k], w=0.36, h=0.48, bend=0.1, loc=(-0.2 + k * 0.2, 0.0, 0.1), rot=(0, 0, (k - 1) * 6))
     pk.parent = fold
-    kf(pk, "location", [(0, (-0.2 + k * 0.2, 0.0, 1.8)), (17.2 + k * 0.1, (-0.2 + k * 0.2, 0.0, 1.8)), (17.55 + k * 0.1, (-0.2 + k * 0.2, 0.0, 0.12))], easing="EASE_IN")
+    show_between(pk, 17.2 + k * 0.1, 99)
+    kf(pk, "location", [(0, (-0.2 + k * 0.2, 0.0, 0.62)), (17.2 + k * 0.1, (-0.2 + k * 0.2, 0.0, 0.62)), (17.5 + k * 0.1, (-0.2 + k * 0.2, 0.0, 0.12))], easing="EASE_IN")
 hinge = bpy.data.objects.new("PropFolderHinge", None); sc.collection.objects.link(hinge)
 hinge.parent = fold; hinge.location = (0, -0.05, -0.31)
 flap = rounded_box("PropFolderFlap", 0.86, 0.04, 0.5, 0.025, fmat, 6); flap.parent = hinge; flap.location = (0, 0, 0.25)
@@ -190,7 +191,7 @@ kf(fold, "rotation_euler", [(16.95, (-30, 0, 10)), (17.35, (6, 0, -4)), (18.9, (
 show_between(fold, 16.95, 19.32)
 ck = disc_badge("CheckFolder", "#2FCB7A", "check", (0.42, -1.12, 0.22), r=0.1)
 kf(ck, "scale", [(0, (0, 0, 0)), (18.2, (0, 0, 0)), (18.45, (1.25, 1.25, 1.25)), (18.6, (1, 1, 1)), (18.9, (1, 1, 1)), (19.15, (0, 0, 0))], easing="EASE_OUT")
-confetti(18.25, (0.2, -1.0, 0.2), n=26, seed=41)
+confetti(18.25, (0.2, -1.0, -0.1), n=26, seed=41)
 
 # ---------------------------------------------------------------- end card + camera
 logo_endcard(19.25)
