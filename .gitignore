@@ -5,3 +5,6 @@ __pycache__/
 .env
 data/
 *.egg-info/
+
+# Lead-Listen mit Kontaktdaten nicht ins Repo
+exports/*.csv
