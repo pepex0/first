@@ -161,7 +161,8 @@ restaurante:
                 Bagatelle, Tap 42, Tarpon Bend, Yard Bird, Pisco y Nazca, Cracker Barrel, Bento Sushi,
                 Earls Kitchen, Cooper's Hawk, North Italia, Cafe Tu Tu Tango, Ted's Montana, Bonchon,
                 Carrot Express, Luke's Lobster, La Carreta, Pizza Rustica, Piola, Amazonico, Iron Sushi,
-                Crab du Jour, Talkin' Tacos, Meat Market, Balans, Novikov, Smart Bowls, Lime Fresh Mexican Grill]
+                Crab du Jour, Talkin' Tacos, Meat Market, Balans, Novikov, Smart Bowls, Lime Fresh Mexican Grill,
+                SoFresh, Mighty Quinn's, Fratelli La Bufala, I Heart Mac and Cheese, Terra Gaucha]
   # Hotelrestaurants (Name oder Website-Domain)
   hotel_markers: [hotel, resort, marriott, hilton, hyatt, sheraton, westin, ritz-carlton, ritzcarlton,
                   fourseasons, four seasons, kimpton, loews, fontainebleau, intercontinental, ihg, doubletree,

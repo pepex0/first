@@ -85,6 +85,7 @@ def candidate_from_osm(e: dict, area_label: str, industry: dict) -> dict | None:
     kind = classify_website(website)
     city = t.get("addr:city") or area_label
     city = city.title() if city.islower() else city
+    city = re.sub(r"^Saint Petersburg$", "St. Petersburg", city)
     phones = [normalize_phone(p, "us") for p in
               re.split(r"[;,]", " ;".join(t.get(k, "") for k in ("phone", "contact:phone", "contact:mobile")))]
     email = (t.get("email") or t.get("contact:email") or "").split(";")[0].strip().lower()
