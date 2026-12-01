@@ -360,3 +360,38 @@ orlando:
   center: [28.5384, -81.3789]
   radius_km: 6
   districts: [Downtown, Thornton Park, Winter Park, Mills 50]
+coconut grove:
+  tier: 1
+  tourist: true
+  country: us
+  center: [25.7280, -80.2430]
+  radius_km: 2
+  districts: []
+little havana:
+  tier: 1
+  tourist: true
+  country: us
+  center: [25.7660, -80.2190]
+  radius_km: 1.5
+  districts: []
+hollywood:
+  tier: 2
+  tourist: true
+  country: us
+  center: [26.0112, -80.1495]
+  radius_km: 4
+  districts: []
+boca raton:
+  tier: 1
+  tourist: true
+  country: us
+  center: [26.3587, -80.0831]
+  radius_km: 5
+  districts: []
+west palm beach:
+  tier: 1
+  tourist: true
+  country: us
+  center: [26.7153, -80.0534]
+  radius_km: 4
+  districts: []

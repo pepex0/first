@@ -84,6 +84,7 @@ def candidate_from_osm(e: dict, area_label: str, industry: dict) -> dict | None:
         return None
     kind = classify_website(website)
     city = t.get("addr:city") or area_label
+    city = city.title() if city.islower() else city
     phones = [normalize_phone(p, "us") for p in
               re.split(r"[;,]", " ;".join(t.get(k, "") for k in ("phone", "contact:phone", "contact:mobile")))]
     email = (t.get("email") or t.get("contact:email") or "").split(";")[0].strip().lower()
@@ -117,7 +118,7 @@ def _clean_email(email: str, domain: str | None, name: str) -> str | None:
     return e if is_business_email(e, site or dom, name) else None
 
 
-async def crawl_site(fetcher: Fetcher, cand: dict, max_subpages: int = 3) -> dict:
+async def crawl_site(fetcher: Fetcher, cand: dict, max_subpages: int = 4) -> dict:
     """Startseite + bis zu drei Unterseiten (Kontakt, Reservierung, About)."""
     out = {"emails": [], "phones": [], "tools": [], "reachable": False}
     url = cand["website"]
@@ -139,6 +140,7 @@ async def crawl_site(fetcher: Fetcher, cand: dict, max_subpages: int = 3) -> dic
         if urlsplit(u).hostname == host and u not in pages and u not in subs and (
                 SUBPAGE_HINT.search(link.text or "") or SUBPAGE_HINT.search(urlsplit(u).path)):
             subs.append(u)
+    subs.sort(key=lambda u: 0 if re.search(r"contact", u, re.I) else 1)
     for u in subs[:max_subpages]:
         try:
             rr = await fetcher.request(u)
@@ -162,41 +164,61 @@ def _key_name(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", norm(name))
 
 
-async def enrich(cands: list[dict], user_agent: str, interval: float, concurrency: int = 8) -> None:
+async def enrich(cands: list[dict], user_agent: str, interval: float, concurrency: int = 20,
+                 cache_file: Path | None = None) -> None:
+    """Websites crawlen; Ergebnisse optional pro URL zwischenspeichern (erneute Läufe crawlen nur Neues)."""
+    import json
+
+    cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file and cache_file.exists() else {}
     fetcher = Fetcher(user_agent, interval=interval)
     sem = asyncio.Semaphore(concurrency)
 
     async def one(c):
+        if c["website"] in cache:
+            c["crawl"] = cache[c["website"]]
+            return
         async with sem:
             c["crawl"] = await crawl_site(fetcher, c) if c["website"] else None
+        if c["crawl"] and c["crawl"]["reachable"]:
+            cache[c["website"]] = c["crawl"]
 
     try:
         await asyncio.gather(*(one(c) for c in cands))
     finally:
         await fetcher.aclose()
+        if cache_file:
+            cache_file.parent.mkdir(parents=True, exist_ok=True)
+            cache_file.write_text(json.dumps(cache), encoding="utf-8")
 
 
 def to_row(c: dict) -> list:
     crawl = c.get("crawl") or {}
     phone = c["phone"] or next(iter(crawl.get("phones") or []), None)
-    osm_email = _clean_email(c["osm_email"], c["domain"], c["name"]) if c.get("osm_email") else None
-    email = osm_email or next(iter(crawl.get("emails") or []), "")
+    email = email_of(c)
     tools = crawl.get("tools") or []
     return [c["name"], format_phone(phone), "Yes" if c["website"] else "No", c["website"] or "", email,
             c["address"], c["city"], maps_link(c["name"], c["address"], c["city"], c["place_id"]), c["category"],
             "", "", c["place_id"], ", ".join(tools) if tools else "none"]
 
 
-def select(cands: list[dict], count: int) -> list[dict]:
-    """Dubletten (Name, Telefon, Domain) entfernen, Zeilen ohne Telefon verwerfen, Gebiete abwechselnd mischen."""
+def email_of(c: dict) -> str:
+    crawl = c.get("crawl") or {}
+    osm_email = _clean_email(c["osm_email"], c["domain"], c["name"]) if c.get("osm_email") else None
+    return osm_email or next(iter(crawl.get("emails") or []), "")
+
+
+def select(cands: list[dict], count: int, require: str = "phone") -> list[dict]:
+    """Dubletten (Name, Telefon, Domain) entfernen, Zeilen ohne Pflicht-Kontakt (phone|email) verwerfen,
+    Gebiete abwechselnd mischen."""
     seen: set[str] = set()
     by_area: dict[str, list[dict]] = {}
     for c in cands:
         crawl = c.get("crawl") or {}
         phone = c["phone"] or next(iter(crawl.get("phones") or []), None)
-        if not phone:
+        if (require == "phone" and not phone) or (require == "email" and not email_of(c)):
             continue
-        keys = {"n:" + _key_name(c["name"]), "p:" + phone} | ({"d:" + c["domain"]} if c["domain"] else set())
+        keys = {"n:" + _key_name(c["name"])} | ({"p:" + phone} if phone else set()) | (
+            {"d:" + c["domain"]} if c["domain"] else set())
         if keys & seen:
             continue
         seen |= keys

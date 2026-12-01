@@ -71,3 +71,14 @@ def test_select_dedupes_and_requires_phone():
              c("Cinco", "+13055550005", area="B")]
     names = [x["name"] for x in ll.select(cands, 10)]
     assert names == ["Bar Uno", "Cinco"]
+
+
+def test_select_require_email():
+    def c(name, email, phone=None):
+        return {"name": name, "phone": phone, "domain": None, "area": "A", "website": None, "osm_email": None,
+                "crawl": {"emails": [email] if email else []}, "address": "", "city": "Miami",
+                "category": "Restaurant", "place_id": "osm:node/1"}
+    rows = ll.select([c("Uno", "info@uno.example"), c("Dos", None, "+13055550002"), c("Tres", "hi@tres.example")],
+                     10, require="email")
+    assert [r["name"] for r in rows] == ["Uno", "Tres"]
+    assert ll.to_row(rows[0])[1] == "" and ll.to_row(rows[0])[4] == "info@uno.example"

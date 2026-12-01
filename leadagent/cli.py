@@ -390,6 +390,7 @@ def lead_list(
     count: int = typer.Option(100, "--count", help="Anzahl Zeilen"),
     out: str = typer.Option("exports/leads.csv", "--out"),
     pool: int = typer.Option(0, "--pool", help="Max. Kandidaten, deren Website gecrawlt wird (0 = count × 2)"),
+    require: str = typer.Option("phone", "--require", help="Pflicht-Kontakt pro Zeile: phone | email"),
 ):
     """Lead-Liste (CSV für Google Sheets) über OpenStreetMap + Website-Crawl: Telefon, E-Mail, Reservierungstool."""
     from pathlib import Path as _P
@@ -400,12 +401,17 @@ def lead_list(
     settings, cfg, _db = _ctx()
     cands = ll.fetch_candidates(cfg, OSMClient(settings.user_agent), branche, stadt,
                                 cache_dir=settings.data_dir / "osm_cache")
-    pre = ll.select(cands, len(cands))  # dedupe + Telefon aus OSM, Gebiete gemischt
-    no_phone = [c for c in cands if not c["phone"] and c["website"]]  # Telefon evtl. auf der Website
-    pool_n = pool or count * 2
-    crawl = pre[:pool_n] + no_phone[: max(0, pool_n - len(pre[:pool_n])) + count // 2]
-    asyncio.run(ll.enrich([c for c in crawl if c["website"]], settings.user_agent, settings.request_interval_seconds))
-    rows = [ll.to_row(c) for c in ll.select(crawl, count)]
+    if require == "email":  # E-Mail nur über OSM-Tag oder die eigene Website -> alle mit Website crawlen
+        crawl = [c for c in ll.select(cands, len(cands), require="none") if c["website"] or c.get("osm_email")]
+        crawl = crawl[:pool] if pool else crawl
+    else:
+        pre = ll.select(cands, len(cands))  # dedupe + Telefon aus OSM, Gebiete gemischt
+        no_phone = [c for c in cands if not c["phone"] and c["website"]]  # Telefon evtl. auf der Website
+        pool_n = pool or count * 2
+        crawl = pre[:pool_n] + no_phone[: max(0, pool_n - len(pre[:pool_n])) + count // 2]
+    asyncio.run(ll.enrich([c for c in crawl if c["website"]], settings.user_agent, settings.request_interval_seconds,
+                          cache_file=settings.data_dir / "crawl_cache.json"))
+    rows = [ll.to_row(c) for c in ll.select(crawl, count, require=require)]
     ll.write_csv(rows, _P(out))
     web = sum(r[2] == "Yes" for r in rows)
     typer.echo(f"{len(rows)} Zeilen -> {out} | mit Website {web}, ohne {len(rows) - web}, "
