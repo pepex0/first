@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Resev.it Explainer 16:9 ES</title>
+<link rel="stylesheet" href="../lib/base.css">
+<link rel="stylesheet" href="../lib/v4.css">
+<style>
+  html, body { width:1920px; height:1080px; }
+  .H { position:absolute; font-weight:900; letter-spacing:-3px; line-height:1.02; color:#fff; }
+  .S { position:absolute; font-size:30px; font-weight:700; color:#9A9AA3; }
+  .sub { position:absolute; left:50%; bottom:46px; transform:translateX(-50%); max-width:1500px; padding:14px 30px; border-radius:18px; background:rgba(10,10,12,.72);
+    color:#fff; font-size:34px; font-weight:600; text-align:center; line-height:1.3; z-index:50; }
+  /* browser */
+  .br { position:absolute; border-radius:26px; overflow:hidden; background:#fff; box-shadow:0 60px 120px rgba(0,0,0,.5); transform-style:preserve-3d; }
+  .br .bar { height:56px; background:#ECEAE6; display:flex; align-items:center; gap:12px; padding:0 22px; }
+  .br .bar i { width:16px; height:16px; border-radius:50%; } .br .url { margin-left:24px; flex:1; height:34px; border-radius:17px; background:#fff; color:#6B6B73; font-size:20px; display:flex; align-items:center; padding:0 18px; font-weight:600; }
+  .site { position:relative; overflow:hidden; background:#FBF7EE; color:#2A2116; }
+  .nav { position:absolute; left:0; right:0; top:0; height:74px; display:flex; align-items:center; gap:34px; padding:0 40px; z-index:3; color:#fff; font-size:21px; font-weight:700; }
+  .nav .lg { font-family: Georgia, serif; font-size:32px; letter-spacing:3px; margin-right:auto; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:999px; background:#F07A3F; color:#fff; font-weight:800; font-size:22px; }
+  /* phone */
+  .phn { position:absolute; width:500px; height:1054px; transform-origin:0 0; border-radius:92px; padding:16px; background:linear-gradient(160deg,#3a3a40,#121215 60%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.10), 0 60px 120px rgba(0,0,0,.5); }
+  .scr { position:relative; width:468px; height:1022px; border-radius:78px; overflow:hidden; background:#0F0F11; color:#fff; }
+  .isl { position:absolute; left:50%; top:22px; width:140px; height:40px; margin-left:-70px; border-radius:22px; background:#000; z-index:9; }
+  .sv { position:absolute; inset:0; padding:96px 28px 28px; }
+  .sbar { position:absolute; left:40px; right:40px; top:26px; display:flex; justify-content:space-between; font-size:22px; font-weight:800; z-index:8; }
+  .tile { border-radius:30px; padding:24px; background:#1B1B1F; border:1.5px solid #2A2A31; }
+  .tbl { height:150px; border-radius:30px; background:#1B1B1F; border:2px solid #2E2E35; display:grid; place-items:center; align-content:center; } .tbl b { font-size:50px; } .tbl span { font-size:20px; font-weight:800; margin-top:4px; }
+  .dish { border-radius:26px; background:#1B1B1F; overflow:hidden; border:1.5px solid #2A2A31; position:relative; } .dish img { width:100%; height:150px; object-fit:cover; display:block; }
+  .dish .dn { font-size:21px; font-weight:800; padding:12px 14px 0; white-space:nowrap; } .dish .dp { font-size:19px; color:#9A9AA3; padding:2px 14px 14px; font-weight:700; }
+  .dish .q { position:absolute; left:12px; top:12px; width:44px; height:44px; border-radius:22px; background:#34D07F; color:#0F0F11; display:grid; place-items:center; font-size:24px; font-weight:900; }
+  .cta { position:absolute; left:28px; right:28px; bottom:34px; height:96px; border-radius:30px; background:#F07A3F; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:900; }
+  /* printers */
+  .prn { position:absolute; width:420px; height:300px; }
+  .prn .body { position:absolute; left:0; right:0; bottom:0; height:220px; border-radius:44px; background:linear-gradient(170deg,#3A3A42,#18181C 70%); box-shadow:0 40px 80px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.12); }
+  .prn .slot { position:absolute; left:56px; right:56px; bottom:192px; height:20px; border-radius:10px; background:#060607; }
+  .prn .lab { position:absolute; left:0; right:0; bottom:70px; text-align:center; font-size:38px; font-weight:900; color:#fff; }
+  .tk { position:absolute; left:44px; right:44px; bottom:200px; overflow:hidden; height:0; }
+  .tk .pp { position:absolute; left:0; right:0; top:0; padding:22px 24px 30px; background:#FFFEFA; color:#141416; font-family:'Courier New', monospace; font-size:21px; font-weight:700; line-height:1.4; }
+  .tk .pp b { font-size:28px; display:block; } .tk hr { border:0; border-top:3px dashed #141416; margin:8px 0; }
+  .node { position:absolute; width:300px; padding:26px; border-radius:34px; background:#1B1B1F; border:2px solid #2C2C33; color:#fff; display:flex; align-items:center; gap:18px; font-size:30px; font-weight:800; }
+  .kp { position:absolute; padding:30px 34px; border-radius:36px; background:#1B1B1F; border:1.5px solid #2C2C33; color:#fff; }
+  .kp .v { font-size:72px; font-weight:900; letter-spacing:-3px; margin-top:14px; line-height:1; }
+  .rw { display:flex; align-items:center; gap:20px; padding:20px 26px; border-top:2px solid #EFEDEA; font-size:28px; }
+  .rw .nm { font-weight:800; font-size:28px; } .rw .pv { color:#8A8A92; font-size:23px; margin-top:2px; }
+  .av { width:64px; height:64px; border-radius:50%; display:grid; place-items:center; font-size:28px; font-weight:900; color:#0F0F11; flex:none; }
+  .bb { padding:20px 28px; border-radius:30px; font-size:28px; font-weight:600; line-height:1.3; max-width:560px; }
+</style></head>
+<body>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../lib/engine.js"></script>
+<script src="../lib/ui.js"></script>
+<script src="../lib/v4.js"></script>
+<script>
+const { $, $$ } = RV;
+document.body.innerHTML = '<div id="frame"><div id="shake"><div id="stage"></div></div><div id="fx"></div></div>';
+
+/* ---------------- voice-over timeline: every scene is timed to these onsets ---------------- */
+const SPEECH = [3.01, 4.12, 3.23, 6.36, 5.77, 2.63, .86, 4.01, 2.90, 3.82, 4.95, .69, 2.52, 6.62, 4.96, 1.39, 5.08, 5.35, 3.53, 1.56, 6.14, 2.18, 3.36, 3.44];
+const GAP = [.6, .5, 1.2, 1.4, 1.4, 1.0, 1.4, .8, 1.6, 1.2, 1.2, 1.8, .8, 1.0, 1.6, 1.8, .8, 1.4, 1.4, 1.8, .8, 1.4, 1.8, 1.4];
+const GROUPS = [[0], [0, .85, 1.8, 2.57, 3.47], [0, 1.27], [0, 2.61, 4.44, 5.39], [0, .78, 1.7, 4.05], [0, 1.33], [0], [0], [0, .94], [0, 1.06], [0, 2.37], [0], [0], [0, 1.01, 3.79], [0, 1.92, 3.57],
+  [0, .75], [0, .71, 1.48, 3.69, 4.38], [0, 1.49], [0], [0], [0, 2.12, 4.14], [0, 1.2], [0, 1.11, 2.16], [0, .89, 1.58, 2.81]];
+const TEXT = ["Llevar un restaurante es hacer diez trabajos a la vez.", "Llamadas. Mensajes. Pedidos. Turnos. Papeleo.", "Todo empieza con una web preciosa para tu restaurante.", "Tu web se conecta con Resev.it, la app que gestiona tu restaurante. Dos productos que funcionan como uno.", "Reservas, el chatbot, el asistente telefónico con IA y tus anuncios: todo llega a un solo lugar.", "Veamos qué significa eso para todos en tu restaurante.", "Tus clientes.", "Te encuentran por tus anuncios y reservan mesa en tu web en segundos.", "De madrugada, el chatbot responde a sus preguntas.", "Y cuando llaman, el asistente con IA contesta y toma la reserva.", "Cada reserva se confirma automáticamente, así que los no-shows caen casi a cero.", "Tu equipo.", "Cada camarero tiene su propia área en la app.", "Elige la mesa, toca las bebidas y los platos de tu carta con fotos, y las comandas salen impresas en cocina y en barra.", "Los turnos se planifican en segundos, el equipo ficha con un PIN y las bajas quedan cubiertas.", "Tú, el dueño.", "Facturación, clientes, costes de personal y ocupación. En directo, de un vistazo.", "Cada mensaje de WhatsApp, Instagram, email y teléfono llega a una sola bandeja.", "Y el panel de anuncios muestra exactamente lo que te traen tus campañas.", "Y hasta tu asesor fiscal.", "La IA escanea las facturas, cada cierre de caja está completo y las nóminas se ordenan solas.", "La contabilidad está lista, sin papeleo.", "Una web. Una app. Todo conectado.", "Resev.it. Tu restaurante. Una app."];
+const T = []; { let t = 0; SPEECH.forEach((d, i) => { t += GAP[i]; T.push(+t.toFixed(2)); t += d; }); }
+const G = (i, k) => T[i] + GROUPS[i][k];
+const END = T[23] + SPEECH[23] + 2.6;
+const R = RV.Reel({ duration: +END.toFixed(2) });
+const { tl, sc, show, slam, out, pop, svg, tileI, hand, tap, count, vo } = V4(R);
+T.forEach((t, i) => vo(t, i, 1.0, 'vo/es'));
+const IMG = (n) => `../assets/food/${n}.jpg`;
+const W = 1920, HH = 1080;
+
+/* subtitles (always on, for videos that autoplay muted) */
+const sub = UI.el('<div class="sub"></div>', $('#fx'));
+R.at((t) => { let s = ''; T.forEach((o, i) => { if (t >= o - .1 && t < o + SPEECH[i] + .35) s = TEXT[i]; }); sub.textContent = s; sub.style.opacity = s ? 1 : 0; });
+
+/* helpers */
+const head = (host, html, x, y, size, t, from = 'up', align = 'left') => { const h = UI.el(`<div class="H" style="left:${x}px;top:${y}px;font-size:${size}px;text-align:${align}">${html}</div>`, host); tl.set(h, { opacity: 0 }, 0); slam(h, t, from); return h; };
+const browser = (host, x, y, w, h, url, inner) => UI.el(`<div class="br" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url">🔒&nbsp; ${url}</div></div><div class="site" style="height:${h - 56}px">${inner}</div></div>`, host);
+const phone = (host, x, y, s, views) => { const p = UI.el(`<div style="position:absolute;left:${x}px;top:${y}px;width:${500 * s}px;height:${1054 * s}px"><div class="phn" style="left:0;top:0;transform:scale(${s})"><div class="scr"><div class="isl"></div><div class="sbar"><span>20:41</span><span>●●● 5G</span></div></div></div></div>`, host);
+  return { p, scr: $('.scr', p), at: (sx, sy) => [x + (16 + sx) * s, y + (16 + sy) * s] }; };
+const view = (ph, html) => UI.el(`<div class="sv">${html}</div>`, ph.scr);
+const slide = (a, b, t) => { tl.to(a, { x: -470, duration: .32, ease: 'power3.inOut' }, t); tl.fromTo(b, { x: 470 }, { x: 0, duration: .32, ease: 'power3.inOut' }, t); R.sfx(t, 'whoosh', .3); };
+const handAt = (h, t, xy, d = .25) => tl.to(h, { x: xy[0] - 49, y: xy[1] - 11, opacity: 1, duration: d, ease: 'power2.inOut' }, t);
+const chapter = (n, title, t, t1, bg = 'bg-o') => { const col = bg === 'bg-w' ? '#141416' : '#fff'; const c = sc(bg, `<div class="H" style="left:160px;top:330px;font-size:60px;letter-spacing:0;opacity:.85;color:${col}">0${n}</div><div class="H tt" style="left:160px;top:410px;font-size:170px;letter-spacing:-7px;color:${col}">${title}</div>`);
+  show(c, t - .15, t1); slam($('.tt', c), t - .1, 'left'); tl.fromTo($$('.H', c)[0], { opacity: 0, y: 30 }, { opacity: .85, y: 0, duration: .3 }, t - .1); tl.to($('.tt', c), { scale: 1.05, transformOrigin: '0% 50%', duration: t1 - t, ease: 'none' }, t);
+  R.sfx(t - .15, 'whoosh', .9); R.sfx(t - .1, 'hit', .6); return c; };
+const siteHome = `<div style="position:absolute;inset:0;height:660px;background:url(${IMG('paella')}) center/cover"></div><div style="position:absolute;left:0;right:0;top:0;height:660px;background:linear-gradient(90deg,rgba(20,14,8,.85),rgba(20,14,8,.25))"></div>
+  <div class="nav"><span class="lg">EL SANTO</span><span>Carta</span><span>Galería</span><span>Contacto</span><span class="btn" style="padding:10px 22px;font-size:19px">Reservar mesa</span></div>
+  <div style="position:absolute;left:60px;top:200px;color:#fff;width:640px"><div style="font-size:22px;letter-spacing:6px;font-weight:700;color:#FF9A5C">CALPE · COCINA MEDITERRÁNEA</div><div style="font-family:Georgia,serif;font-size:76px;line-height:1.05;margin-top:16px">Del mar a tu mesa, cada día.</div><div class="btn" style="margin-top:34px">Reservar mesa</div></div>
+  <div style="position:absolute;left:0;right:0;top:660px;padding:50px 60px"><div style="font-family:Georgia,serif;font-size:50px">Nuestra carta</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:26px">
+  ${[['gambas', 'Gambas al ajillo'], ['pulpo', 'Pulpo a la gallega'], ['jamon', 'Jamón ibérico'], ['crema', 'Crema catalana'], ['bravas', 'Patatas bravas'], ['sangria', 'Sangría'], ['wine', 'Vino tinto'], ['beer', 'Cerveza']].map(([k, n]) => `<div style="border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.08)"><img src="${IMG(k)}" style="width:100%;height:180px;object-fit:cover;display:block"><div style="padding:14px 18px;font-size:22px;font-weight:700">${n}</div></div>`).join('')}</div></div>`;
+
+/* =================== 0  HOOK =================== */
+const A = sc('bg-d', `<div class="glow" style="top:50%;left:50%;opacity:.5"></div>`);
+show(A, 0, T[1] - .02);
+head(A, 'Llevar un restaurante<br>es hacer <span style="color:#F07A3F">diez trabajos</span> a la vez.', 160, 300, 104, T[0]);
+const JOBS = ['phone', 'ms', 'file', 'cal', 'euro', 'users', 'clock', 'mail', 'scan', 'thermo'];
+JOBS.forEach((k, i) => { const a = -Math.PI / 2 + i * Math.PI * 2 / 10, x = 1480 + Math.cos(a) * 250, y = 540 + Math.sin(a) * 250;
+  const e = UI.el(`<div style="position:absolute;left:${x - 50}px;top:${y - 50}px">${tileI(k, 100, i % 3 ? '#26262C' : '#F07A3F')}</div>`, A);
+  pop(e, T[0] + 1.6 + i * .09, { z0: 0, y: 30, d: .45, ease: 'back.out(2.4)' }); tl.to(e, { x: 8, duration: .05, yoyo: true, repeat: 9, ease: 'none' }, T[0] + 2.7 + i * .02); R.sfx(T[0] + 1.6 + i * .09, 'pop', .35); });
+[['Llamadas.', 'bg-o', 'phone'], ['Mensajes.', 'bg-d', 'ms'], ['Pedidos.', 'bg-w', 'file'], ['Turnos.', 'bg-o', 'cal'], ['Papeleo.', 'bg-d', 'folder']].forEach(([w, bg, ic], k) => {
+  const t0 = G(1, k), t1 = k < 4 ? G(1, k + 1) : T[2] - .3;
+  const s = sc(bg, `<div class="word ${bg === 'bg-w' ? 'c-d' : 'c-w'}" style="font-size:230px">${w}</div>`);
+  show(s, t0 - .02, t1); slam($('.word', s), t0, ['up', 'left', 'down', 'right', 'up'][k]); tl.to($('.word', s), { scale: 1.06, duration: t1 - t0, ease: 'none' }, t0 + .2);
+  R.sfx(t0, 'hit', .7); R.sfx(t0, 'whoosh', .3);
+});
+
+/* =================== 1  YOUR WEBSITE + RESEV.IT: two products that connect =================== */
+const B = sc('bg-d sc3d', `<div class="glow" style="opacity:.55"></div><div class="world" id="wb"></div>`);
+show(B, T[2] - .3, T[4] - .45);
+const wb = $('#wb', B);
+const hB1 = head(B, 'Todo empieza con<br>una <span style="color:#F07A3F">web preciosa.</span>', 110, 110, 66, T[2]);
+const BR = browser(wb, 580, 250, 1220, 680, 'elsanto-calpe.com', `<div id="scroll" style="position:absolute;left:0;right:0;top:0;height:1400px">${siteHome}</div>`);
+tl.fromTo(BR, { z: -700, rotationY: -28, rotationX: 10, opacity: 0 }, { z: 0, rotationY: -10, rotationX: 4, opacity: 1, duration: .8, ease: 'power3.out' }, T[2] - .2);
+tl.to(BR, { rotationY: -4, rotationX: 2, duration: T[3] - T[2], ease: 'sine.inOut' }, T[2] + .6);
+tl.to($('#scroll', B), { y: -560, duration: 1.6, ease: 'power2.inOut' }, G(2, 1) + .1);
+R.sfx(T[2] - .2, 'whoosh', .7); R.sfx(G(2, 1) + .1, 'sweep', .4);
+// "Your website connects to Resev.it": the site steps left, the Resev.it app arrives on the right, a live link joins them
+tl.to(BR, { x: -620, y: -40, scale: .55, rotationY: 6, rotationX: 0, duration: .8, ease: 'power3.inOut' }, T[3] - .2);
+tl.to(hB1, { opacity: 0, y: -30, duration: .25 }, T[3] - .2);
+const lblW = UI.el(`<div class="chip" style="position:absolute;left:240px;top:770px;background:#1B1B1F;border:2px solid #34343C;color:#fff;font-size:32px;padding:14px 28px">${svg('grid', 34, '#fff', 2.4)} Tu web</div>`, B);
+const APP = UI.el(`<div style="position:absolute;left:1180px;top:200px;width:640px;height:640px;border-radius:56px;background:#141417;border:2px solid #2C2C33;box-shadow:0 0 140px rgba(240,122,63,.25), 0 60px 120px rgba(0,0,0,.5);padding:40px">
+  <div style="display:flex;align-items:center;gap:18px">${RV.LOGO(70)}<span style="font-size:44px;font-weight:900;color:#fff">Resev.it</span><span class="chip" style="margin-left:auto;background:#1E3A2B;color:#34D07F;font-size:22px">app</span></div>
+  ${[['Reservas', '412', 'cal'], ['Bandeja', '41 nuevos', 'ms'], ['Facturación hoy', '3.420 €', 'euro'], ['Turnos', '8 personas', 'clock']].map(([l, v, ic], i) =>
+    `<div class="kp ak" style="left:${40 + (i % 2) * 290}px;top:${150 + Math.floor(i / 2) * 230}px;width:270px;height:210px;padding:24px"><div style="display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;color:#9A9AA3">${tileI(ic, 46, '#2A2A30')} ${l}</div><div class="v" style="font-size:52px;white-space:nowrap">${v}</div></div>`).join('')}</div>`, B);
+tl.set([APP, lblW], { opacity: 0 }, 0);
+pop(APP, T[3] + .2, { z0: -500, x: 120, y: 0, d: .65, ease: 'back.out(1.4)' });
+$$('.ak', APP).forEach((k, i) => pop(k, T[3] + .6 + i * .08, { z0: 100, d: .4 }));
+pop(lblW, T[3] + .5, { z0: 0, y: 30, d: .4 });
+R.sfx(T[3] + .2, 'whoosh', .8); R.sfx(T[3] + .6, 'pop', .5);
+// the connection: a glowing cable with data pulses flowing both ways + a "connected" badge
+const link = UI.el(`<svg style="position:absolute;inset:0;pointer-events:none" width="1920" height="1080"><path id="lk" d="M 915 550 C 1010 550, 1080 520, 1180 520" fill="none" stroke="#F07A3F" stroke-width="8" stroke-linecap="round"/></svg>`, B);
+const lk = $('#lk', link), lkL = lk.getTotalLength();
+R.at((t) => { const k = RV.easeInOut((t - (T[3] + 1.0)) / .7); lk.style.strokeDasharray = `${lkL * k} ${lkL}`; });
+const pulses = Array.from({ length: 6 }, (_, j) => UI.el(`<i style="position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:${j % 2 ? '#34D07F' : '#fff'};box-shadow:0 0 20px ${j % 2 ? '#34D07F' : '#F07A3F'};opacity:0"></i>`, B));
+R.at((t) => { pulses.forEach((d, j) => { const u = t - (T[3] + 1.7) - j * .25; if (u < 0 || t > T[4] - .45) { d.style.opacity = 0; return; } let f = (u % 1.5) / 1.5; if (j % 2) f = 1 - f;
+  const q = lk.getPointAtLength(lkL * f); d.style.opacity = 1; d.style.transform = `translate(${q.x}px,${q.y}px)`; }); });
+const badge = UI.el(`<div class="chip" style="position:absolute;left:960px;top:440px;background:#F07A3F;color:#fff;font-size:28px;padding:12px 24px">${svg('check', 30, '#fff', 3)} Conectado</div>`, B);
+tl.set(badge, { opacity: 0 }, 0); pop(badge, T[3] + 1.6, { s0: .4, z0: 0, y: 20, d: .45, ease: 'back.out(2.4)' });
+R.sfx(T[3] + 1.0, 'sweep', .5); R.sfx(T[3] + 1.6, 'ping', .8);
+head(B, 'Dos productos.<br><span style="color:#F07A3F">Funcionan como uno.</span>', 110, 110, 70, G(3, 2));
+
+/* =================== 2  EVERYTHING FLOWS INTO ONE APP =================== */
+const C = sc('bg-d', `<div class="glow" style="left:70%;opacity:.5"></div>
+  <div class="br" id="cweb" style="left:90px;top:330px;width:420px;height:300px"><div class="bar" style="height:40px"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="site" style="height:260px;background:url(${IMG('paella')}) center/cover"></div></div>
+  <div class="S" style="left:90px;top:650px;color:#fff;font-size:34px;font-weight:900">Web</div>
+  <svg style="position:absolute;inset:0" width="1920" height="1080"><g id="lines" fill="none" stroke="#3A3A42" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"></g></svg>
+  <div id="app" style="position:absolute;left:1440px;top:270px;width:380px;height:440px;border-radius:60px;background:linear-gradient(160deg,#2A2A30,#141416);border:2px solid #34343C;display:grid;place-items:center;box-shadow:0 0 120px rgba(240,122,63,.35)">
+    <div style="text-align:center">${RV.LOGO(150)}<div style="font-size:44px;font-weight:900;margin-top:24px;color:#fff">Una app</div></div></div>`);
+show(C, T[4] - .45, T[6] - .3);
+const NODES = [['Reservas online', 'cal', 160], ['Chatbot', 'ms', 340], ['Asistente telefónico IA', 'phone', 520], ['Anuncios', 'up', 700]];
+const lines = $('#lines', C);
+NODES.forEach(([n, ic, y], k) => {
+  const nd = UI.el(`<div class="node" style="left:760px;top:${y - 50}px;width:420px">${tileI(ic, 70, '#2A2A30')}<span>${n}</span></div>`, C);
+  const t = G(4, k);
+  pop(nd, t, { z0: 0, x: -40, y: 0, d: .45 }); tl.to(nd, { borderColor: '#F07A3F', duration: .2 }, t + .1); tl.to($('span', nd), { color: '#fff', duration: .1 }, t);
+  R.sfx(t, 'pop', .6);
+  lines.insertAdjacentHTML('beforeend', `<path d="M 510 480 C 640 480, 640 ${y}, 760 ${y}"/><path d="M 1180 ${y} C 1310 ${y}, 1310 490, 1440 490"/>`);
+  // flowing dots into the app
+  for (let j = 0; j < 4; j++) { const d = UI.el(`<i style="position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#F07A3F;box-shadow:0 0 18px #F07A3F;opacity:0"></i>`, C);
+    R.at((tt) => { const u = (tt - (G(4, 3) + .4) - j * .3 - k * .12); if (u < 0 || tt > T[6] - .3) { d.style.opacity = 0; return; } const f = (u % 1.2) / 1.2; const p = f * 2;
+      let x, yy; if (p < 1) { x = 1180 + 260 * p; yy = y + (490 - y) * (3 * p * p - 2 * p * p * p); } else { x = 1440; yy = 490; }
+      d.style.opacity = p < 1 ? 1 : 0; d.style.transform = `translate(${x}px,${yy}px)`; }); }
+});
+pop($('#cweb', C), T[4] - .3, { z0: 0, x: -60, y: 0, d: .5 });
+pop($('#app', C), G(4, 3), { s0: .6, z0: 0, y: 0, d: .6, ease: 'back.out(1.8)' });
+tl.fromTo($$('#lines path', C), { opacity: 0 }, { opacity: 1, duration: .4, stagger: .05 }, T[4]);
+R.sfx(G(4, 3), 'logo', .7);
+const hC = head(C, 'Todo llega a <span style="color:#F07A3F">un solo lugar.</span>', 90, 820, 64, G(4, 3) + .2);
+tl.to(hC, { opacity: 0, y: -30, duration: .25 }, T[5] - .1);
+// who it helps
+const PERS = [['Clientes', 'user', '#F07A3F'], ['Equipo', 'users', '#34D07F'], ['Dueño', 'grid', '#4F8BFF'], ['Asesor fiscal', 'file', '#F5C451']];
+PERS.forEach(([n, ic, c], i) => { const e = UI.el(`<div class="chip" style="position:absolute;left:${90 + i * 260}px;top:840px;background:#1B1B1F;border:2px solid ${c};color:#fff;font-size:30px;padding:14px 26px">${n}</div>`, C);
+  tl.set(e, { opacity: 0 }, 0); pop(e, T[5] + .3 + i * .15, { z0: 0, y: 40, d: .4 }); R.sfx(T[5] + .3 + i * .15, 'pop', .4); });
+
+/* =================== 3  YOUR GUESTS =================== */
+chapter(1, 'Tus clientes.', T[6], T[7] - .35);
+// 3a ads -> website booking
+const D = sc('bg-w', '');
+show(D, T[7] - .4, T[8] - .4);
+const ig = phone(D, 170, 150, .74, null);
+view(ig, `<div style="display:flex;align-items:center;gap:14px;font-size:24px;font-weight:800">${tileI('ig', 54)} elsanto.calpe<span style="margin-left:auto;font-size:20px;color:#9A9AA3">Patrocinado</span></div>
+  <img src="${IMG('paella')}" style="width:100%;height:420px;object-fit:cover;border-radius:24px;margin-top:20px"><div style="font-size:26px;font-weight:700;margin-top:18px">Paella del finde junto al mar 🦐</div>
+  <div id="igb" class="cta" style="position:relative;left:auto;right:auto;bottom:auto;margin-top:26px;height:86px">Reservar mesa</div>`);
+pop(ig.p, T[7] - .35, { z0: 0, y: 120, d: .55 });
+const BB = browser(D, 700, 120, 1080, 760, 'elsanto-calpe.com/book', `<div style="position:absolute;inset:0;background:url(${IMG('gambas')}) center/cover;filter:brightness(.55)"></div>
+  <div class="card" style="left:290px;top:90px;width:500px;padding:36px;border-radius:34px"><div style="font-family:Georgia,serif;font-size:42px">Reservar mesa</div>
+  ${[['Fecha', 'sáb, 5 dic', 'f1'], ['Hora', '20:00', 'f2'], ['Personas', '4', 'f3']].map(([a, b, id]) => `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding:18px 22px;border-radius:18px;background:#F4F2EE;font-size:26px"><span style="color:#8A8A92;font-weight:600">${a}</span><span id="${id}" style="font-weight:800;opacity:0">${b}</span></div>`).join('')}
+  <div id="bk" class="btn" style="margin-top:28px;width:100%;justify-content:center;padding:20px">Confirmar reserva</div></div>`);
+tl.set(BB, { opacity: 0 }, 0); pop(BB, T[7] + 1.2, { z0: -300, x: 60, y: 0, d: .55 });
+const hd1 = hand(D); tl.set(hd1, { opacity: 0, x: 700, y: 1100 }, 0);
+handAt(hd1, T[7] + .5, ig.at(234, 760)); tap(hd1, T[7] + .9); tl.to('#igb', { backgroundColor: '#34D07F', duration: .1 }, T[7] + .92); R.sfx(T[7] + .9, 'tick', .9);
+['#f1', '#f2', '#f3'].forEach((id, i) => { tl.to(id, { opacity: 1, duration: .15 }, T[7] + 1.8 + i * .3); R.sfx(T[7] + 1.8 + i * .3, 'type', .5); });
+handAt(hd1, T[7] + 2.6, [700 + 290 + 250, 120 + 56 + 90 + 400], .35); tap(hd1, T[7] + 3.1);
+R.at((t) => { const b = $('#bk'); const ok = t >= T[7] + 3.12; b.textContent = ok ? '✓ Mesa reservada' : 'Confirmar reserva'; b.style.background = ok ? '#34D07F' : '#F07A3F'; });
+R.sfx(T[7] + 3.12, 'ping', 1);
+// 3b late at night: the chatbot
+const E = sc('bg-d', `<div class="glow" style="left:72%;opacity:.4;background:radial-gradient(closest-side, rgba(79,139,255,.35), transparent 75%)"></div>`);
+show(E, T[8] - .4, T[9] - .4);
+head(E, 'De madrugada,<br>el <span style="color:#F07A3F">chatbot</span><br>responde.', 110, 160, 84, T[8]);
+const clk = UI.el(`<div class="chip" style="position:absolute;left:110px;top:470px;background:#1B1B1F;color:#9AB8FF;font-size:40px;padding:16px 30px">🌙 23:48</div>`, E);
+pop(clk, T[8] + .2, { z0: 0, y: 30, d: .4 });
+const CB = browser(E, 900, 110, 900, 820, 'elsanto-calpe.com', `<div style="position:absolute;inset:0;background:url(${IMG('pulpo')}) center/cover;filter:brightness(.5)"></div>
+  <div class="card" style="right:30px;bottom:30px;width:560px;height:620px;border-radius:30px;padding:0;overflow:hidden"><div style="background:#141416;color:#fff;padding:22px 26px;display:flex;align-items:center;gap:14px;font-size:26px;font-weight:800">${RV.LOGO(48)} Asistente El Santo<span style="margin-left:auto;width:14px;height:14px;border-radius:50%;background:#34D07F"></span></div>
+  <div style="padding:24px;display:flex;flex-direction:column;gap:16px"><div class="bb q1" style="align-self:flex-end;background:#F07A3F;color:#fff;border-bottom-right-radius:8px">¿Tenéis opciones veganas?</div>
+  <div class="bb ty" style="background:#F1EFEB;width:110px;font-size:40px;line-height:.6;padding:22px 26px">···</div>
+  <div class="bb a1" style="background:#F1EFEB;border-bottom-left-radius:8px">¡Sí! La paella de verduras y las patatas bravas son veganas. ¿Te reservo una mesa? 🌿</div></div></div>`);
+pop(CB, T[8] - .3, { z0: -400, x: 60, y: 0, d: .55 });
+pop($('.q1', CB), T[8] + .5, { z0: 0, y: 20, d: .4 }); tl.set($('.ty', CB), { opacity: 0 }, 0); tl.set($('.ty', CB), { opacity: 1 }, T[8] + 1.0); tl.set($('.ty', CB), { opacity: 0, display: 'none' }, T[8] + 1.9);
+pop($('.a1', CB), G(8, 1) + .9, { z0: 0, y: 20, d: .45 }); R.sfx(T[8] + .5, 'pop', .6); R.sfx(G(8, 1) + .9, 'ping', .7);
+// 3c the AI picks up the phone
+const F = sc('bg-o', '');
+show(F, T[9] - .4, T[10] - .4);
+head(F, 'Cuando llaman,<br><span style="color:#141416">contesta la IA.</span>', 110, 160, 88, T[9]);
+let bars = ''; for (let i = 0; i < 34; i++) bars += `<b style="display:block;width:16px;border-radius:9px;background:linear-gradient(180deg,#FF9A5C,#F07A3F)"></b>`;
+const CL = UI.el(`<div class="card dark" style="left:1000px;top:170px;width:780px;height:700px;padding:44px">
+  <div style="display:flex;align-items:center;gap:20px;font-size:34px;font-weight:800">${tileI('phone', 80)} <div><div class="ci">Llamada entrante</div><div style="font-size:24px;color:#9A9AA3">+34 655 ··· 377</div></div><span id="ctm" style="margin-left:auto;color:#34D07F;font-size:30px">0:00</span></div>
+  <div id="wbr" style="display:flex;align-items:center;justify-content:center;gap:9px;height:220px;margin-top:30px">${bars}</div>
+  <div class="tr" style="padding:24px 28px;border-radius:26px;background:rgba(240,122,63,.14);border:2px solid rgba(240,122,63,.45);font-size:28px;font-weight:600">«¿Mesa para 2 esta noche a las 21:00? Hecho, ¡hasta luego!»</div>
+  <div class="ok" style="margin-top:22px;display:flex;align-items:center;gap:16px;font-size:28px;font-weight:800;color:#34D07F">${svg('check', 40, '#34D07F', 3)} Reserva creada · 2 personas · 21:00</div></div>`, F);
+pop(CL, T[9] - .3, { z0: -300, x: 60, y: 0, d: .5 });
+R.at((t) => { const live = t >= G(9, 1); $('.ci', CL).textContent = live ? 'Asistente IA · en directo' : 'Llamada entrante'; $$('#wbr b', CL).forEach((b, i) => { const v = live ? .2 + .8 * Math.abs(Math.sin(t * 9 + i * .7) * Math.sin(t * 3.9 + i * .3)) : .08; b.style.height = (20 + 190 * v) + 'px'; });
+  $('#ctm', CL).textContent = '0:' + String(Math.max(0, Math.min(59, Math.floor((t - G(9, 1)) * 4)))).padStart(2, '0'); });
+tl.fromTo($('.tr', CL), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .35 }, G(9, 1) + .8); tl.fromTo($('.ok', CL), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .3 }, G(9, 1) + 2.0);
+R.sfx(T[9] - .3, 'buzz', .5); R.sfx(G(9, 1), 'ping', .6); R.sfx(G(9, 1) + 2.0, 'pop', .7);
+// 3d confirmed automatically, no-shows almost zero
+const Hh = sc('bg-w', '');
+show(Hh, T[10] - .4, T[11] - .35);
+head(Hh, 'Confirmado <span style="color:#F07A3F">automáticamente.</span>', 110, 150, 84, T[10]).classList.add('c-d');
+$$('.H', Hh).forEach((e) => (e.style.color = '#141416'));
+const msg = UI.el(`<div class="card" style="left:110px;top:400px;width:760px;padding:34px;border-radius:36px"><div style="display:flex;align-items:center;gap:14px;font-size:26px;font-weight:800">${tileI('wa', 56)} El Santo<span style="margin-left:auto;color:#8A8A92;font-size:22px">ahora</span></div>
+  <div class="bb" style="background:#E7F8EE;margin-top:20px;max-width:none">✓ Tu mesa está confirmada: sáb 5 dic, 20:00, 4 personas. ¡Hasta pronto!</div>
+  <div class="bb rm" style="background:#F1EFEB;margin-top:14px;max-width:none">⏰ Recordatorio: mañana a las 20:00. Responde 1 para confirmar.</div></div>`, Hh);
+pop(msg, T[10] + .2, { z0: 0, y: 60, d: .5 }); pop($('.rm', msg), T[10] + 1.3, { z0: 0, y: 20, d: .4 }); R.sfx(T[10] + .2, 'ping', .7); R.sfx(T[10] + 1.3, 'pop', .5);
+const ring = UI.el(`<div class="card" style="left:1080px;top:230px;width:640px;height:640px;border-radius:60px;display:grid;place-items:center">
+  <svg width="480" height="480" viewBox="0 0 480 480" style="position:absolute;left:80px;top:80px;transform:rotate(-90deg)"><circle cx="240" cy="240" r="200" fill="none" stroke="#EFEDEA" stroke-width="40"/><circle id="rg" cx="240" cy="240" r="200" fill="none" stroke="#F07A3F" stroke-width="40" stroke-linecap="round"/></svg>
+  <div style="text-align:center;position:relative"><div id="ns" style="font-size:140px;font-weight:900;letter-spacing:-6px;color:#141416">10 %</div><div class="lbl" style="font-size:32px">Tasa de no-shows</div></div></div>`, Hh);
+pop(ring, G(10, 1) - .4, { z0: -300, d: .55 });
+const RGC = 2 * Math.PI * 200;
+R.at((t) => { const dw = RV.easeOut((t - G(10, 1) + .3) / .5), dn = RV.easeInOut((t - G(10, 1) - .2) / 1.2), v = 10 - 8.2 * dn; $('#rg').style.strokeDasharray = `${RGC * v / 100 * dw} ${RGC}`; $('#ns').textContent = (dn <= 0 ? '10' : v.toFixed(1).replace('.', ',')) + ' %'; });
+R.sfx(G(10, 1) - .4, 'sweep', .5);
+
+/* =================== 4  YOUR TEAM =================== */
+chapter(2, 'Tu equipo.', T[11], T[12] - .35, 'bg-d');
+const Tm = sc('bg-d', `<div class="glow" style="left:28%;opacity:.5"></div>`);
+show(Tm, T[12] - .4, T[14] - .45);
+const sp = phone(Tm, 170, 60, .8, null);
+const sv1 = view(sp, `<div style="display:flex;align-items:center;gap:16px"><span style="width:76px;height:76px;border-radius:50%;background:#34D07F;color:#0F0F11;display:grid;place-items:center;font-size:36px;font-weight:900">L</span>
+  <div><div style="font-size:22px;color:#9A9AA3;font-weight:700">Buenas noches,</div><div style="font-size:42px;font-weight:900">Lucia</div></div><span class="chip" style="margin-left:auto;background:#3A2418;color:#FF9A5C;font-size:20px;padding:8px 16px">Personal</span></div>
+  <div class="tile" style="margin-top:34px;background:#F07A3F;border:none;height:230px;display:flex;flex-direction:column;justify-content:space-between"><span style="font-size:50px;font-weight:900">+</span><span style="font-size:44px;font-weight:900">Nuevo pedido</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">${[['Mesas abiertas', '6'], ['Mi turno', '4:12'], ['Cuentas', '3'], ['Propinas hoy', '48 €']].map(([a, b]) => `<div class="tile"><div style="font-size:20px;color:#9A9AA3;font-weight:700">${a}</div><div style="font-size:50px;font-weight:900;margin-top:8px">${b}</div></div>`).join('')}</div>`);
+const sv2 = view(sp, `<div style="font-size:22px;color:#9A9AA3;font-weight:700">Nuevo pedido · Sala 1</div><div style="font-size:46px;font-weight:900;margin-top:4px">Elige la mesa</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px">${[1, 2, 3, 4, 5, 6].map((n) => `<div class="tbl" id="xt${n}"><b>${n}</b><span style="color:${n % 2 ? '#34D07F' : '#FF9A5C'}">${n % 2 ? 'Libre' : 'Ocupada'}</span></div>`).join('')}</div>`);
+const card = (k, n, p, id) => `<div class="dish" id="${id}"><img src="${IMG(k)}"><div class="dn">${n}</div><div class="dp">${p.replace('.', ',')} €</div></div>`;
+const sv3 = view(sp, `<div style="font-size:46px;font-weight:900">Mesa 4</div><div style="display:flex;gap:10px;margin:18px 0 20px">${['Bebidas', 'Comida', 'Postres'].map((x, i) => `<span style="padding:12px 22px;border-radius:999px;font-size:22px;font-weight:800;background:${i ? '#1B1B1F' : '#fff'};color:${i ? '#9A9AA3' : '#141416'}">${x}</span>`).join('')}</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">${card('sangria', 'Sangría, jarra', '16.00', 'xs')}${card('paella', 'Paella', '18.50', 'xp')}${card('gambas', 'Gambas', '12.90', 'xg')}${card('bravas', 'Bravas', '6.50', 'xb')}</div>
+  <div class="cta" id="xsend">Enviar · 3 productos</div>`);
+[sv2, sv3].forEach((v) => tl.set(v, { x: 470 }, 0));
+pop(sp.p, T[12] - .35, { z0: 0, y: 160, d: .55 });
+head(Tm, 'Cada camarero tiene<br><span style="color:#F07A3F">su propia app.</span>', 720, 140, 80, T[12]);
+const hd2 = hand(Tm); tl.set(hd2, { opacity: 0, x: 600, y: 1100 }, 0);
+slide(sv1, sv2, G(13, 0) - .5);
+handAt(hd2, G(13, 0) - .2, sp.at(330, 470)); tap(hd2, G(13, 0) + .1); tl.to('#xt4', { backgroundColor: '#F07A3F', borderColor: '#F07A3F', duration: .12 }, G(13, 0) + .12); R.sfx(G(13, 0) + .1, 'tick', .9);
+slide(sv2, sv3, G(13, 1) - .2);
+[['xs', 110, 300, 0], ['xp', 330, 300, .55], ['xg', 110, 560, 1.1]].forEach(([id, x, y, d]) => { const t = G(13, 1) + .4 + d; handAt(hd2, t - .22, sp.at(x, y), .2); tap(hd2, t);
+  const q = UI.el('<div class="q">1</div>', $('#' + id)); tl.fromTo(q, { scale: 0 }, { scale: 1, duration: .3, ease: 'back.out(3)' }, t + .02); R.sfx(t, 'pop', .6); });
+handAt(hd2, G(13, 2) - .35, sp.at(230, 940), .25); tap(hd2, G(13, 2) - .05);
+tl.to('#xsend', { backgroundColor: '#34D07F', color: '#0F0F11', duration: .12 }, G(13, 2) - .03);
+R.at((t) => { $('#xsend').textContent = t < G(13, 2) - .03 ? 'Enviar · 3 productos' : '✓ Enviado a cocina y barra'; });
+tl.to(hd2, { y: '+=500', opacity: 0, duration: .3 }, G(13, 2) + .3);
+// headline swap + printers on the right
+tl.to(Tm.querySelectorAll('.H')[0], { opacity: 0, y: -40, duration: .2 }, G(13, 2) - .4);
+head(Tm, 'Las comandas salen en<br><span style="color:#F07A3F">cocina y barra.</span>', 720, 140, 76, G(13, 2));
+const PRS = UI.el(`<div style="position:absolute;inset:0">
+  <div class="prn" style="left:760px;top:640px"><div class="tk" id="xk"><div class="pp"><b>COCINA</b>Mesa 4 · Lucia · 20:41<hr>1x Paella marinera<br>1x Gambas al ajillo<hr>#0417</div></div><div class="slot"></div><div class="body"></div><div class="lab">Cocina</div></div>
+  <div class="prn" style="left:1300px;top:640px"><div class="tk" id="xbt"><div class="pp"><b>BARRA</b>Mesa 4 · Lucia · 20:41<hr>1x Sangría, jarra<hr>#0417</div></div><div class="slot"></div><div class="body"></div><div class="lab">Barra</div></div></div>`, Tm);
+tl.set(PRS, { opacity: 0 }, 0); tl.fromTo(PRS, { opacity: 0, y: 200 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, G(13, 1) + 1.6);
+[['xk', 300, 0], ['xbt', 240, .15]].forEach(([id, h, d]) => { tl.fromTo('#' + id, { height: 0 }, { height: h, duration: 1.1, ease: 'steps(14)' }, G(13, 2) + .3 + d); for (let k = 0; k < 6; k++) R.sfx(G(13, 2) + .3 + d + k * .18, 'type', .4); });
+// 4b shifts: planner, PIN clock-in, sick note covered (three panels)
+const Sh = sc('bg-w', '');
+show(Sh, T[14] - .45, T[15] - .35);
+const PL = ['MMME-', 'EE-ED', '-MMEE', 'ME-MM', 'D-EEM'], SHC = { M: '#FFD9C2', E: '#F07A3F', D: '#FF9A5C', '-': '#EFEDEA' };
+const p1 = UI.el(`<div class="card" style="left:90px;top:300px;width:560px;padding:30px"><div style="font-size:32px;font-weight:900">Turnos · Semana 49</div>
+  <div style="display:grid;grid-template-columns:110px repeat(5,1fr);gap:8px;margin-top:20px;font-size:20px;font-weight:800;color:#8A8A92">${['', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie'].map((d) => `<div>${d}</div>`).join('')}
+  ${['Max M.', 'Lucia', 'Marco', 'Sofia', 'Daniel'].map((n, r) => `<div style="color:#141416;align-self:center">${n}</div>` + PL[r].split('').map((k, d) => `<div class="pb" id="pb${r}${d}" style="height:54px;border-radius:12px;background:${SHC[k]}"></div>`).join('')).join('')}</div></div>`, Sh);
+const p2 = UI.el(`<div class="card" style="left:690px;top:300px;width:540px;height:520px;padding:30px;text-align:center"><div style="font-size:32px;font-weight:900;text-align:left">Fichaje</div>
+  <div style="display:flex;justify-content:center;gap:26px;margin-top:50px">${'<i class="pd" style="width:40px;height:40px;border-radius:50%;border:5px solid #141416"></i>'.repeat(4)}</div>
+  <div id="clk" style="margin-top:60px;padding:26px;border-radius:28px;background:#EFEDEA;font-size:32px;font-weight:900">Max Mustermann</div></div>`, Sh);
+const p3 = UI.el(`<div class="card" style="left:1270px;top:300px;width:560px;height:520px;padding:30px"><div style="font-size:32px;font-weight:900">Bajas</div>
+  <div style="display:flex;align-items:center;gap:18px;margin-top:40px;font-size:30px;font-weight:800"><span class="av" style="background:#F5C451">S</span> Sofia · jue, 17–1</div>
+  <div id="sk" style="margin-top:30px;padding:26px;border-radius:24px;background:#F5C451;font-size:30px;font-weight:900;display:flex;align-items:center;gap:14px">${svg('thermo', 40, '#141416', 2.6)} De baja hoy</div>
+  <div id="cv" style="margin-top:20px;padding:26px;border-radius:24px;background:#34D07F;font-size:30px;font-weight:900">✓ Daniel la cubre</div></div>`, Sh);
+head(Sh, 'Turnos, fichaje y <span style="color:#F07A3F">bajas.</span>', 90, 120, 80, T[14]).style.color = '#141416';
+[[p1, T[14]], [p2, G(14, 1) - .3], [p3, G(14, 2) - .3]].forEach(([p, t]) => pop(p, t, { z0: -300, y: 60, d: .55 }));
+$$('.pb', p1).forEach((b, i) => { tl.fromTo(b, { scale: 0 }, { scale: 1, duration: .35, ease: 'back.out(2.4)' }, T[14] + .4 + (i % 5) * .1 + Math.floor(i / 5) * .03); }); R.sfx(T[14] + .4, 'pop', .5); R.sfx(T[14] + .7, 'pop', .5);
+$$('.pd', p2).forEach((d, i) => { tl.to(d, { backgroundColor: '#141416', duration: .08 }, G(14, 1) + .1 + i * .18); R.sfx(G(14, 1) + .1 + i * .18, 'key', .7); });
+R.at((t) => { const on = t >= G(14, 1) + .9; const c = $('#clk'); c.style.background = on ? '#34D07F' : '#EFEDEA'; c.textContent = on ? '✓ Max · trabajando desde 0:00 h' : 'Max Mustermann'; });
+R.sfx(G(14, 1) + .9, 'ping', .8);
+tl.set('#cv', { opacity: 0 }, 0); pop($('#cv'), G(14, 2) + .7, { z0: 0, x: -40, y: 0, d: .4 }); R.sfx(G(14, 2) + .7, 'ping', .8);
+
+/* =================== 5  YOU, THE OWNER =================== */
+chapter(3, 'Tú, el dueño.', T[15], T[16] - .35);
+const O = sc('bg-d sc3d', `<div class="glow" style="opacity:.45"></div><div class="world" id="wo"></div>`);
+show(O, T[16] - .4, T[17] - .45);
+const wo = $('#wo', O);
+head(O, 'En directo, <span style="color:#F07A3F">de un vistazo.</span>', 110, 90, 80, G(16, 3));
+const KP = [['Facturación hoy', 3420, '', ' €', 'euro'], ['Clientes hoy', 118, '', '', 'user'], ['Costes de personal', 812, '', ' €', 'users'], ['Ocupación', 86, '', ' %', 'grid']];
+KP.forEach(([l, v, pre, suf, ic], i) => { const k = UI.el(`<div class="kp" style="left:${110 + i * 430}px;top:260px;width:400px;height:250px"><div style="display:flex;align-items:center;gap:14px;font-size:26px;font-weight:700;color:#9A9AA3">${tileI(ic, 56, '#2A2A30')} ${l}</div><div class="v" id="kv${i}">0</div></div>`, wo);
+  const t = G(16, Math.min(i, 2)) + (i === 3 ? .5 : 0); pop(k, t, { z0: 300, d: .5 }); count($('#kv' + i, k), t + .1, .7, 0, v, { pre, suf, loc: 'de-DE' }); R.sfx(t, 'pop', .6); });
+const live = UI.el(`<div class="chip" style="position:absolute;left:110px;top:200px;background:#1E3A2B;color:#34D07F;font-size:28px"><i style="width:14px;height:14px;border-radius:50%;background:#34D07F"></i> En directo</div>`, wo);
+tl.set(live, { opacity: 0 }, 0); pop(live, G(16, 3), { z0: 0, y: -20, d: .35 });
+const base = [60, 58, 62, 66, 70, 104, 112, 58, 60, 64, 68, 72, 108, 116, 60, 62, 66, 70, 74, 110, 118, 62, 64, 68, 72, 76, 112, 120, 66, 84];
+const chart = UI.el(`<div class="kp" style="left:110px;top:560px;width:1690px;height:400px"><div style="display:flex;justify-content:space-between;font-size:28px;font-weight:800"><span>Clientes · noviembre</span><span style="color:#9A9AA3">2.310 en total · 412 reservas</span></div>
+  <div style="position:absolute;left:34px;right:34px;bottom:30px;height:270px;display:flex;align-items:flex-end;gap:10px">${base.map((g, i) => `<b class="cb" style="flex:1;height:${g / 125 * 100}%;border-radius:8px 8px 3px 3px;background:${(i % 7 === 5 || i % 7 === 6) ? '#F07A3F' : '#3A3A42'};transform-origin:50% 100%"></b>`).join('')}</div></div>`, wo);
+pop(chart, G(16, 4) - .2, { z0: -200, y: 80, d: .5 }); $$('.cb', chart).forEach((b, i) => tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: .4, ease: 'back.out(1.6)' }, G(16, 4) + i * .025));
+tl.fromTo(wo, { rotationX: 16, rotationY: -10, z: -150 }, { rotationX: 4, rotationY: 4, z: 0, duration: T[17] - T[16], ease: 'sine.inOut' }, T[16] - .4);
+// 5b one inbox
+const In = sc('bg-w', '');
+show(In, T[17] - .45, T[18] - .45);
+head(In, 'Cada mensaje,<br><span style="color:#F07A3F">una sola<br>bandeja.</span>', 110, 160, 84, T[17]).style.color = '#141416';
+const IB = UI.el(`<div class="card" style="left:860px;top:110px;width:950px;padding:0;overflow:hidden"><div style="padding:30px 34px 14px;display:flex;align-items:baseline;gap:16px"><span style="font-size:48px;font-weight:900">Bandeja</span><span class="lbl">todos los canales · 41 nuevos</span></div>
+  ${[['wa', 'Familia Meyer', 'Hola, ¿mesa para 4 el sábado a las 20:00?', '20:14'], ['ig', 'Laura G.', '¿Tenéis opciones veganas?', '19:58'], ['mail', 'Tom Becker', 'Cena de grupo para 12 el viernes', '19:41'], ['ms', 'Carlos M.', '¿Está abierta la terraza esta noche?', '19:22'], ['phone', '+34 655 ··· 377', 'Atendida por IA · 2 personas', '18:57']]
+    .map(([k, a, b, t]) => `<div class="rw ir">${tileI(k, 70)}<div><div class="nm">${a}</div><div class="pv">${b}</div></div><span style="margin-left:auto;color:#8A8A92;font-size:22px">${t}</span></div>`).join('')}</div>`, In);
+pop(IB, T[17] + .2, { z0: -300, x: 80, y: 0, d: .5 });
+const CH = [['wa', 'WhatsApp'], ['ig', 'Instagram'], ['mail', 'Email'], ['phone', 'Teléfono']];
+CH.forEach(([k, n], i) => { const c = UI.el(`<div class="chip" style="position:absolute;left:110px;top:${520 + i * 104}px;background:#fff;color:#141416;font-size:30px;padding:12px 26px 12px 12px;box-shadow:0 16px 40px rgba(20,20,22,.12)">${tileI(k, 64)} ${n}</div>`, In);
+  const t = G(17, 1) + i * .22; tl.set(c, { opacity: 0 }, 0); pop(c, t - .5, { z0: 0, x: -60, y: 0, d: .4 }); tl.to(c, { x: 760, y: 300 - i * 104 + i * 0, scale: .4, opacity: 0, duration: .45, ease: 'power3.in' }, t + .6);
+  R.sfx(t - .5, 'pop', .45); R.sfx(t + .6, 'whoosh', .25); });
+$$('.ir', IB).forEach((r, i) => tl.fromTo(r, { backgroundColor: 'rgba(240,122,63,0)' }, { backgroundColor: 'rgba(240,122,63,.12)', duration: .2, yoyo: true, repeat: 1 }, G(17, 1) + .9 + i * .2));
+// 5c ads dashboard
+const Ad = sc('bg-d sc3d', `<div class="glow" style="opacity:.5"></div><div class="world" id="wad"></div>`);
+show(Ad, T[18] - .45, T[19] - .35);
+const wad = $('#wad', Ad);
+head(Ad, 'El <span style="color:#F07A3F">panel de anuncios</span> muestra lo que te traen tus campañas.', 110, 90, 64, T[18]);
+const ADS = UI.el(`<div class="kp" style="left:110px;top:270px;width:1700px;height:700px;padding:40px">
+  <div style="display:flex;align-items:center;gap:18px;font-size:34px;font-weight:900">${tileI('up', 64, '#F07A3F')} Anuncios · noviembre<span class="chip" style="margin-left:auto;background:#1E3A2B;color:#34D07F;font-size:26px">102 reservas desde anuncios</span></div>
+  ${[['ig', 'Instagram · Paella del finde', '18.400', '1.260', 64], ['mail', 'Google · Restaurante en Calpe', '9.800', '740', 38]].map(([k, n, r, c, b], i) => `<div class="cmp" style="display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;align-items:center;gap:20px;margin-top:${i ? 18 : 36}px;padding:26px 30px;border-radius:26px;background:#232328;font-size:28px;font-weight:800">
+    <span style="display:flex;align-items:center;gap:16px">${tileI(k, 56, k === 'mail' ? '#4F8BFF' : undefined)} ${n}</span><span><span class="lbl" style="display:block;font-size:20px">Alcance</span>${r}</span><span><span class="lbl" style="display:block;font-size:20px">Clics</span>${c}</span><span><span class="lbl" style="display:block;font-size:20px">Reservas</span><span style="color:#34D07F">${b}</span></span></div>`).join('')}
+  <svg width="1620" height="200" viewBox="0 0 1620 200" style="position:absolute;left:40px;bottom:30px"><path id="adl" d="M0 180 C 200 170, 300 150, 450 140 S 750 90, 900 100 S 1200 40, 1350 50 S 1550 20, 1620 10" fill="none" stroke="#F07A3F" stroke-width="7" stroke-linecap="round"/></svg></div>`, wad);
+pop(ADS, T[18] - .3, { z0: -400, d: .6 }); $$('.cmp', ADS).forEach((c, i) => pop(c, T[18] + .4 + i * .2, { rx: -50, z0: 0, y: 30, d: .45 }));
+const adl = $('#adl', ADS), adlL = adl.getTotalLength();
+R.at((t) => { adl.style.strokeDasharray = `${adlL * RV.easeInOut((t - T[18] - .6) / 1.6)} ${adlL}`; });
+tl.fromTo(wad, { rotationX: 14, rotationY: 8 }, { rotationX: 3, rotationY: -4, duration: T[19] - T[18] + .4, ease: 'sine.inOut' }, T[18] - .45);
+R.sfx(T[18] - .3, 'whoosh', .6); R.sfx(T[18] + .6, 'sweep', .5); R.sfx(T[18] + 2.2, 'ping', .6);
+
+/* =================== 6  YOUR TAX ADVISOR =================== */
+chapter(4, 'Tu asesor fiscal.', T[19], T[20] - .35, 'bg-w');
+const Tx = sc('bg-d', `<div class="glow" style="opacity:.45"></div>`);
+show(Tx, T[20] - .4, T[22] - .45);
+const q1 = UI.el(`<div class="card" style="left:110px;top:300px;width:520px;height:560px;padding:34px;overflow:hidden"><div style="display:flex;align-items:center;gap:16px;font-size:30px;font-weight:900">${tileI('scan', 60, '#F07A3F')} Factura escaneada</div>
+  <div style="margin-top:26px;padding:26px;border-radius:20px;background:#FBFAF7;border:2px solid #EFEDEA;font-size:24px;line-height:1.9;position:relative"><b style="font-size:28px">Fresh Market Calpe</b><br>27 nov 2026<br>Tomates, aceite, pescado…<br><b style="font-size:34px">1.284,50 €</b>
+  <i id="scl" style="position:absolute;left:0;right:0;top:0;height:8px;background:#F07A3F;box-shadow:0 0 30px 8px rgba(240,122,63,.6)"></i></div>
+  <div class="ok1" style="margin-top:24px;font-size:26px;font-weight:800;color:#1E9E5A">✓ Proveedor, fecha y total leídos por IA</div></div>`, Tx);
+const q2 = UI.el(`<div class="card dark" style="left:700px;top:300px;width:520px;height:560px;padding:34px"><div style="font-size:30px;font-weight:900">Cierres de caja · nov</div>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:26px">${Array.from({ length: 30 }, (_, i) => `<div class="dc" style="height:56px;border-radius:14px;background:#26262C;display:grid;place-items:center;font-size:22px;font-weight:800">${i + 1}</div>`).join('')}</div>
+  <div id="allc" style="margin-top:26px;padding:20px;border-radius:22px;background:#34D07F;color:#0F0F11;font-size:28px;font-weight:900;text-align:center">✓ Los 30 días cerrados</div></div>`, Tx);
+const q3 = UI.el(`<div class="card dark" style="left:1290px;top:300px;width:520px;height:560px;padding:34px"><div style="font-size:30px;font-weight:900">Nóminas · noviembre</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px">${[['Max', '#F07A3F'], ['Lucia', '#34D07F'], ['Marco', '#9B7BFF'], ['Sofia', '#F5C451'], ['Daniel', '#4F8BFF'], ['Ana', '#FF7EB6'], ['Pablo', '#2DD4BF'], ['Elena', '#FF9A5C']]
+    .map(([n, c]) => `<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:#232328;font-size:24px;font-weight:800"><span class="av" style="width:48px;height:48px;font-size:22px;background:${c}">${n[0]}</span>${n}<span class="ck" style="margin-left:auto;color:#34D07F;font-size:28px">✓</span></div>`).join('')}</div></div>`, Tx);
+[[q1, G(20, 0)], [q2, G(20, 1) - .2], [q3, G(20, 2) - .2]].forEach(([q, t]) => { pop(q, t - .2, { z0: -300, y: 60, d: .55 }); R.sfx(t - .2, 'pop', .6); });
+tl.fromTo('#scl', { y: 0 }, { y: 260, duration: .9, ease: 'sine.inOut' }, G(20, 0) + .3); tl.to('#scl', { opacity: 0, duration: .1 }, G(20, 0) + 1.2); tl.fromTo($('.ok1', q1), { opacity: 0 }, { opacity: 1, duration: .2 }, G(20, 0) + 1.2);
+R.sfx(G(20, 0) + .3, 'beep', .6);
+$$('.dc', q2).forEach((d, i) => tl.to(d, { backgroundColor: '#1E6B44', duration: .1 }, G(20, 1) + .2 + i * .03)); tl.set('#allc', { opacity: 0 }, 0); pop($('#allc'), G(20, 1) + 1.2, { z0: 0, y: 20, d: .35 }); R.sfx(G(20, 1) + 1.2, 'ping', .8);
+$$('.ck', q3).forEach((c, i) => { tl.fromTo(c, { scale: 0 }, { scale: 1, duration: .25, ease: 'back.out(3)' }, G(20, 2) + .3 + i * .1); }); R.sfx(G(20, 2) + .3, 'shuffle', .7);
+head(Tx, 'Listo para tu <span style="color:#F07A3F">asesor fiscal.</span>', 110, 110, 80, T[20]);
+// the books are ready: all three fly into one folder
+const fold = UI.el(`<div style="position:absolute;left:760px;top:330px;width:400px;height:320px"><div style="position:absolute;left:0;top:-40px;width:170px;height:60px;border-radius:20px 20px 0 0;background:#D9652F"></div>
+  <div style="position:absolute;inset:0;border-radius:0 26px 26px 26px;background:linear-gradient(170deg,#FF9A5C,#F07A3F);display:grid;place-items:center;box-shadow:0 40px 80px rgba(0,0,0,.45)"><div style="background:#fff;color:#141416;border-radius:16px;padding:14px 22px;font-size:28px;font-weight:900">Listo para la gestoría</div></div></div>`, Tx);
+tl.set(fold, { opacity: 0 }, 0);
+[q1, q2, q3].forEach((q, i) => tl.to(q, { x: [650, 60, -530][i], y: 60, scale: .25, opacity: 0, duration: .5, ease: 'power3.in' }, T[21] + .1 + i * .08));
+pop(fold, T[21] + .5, { s0: .5, z0: 0, y: 40, d: .55, ease: 'back.out(2)' }); R.sfx(T[21] + .1, 'whoosh', .7); R.sfx(T[21] + .7, 'stamp', .9);
+tl.to(Tx.querySelectorAll('.H')[0], { opacity: 0, duration: .2 }, T[21] - .1);
+head(Tx, 'La contabilidad, lista.<br><span style="color:#F07A3F">Sin papeleo.</span>', 110, 760, 70, T[21] + .1).style.left = '110px';
+
+/* =================== 7  OUTRO =================== */
+const Z = sc('bg-d', `<div class="glow" style="opacity:.6"></div>
+  <div class="arc" style="left:-300px;top:600px;width:900px;height:900px;border-width:60px;opacity:.12"></div><div class="arc" style="right:-300px;top:-500px;width:1000px;height:1000px;border-width:60px;opacity:.12"></div>`);
+show(Z, T[22] - .45, 999);
+const w1 = UI.el(`<div class="H" style="left:0;right:0;top:380px;text-align:center;font-size:120px">Una web. Una app.</div>`, Z);
+const w2 = UI.el(`<div class="H" style="left:0;right:0;top:540px;text-align:center;font-size:120px;color:#F07A3F">Todo conectado.</div>`, Z);
+tl.set([w1, w2], { opacity: 0 }, 0); slam(w1, T[22]); slam(w2, G(22, 2));
+tl.to([w1, w2], { opacity: 0, y: -60, filter: 'blur(10px)', duration: .3 }, T[23] - .45);
+const icons = ['cal', 'ms', 'phone', 'up', 'file', 'users', 'grid', 'euro', 'scan', 'clock'];
+icons.forEach((k, i) => { const a = i / icons.length * Math.PI * 2, e = UI.el(`<div style="position:absolute;left:${960 - 40 + Math.cos(a) * 760}px;top:${540 - 40 + Math.sin(a) * 400}px">${tileI(k, 80, '#26262C')}</div>`, Z);
+  tl.set(e, { opacity: 0 }, 0); pop(e, T[22] + .2 + i * .06, { z0: 0, y: 0, d: .4 }); tl.to(e, { x: -Math.cos(a) * 760, y: -Math.sin(a) * 400, scale: .2, opacity: 0, duration: .5, ease: 'power3.in' }, T[23] - .5); });
+const EC = UI.el(`<div style="position:absolute;left:0;right:0;top:330px;display:flex;flex-direction:column;align-items:center;gap:34px">
+  <div class="lgw" style="display:flex;align-items:center;gap:34px">${RV.LOGO(170)}<span style="font-size:140px;font-weight:900;letter-spacing:-6px;color:#fff">Resev.it</span></div>
+  <div style="display:flex;gap:30px;font-size:84px;font-weight:900;letter-spacing:-3px"><span class="e1" style="color:#fff">Tu restaurante.</span><span class="e2" style="color:#F07A3F">Una app.</span></div></div>`, Z);
+tl.set(EC, { opacity: 0 }, 0); tl.set(EC, { opacity: 1 }, T[23] - .05);
+tl.fromTo($('.lgw', EC), { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, duration: .55, ease: 'back.out(1.8)' }, T[23] - .05);
+tl.fromTo($('.e1', EC), { y: 50, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .35 }, G(23, 2));
+tl.fromTo($('.e2', EC), { y: 50, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .35 }, G(23, 3));
+tl.fromTo($$('.arc', Z), { rotation: 0 }, { rotation: 30, duration: END - T[22], ease: 'none' }, T[22] - .45);
+tl.fromTo(EC, { scale: 1 }, { scale: 1.04, duration: END - T[23], ease: 'none' }, T[23]);
+R.sfx(T[22] - .45, 'whoosh', .8); R.sfx(T[22], 'hit', .6); R.sfx(G(22, 2), 'hit', .6); R.sfx(T[23] - .05, 'logo', 1); R.sfx(G(23, 2), 'pop', .6); R.sfx(G(23, 3), 'pop', .6);
+R.finish();
+</script>
+</body></html>

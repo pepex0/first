@@ -44,9 +44,9 @@
     const HAND = `<svg viewBox="0 0 64 64" width="120" height="120"><path d="M26 6c3 0 5 2 5 5v17l2-1c2-1 5 0 6 2l1 1 2-1c2-1 5 0 6 2l1 1 2-1c3-1 6 1 6 4v12c0 9-7 17-16 17h-4c-6 0-10-3-13-8L12 41c-2-3 0-6 3-7 2-1 4 0 6 2l1 2V11c0-3 2-5 4-5z" fill="#fff" stroke="#141416" stroke-width="3" stroke-linejoin="round"/></svg>`;
     const hand = (host) => UI.el(`<div class="hand">${HAND}</div>`, host);
     const tap = (h, t) => tl.to(h, { scale: .85, duration: .08, yoyo: true, repeat: 1 }, t);
-    const fmt = (v, d = 0) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const fmt = (v, d = 0, loc = 'en-US') => v.toLocaleString(loc, { minimumFractionDigits: d, maximumFractionDigits: d });
     // number counter: el text from a to b between t and t+d (ease out), with prefix/suffix
-    const count = (el, t, d, a, b, o = {}) => R.at((tt) => { const k = RV.easeOut((tt - t) / d); const v = a + (b - a) * (tt < t ? 0 : k); el.textContent = (o.pre || '') + fmt(v, o.dec || 0) + (o.suf || ''); });
+    const count = (el, t, d, a, b, o = {}) => R.at((tt) => { const k = RV.easeOut((tt - t) / d); const v = a + (b - a) * (tt < t ? 0 : k); el.textContent = (o.pre || '') + fmt(v, o.dec || 0, o.loc) + (o.suf || ''); });
     // iris: circle grows from (x,y) to fill the frame
     const iris = (t, x, y, color, d = .5) => {
       const c = UI.el(`<div style="position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:${color};visibility:hidden"></div>`, $('#fx'));
