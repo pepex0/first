@@ -7,7 +7,7 @@ Dieses Playbook führt drei Quellen zusammen:
 
 ## 1. Das Geschäftsmodell in einem Satz
 
-Die Website ist der Köder, sie ist gratis oder günstig. Verdient wird am **Monatsabo**: Resev.it plus Betreuung der Website. Das Video verkauft das Abo mit drei Mechanismen: Sprachagent, Chat-Agent und Google-Bewertungen. Resev.it bringt alle drei schon mit, dazu Reservierungen, Anzahlungen und Takeout.
+Die Website ist der Köder, sie ist gratis oder günstig. Statt anzurufen wie im Video schicken wir sie per E-Mail. Verdient wird am **Monatsabo**: Resev.it plus Betreuung der Website. Das Video verkauft das Abo mit drei Mechanismen: Sprachagent, Chat-Agent und Google-Bewertungen. Resev.it bringt alle drei schon mit, dazu Reservierungen, Anzahlungen und Takeout.
 
 Dem Inhaber ist das Design egal. Ihn interessiert nur: **Bringt es mir Geld, oder spart es mir Geld?** Jedes Argument muss eine dieser beiden Fragen beantworten.
 
@@ -32,23 +32,39 @@ Dem Inhaber ist das Design egal. Ihn interessiert nur: **Bringt es mir Geld, ode
 
 **Faustregel:** Das Video-Modell braucht den Sprachagenten, also **Professional** als Standardangebot. Starter nur als Einstieg für sehr kleine Cafés. Enterprise ab zwei Standorten.
 
-## 2. Ablauf vom Lead bis zum Abschluss
+## 2. Ablauf vom Lead bis zum Abschluss (nur E-Mail, Base44 Free)
 
-1. **Leads suchen.** Der Lead-Agent sucht Restaurants und liefert ein Sheet mit Name, Telefon, Website ja/nein, Link, E-Mail, Adresse, Maps-Link, Küche, Rating, Anzahl Bewertungen, Place ID und vorhandenem Reservierungstool. Ketten und Fast Food sind ausgeschlossen.
-2. **Prüfen, „Architekt"-Rolle.** `python -m leadagent dossier` erzeugt pro Lead:
-   - was die Website hat und was ihr fehlt,
-   - altes gegenüber neuem Design-System (die Markenfarbe bleibt),
-   - Verkaufsargumente,
-   - Website-Gerüst,
-   - Abo-Plan,
-   - einen **Bau-Prompt** (`data/reports/prompts/<id>-<name>.md`). Das entspricht Claudes Prompt im Video.
-3. **Bauen, „Maurer"-Rolle.** Bau-Prompt in Base44, Lovable oder v0 einfügen, die Seite bauen lassen, auf der Gratis-Subdomain veröffentlichen. Das dauert etwa 10 Minuten. Fotos von Google Maps oder Instagram des Restaurants nur als Vorschau verwenden, im echten Projekt nur mit Erlaubnis.
-4. **Anrufen statt mailen.** Fast niemand ruft an, genau deshalb funktioniert es. Die Demo-Seite gleich mitschicken (siehe Skript unten).
-5. **Abschluss.** Website gratis oder für eine kleine Einrichtungsgebühr, dazu Resev.it Professional und die Betreuung als Monatsabo. Dann werden die Platzhalter im Bau-Prompt ersetzt:
-   - `{{RESEVIT_BOOKING_URL}}`
-   - `{{RESEVIT_TAKEOUT_URL}}`
-   - `{{RESEVIT_AI_PHONE_NUMBER}}`
-6. **Monat 2–3.** Anzahlungen, Unified Inbox, Takeout, Local SEO, Backoffice. Die Reihenfolge steht im Dossier unter „Upsell nach dem Launch".
+Wir rufen nicht an. Der ganze Vertrieb läuft per E-Mail. Base44 nutzen wir im kostenlosen Plan, deshalb gibt es
+keine Verbindung zwischen Lead-Agent und Base44: Prompts werden von Hand kopiert.
+
+1. **Leads suchen.** `python -m leadagent lead-list --stadt … --require email --count 100 --out …` liefert das
+   Sheet: Name, Telefon, Website ja/nein, Link, **E-Mail (Pflicht)**, Adresse, Maps-Link, Küche, Place ID,
+   Reservierungstool.
+2. **Base44-Paket erzeugen.** `python -m leadagent base44-pack --input <sheet.csv> --out data/base44` liest jede
+   Restaurant-Website höflich aus (robots.txt, 1 Anfrage/s) und schreibt pro Restaurant:
+   - **Priorität**:
+     - A: kein Reservierungstool.
+     - B: nutzt OpenTable, Resy oder ein ähnliches Tool.
+     - C: vorerst nicht anschreiben (Counter-/Lieferkonzept, Gruppe, Kette).
+   - **Base44-Prompt** für einen Durchlauf: echte Texte, Speisekarte mit Preisen, Öffnungszeiten, Foto-URLs,
+     Markenfarbe, Reservierungs-Modal „powered by Resev.it", Banner „Concept preview … not the official website".
+   - **E-Mail-Sequenz** auf Englisch: Erstmail und zwei Follow-ups, mit einem Aufhänger, der auf der Website
+     überprüft wurde.
+3. **In Base44 bauen.** Prompt komplett einfügen und einmal abschicken. Im Free-Plan sind die Nachrichten pro Monat
+   begrenzt, deshalb ist jeder Prompt so gebaut, dass die Seite in einem Durchlauf fertig wird. Danach nur noch
+   gezielt nachbessern, wenn etwas wirklich kaputt ist. Seite veröffentlichen (Gratis-Subdomain reicht für die
+   Demo), Link kopieren.
+4. **E-Mail senden.** Im Paket den Demo-Link einsetzen, Betreff und Text kopieren und aus deinem eigenen Postfach
+   senden. Im Sheet Status, Demo-Link und Datum eintragen.
+5. **Nachfassen.** Follow-up 1 nach 3 Werktagen, Follow-up 2 nach 7 weiteren Tagen, dann Schluss.
+   Abmeldungen („no") sofort im Sheet markieren und nie wieder anschreiben.
+6. **Abschluss.** Website gratis oder für eine kleine Einrichtungsgebühr, dazu Resev.it Professional und die
+   Betreuung als Monatsabo. Im echten Projekt das Reservierungs-Modal durch die echte Resev.it-Buchungsseite
+   ersetzen, die Fotos nur mit Erlaubnis des Restaurants verwenden und den Vorschau-Banner entfernen.
+7. **Monat 2–3.** Anzahlungen, Unified Inbox, Takeout, Local SEO, Backoffice (Reihenfolge wie im Dossier unter
+   „Upsell nach dem Launch").
+
+**Tempo:** Lieber 5–10 Demos pro Tag sauber bauen und anschreiben als 100 halbfertige. Mit A-Leads anfangen.
 
 ## 3. Wie Website und App zusammenarbeiten
 
@@ -96,13 +112,21 @@ Was speziell für Restaurants in den USA gilt:
 - **ADA / WCAG 2.1 AA**: Florida gehört zu den Bundesstaaten mit den meisten Klagen wegen nicht barrierefreier Websites. Deshalb immer Accessibility Statement, Alt-Texte, Kontrast und Tastaturbedienung.
 - Rechtliche Seiten: Privacy Policy und Accessibility Statement. Das spanische Aviso legal und das RGPD-Cookie-Banner fallen weg.
 
-## 5. Gesprächsleitfaden (Telefon, Englisch)
+## 5. E-Mail-Leitfaden (Englisch)
 
-> Hi, is this the owner or manager? I'm {Name}, I build websites for restaurants here in {City}.
-> I noticed {Aufhänger: you don't have a website / guests can only book by phone / you pay OpenTable per cover}.
-> I went ahead and built you a new version, free, no strings attached. Can I text you the link?
+Die fertigen Texte pro Restaurant stehen im Base44-Paket. So sind sie aufgebaut:
 
-Wenn der Inhaber Interesse zeigt:
+- **Betreff:** „I built a new website concept for {Name}". Kurz, persönlich, kein Werbe-Wortlaut.
+- **Erster Satz:** ein konkreter, überprüfter Aufhänger, zum Beispiel:
+  - „there's no way to book a table on your website"
+  - „your menu is a PDF"
+  - „you take reservations through OpenTable – OpenTable bills per cover for network bookings"
+- **Beweis:** der Link zur fertigen Demo. Das ist der Trick aus dem Video: Der Inhaber sieht fertige Arbeit statt
+  eines Angebots.
+- **Ein einziger nächster Schritt:** „Would you like me to walk you through it in 10 minutes?"
+- **Fußzeile:** dein Name, Firmenname, Postadresse und der Satz zur Abmeldung (Pflicht nach CAN-SPAM).
+
+Bei Antworten verkauft man das Abo, nicht die Website:
 
 > The site is yours. What actually makes you money is what's behind the "Reserve" button: guests book 24/7,
 > an AI host picks up the phone when you're slammed, and no-shows put down a deposit. That's {Preis} a month,
@@ -112,17 +136,25 @@ Aufhänger nach Situation, aus der Spalte `Reservation Tool` des Sheets:
 
 | Situation | Aufhänger |
 |---|---|
-| Keine Website | „Guests searching Google for {cuisine} in {area} can't find you." |
-| Website ohne Online-Reservierung | „After 10 p.m. nobody can book a table with you, and they book next door." |
-| OpenTable / Resy / SevenRooms | „You're paying per cover for guests who already know you. With your own booking page, that's $0 per cover." |
-| Nur Instagram | „Your DMs are your reservation line. We put them in one inbox with an assistant that replies instantly." |
+| Keine Website | „People searching Google for {cuisine} near {city} don't find you." |
+| Website ohne Online-Reservierung | „After hours, guests can only call – or book next door." |
+| OpenTable | „OpenTable bills per cover for network bookings plus a monthly plan." |
+| Resy / SevenRooms / Yelp | „That's a separate monthly platform just for reservations – Resev.it does reservations, phone, inbox and takeout in one app." |
 
-## 6. Regeln für die Kontaktaufnahme (USA/Florida)
+## 6. Regeln für E-Mails (USA/Florida, CAN-SPAM)
 
-- **Anrufe** an die Geschäftsnummer zu Geschäftszeiten sind der Hauptweg. Keine automatischen Anrufe und keine aufgezeichneten Ansagen.
-- **SMS** erst, wenn der Inhaber am Telefon zugestimmt hat. Für automatische Nachrichten gelten in Florida der Florida Telephone Solicitation Act (FTSA) und der TCPA.
-- **E-Mail** an Firmenadressen ist nach CAN-SPAM erlaubt, wenn sie einen echten Absender, eine Postadresse und eine Abmeldemöglichkeit enthält, und Abmeldungen sofort beachtet werden. Ein automatischer Massenversand ist **nicht** Teil des Lead-Agenten.
-- Ist das unklar, vor dem Start kurz rechtlich prüfen lassen. Das hier ist keine Rechtsberatung.
+- Echter Absender und ein ehrlicher Betreff, keine „Re:"-Tricks bei der ersten Mail.
+- Postadresse des Absenders in jeder Mail (ein Postfach bei einem Postdienst oder eine private Mailbox
+  reichen).
+- Eine einfache Abmeldung („reply \"no\"") anbieten und innerhalb von 10 Werktagen umsetzen. Am besten sofort im
+  Sheet eintragen.
+- Nur an Firmenadressen schreiben, die das Restaurant selbst veröffentlicht hat (so ist das Sheet gebaut). Einzeln
+  aus dem eigenen Postfach senden, keine gekauften Listen, kein Massenversand-Tool am Anfang.
+- **Zustellbarkeit:** neue Absender-Domain langsam aufwärmen (am Anfang 10–20 Mails pro Tag), SPF/DKIM/DMARC
+  einrichten, nur ein Link pro Mail, keine Anhänge.
+- **Demo-Seiten:** Der Banner „Concept preview … not the official website" bleibt drin, damit niemand die Demo
+  für die echte Seite des Restaurants hält. Das Reservierungs-Modal speichert nichts.
+- Im Zweifel kurz rechtlich prüfen lassen. Das hier ist keine Rechtsberatung.
 
 ## 7. Offene Punkte
 

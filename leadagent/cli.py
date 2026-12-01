@@ -416,3 +416,25 @@ def lead_list(
     web = sum(r[2] == "Yes" for r in rows)
     typer.echo(f"{len(rows)} Zeilen -> {out} | mit Website {web}, ohne {len(rows) - web}, "
                f"mit E-Mail {sum(bool(r[4]) for r in rows)}, mit Reservierungstool {sum(r[12] != 'none' for r in rows)}")
+
+
+@app.command("base44-pack")
+def base44_pack(
+    input: str = typer.Option(..., "--input", help="CSV oder JSON mit den Spalten des Google Sheets"),
+    out: str = typer.Option("data/base44", "--out"),
+    no_design: bool = typer.Option(False, "--no-design", help="Markenfarbe nicht per Browser auslesen"),
+):
+    """Base44-Paket: pro Restaurant ein Ein-Schuss-Prompt für Base44 + E-Mail-Sequenz (nur zum Kopieren)."""
+    import asyncio as _asyncio
+    from pathlib import Path as _Path
+
+    from leadagent.export.base44_pack import build_pack, rows_from_file, write_pack
+
+    settings, cfg, db = _ctx()
+    rows = rows_from_file(_Path(input))
+    pack = _asyncio.run(build_pack(rows, settings.user_agent, settings.request_interval_seconds,
+                                   with_design=not no_design, cache_file=_Path(out) / "crawl_cache.json",
+                                   executable_path=settings.chromium_executable_path or None))
+    path = write_pack(pack, _Path(out))
+    counts = {k: sum(1 for p in pack if p["priority"] == k) for k in "ABC"}
+    typer.echo(f"Base44-Paket: {path} · A {counts['A']} · B {counts['B']} · C {counts['C']}")
