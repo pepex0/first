@@ -36,6 +36,13 @@ python -m leadagent run-all --source osm --branche "clínica dental" --stadt "Va
 ```
 Eigene Agenturdaten und den Vorschlagssatz trägst du in `config/agency.yaml` ein.
 
+## Restaurants in Florida mit Resev.it
+
+Für Restaurants in den USA gibt es ein eigenes, englisches Design-System (`restaurante`), die Design-Typen
+**Mesa Local** und **Mesa Premium** und die Resev.it-Pakete als Monatsabo. `python -m leadagent dossier` schreibt
+zusätzlich pro Lead einen **Bau-Prompt** nach `data/reports/prompts/`, der in Base44, Lovable oder v0 eingefügt
+wird. Ablauf, Gesprächsleitfaden und Regeln: **[docs/restaurant-playbook.md](docs/restaurant-playbook.md)**.
+
 ## Probelauf ohne Keys
 
 ```bash
