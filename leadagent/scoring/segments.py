@@ -46,7 +46,7 @@ def segment(can_pay: float, weakness: float | None, website_kind: str, cfg: dict
 
 
 def upsell_tags(biz: dict, findings: list[dict], site_signals: dict | None, industry: dict,
-                website_kind: str, cfg: dict) -> list[str]:
+                website_kind: str, cfg: dict, catalog: dict | None = None) -> list[str]:
     tags = {f["upsell"] for f in findings if f.get("upsell")}
     has_site = website_kind not in NO_OWN_WEBSITE
     if not has_site:
@@ -63,7 +63,25 @@ def upsell_tags(biz: dict, findings: list[dict], site_signals: dict | None, indu
     if (rating is not None and rating < cfg["reviews_management_rating_below"]) or \
             reviews < cfg["reviews_management_reviews_below"]:
         tags.add("reviews_management")
-    return sorted(tags)
+    return sorted(_branch_packages(tags, biz, industry.get("key"), catalog or {}))
+
+
+def _branch_packages(tags: set[str], biz: dict, industry_key: str | None, catalog: dict) -> set[str]:
+    """Branchen-Pakete aus upsells.yaml (auto_for / auto_min_locations) ergänzen und
+    die generischen Pakete entfernen, die sie ersetzen (replaces)."""
+    out = set(tags)
+    locations = biz.get("locations_count") or 1
+    for key, pkg in catalog.items():
+        if industry_key and industry_key in (pkg.get("auto_for") or []):
+            out.add(key)
+        elif (pkg.get("auto_min_locations") and locations >= pkg["auto_min_locations"]
+              and industry_key in (pkg.get("auto_industries") or [])):
+            out.add(key)
+    for key in list(out):
+        repl = (catalog.get(key) or {}).get("replaces")
+        if repl:
+            out.discard(repl)
+    return out
 
 
 def segment_legacy(can_pay: float, weakness: float | None, website_kind: str, hard_markers: list[str],

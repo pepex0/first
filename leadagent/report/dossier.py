@@ -11,6 +11,7 @@ from pathlib import Path
 
 from leadagent.config import AppConfig, Settings
 from leadagent.design.extract import extract_design, hex_to_rgb
+from leadagent.report.build_prompt import build_prompt, slug
 from leadagent.scoring.pipeline import load_snapshot
 from leadagent.scoring.weakness import build_findings, top_findings
 from leadagent.util import norm
@@ -211,9 +212,11 @@ def skeleton(ds: dict, biz: dict, upsell_tags: list[str], old: dict | None) -> d
     city = biz.get("city") or biz.get("stadt") or ""
     home = [s.replace("%CIUDAD%", city) for s in ds["home"]]
     pages = list(ds["pages"])
+    lang = ds.get("lang", "es")
     if "multilingual" in upsell_tags:
-        pages.append("Versión EN (y DE/FR según clientela)")
-    return {"pages": pages, "home": home, "services_found": services_from_site(old, biz.get("name") or "")}
+        pages.append("Versión EN (y DE/FR según clientela)" if lang == "es" else "Spanish version (Versión en español)")
+    return {"pages": pages, "home": home, "services_found": services_from_site(old, biz.get("name") or ""),
+            "lang": lang, "mobile_bar": ds.get("mobile_bar") or ["Llamar", "WhatsApp"]}
 
 
 def pitch_points(biz: dict, findings: list[dict], extras: dict) -> list[dict]:
@@ -231,7 +234,7 @@ def upsell_plan(tags: list[str], cfg: AppConfig, finding_ids: set[str] | None = 
     offers.sort(key=lambda o: o["priority"])
     start = []
     for o in offers:
-        hit = set(o.get("start_when") or []) & finding_ids
+        hit = set(o.get("start_when") or []) & finding_ids or ({"start_always"} if o.get("start_always") else set())
         if o.get("start_tier_max") and not (city and city.get("tier", 9) <= o["start_tier_max"]):
             hit = set()
         sig = o.get("start_when_signal")
@@ -257,6 +260,17 @@ SIN_WEB_PITCH = [
     {"problem": "Sin forma de pedir cita o presupuesto fuera de horario",
      "why": "Las consultas de noche y fin de semana se van a quien sí permite contactar online.",
      "fix": "Botón de llamada, WhatsApp y formulario de contacto desde el primer día."},
+]
+SIN_WEB_PITCH_EN = [
+    {"problem": "No website of their own – guests searching Google for dinner nearby can't find them",
+     "why": "People compare restaurants on Google and Maps before they book; whoever isn't there isn't on the shortlist.",
+     "fix": "A fast, professional website on their own domain, built for local search (cuisine + neighborhood)."},
+    {"problem": "Reservations only by phone, and nobody picks up during the dinner rush",
+     "why": "Late-night and weekend bookings go to the place that lets you book online in two taps.",
+     "fix": "«Reserve a Table» on every page (Resev.it) plus an AI phone host that answers and books 24/7."},
+    {"problem": "Instagram or a directory listing isn't theirs",
+     "why": "Platforms change the rules, charge per cover or per order and show competitors right next to them.",
+     "fix": "Their own menu, photos and takeout ordering – no commission to OpenTable, Resy or delivery apps."},
 ]
 KIND_LABEL = {"none": "keine Website", "social": "nur Social-Media-Profil", "directory": "nur Verzeichniseintrag",
               "broken": "Website lädt nicht"}
@@ -303,10 +317,13 @@ def build_dossier_entry(biz: dict, cfg: AppConfig, old: dict | None) -> dict:
         "old_design": old, "new_design": new_design_system(old, ds, industry["label"], dtype),
         "old_type": {"name": old_type[0], "why": old_type[1]},
         "design_type": dtype,
-        "pitch": pitch_points(biz, findings, site) if kind == "own" else SIN_WEB_PITCH,
+        "pitch": pitch_points(biz, findings, site) if kind == "own" else
+                 (SIN_WEB_PITCH_EN if ds.get("lang") == "en" else SIN_WEB_PITCH),
         "hook_es": biz.get("hook_es"), "website_kind": kind,
         "skeleton": skeleton(ds, biz, biz.get("upsell_tags") or [], old),
         "upsell": upsell_plan(biz.get("upsell_tags") or [], cfg, {f["id"] for f in findings}, site, city),
+        "industry_key": industry["key"], "rating": biz.get("rating"), "review_count": biz.get("review_count"),
+        "booking_tools": site.get("booking_tools") or [], "opening_hours": biz.get("opening_hours"),
         "screenshot_desktop": biz.get("screenshot_desktop"), "screenshot_mobile": biz.get("screenshot_mobile"),
     }
 
@@ -340,9 +357,22 @@ async def collect_old_designs(rows: list[dict], settings: Settings) -> dict[int,
     return out
 
 
+def write_build_prompts(entries: list[dict], out_dir: Path) -> list[Path]:
+    """Ein Bau-Prompt pro Lead als Markdown (zum Einfügen in Base44, Lovable, v0 …)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for e in entries:
+        if not e.get("build_prompt"):
+            continue
+        p = out_dir / f"{e['id']}-{slug(e['name'])}.md"
+        p.write_text(e["build_prompt"], encoding="utf-8")
+        paths.append(p)
+    return paths
+
+
 def write_dossier_json(entries: list[dict], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    slim = [{k: v for k, v in e.items() if not k.startswith("screenshot")} for e in entries]
+    slim = [{k: v for k, v in e.items() if not k.startswith("screenshot") and k != "shot"} for e in entries]
     path.write_text(json.dumps(slim, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -350,11 +380,11 @@ CTA = {"clinica_dental": ("Pide tu cita", "Cita"), "clinica_estetica": ("Reserva
        "fisioterapia": ("Reserva tu sesión", "Reservar"), "inmobiliaria": ("Valora tu vivienda gratis", "Valorar"),
        "gestoria": ("Pide presupuesto", "Presupuesto"), "reformas": ("Pide presupuesto gratis", "Presupuesto"),
        "taller": ("Pide cita para tu coche", "Cita"), "hotel": ("Reserva directa", "Reservar"),
-       "academia": ("Clase de prueba gratis", "Prueba")}
+       "academia": ("Clase de prueba gratis", "Prueba"), "restaurante": ("Reserve a Table", "Reserve")}
 HERO = {"clinica_dental": "Tu dentista en {c}", "clinica_estetica": "Medicina estética en {c}",
         "fisioterapia": "Fisioterapia en {c}", "inmobiliaria": "Tu inmobiliaria en {c}",
         "gestoria": "Tu asesoría en {c}", "reformas": "Reformas en {c}", "taller": "Tu taller en {c}",
-        "hotel": "Tu hotel en {c}", "academia": "Aprende en {c}"}
+        "hotel": "Tu hotel en {c}", "academia": "Aprende en {c}", "restaurante": "Your table in {c}"}
 
 
 def render_dossier(entries: list[dict], cfg: AppConfig, path: Path, embed_screens: bool = True) -> Path:
@@ -371,6 +401,7 @@ def render_dossier(entries: list[dict], cfg: AppConfig, path: Path, embed_screen
         city = (e.get("city") or "").split(",")[0]
         e["skeleton"]["home_title"] = HERO.get(key, "{c}").format(c=city or "tu ciudad")
         e["skeleton"]["cta"], e["skeleton"]["cta_short"] = CTA.get(key, ("Contacta", "Contacto"))
+        e["build_prompt"] = build_prompt(e)
         e["shot"] = _data_uri(e.get("screenshot_desktop")) if embed_screens else None
     if cfg.scoring.get("segments", {}).get("mode") == "legacy_hunter":
         headline = f"Top {len(entries)} Leads: ohne Website oder mit stark veralteter Website"

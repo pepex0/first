@@ -110,3 +110,17 @@ default:
   pages: [Inicio, Servicios, Sobre nosotros, Contacto, Aviso legal, Política de privacidad, Política de cookies]
   home: [Hero + botón principal, Servicios, Por qué nosotros, Opiniones, Contacto]
   components: [Barra fija móvil (Llamar · WhatsApp), Formulario de contacto, Banner de cookies RGPD]
+
+# Restaurants – Markt Florida/USA (englische Texte). Die Website ist der Eingang zu Resev.it:
+# jeder «Reserve»-Button öffnet die öffentliche Resev.it-Buchungsseite, Telefon = Nummer des KI-Telefonassistenten.
+restaurante:
+  lang: en
+  style: "Appetizing, photo-led and warm: real dishes and the real room instead of stock photos; booking always one thumb-tap away"
+  fonts: [Fraunces, Inter]
+  default_primary: "#7c2d12"
+  accent: "#d97706"
+  radius: 10
+  pages: [Home, "Menu (HTML, no PDF)", Reservations, Private Events & Catering, Order Takeout, About / Our Story, Gallery, Location & Hours, Contact, Privacy Policy, Accessibility Statement]
+  home: ["Hero: photo of the signature dish + «Reserve a Table» (Resev.it) + phone", "Trust bar: Google stars · number of reviews · press · «Family-owned since …»", "Signature dishes (3–6 cards with price)", "Menu preview linking to the full menu", "Our story (owner / chef with photo)", "Experience & ambience (gallery: dining room, patio, bar)", "Happy hour / brunch / events", "Google reviews", "Private dining & catering (enquiry form)", "Location & hours with map · parking · «Open now»", "FAQ (parking · dress code · allergens · kids · dogs · groups)", "Closing CTA: «Reserve a Table» + «Order Takeout»"]
+  components: ["Sticky mobile bar (Call · Reserve · Order)", "Resev.it booking page as button / embed", "HTML menu with allergen icons", "Google reviews block", "Opening hours with «Open now»", "Schema.org Restaurant + Menu + acceptsReservations", "Accessibility WCAG 2.1 AA (ADA)"]
+  mobile_bar: [Call, Reserve, Order]

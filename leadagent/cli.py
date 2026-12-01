@@ -273,7 +273,8 @@ def dossier(
     """Lead-Dossier der Top N: hat/fehlt, altes vs. neues Design-System, Argumente, Gerüst, Upsell M2–3."""
     import asyncio as _asyncio
 
-    from leadagent.report.dossier import build_dossier_entry, collect_old_designs, render_dossier, write_dossier_json
+    from leadagent.report.dossier import (build_dossier_entry, collect_old_designs, render_dossier,
+                                          write_build_prompts, write_dossier_json)
 
     settings, cfg, db = _ctx()
     segs = cfg.scoring.get("lead_segments", ["A", "B"])
@@ -293,9 +294,12 @@ def dossier(
         cache_path.write_text(_json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     olds = cache
     entries = [build_dossier_entry(b, cfg, olds.get(b["id"])) for b in rows]
-    write_dossier_json(entries, settings.reports_dir / "dossier.json")
     path = render_dossier(entries, cfg, settings.reports_dir / "dossier.html")
+    write_dossier_json(entries, settings.reports_dir / "dossier.json")
+    prompts = write_build_prompts(entries, settings.reports_dir / "prompts")
     typer.echo(f"Dossier: {path} ({len(entries)} Leads)")
+    if prompts:
+        typer.echo(f"Bau-Prompts: {prompts[0].parent} ({len(prompts)} Dateien)")
 
 
 @app.command("verify-web")

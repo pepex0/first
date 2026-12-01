@@ -105,7 +105,8 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
 .month { display: grid; gap: 10px; align-content: start; }
 .offer { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; }
 .offer .row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.offer .price { font: 500 0.82rem/1.3 var(--font-mono); color: var(--accent); white-space: nowrap; }
+.offer .price { font: 500 0.82rem/1.3 var(--font-mono); color: var(--accent); overflow-wrap: anywhere; }
+.offer .row b { min-width: 0; }
 .offer .what { font-size: 0.86rem; color: var(--muted); }
 .offer .es { font-size: 0.86rem; font-style: italic; }
 .empty { color: var(--muted); font-size: 0.88rem; }
@@ -254,7 +255,7 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
               <span class="sp-btn" style="background: {{ t['primary-soft'] }}; color: {{ t['primary'] }}; border-radius: {{ e.new_design.radius }}px;">{{ e.phones[0] if e.phones else 'Llamar' }}</span>
             </span>
           </div>
-          <div class="sp-bar" style="background: {{ t['primary'] }}; color: {{ t['on-primary'] }};"><span>Llamar</span><span style="background: {{ t['accent'] }}; color: #ffffff;">WhatsApp</span><span>{{ e.skeleton.cta_short }}</span></div>
+          <div class="sp-bar" style="background: {{ t['primary'] }}; color: {{ t['on-primary'] }};">{% set mb = e.skeleton.mobile_bar or ['Llamar', 'WhatsApp'] %}<span>{{ mb[0] }}</span><span style="background: {{ t['accent'] }}; color: #ffffff;">{{ mb[1] }}</span><span>{{ mb[2] if mb|length > 2 else e.skeleton.cta_short }}</span></div>
         </div>
       </div>
     </div>
@@ -262,16 +263,16 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
     <div>
       <h3>So überzeugen wir</h3>
       <ul class="pitch-list pitch">
-        {% for p in e.pitch %}<li><span class="prob" lang="es">{{ p.problem }}</span><span class="why" lang="es">{{ p.why }}</span><span class="fix" lang="es">{{ p.fix }}</span></li>{% endfor %}
+        {% set pl = e.skeleton.lang or 'es' %}{% for p in e.pitch %}<li><span class="prob" lang="{{ pl }}">{{ p.problem }}</span><span class="why" lang="{{ pl }}">{{ p.why }}</span><span class="fix" lang="{{ pl }}">{{ p.fix }}</span></li>{% endfor %}
         <li><span class="prob" lang="es">Cuota mensual fija, sin inversión inicial</span><span class="fix" lang="es">Web, dominio, hosting, textos legales y mantenimiento en una sola cuota.</span></li>
       </ul>
-      <p class="hook" lang="es">«{{ e.hook_es }}»</p>
+      {% if e.hook_es %}<p class="hook" lang="es">«{{ e.hook_es }}»</p>{% endif %}
     </div>
 
     <div class="sk">
       <div>
         <h3>Gerüst: Seitenstruktur</h3>
-        <ul class="list">{% for p in e.skeleton.pages %}<li><span class="ic" aria-hidden="true">▸</span><span lang="es">{{ p }}</span></li>{% endfor %}</ul>
+        <ul class="list">{% for p in e.skeleton.pages %}<li><span class="ic" aria-hidden="true">▸</span><span lang="{{ e.skeleton.lang or 'es' }}">{{ p }}</span></li>{% endfor %}</ul>
         {% if e.skeleton.services_found %}
           <p class="empty" style="margin-top:10px">Leistungen aus Menü und Überschriften der alten Website (vor Übernahme prüfen):</p>
           <div class="tags" style="margin-top:6px">{% for s in e.skeleton.services_found %}<span class="tag" lang="es">{{ s }}</span>{% endfor %}</div>
@@ -279,7 +280,7 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
       </div>
       <div>
         <h3>Gerüst: Startseite von oben nach unten</h3>
-        <ol class="flow">{% for s in e.skeleton.home %}<li lang="es">{{ s }}</li>{% endfor %}</ol>
+        <ol class="flow">{% for s in e.skeleton.home %}<li lang="{{ e.skeleton.lang or 'es' }}">{{ s }}</li>{% endfor %}</ol>
       </div>
     </div>
 
@@ -294,13 +295,19 @@ ol.flow { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 4px; font-si
               <div class="row"><b>{{ o.name }}</b><span class="price">{{ o.price }}</span></div>
               <span class="what">{{ o.what }}</span>
               {% if o.why %}<span class="what"><b>Warum ab Start:</b> {{ o.why }}</span>{% endif %}
-              <span class="es" lang="es">«{{ o.pitch_es }}»</span>
+              {% if e.skeleton.lang == 'en' and o.pitch_en %}<span class="es" lang="en">«{{ o.pitch_en }}»</span>{% else %}<span class="es" lang="es">«{{ o.pitch_es }}»</span>{% endif %}
             </div>
           {% else %}<p class="empty">Kein passendes Paket.</p>{% endfor %}
         </div>
         {% endfor %}
       </div>
       {% if e.upsell.later %}<p class="empty" style="margin-top:10px">Später: {{ e.upsell.later|map(attribute='name')|join(' · ') }}</p>{% endif %}
+      {% if e.build_prompt %}
+      <details class="build-prompt" style="margin-top:14px">
+        <summary><b>Bau-Prompt</b> <span class="empty">(Claude = Architekt → in Base44 / Lovable / v0 einfügen)</span></summary>
+        <pre style="white-space: pre-wrap; font-size: 12px; line-height: 1.45; max-height: 420px; overflow: auto; padding: 12px; border-radius: 8px; background: rgba(127,127,127,.08);">{{ e.build_prompt }}</pre>
+      </details>
+      {% endif %}
     </div>
   </article>
   {% endfor %}

@@ -54,3 +54,22 @@ types:
     radius: 4
     layout: "Referenz-Hero · Projekte nach Typ (Neubau, Reforma integral, Gewerbe) · Zertifikate · Team · Kontakt für Großprojekte"
     price: "179–299 €/Monat"
+  mesa_local:
+    name: "Mesa Local"
+    for: [restaurante]
+    style: "Warm and approachable, photos of the plates and the team; for neighborhood restaurants, cafés, taquerías, seafood shacks"
+    fonts: [Fraunces, Inter]
+    accent: "#d97706"
+    radius: 12
+    layout: "Gericht-Hero mit «Reserve a Table» · Signature Dishes · Karte als HTML · Our Story · Bewertungen · Hours & Map · Takeout"
+    price: "Website 0–500 $ einmalig (Köder) + Resev.it-Tarif + 99–199 $/Monat Website-Betreuung"
+  mesa_premium:
+    name: "Mesa Premium"
+    for: [restaurante]
+    premium: true
+    style: "Dark and elegant, editorial, large-format photography; for fine dining, steakhouses, rooftops and multi-location groups"
+    fonts: [Cormorant Garamond, Inter]
+    accent: "#b08d57"
+    radius: 4
+    layout: "Vollbild-Hero mit Video/Foto · Tasting Menu · Chef-Profil · Private Dining & Events · Presse · Reservierung mit Anzahlung · Standortseiten"
+    price: "Website 500–1.500 $ einmalig + Resev.it Professional/Enterprise + 199–399 $/Monat Betreuung & Local SEO"

@@ -32,6 +32,7 @@ reviews_management:
   name: "Google-Bewertungen"
   what: "Bewertungs-Einladungen nach jedem Termin, Antwort-Service, Bewertungs-Widget auf der Website"
   pitch_es: "Más opiniones de 5 estrellas en Google sin tener que pedirlas una a una."
+  pitch_en: "More 5-star Google reviews after every visit (Resev.it Reviews) – and a higher spot on Google Maps."
   price: "30–60 €/Monat"
   month: 2
   priority: 4
@@ -39,6 +40,7 @@ seo:
   name: "Local SEO"
   what: "Google-Unternehmensprofil, lokale Landingpages pro Leistung/Stadtteil, monatlicher Ranking-Report"
   pitch_es: "Aparecer arriba cuando alguien busca su servicio en su barrio."
+  pitch_en: "Show up first when people nearby search for dinner or brunch on Google Maps."
   price: "90–200 €/Monat"
   month: 3
   priority: 5
@@ -70,3 +72,92 @@ maintenance_plus:
   priority: 8
   start_when: [seo_spam, old_cms, old_jquery, ssl_invalid]
   start_why: "Gehackte oder veraltete Technik – Sicherheit ab Tag 1"
+
+# --- Restaurants (Florida/USA) mit Resev.it ------------------------------------
+# Modell wie im Video „Cómo vender páginas web con IA": Die Website ist der Köder (gratis/günstig),
+# bezahlt wird das Monatsabo. Bei Restaurants ist das Abo Resev.it + Website-Betreuung.
+#   auto_for: wird für diese Branchen immer vorgeschlagen (auch ohne passenden Mangel)
+#   replaces: generisches Paket, das für diese Branchen durch dieses ersetzt wird
+#   resevit_plan: kleinster Resev.it-Tarif, der die Funktion enthält (Starter / Professional / Enterprise)
+#   pitch_en: Gesprächsargument für US-Kunden (statt pitch_es)
+#   start_always: immer ab Start anbieten (auch ohne passenden Mangel)
+resevit_reservations:
+  start_always: true   # Kern des Restaurant-Abos: immer ab Start
+  name: "Resev.it Reservierungen"
+  what: "Reservierungen & Kalender, öffentliche Buchungsseite als «Reserve a Table»-Button auf der Website, Tischplan-Editor"
+  pitch_es: "Sus clientes reservan mesa a cualquier hora desde su web, sin comisiones por comensal."
+  pitch_en: "Guests book a table 24/7 straight from your website – no per-cover fees like OpenTable or Resy."
+  price: "Resev.it Starter"
+  resevit_plan: Starter
+  month: 1
+  priority: 0
+  auto_for: [restaurante]
+  replaces: booking
+  start_when: [no_booking]
+  start_why: "Ohne Online-Reservierung verliert das Restaurant jede Buchung außerhalb der Telefonzeiten – Kernprodukt ab Tag 1"
+resevit_voice_agent:
+  start_always: true   # Kern des Restaurant-Abos: immer ab Start
+  name: "KI-Telefonassistent"
+  what: "Resev.it AI Voice Agent: nimmt Anrufe an, beantwortet Fragen aus der Knowledge Base (Öffnungszeiten, Karte, Parken, Allergene), trägt Reservierungen ein; Call Logs zur Kontrolle"
+  pitch_es: "Ninguna llamada sin contestar en pleno servicio: el asistente reserva y responde por usted."
+  pitch_en: "Never miss a call during the dinner rush – the AI host answers, answers questions and books the table."
+  price: "Resev.it Pro + Minuten"
+  resevit_plan: Professional
+  month: 1
+  priority: 1
+  auto_for: [restaurante]
+  start_when: [no_booking]
+  start_why: "Im Service geht niemand ans Telefon – jede verpasste Reservierung geht an die Konkurrenz"
+resevit_deposits:
+  name: "Anzahlungen gegen No-Shows"
+  what: "Resev.it Deposits: Anzahlung oder Kartenhinterlegung bei großen Tischen, Feiertagen und Events"
+  pitch_es: "Se acabaron las mesas vacías por reservas que no aparecen."
+  pitch_en: "Stop losing Friday nights to no-shows – deposits for large parties and holidays."
+  price: "Resev.it Pro"
+  resevit_plan: Professional
+  month: 2
+  priority: 2
+  auto_for: [restaurante]
+resevit_inbox:
+  name: "Ein Posteingang + KI-Assistent"
+  what: "Resev.it Unified Inbox (WhatsApp, Instagram Direct, Facebook Messenger) mit AI Assistant, der Anfragen beantwortet und Reservierungen aufnimmt"
+  pitch_es: "WhatsApp, Instagram y Facebook en una sola bandeja, con un asistente que contesta al momento."
+  pitch_en: "Instagram DMs, WhatsApp and Facebook in one inbox – the AI replies instantly, even at 2 a.m."
+  price: "Resev.it Pro"
+  resevit_plan: Professional
+  month: 2
+  priority: 3
+  auto_for: [restaurante]
+  replaces: whatsapp_chatbot
+resevit_takeout:
+  name: "Takeout-Bestellungen"
+  what: "Resev.it Takeout Orders: Abholbestellungen direkt über die Website statt über Plattformen mit 15–30 % Provision"
+  pitch_es: "Pedidos para recoger desde su propia web, sin pagar comisión a las plataformas."
+  pitch_en: "Takeout orders from your own site – keep the 15–30% that delivery apps charge."
+  price: "Resev.it Pro"
+  resevit_plan: Professional
+  month: 2
+  priority: 4
+  auto_for: [restaurante]
+resevit_operations:
+  name: "Restaurant-Backoffice"
+  what: "Resev.it Staff & Shifts, Time Tracking, Payroll, Kasse (Cash Register), Belegscanner mit KI, Finance Dashboard, Einkauf (Procurement)"
+  pitch_es: "Turnos, nóminas, caja y costes en la misma app que las reservas."
+  pitch_en: "Shifts, payroll, register and food costs in the same app as your reservations."
+  price: "Resev.it Pro (≤15 MA)"
+  resevit_plan: Professional
+  month: 3
+  priority: 6
+  auto_for: [restaurante]
+resevit_enterprise:
+  name: "Mehrere Standorte"
+  what: "Resev.it Enterprise: unbegrenzt Standorte und Mitarbeiter, Kiosk-Modus; eine Website mit Standortseiten"
+  pitch_es: "Todos sus locales, una sola app y una sola web."
+  pitch_en: "All your locations in one app and one website, with a kiosk for walk-ins."
+  price: "Resev.it Enterprise"
+  resevit_plan: Enterprise
+  month: 3
+  priority: 7
+  auto_for: []
+  auto_min_locations: 2
+  auto_industries: [restaurante]
