@@ -288,3 +288,75 @@ terrassa:
   tier: 2
   tourist: false
   districts: []
+
+# --- USA / Florida -----------------------------------------------------------------
+# country: us -> US-Telefonformat (+1) und US-Adressen. center/radius_km: Suche im Umkreis
+# (Stadtteile wie Wynwood oder Brickell sind in Nominatim keine Städte).
+miami:
+  tier: 1
+  tourist: true
+  country: us
+  geocode: Miami, Florida, USA
+  center: [25.7650, -80.1936]   # Downtown/Brickell
+  radius_km: 3
+  districts: [Brickell, Downtown, Little Havana, Wynwood, Design District, Coconut Grove]
+brickell:
+  tier: 1
+  tourist: true
+  country: us
+  center: [25.7617, -80.1918]
+  radius_km: 1.5
+  districts: []
+wynwood:
+  tier: 1
+  tourist: true
+  country: us
+  center: [25.8010, -80.1990]
+  radius_km: 1.5
+  districts: []
+coral gables:
+  tier: 1
+  tourist: true
+  country: us
+  center: [25.7490, -80.2630]
+  radius_km: 3
+  districts: []
+miami beach:
+  tier: 1
+  tourist: true
+  country: us
+  center: [25.7907, -80.1300]
+  radius_km: 4
+  districts: [South Beach, Mid-Beach, North Beach]
+fort lauderdale:
+  tier: 1
+  tourist: true
+  country: us
+  geocode: Fort Lauderdale, Florida, USA
+  center: [26.1224, -80.1373]
+  radius_km: 5
+  districts: [Las Olas, Downtown, Victoria Park]
+tampa:
+  tier: 1
+  tourist: true
+  country: us
+  geocode: Tampa, Florida, USA
+  center: [27.9506, -82.4572]
+  radius_km: 6
+  districts: [Ybor City, Hyde Park, Channelside, Seminole Heights]
+st. petersburg:
+  tier: 1
+  tourist: true
+  country: us
+  geocode: St. Petersburg, Florida, USA
+  center: [27.7709, -82.6393]
+  radius_km: 5
+  districts: [Downtown, Old Northeast, Grand Central]
+orlando:
+  tier: 1
+  tourist: true
+  country: us
+  geocode: Orlando, Florida, USA
+  center: [28.5384, -81.3789]
+  radius_km: 6
+  districts: [Downtown, Thornton Park, Winter Park, Mills 50]

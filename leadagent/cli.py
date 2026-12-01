@@ -381,3 +381,31 @@ def sheet_rows(out: str = typer.Option(..., "--out", help="JSON-Datei mit den Ta
     from pathlib import Path as _P
     _P(out).write_text(_json.dumps(rows, ensure_ascii=False), encoding="utf-8")
     typer.echo(f"{len(rows) - 1} Zeilen -> {out}")
+
+
+@app.command("lead-list")
+def lead_list(
+    branche: str = typer.Option("restaurante", "--branche"),
+    stadt: list[str] = typer.Option(..., "--stadt", help="Gebiet aus cities.yaml (mehrfach), z. B. --stadt Brickell --stadt Wynwood"),
+    count: int = typer.Option(100, "--count", help="Anzahl Zeilen"),
+    out: str = typer.Option("exports/leads.csv", "--out"),
+    pool: int = typer.Option(0, "--pool", help="Max. Kandidaten, deren Website gecrawlt wird (0 = count × 2)"),
+):
+    """Lead-Liste (CSV für Google Sheets) über OpenStreetMap + Website-Crawl: Telefon, E-Mail, Reservierungstool."""
+    from pathlib import Path as _P
+
+    from leadagent.discovery.osm import OSMClient
+    from leadagent.export import lead_list as ll
+
+    settings, cfg, _db = _ctx()
+    cands = ll.fetch_candidates(cfg, OSMClient(settings.user_agent), branche, stadt)
+    pre = ll.select(cands, len(cands))  # dedupe + Telefon aus OSM, Gebiete gemischt
+    no_phone = [c for c in cands if not c["phone"] and c["website"]]  # Telefon evtl. auf der Website
+    pool_n = pool or count * 2
+    crawl = pre[:pool_n] + no_phone[: max(0, pool_n - len(pre[:pool_n])) + count // 2]
+    asyncio.run(ll.enrich([c for c in crawl if c["website"]], settings.user_agent, settings.request_interval_seconds))
+    rows = [ll.to_row(c) for c in ll.select(crawl, count)]
+    ll.write_csv(rows, _P(out))
+    web = sum(r[2] == "Yes" for r in rows)
+    typer.echo(f"{len(rows)} Zeilen -> {out} | mit Website {web}, ohne {len(rows) - web}, "
+               f"mit E-Mail {sum(bool(r[4]) for r in rows)}, mit Reservierungstool {sum(r[12] != 'none' for r in rows)}")

@@ -21,9 +21,9 @@ log = logging.getLogger(__name__)
 
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
 OVERPASS_ENDPOINTS = [
-    "https://overpass.kumi.systems/api/interpreter",
-    "https://overpass-api.de/api/interpreter",
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
 ]
 # OSM-Tag -> Places-ähnlicher Typ (damit die Branchen-Erkennung greift)
@@ -90,7 +90,33 @@ def parse_opening_hours(value: str | None) -> dict | None:
     return {"periods": periods} if periods else None
 
 
-def parse_osm_element(e: dict, stadt: str) -> dict | None:
+def is_chain(tags: dict, industry: dict | None = None) -> bool:
+    """Kette/Franchise? OSM markiert Marken mit brand/brand:wikidata; dazu Namensliste aus industries.yaml."""
+    if tags.get("brand:wikidata") or tags.get("brand"):
+        return True
+    from leadagent.util import norm as _norm
+
+    name = re.sub(r"[^a-z0-9 ]", "", _norm(tags.get("name") or "").replace("'", "").replace("’", ""))
+    for chain in (industry or {}).get("chain_names", []):
+        c = re.sub(r"[^a-z0-9 ]", "", _norm(chain).replace("'", "").replace("’", ""))
+        if c and re.search(rf"(^|\s){re.escape(c)}($|\s)", name):
+            return True
+    return False
+
+
+def format_address(t: dict, city: str, country: str = "es") -> str:
+    """Adresse aus addr:*-Tags; USA: '123 Main St, Miami, FL 33130', Spanien: 'Calle X 5, 46004 Ciudad'."""
+    if country == "us":
+        street = " ".join(x for x in [t.get("addr:housenumber"), t.get("addr:street")] if x)
+        if t.get("addr:unit"):
+            street += f" #{t['addr:unit']}" if street else ""
+        tail = " ".join(x for x in [t.get("addr:state") or "FL", t.get("addr:postcode")] if x)
+        return ", ".join(x for x in [street, city, tail] if x) if street else ""
+    street = " ".join(x for x in [t.get("addr:street"), t.get("addr:housenumber")] if x)
+    return ", ".join(x for x in [street, " ".join(x for x in [t.get("addr:postcode"), city] if x)] if x)
+
+
+def parse_osm_element(e: dict, stadt: str, country: str = "es") -> dict | None:
     t = e.get("tags") or {}
     name = t.get("name") or t.get("brand")
     if not name:
@@ -99,9 +125,8 @@ def parse_osm_element(e: dict, stadt: str) -> dict | None:
     if website and not website.startswith(("http://", "https://")):
         website = "http://" + website.strip()
     phone_raw = (t.get("phone") or t.get("contact:phone") or t.get("contact:mobile") or "").split(";")[0].strip()
-    street = " ".join(x for x in [t.get("addr:street"), t.get("addr:housenumber")] if x)
     city = t.get("addr:city") or stadt
-    address = ", ".join(x for x in [street, " ".join(x for x in [t.get("addr:postcode"), city] if x)] if x)
+    address = format_address(t, city, country)
     osm_kind = next((t[k] for k in ("amenity", "healthcare", "office", "shop", "tourism", "craft") if t.get(k) in TYPE_MAP), None)
     ptype = TYPE_MAP.get(osm_kind or "", osm_kind)
     kind = classify_website(website)
@@ -114,7 +139,7 @@ def parse_osm_element(e: dict, stadt: str) -> dict | None:
         "city": city,
         "postal_code": t.get("addr:postcode"),
         "phone": phone_raw or None,
-        "phone_e164": normalize_phone(phone_raw),
+        "phone_e164": normalize_phone(phone_raw, country),
         "website": website,
         "domain": normalize_domain(website) if kind == "own" else None,
         "website_kind": kind,
@@ -160,8 +185,9 @@ class OSMClient:
     def __init__(self, user_agent: str, timeout: float = 120.0):
         self.client = httpx.Client(timeout=timeout, headers={"User-Agent": user_agent})
 
-    def geocode(self, stadt: str) -> dict:
-        r = self.client.get(NOMINATIM, params={"q": f"{stadt}, España", "format": "json", "limit": 5,
+    def geocode(self, stadt: str, query: str | None = None) -> dict:
+        """query: vollständige Suchanfrage (z. B. 'Miami, Florida, USA'); Standard '<Stadt>, España'."""
+        r = self.client.get(NOMINATIM, params={"q": query or f"{stadt}, España", "format": "json", "limit": 5,
                                                "featuretype": "city"})
         r.raise_for_status()
         hits = [h for h in r.json() if h.get("osm_type") == "relation"]
@@ -205,11 +231,19 @@ def discover_osm(db: DB, cfg: AppConfig, client: OSMClient, branche: str, stadt:
     selectors = industry.get("osm_selectors") or []
     if not selectors:
         raise OSMError(f"Für die Branche '{branche}' sind keine osm_selectors in industries.yaml hinterlegt")
-    area = client.geocode(stadt)
+    city_cfg = cfg.city(stadt) or {}
+    country = str(city_cfg.get("country", "es")).lower()
+    if city_cfg.get("center"):  # Stadtteile (Wynwood, Brickell …) direkt über Mittelpunkt + Umkreis
+        lat, lon = city_cfg["center"]
+        area = {"lat": float(lat), "lon": float(lon), "name": stadt}
+        radius_km = radius_km or float(city_cfg.get("radius_km", 3))
+    else:
+        area = client.geocode(stadt, city_cfg["geocode"]) if city_cfg.get("geocode") else client.geocode(stadt)
     log.info("OSM-Suche: %s in %s%s", industry["label"], area["name"][:60],
              f" (Umkreis {radius_km} km)" if radius_km else "")
     elements = client.query(selectors, area, radius_km, only_with_website)
-    records = [r for r in (parse_osm_element(e, stadt) for e in elements) if r]
+    records = [r for r in (parse_osm_element(e, stadt, country) for e in elements
+                           if not is_chain(e.get("tags") or {}, industry)) if r]
     stats["skipped_no_name"] = len(elements) - len(records)
     # Firmen mit eigener Website zuerst (nur die lassen sich auditieren)
     records.sort(key=lambda r: (r["website_kind"] != "own", r["website_kind"] == "none", r["name"]))

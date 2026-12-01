@@ -143,6 +143,28 @@ restaurante:
   client_noun: clientes
   osm_selectors:
     - 'nwr["amenity"="restaurant"]'
+  # Ketten/Franchises (Namen; OSM-Einträge mit brand/brand:wikidata fliegen ohnehin raus)
+  chain_names: [McDonald's, Burger King, Wendy's, Chili's, Olive Garden, Cheesecake Factory, Applebee's,
+                Red Lobster, Outback Steakhouse, TGI Fridays, Denny's, IHOP, Cracker Barrel, Texas Roadhouse,
+                LongHorn Steakhouse, Carrabba's, Bonefish Grill, Ruth's Chris, Morton's, Capital Grille,
+                Fleming's, Seasons 52, Yard House, P.F. Chang's, BJ's Restaurant, Buffalo Wild Wings,
+                Hooters, Twin Peaks, Ruby Tuesday, Perkins, Bob Evans, Golden Corral, Red Robin, Benihana,
+                Kona Grill, Bahama Breeze, Miller's Ale House, Ale House, Duffy's, Hurricane Grill, Hillstone,
+                Houston's, Smith & Wollensky, Fogo de Chao, Texas de Brazil, Chima, Maggiano's, Bubba Gump,
+                Margaritaville, Hard Rock Cafe, Rainforest Cafe, Dave & Buster's, Cheddar's, First Watch,
+                Another Broken Egg, Metro Diner, Shake Shack, Five Guys, Chipotle, Pollo Tropical, Sushi Maki,
+                Pei Wei, Panera, Tijuana Flats, Taco Bell, Pizza Hut, Domino's, Papa John's, Subway, Wingstop,
+                Flanigan's, Sweet Tomatoes, Gordon Ramsay, Ocean Prime, Eddie V's, Del Frisco's, STK,
+                Nobu, Komodo, Zuma, Tanuki, Cvi.che 105, Pinchos, Los Verdes, Bulla Gastrobar, Pura Vida,
+                Sweetgreen, Tropical Smoothie, Kyu, Lime Fresh, Grimaldi's, Anthony's Coal Fired,
+                Mellow Mushroom, Village Inn, Hurricane Grill & Wings, The Habit, Sergio's,
+                Bagatelle, Tap 42, Tarpon Bend, Yard Bird, Pisco y Nazca, Cracker Barrel, Bento Sushi,
+                Earls Kitchen, Cooper's Hawk, North Italia, Cafe Tu Tu Tango, Ted's Montana, Bonchon]
+  # Hotelrestaurants (Name oder Website-Domain)
+  hotel_markers: [hotel, resort, marriott, hilton, hyatt, sheraton, westin, ritz-carlton, ritzcarlton,
+                  fourseasons, four seasons, kimpton, loews, fontainebleau, intercontinental, ihg, doubletree,
+                  embassy suites, hampton inn, holiday inn, w south beach, 1hotels, sbe.com, edition hotels,
+                  mandarin oriental, mandarinoriental, accor, sls, faena, carillon, nobu hotel, hotels.com]
 
 academia:
   label: Academia

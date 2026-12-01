@@ -27,9 +27,15 @@ ROLE_LOCAL_PARTS = {
     "atencionalcliente", "clientes", "pacientes", "gestion", "general", "central", "presupuestos",
     "mail", "correo", "web", "hotel", "restaurante", "academia", "taller", "bufete", "inmobiliaria",
     "alquiler", "alquileres", "obras", "proyectos", "rrhh", "empleo", "facturacion", "dental", "office",
+    # Englisch (USA)
+    "reservations", "reservation", "events", "event", "privateevents", "catering", "inquiries", "inquiry",
+    "manager", "management", "eat", "dine", "orders", "order", "team", "marketing", "press", "media",
+    "hospitality", "kitchen", "chef", "service", "customerservice", "feedback", "careers", "jobs", "gm",
 }
 FREEMAIL = {"gmail.com", "hotmail.com", "hotmail.es", "outlook.com", "outlook.es", "yahoo.es", "yahoo.com",
-            "icloud.com", "live.com", "telefonica.net", "gmx.es", "protonmail.com"}
+            "icloud.com", "live.com", "telefonica.net", "gmx.es", "protonmail.com",
+            "aol.com", "comcast.net", "bellsouth.net", "att.net", "me.com", "mac.com", "msn.com", "ymail.com",
+            "verizon.net", "earthlink.net"}
 IGNORE_EMAIL_DOMAINS = ("example.com", "sentry.io", "wixpress.com", "domain.com", "email.com", "tudominio.com")
 SOCIAL = {
     "facebook": re.compile(r"facebook\.com/(?!sharer|share|dialog|plugins|tr\b|groups|profile\.php)[^/?#]+"),

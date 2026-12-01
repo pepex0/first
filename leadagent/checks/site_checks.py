@@ -35,7 +35,18 @@ BOOKING_HOSTS = (
     "restoo", "tablein", "mews.com", "cloudbeds", "booking-engine", "bookingengine", "sirvoy",
     "webhotelier", "synxis", "avirato", "neobookings", "hotetec", "ulyses", "zenchef", "dentalink",
     "agendapro", "timify", "zcal", "cal.com", "tucitaonline", "reservaentuweb",
+    # USA (Restaurants)
+    "opentable.com", "resy.com", "sevenrooms.com", "exploretock.com", "yelp.com/reservations",
+    "tables.toasttab.com", "eatapp.co", "resos.com", "tablecheck.com", "quandoo",
 )
+# Teilstring -> Anzeigename des Reservierungstools (für Lead-Listen)
+RESERVATION_TOOLS = {
+    "opentable.com": "OpenTable", "resy.com": "Resy", "sevenrooms.com": "SevenRooms",
+    "exploretock.com": "Tock", "yelp.com/reservations": "Yelp Reservations",
+    "tables.toasttab.com": "Toast Tables", "eatapp.co": "Eat App", "resos.com": "resOS",
+    "tablecheck.com": "TableCheck", "tablein": "Tablein", "zenchef": "Zenchef", "thefork": "TheFork",
+    "quandoo": "Quandoo", "covermanager": "CoverManager", "restoo": "Restoo",
+}
 BOOKING_TEXT = re.compile(
     r"(pide|pedir|solicita|solicitar|reserva|reservar|agenda|concierta|concertar)\s+(tu\s+|su\s+|una\s+)?"
     r"(cita|mesa|hora|habitacion|visita|clase)\s*(online|on-line|ahora|aqui)?|reserva(s)?\s+online|cita\s+online"

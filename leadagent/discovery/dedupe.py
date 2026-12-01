@@ -17,6 +17,10 @@ DIRECTORY_HOSTS = (
     "tripadvisor.es", "tripadvisor.com", "thefork.es", "eltenedor.es", "booking.com",
     "idealista.com", "fotocasa.es", "treatwell.es", "booksy.com", "google.com", "business.site",
     "sites.google.com", "goo.gl", "g.page", "yelp.es", "cylex.es", "infobel.com", "abogados365.com",
+    # USA
+    "yelp.com", "opentable.com", "resy.com", "exploretock.com", "sevenrooms.com", "toasttab.com",
+    "doordash.com", "ubereats.com", "grubhub.com", "seamless.com", "order.online", "menufy.com",
+    "chownow.com", "slicelife.com", "allmenus.com", "menupages.com", "zmenu.com", "foursquare.com",
 )
 
 
@@ -61,14 +65,17 @@ def classify_website(url: str | None) -> str:
     return "own"
 
 
-def normalize_phone(phone: str | None) -> str | None:
-    """Spanische Nummern nach E.164 (+34XXXXXXXXX). Andere internationale bleiben +<digits>."""
+def normalize_phone(phone: str | None, country: str = "es") -> str | None:
+    """Nummern nach E.164. Spanien (Standard): +34XXXXXXXXX. USA (country="us"): +1XXXXXXXXXX.
+    Andere internationale bleiben +<digits>."""
     if not phone:
         return None
     raw = phone.strip()
     digits = re.sub(r"\D", "", raw)
     if not digits:
         return None
+    if (country or "es").lower() == "us":
+        return _normalize_us(raw, digits)
     if raw.startswith("+"):
         if digits.startswith("00"):  # "+0034..." -> "+34..."
             digits = digits[2:]
@@ -80,6 +87,29 @@ def normalize_phone(phone: str | None) -> str | None:
     if len(digits) == 9 and digits[0] in "6789":
         return "+34" + digits
     return "+" + digits if len(digits) > 9 else None
+
+
+def _normalize_us(raw: str, digits: str) -> str | None:
+    if raw.startswith("+") and not digits.startswith("1"):
+        return "+" + digits  # ausländische Nummer
+    if digits.startswith("001"):
+        digits = digits[2:]
+    if len(digits) == 11 and digits.startswith("1"):
+        digits = digits[1:]
+    # NANP: Vorwahl und Rufnummer beginnen nicht mit 0/1
+    if len(digits) == 10 and digits[0] in "23456789" and digits[3] in "23456789":
+        return "+1" + digits
+    return None
+
+
+def format_phone(e164: str | None) -> str:
+    """Anzeigeformat: '+13055550123' -> '+1 (305) 555-0123'; andere Nummern unverändert."""
+    if not e164:
+        return ""
+    if e164.startswith("+1") and len(e164) == 12:
+        d = e164[2:]
+        return f"+1 ({d[:3]}) {d[3:6]}-{d[6:]}"
+    return e164
 
 
 def address_key(address: str | None) -> str:
