@@ -398,7 +398,8 @@ def lead_list(
     from leadagent.export import lead_list as ll
 
     settings, cfg, _db = _ctx()
-    cands = ll.fetch_candidates(cfg, OSMClient(settings.user_agent), branche, stadt)
+    cands = ll.fetch_candidates(cfg, OSMClient(settings.user_agent), branche, stadt,
+                                cache_dir=settings.data_dir / "osm_cache")
     pre = ll.select(cands, len(cands))  # dedupe + Telefon aus OSM, Gebiete gemischt
     no_phone = [c for c in cands if not c["phone"] and c["website"]]  # Telefon evtl. auf der Website
     pool_n = pool or count * 2

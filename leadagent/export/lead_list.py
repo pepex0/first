@@ -209,7 +209,14 @@ def select(cands: list[dict], count: int) -> list[dict]:
     return out
 
 
-def fetch_candidates(cfg: AppConfig, client: OSMClient, branche: str, areas: list[str]) -> list[dict]:
+def fetch_candidates(cfg: AppConfig, client: OSMClient, branche: str, areas: list[str],
+                     cache_dir: Path | None = None) -> list[dict]:
+    """OSM-Treffer pro Gebiet (Ergebnis wird zwischengespeichert; fällt Overpass für ein Gebiet aus,
+    geht es mit den übrigen weiter)."""
+    import json
+
+    from leadagent.discovery.osm import OSMError
+
     industry = cfg.industry(branche)
     cands: list[dict] = []
     for area in areas:
@@ -217,8 +224,19 @@ def fetch_candidates(cfg: AppConfig, client: OSMClient, branche: str, areas: lis
         if not city.get("center"):
             raise ValueError(f"Für '{area}' fehlt center in cities.yaml")
         lat, lon = city["center"]
-        elements = client.query(industry["osm_selectors"], {"lat": lat, "lon": lon},
-                                float(city.get("radius_km", 3)))
+        cache = cache_dir / f"{re.sub(r'[^a-z0-9]+', '_', norm(area))}_{industry['key']}.json" if cache_dir else None
+        if cache and cache.exists():
+            elements = json.loads(cache.read_text(encoding="utf-8"))
+        else:
+            try:
+                elements = client.query(industry["osm_selectors"], {"lat": lat, "lon": lon},
+                                        float(city.get("radius_km", 3)))
+            except OSMError as ex:
+                log.warning("%s übersprungen: %s", area, ex)
+                continue
+            if cache:
+                cache.parent.mkdir(parents=True, exist_ok=True)
+                cache.write_text(json.dumps(elements), encoding="utf-8")
         label = area if area.lower() not in ("brickell", "wynwood") else "Miami"
         got = [c for c in (candidate_from_osm(e, label, industry) for e in elements) if c]
         for c in got:
