@@ -32,19 +32,9 @@ lj = os.path.join(root, 'vo', 'es', 'lines.json')
 if os.path.exists(lj):
     L = json.load(open(lj))
     sp = [round(l['speech'], 2) for l in L]
-    # the scenes use these many word groups per line; missing ones are spread over the line by word position
-    need = [1, 5, 2, 4, 4, 2, 1, 1, 2, 2, 2, 1, 1, 3, 3, 2, 5, 2, 1, 1, 3, 2, 3, 4]
-    grp = []
-    for i, l in enumerate(L):
-        g = [round(a, 2) for a, b in l['groups']]
-        if len(g) != need[i]:
-            words = TEXT_ES[i].split(); cum = [0]
-            for w in words: cum.append(cum[-1] + len(w) + 1)
-            marks = [k for k, w in enumerate(words) if k == 0 or words[k - 1][-1] in '.,:?!']
-            if len(marks) < need[i]: marks = [round(k * len(words) / need[i]) for k in range(need[i])]
-            marks = marks[:need[i]]
-            g = [round(l['speech'] * cum[k] / cum[-1], 2) for k in marks]
-        grp.append(g)
+    # word-group onsets (s after line start) the scenes sync to, read off the measured Spanish voice (vo_split groups)
+    grp = [[0], [0, 1.52, 3.18, 4.64, 6.08], [0, 1.1], [0, 2.0, 4.29, 5.2], [0, .78, 1.5, 3.0], [0, 1.3], [0], [0], [0, .92], [0, .94], [0, 2.24], [0], [0],
+           [0, 1.08, 3.75], [0, 1.95, 3.4], [0, .5], [0, 1.04, 1.77, 4.24, 4.98], [0, .6], [0], [0], [0, 1.67, 3.4], [0, 1.52], [0, 1.42, 2.8], [0, .5, .85, 2.75]]
     s = re.sub(r'const SPEECH = \[.*?\];', 'const SPEECH = ' + json.dumps(sp) + ';', s, flags=re.S)
     s = re.sub(r'const GROUPS = \[.*?\];', 'const GROUPS = ' + json.dumps(grp) + ';', s, flags=re.S)
 
