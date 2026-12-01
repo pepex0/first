@@ -18,6 +18,9 @@ fi
 if [ -f $PLACE ]; then
   # voice-over: placed lines, music + sfx ducked under the voice
   python3 vo_track.py $VOSRC $PLACE out_v4/tmp/reel$n.vo.wav $D
+  # bring every voice to the same loudness (-16.5 LUFS) before it is mixed over the music
+  VI=$(ffmpeg -hide_banner -nostats -i out_v4/tmp/reel$n.vo.wav -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
+  ffmpeg -loglevel error -y -i out_v4/tmp/reel$n.vo.wav -af "volume=$(python3 -c "print(round(-16.5 - ($VI), 2))")dB" out_v4/tmp/reel$n.vo_n.wav && mv out_v4/tmp/reel$n.vo_n.wav out_v4/tmp/reel$n.vo.wav
   ffmpeg -loglevel error -y -i out_v4/tmp/reel$n.bed.wav -i out_v4/tmp/reel$n.vo.wav -filter_complex \
     "[1:a]aformat=channel_layouts=stereo,highpass=f=80,acompressor=threshold=0.1:ratio=3:attack=5:release=80:makeup=1.6,asplit[v1][v2];[0:a][v1]sidechaincompress=threshold=0.02:ratio=6:attack=8:release=280[duck];[duck][v2]amix=inputs=2:normalize=0:weights='0.75 1.0'[m]" \
     -map "[m]" -ar 48000 out_v4/tmp/reel$n.wav
