@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelly's Landing – New England Seafood in Fort Lauderdale | Reserve a Table</title>
+<meta name="description" content="Fresh New England seafood, lobster rolls and wicked good chowdah in Fort Lauderdale since 1987. Patio dining near Port Everglades. Reserve a table online.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Kelly's Landing","servesCuisine":["Seafood","New England"],
+"address":{"@type":"PostalAddress","streetAddress":"1305 SE 17th Street","addressLocality":"Fort Lauderdale","addressRegion":"FL","postalCode":"33316","addressCountry":"US"},
+"telephone":"+1-954-760-7009","acceptsReservations":true,"foundingDate":"1987",
+"openingHours":["Su-Th 11:00-21:00","Fr-Sa 11:00-22:00"]}
+</script>
+<style>
+:root {
+  --harbor: #102a3d;
+  --harbor-2: #173a54;
+  --lobster: #d0312c;
+  --lobster-dark: #a92420;
+  --cream: #f8f3ea;
+  --sand: #efe5d3;
+  --ink: #1a1f24;
+  --muted: #5d6670;
+  --line: #e2d7c4;
+  --f-display: "Zilla Slab", Georgia, serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-hand: "Caveat", "Segoe Script", cursive;
+  --r: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.08; margin: 0; text-wrap: balance; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.eyebrow { font: 600 0.78rem/1 var(--f-body); letter-spacing: 0.16em; text-transform: uppercase; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 1rem/1 var(--f-body);
+  padding: 15px 24px; border-radius: 999px; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s, background .15s; }
+.btn:active { transform: translateY(1px); }
+.btn-red { background: var(--lobster); color: #fff; }
+.btn-red:hover { background: var(--lobster-dark); }
+.btn-ghost { border-color: currentColor; color: inherit; background: transparent; }
+:focus-visible { outline: 3px solid #f2b705; outline-offset: 3px; }
+
+/* concept banner */
+.concept { background: #fff7d6; color: #5a4a00; font-size: 0.85rem; text-align: center; padding: 8px 40px; position: relative; }
+.concept button { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: 0; background: none; font-size: 1.2rem; cursor: pointer; color: inherit; }
+
+/* header */
+header.nav { position: sticky; top: 0; z-index: 30; background: var(--harbor); color: #fff; }
+header.nav .wrap { display: flex; align-items: center; gap: 28px; height: 78px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { height: 58px; width: auto; }
+.brand span { font: 700 1.25rem/1 var(--f-display); letter-spacing: .01em; }
+.brand small { display: block; font: 500 .72rem/1.4 var(--f-body); letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+nav.links { display: flex; gap: 26px; margin-left: auto; font-weight: 500; }
+nav.links a { text-decoration: none; opacity: .9; }
+nav.links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+.nav-cta { display: flex; gap: 12px; align-items: center; }
+.nav-cta .tel { font-weight: 600; text-decoration: none; white-space: nowrap; }
+.nav-cta .btn { padding: 12px 20px; }
+
+/* hero */
+.hero { background: var(--harbor); color: #fff; position: relative; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-top: 56px; padding-bottom: 72px; }
+.hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.6rem); font-weight: 700; margin: 18px 0 20px; }
+.hero h1 em { font-style: normal; color: #ff8a7a; }
+.hero p.lead { font-size: 1.15rem; max-width: 34ch; opacity: .9; margin: 0 0 30px; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero .ctas .btn-ghost { color: #fff; }
+.open-now { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; font-size: .95rem; opacity: .92; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #3ccf7a; box-shadow: 0 0 0 4px rgba(60,207,122,.22); }
+.dot.closed { background: #ff8a7a; box-shadow: 0 0 0 4px rgba(255,138,122,.2); }
+.hero-photos { position: relative; height: 520px; }
+.hero-photos img { position: absolute; object-fit: cover; border-radius: var(--r); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.hero-photos .p1 { inset: 0 18% 14% 0; width: 82%; height: 86%; }
+.hero-photos .p2 { right: 0; bottom: 0; width: 46%; height: 48%; border: 6px solid var(--harbor); }
+.stamp { position: absolute; left: -18px; bottom: 30px; background: var(--lobster); color: #fff; width: 132px; height: 132px; border-radius: 50%;
+  display: grid; place-items: center; text-align: center; font: 700 1rem/1.1 var(--f-display); transform: rotate(-10deg); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.stamp b { display: block; font-size: 2.1rem; }
+
+/* trust strip */
+.trust { background: var(--sand); border-bottom: 1px solid var(--line); }
+.trust ul { list-style: none; margin: 0; padding: 22px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.trust li { display: grid; gap: 2px; }
+.trust b { font: 700 1.35rem/1.1 var(--f-display); color: var(--harbor); }
+.trust span { font-size: .92rem; color: var(--muted); }
+
+section { padding: 96px 0; scroll-margin-top: 78px; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+.sec-head h2 { font-size: clamp(2rem, 3.6vw, 3rem); color: var(--harbor); }
+.sec-head p { max-width: 44ch; color: var(--muted); margin: 10px 0 0; }
+.eyebrow.red { color: var(--lobster); }
+
+/* signature dishes */
+.dishes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.dish { background: #fff; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; }
+.dish img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; height: auto; }
+.dish .body { padding: 20px 22px 24px; display: grid; gap: 6px; }
+.dish h3 { font-size: 1.45rem; color: var(--harbor); display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.dish h3 .price { font: 700 1.05rem/1 var(--f-body); color: var(--lobster); white-space: nowrap; }
+.dish p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+/* specials */
+.specials { background: var(--harbor); color: #fff; }
+.specials .sec-head h2 { color: #fff; }
+.specials .sec-head p { color: rgba(255,255,255,.75); }
+.days { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+.days button { font: 600 .95rem/1 var(--f-body); padding: 12px 18px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer; }
+.days button[aria-selected="true"] { background: #fff; color: var(--harbor); border-color: #fff; }
+.days button .today { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; margin-left: 6px; color: var(--lobster); }
+.special-panel { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: start; }
+.special-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.special-list li { display: flex; justify-content: space-between; gap: 18px; padding: 18px 0; border-bottom: 1px dashed rgba(255,255,255,.25); font-size: 1.08rem; }
+.special-list li b { font-weight: 600; }
+.special-list li span { color: #ffb3a8; font-weight: 600; white-space: nowrap; }
+.special-note { font-size: .88rem; opacity: .7; margin-top: 16px; }
+.special-photo img { border-radius: var(--r); aspect-ratio: 1 / 1; object-fit: cover; width: 100%; height: auto; }
+
+/* menu */
+.menu-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 30px; }
+.menu-tabs button { font: 600 .95rem/1 var(--f-body); padding: 12px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--harbor); cursor: pointer; }
+.menu-tabs button[aria-selected="true"] { background: var(--harbor); border-color: var(--harbor); color: #fff; }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.item { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.item .row { display: flex; align-items: baseline; gap: 10px; }
+.item .row b { font: 700 1.15rem/1.3 var(--f-display); color: var(--harbor); }
+.item .row i { flex: 1; border-bottom: 2px dotted #cbbfa9; transform: translateY(-4px); }
+.item .row span { font-weight: 700; color: var(--lobster); white-space: nowrap; }
+.item p { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+.menu-foot { margin-top: 26px; color: var(--muted); font-size: .92rem; }
+
+/* story */
+.story .wrap { display: grid; grid-template-columns: .95fr 1.05fr; gap: 64px; align-items: center; }
+.story .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.story .photos img { border-radius: var(--r); object-fit: cover; width: 100%; height: 100%; }
+.story .photos .tall { grid-row: span 2; height: 100%; min-height: 420px; }
+.story .photos .sq { aspect-ratio: 1 / 1; height: auto; }
+.story h2 { font-size: clamp(2rem, 3.6vw, 3rem); color: var(--harbor); margin: 14px 0 20px; }
+.story p { margin: 0 0 16px; color: #39424b; max-width: 56ch; }
+.sign { font: 600 1.8rem/1.1 var(--f-hand); color: var(--lobster); margin-top: 8px; }
+.give { margin-top: 28px; display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 16px 20px; }
+.give b { font: 700 1.6rem/1 var(--f-display); color: var(--lobster); white-space: nowrap; }
+.give span { color: var(--muted); font-size: .95rem; }
+
+/* reserve band */
+.reserve-band { background: var(--lobster); color: #fff; padding: 72px 0; }
+.reserve-band .wrap { display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; }
+.reserve-band h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+.reserve-band p { margin: 10px 0 0; opacity: .92; }
+.reserve-band .btn { background: #fff; color: var(--lobster); font-size: 1.05rem; padding: 18px 30px; }
+
+/* visit */
+.visit .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: stretch; }
+.visit h2 { font-size: clamp(2rem, 3.6vw, 3rem); color: var(--harbor); margin: 14px 0 26px; }
+.facts { display: grid; gap: 22px; }
+.facts h3 { font: 600 .78rem/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--lobster); margin-bottom: 8px; }
+.facts p { margin: 0; }
+.hours { display: grid; grid-template-columns: auto auto; gap: 4px 24px; justify-content: start; }
+.hours .now { font-weight: 700; color: var(--harbor); }
+.map { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); min-height: 380px; background: var(--sand); }
+.map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
+
+/* faq */
+.faq { background: var(--sand); }
+.faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+summary { cursor: pointer; font: 700 1.15rem/1.3 var(--f-display); color: var(--harbor); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::after { content: "+"; color: var(--lobster); font-size: 1.4rem; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p { margin: 10px 0 0; color: #39424b; }
+
+/* footer */
+footer { background: #0b1f2e; color: rgba(255,255,255,.8); padding: 56px 0 120px; font-size: .95rem; }
+footer .wrap { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; }
+footer img { height: 90px; width: auto; margin-bottom: 14px; }
+footer h3 { font: 600 .78rem/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: #fff; margin-bottom: 12px; }
+footer p { margin: 0 0 6px; }
+footer .small { margin-top: 30px; grid-column: 1 / -1; font-size: .82rem; opacity: .6; border-top: 1px solid rgba(255,255,255,.12); padding-top: 18px; }
+
+/* mobile bar */
+.mbar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--harbor); padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); gap: 8px; box-shadow: 0 -6px 20px rgba(0,0,0,.2); }
+.mbar a, .mbar button { flex: 1; text-align: center; padding: 14px 6px; border-radius: 10px; font: 600 .95rem/1 var(--f-body); text-decoration: none; color: #fff; border: 1.5px solid rgba(255,255,255,.3); background: transparent; cursor: pointer; }
+.mbar .primary { background: var(--lobster); border-color: var(--lobster); }
+
+/* booking modal */
+.modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(10, 22, 32, .6); backdrop-filter: blur(3px); }
+.modal[hidden] { display: none; }
+.sheet { background: #fff; border-radius: 18px; width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.sheet-head { background: var(--harbor); color: #fff; padding: 22px 26px; display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.sheet-head h3 { font-size: 1.6rem; }
+.sheet-head p { margin: 6px 0 0; opacity: .8; font-size: .92rem; }
+.sheet-head button { background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer; line-height: 1; }
+.sheet form { padding: 22px 26px 26px; display: grid; gap: 16px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sheet label { display: grid; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--harbor); }
+.sheet input, .sheet select, .sheet textarea { font: 400 1rem/1.3 var(--f-body); padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); width: 100%; }
+.slots { display: flex; flex-wrap: wrap; gap: 8px; }
+.slots button { font: 600 .92rem/1 var(--f-body); padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--harbor); cursor: pointer; }
+.slots button[aria-pressed="true"] { background: var(--harbor); color: #fff; border-color: var(--harbor); }
+.powered { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .8rem; color: var(--muted); }
+.powered b { color: var(--harbor); }
+.done { padding: 36px 26px 30px; text-align: center; display: grid; gap: 10px; justify-items: center; }
+.done .check { width: 64px; height: 64px; border-radius: 50%; background: #e6f6ec; color: #1f8a4c; display: grid; place-items: center; font-size: 2rem; }
+.done h3 { font-size: 1.8rem; color: var(--harbor); }
+.done p { margin: 0; color: var(--muted); }
+
+@media (max-width: 980px) {
+  nav.links, .nav-cta .tel { display: none; }
+  .hero .wrap, .story .wrap, .visit .wrap, .special-panel { grid-template-columns: 1fr; }
+  .hero-photos { height: 380px; }
+  .trust ul { grid-template-columns: 1fr 1fr; }
+  .dishes { grid-template-columns: 1fr 1fr; }
+  .menu-grid, .faq-list { grid-template-columns: 1fr; }
+  footer .wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  header.nav .wrap { height: 66px; }
+  .brand img { height: 46px; }
+  .nav-cta .btn { display: none; }
+  .hero .wrap { padding-top: 34px; padding-bottom: 48px; gap: 34px; }
+  .hero-photos { height: 300px; }
+  .stamp { width: 104px; height: 104px; font-size: .85rem; left: -6px; }
+  .stamp b { font-size: 1.6rem; }
+  .dishes { grid-template-columns: 1fr; }
+  section { padding: 68px 0; }
+  .grid2 { grid-template-columns: 1fr; }
+  .mbar { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="concept" id="concept">Concept preview prepared for Kelly's Landing by {{YOUR_NAME}} – not the restaurant's official website.
+  <button type="button" aria-label="Hide notice" onclick="this.parentElement.remove()">×</button></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Kelly's Landing home">
+      <img src="img/logo.png" alt="Kelly's Landing logo" width="598" height="688">
+      <span>Kelly's Landing<small>New England Seafood</small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#specials">Daily Specials</a>
+      <a href="#story">Our Story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="tel" href="tel:+19547607009">954-760-7009</a>
+      <button class="btn btn-red" type="button" data-reserve>Reserve a Table</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" style="color:#ffb3a8">Fort Lauderdale · Since 1987</span>
+        <h1>Wicked good <em>New England seafood</em>, a short walk from Port Everglades.</h1>
+        <p class="lead">Ipswich clams, Maine "lobstah" and chowdah the South Boston way – served in our laid-back dining room or out on the patio.</p>
+        <div class="ctas">
+          <button class="btn btn-red" type="button" data-reserve>Reserve a Table</button>
+          <a class="btn btn-ghost" href="#menu">See the menu</a>
+          <button class="btn btn-ghost" type="button" data-order>Order Takeout</button>
+        </div>
+        <div class="open-now"><span class="dot" id="dot"></span><span id="openText">Open daily from 11 AM</span></div>
+      </div>
+      <div class="hero-photos">
+        <img class="p1" src="img/lobster.jpg" alt="Steamed Maine lobster with corn on the cob and drawn butter" width="1100" height="1459">
+        <img class="p2" src="img/steamers.jpg" alt="A bucket of New England steamer clams" width="1400" height="962">
+        <div class="stamp"><div><b>1987</b>Fresh from<br>New England</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <ul class="wrap">
+      <li><b>Since 1987</b><span>Three generations of regulars</span></li>
+      <li><b>Outdoor patio</b><span>Open whenever we are, weather permitting</span></li>
+      <li><b>Near the port</b><span>Walk from the cruise terminal, 10 min from FLL</span></li>
+      <li><b>$70,000+</b><span>Raised for breast cancer research</span></li>
+    </ul>
+  </div>
+
+  <section id="favorites">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow red">House favorites</span><h2>What the regulars order</h2></div>
+        <p>Everything is prepared fresh daily – fried in fresh oil the traditional New England way.</p>
+      </div>
+      <div class="dishes">
+        <article class="dish"><img src="img/clambake.jpg" alt="Traditional clam bake with lobster, steamers and corn" loading="lazy" width="1100" height="1105">
+          <div class="body"><h3>Traditional Clam Bake <span class="price">Market</span></h3><p>Clam chowdah, 1 lb lobster, steamers, corn on the cob and potato.</p></div></article>
+        <article class="dish"><img src="img/fried-clams.jpg" alt="Fried Ipswich clams with coleslaw" loading="lazy" width="1400" height="917">
+          <div class="body"><h3>Fried Ipswich Clams <span class="price">$24</span></h3><p>Whole-belly clams, fried in fresh oil the traditional New England way.</p></div></article>
+        <article class="dish"><img src="img/bisque.jpg" alt="Lobster bisque in a sourdough bowl with garlic bread" loading="lazy" width="1000" height="1240">
+          <div class="body"><h3>"Lobstah" Bisque <span class="price">$8 / $14</span></h3><p>Fridays and Saturdays. Ask for it in a sourdough bowl (+$4).</p></div></article>
+        <article class="dish"><img src="img/steamers.jpg" alt="New England steamer clams with broth and drawn butter" loading="lazy" width="1400" height="962">
+          <div class="body"><h3>New England Steamers <span class="price">$18 / $30</span></h3><p>Tasty Ipswich clams served with clam broth and drawn butter.</p></div></article>
+        <article class="dish"><img src="img/stone-crab.jpg" alt="Stone crab claws with mustard sauce" loading="lazy" width="1000" height="1145">
+          <div class="body"><h3>Florida Stone Crab <span class="price">In season</span></h3><p>Back from mid-October – cracked and served with mustard sauce.</p></div></article>
+        <article class="dish"><img src="img/mussels.jpg" alt="Mussels in marinara sauce" loading="lazy" width="1400" height="924">
+          <div class="body"><h3>Mussels Marinara or Scampi <span class="price">$15</span></h3><p>A full pound, your choice of marinara or garlic butter scampi.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="specials" id="specials">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow" style="color:#ffb3a8">Every day something different</span><h2>Our famous daily specials</h2></div>
+        <p>Plan your visit around the chowdah of the day – or the lobster tail deals.</p>
+      </div>
+      <div class="days" role="tablist" aria-label="Day of the week" id="days"></div>
+      <div class="special-panel">
+        <div><ul class="special-list" id="specialList"></ul>
+          <p class="special-note">** Special pricing is for in-house dining only.</p></div>
+        <div class="special-photo"><img src="img/clambake.jpg" alt="Maine lobster with clams and corn" loading="lazy" id="specialImg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow red">The menu</span><h2>From the raw bar to the "Gahden"</h2></div>
+        <p>Prices as listed on our current menu. Market-price items change with the catch.</p>
+      </div>
+      <div class="menu-tabs" role="tablist" aria-label="Menu sections" id="menuTabs"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+      <p style="margin-top:22px"><button class="btn btn-red" type="button" data-order>Order this for takeout</button></p>
+      <p class="menu-foot">Sandwiches and rolls come with French fries, beans or coleslaw. Kids' menu available for 12 and under.</p>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="wrap">
+      <div class="photos">
+        <img class="tall" src="img/door.jpg" alt="Kelly's Landing front doors with the lobster logo" loading="lazy">
+        <img class="sq" src="img/bar.jpg" alt="The bar at Kelly's Landing with local beer on tap" loading="lazy">
+        <img class="sq" src="img/dessert.jpg" alt="Dessert with whipped cream" loading="lazy">
+      </div>
+      <div>
+        <span class="eyebrow red">Kelly's history</span>
+        <h2>The flavors of South Boston, in South Florida.</h2>
+        <p>Since 1987, our name has been synonymous with the freshest New England seafood, local beer and great wine, served by a friendly staff in a casual, family atmosphere.</p>
+        <p>We've served three generations of regulars – and first-time visitors soon become regulars too. Travelers to South Florida come back year after year.</p>
+        <p class="sign">Deb, Matt, Christy, Bob &amp; Staff</p>
+        <div class="give"><b>$70,000+</b><span>raised and donated for breast cancer research over the last ten years.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="reserve-band">
+    <div class="wrap">
+      <div><h2>Save your spot on the patio.</h2><p>Book online in 30 seconds – any time, day or night.</p></div>
+      <button class="btn" type="button" data-reserve>Reserve a Table</button>
+    </div>
+  </div>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow red">Visit us</span>
+        <h2>Corner of SE 16th St &amp; Cordova Rd</h2>
+        <div class="facts">
+          <div><h3>Address</h3><p>1305 SE 17th Street<br>Fort Lauderdale, FL 33316</p>
+            <p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=Kelly%27s+Landing+1305+SE+17th+Street+Fort+Lauderdale" target="_blank" rel="noopener">Get directions ↗</a></p></div>
+          <div><h3>Hours</h3><div class="hours" id="hours">
+            <span data-d="0,1,2,3,4">Sunday – Thursday</span><span data-d="0,1,2,3,4">11:00 AM – 9:00 PM</span>
+            <span data-d="5,6">Friday &amp; Saturday</span><span data-d="5,6">11:00 AM – 10:00 PM</span></div>
+            <p style="margin-top:8px;color:var(--muted);font-size:.92rem">Closed Thanksgiving Day and December 24–26.</p></div>
+          <div><h3>Call</h3><p><a href="tel:+19547607009">954-760-7009</a></p></div>
+          <div><h3>Getting here</h3><p>Walking distance from the Port Everglades cruise terminal and a 10-minute drive from Fort Lauderdale airport.</p></div>
+        </div>
+      </div>
+      <div class="map"><iframe title="Map to Kelly's Landing" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Kelly%27s+Landing,+1305+SE+17th+Street,+Fort+Lauderdale,+FL+33316&output=embed"></iframe></div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow red">Good to know</span><h2>Questions we get a lot</h2></div></div>
+      <div class="faq-list">
+        <details><summary>Do you have outdoor seating?</summary><p>Yes – weather permitting, our outdoor patio is always open when we are.</p></details>
+        <details><summary>Can I walk from the cruise terminal?</summary><p>Yes, we're within walking distance of Port Everglades – a great first or last stop of your cruise.</p></details>
+        <details><summary>Do you have a kids' menu?</summary><p>Yes, for 12 and under: "Fluffah Nuttah" sandwich, chicken fingers, clam strips, fried shrimp and more.</p></details>
+        <details><summary>Are the daily specials available every day?</summary><p>Each day has its own specials (see above). Special pricing applies to in-house dining only.</p></details>
+        <details><summary>When is stone crab season?</summary><p>Florida stone crab is back from mid-October.</p></details>
+        <details><summary>Do you take larger groups?</summary><p>Yes – book online for up to 12 guests, or call us at 954-760-7009 for bigger parties.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="img/logo.png" alt="Kelly's Landing" width="598" height="688"><p>Bringing fresh New England seafood to sunny South Florida since 1987.</p></div>
+    <div><h3>Visit</h3><p>1305 SE 17th Street</p><p>Fort Lauderdale, FL 33316</p><p><a href="tel:+19547607009">954-760-7009</a></p></div>
+    <div><h3>Hours</h3><p>Sun–Thu 11 AM – 9 PM</p><p>Fri–Sat 11 AM – 10 PM</p><p style="margin-top:14px"><button class="btn btn-red" type="button" data-reserve style="padding:12px 20px">Reserve a Table</button></p></div>
+    <p class="small">Concept preview – menu, photos and texts taken from kellyslanding.com. Reservations powered by Resev.it.</p>
+  </div>
+</footer>
+
+<div class="mbar" aria-label="Quick actions">
+  <a href="tel:+19547607009">Call</a>
+  <button class="primary" type="button" data-reserve>Reserve</button>
+  <a href="#menu">Menu</a>
+</div>
+
+<div class="modal" id="orderModal" hidden role="dialog" aria-modal="true" aria-labelledby="oTitle">
+  <div class="sheet"><div class="sheet-head"><div><h3 id="oTitle">Order takeout</h3><p>Pick up at 1305 SE 17th Street</p></div>
+    <button type="button" aria-label="Close" data-close>×</button></div>
+    <div class="done"><div class="check">🦞</div><h3>Online ordering</h3>
+      <p>Takeout ordering through Resev.it goes live here – no app fees for the restaurant.</p>
+      <p style="font-size:.85rem">(Preview – until then, call <a href="tel:+19547607009" data-phone>954-760-7009</a>.)</p>
+      <button class="btn btn-red" type="button" data-close style="margin-top:10px">OK</button></div></div>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <div class="sheet-head"><div><h3 id="mTitle">Reserve a table</h3><p>Kelly's Landing · Fort Lauderdale</p></div>
+      <button type="button" aria-label="Close" data-close>×</button></div>
+    <form id="bookForm" novalidate>
+      <div class="grid2">
+        <label for="bDate">Date<input type="date" id="bDate" required></label>
+        <label for="bParty">Guests<select id="bParty"></select></label>
+      </div>
+      <div><label style="margin-bottom:8px">Time</label><div class="slots" id="slots"></div></div>
+      <div class="grid2">
+        <label for="bName">Name<input type="text" id="bName" autocomplete="name" required></label>
+        <label for="bPhone">Phone<input type="tel" id="bPhone" autocomplete="tel" required></label>
+      </div>
+      <label for="bEmail">Email<input type="email" id="bEmail" autocomplete="email"></label>
+      <label for="bNote">Special requests<textarea id="bNote" rows="2" placeholder="Patio, birthday, high chair …"></textarea></label>
+      <button class="btn btn-red" type="submit" style="width:100%">Confirm reservation</button>
+      <div class="powered"><span>Parties of 8+ and holidays may require a deposit.</span><span>Reservations powered by <b>Resev.it</b></span></div>
+    </form>
+    <div class="done" id="done" hidden>
+      <div class="check">✓</div><h3>You're booked!</h3><p id="doneText"></p>
+      <p style="font-size:.85rem">(Preview only – no reservation was sent.)</p>
+      <button class="btn btn-red" type="button" data-close style="margin-top:10px">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   RESEV.IT – nach Vertragsabschluss NUR HIER eintragen.
+   Leer = Vorschau-Modus (Buchungsfenster speichert nichts).
+   ================================================================ */
+const RESEVIT = {
+  bookingUrl: "",   // öffentliche Buchungsseite (Resev.it → Public Booking Page)
+  takeoutUrl: "",   // Takeout-Bestellseite (Resev.it → Takeout Orders)
+  phone: "",        // Nummer des KI-Telefonassistenten (Resev.it → Phone Assistant → Setup), z. B. "+19545550123"
+  phoneLabel: ""    // so wird sie angezeigt, z. B. "954-555-0123"
+};
+
+/* Daily specials straight from kellyslanding.com */
+const SPECIALS = {
+  0: [["Lobster Eggs Benedict (til 2 PM)", "$25"], ["Lobster Corn Chowder", "$7 / $12"], ["Fall-off-the-bone BBQ Baby Back Ribs", "$18 / $24"]],
+  1: [["Conch Chowder", "$6 / $10"], ["Twin Broiled Florida Lobster Tails**", "$35"]],
+  2: [["Manhattan Clam Chowder", "$6 / $10"], ["Meatloaf with Mashed Potatoes, Corn & Gravy", "$13"], ["Triple Maine Lobster Tails**", "$35"], ["Twin 1 lb Maine Lobsters**", "$10 off"], ["Single 2 lb Maine Lobster**", "$10 off"]],
+  3: [["Seafood Chili", "$6 / $10"], ["Shepherd's Pie", "$12"], ["Florida Lobster Tails**", "$35"], ["Snow Crab, 1.5 lbs**", "$35"]],
+  4: [["½ off a bottle from Kelly's Captain's List", "½ off"], ["French Onion Soup Crock", "$9"], ["Hot Turkey Plate with Stuffing & Gravy", "$13"], ["Lobster Mac & Cheese", "$25"], ["Triple Maine Lobster Tails**", "$35"]],
+  5: [["Fish Chowder", "$6 / $10"], ["Lobster Bisque", "$7 / $12"], ["Lobster Bomb", "$25"], ["Fresh Haddock, fried or baked stuffed", "$16 / $25"]],
+  6: [["Lobster Eggs Benedict (til 2 PM)", "$25"], ["Lobster Bomb", "$25"], ["Lobster Bisque", "$7 / $12"]]
+};
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const SPECIAL_IMG = ["img/bisque.jpg", "img/lobster.jpg", "img/clambake.jpg", "img/stone-crab.jpg", "img/mussels.jpg", "img/fried-clams.jpg", "img/bisque.jpg"];
+
+const MENU = {
+  "Appetizers": [["New England Steamers", "$18 / $30", "Ipswich clams with clam broth and drawn butter"], ["Onion Rings \"The Best Eva\"", "$6 / $10", ""], ["Cracked Conch", "$15", "Lightly fried, served with Bahamian sauce"], ["Steamed Littleneck Clams", "$12", "By the dozen"], ["Mussels", "$15", "A full pound – marinara or scampi"], ["Shrimp or Scallop Scampi", "$16", "Sautéed in garlic butter sauce"], ["Crab Cake", "$10", "Full of fresh crab meat"], ["Rhode Island Calamari", "$12", "Fried, with house marinara"], ["\"Lobstah\" Rangoons", "$15", "Lobster and cream cheese in a crispy wonton"], ["Stuffed Quahogs", "$9", ""]],
+  "Rolls & Sandwiches": [["Traditional \"Lobstah\" Roll", "$26", "Served cold on a toasted New England roll"], ["Connecticut-Style \"Lobstah\" Roll", "$26", "Served hot with butter"], ["Ipswich Clam Roll", "$16", ""], ["Scallop Roll", "$16", ""], ["Kelly's \"Burgah\"", "$12", "Add cheddah, grilled onion, bacon, blackened or BBQ – $1 each"], ["Surf and Turf \"Burgah\"", "$23", "Topped with blackened Maine lobstah and Hollandaise"], ["Our Famous \"Fishwich\"", "$16", "Boston scrod, lightly breaded and fried"], ["Fried Soft Shell Crab Po' Boy", "$18", "Lettuce, tomato, onion, pickle, house sauce"], ["Prime Rib French Dip", "$18", "Sliced thin with melted provolone and au jus"], ["Fenway Franks & Beans", "$12", "With Boston baked beans and our famous brown bread"]],
+  "Fried & Baked": [["Ipswich Clams", "$24", "Fried the traditional New England way"], ["Sea Scallops", "$25", "Fried or baked"], ["Clam Strips", "$20", ""], ["Oysters", "$23", ""], ["Kelly's Fried Combo", "$30", "Ipswich clams, scrod, shrimp and scallops"], ["Half & Half Fried Platter", "$26", "Any two fried items"], ["Kelly's Medley", "$26", "Baked scallops, scrod and shrimp"], ["Fish & Chips", "$15", ""]],
+  "Lobstah & Entrées": [["Maine \"Lobstah\"", "Market", "1, 2 or 3 lb – with drawn butter"], ["Traditional Clam Bake", "Market", "Chowdah, 1 lb lobster, steamers, corn, potato"], ["Triple Maine Tails", "$45", ""], ["Snow Crab", "$48", "1.5 lbs, steamed"], ["Crab Cakes", "$22", ""], ["Fresh Mahi Mahi", "$25", "Blackened or grilled"], ["Kelly's \"Lobstah\" Scampi", "$36", "6 oz lobstah over linguini"], ["10 oz N.Y. Strip", "$26", ""]],
+  "Chowdah & Salads": [["New England Clam \"Chowdah\"", "$7 / $12", "Every day – mug or bowl"], ["\"Lobstah\" Bisque", "$8 / $14", "Fridays & Saturdays"], ["\"Lobstah\" Bomb", "$26", ""], ["Sourdough bowl", "+$4", "Any soup in a sourdough bread bowl"], ["Caesar Salad", "$6 / $10", "Add chicken, shrimp, scallops, mahi or lobster"], ["Chef's Salad", "$16", "Grilled chicken, ham, egg and cheddar"]]
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+/* open now (Fort Lauderdale time) */
+function flNow() { return new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })); }
+(function () {
+  const n = flNow(), d = n.getDay(), h = n.getHours() + n.getMinutes() / 60;
+  const close = (d === 5 || d === 6) ? 22 : 21, open = h >= 11 && h < close;
+  $("#dot").classList.toggle("closed", !open);
+  $("#openText").textContent = open ? `Open now · until ${close === 22 ? "10" : "9"} PM` : `Closed now · opens 11 AM`;
+  document.querySelectorAll("#hours [data-d]").forEach(el => { if (el.dataset.d.split(",").includes(String(d))) el.classList.add("now"); });
+})();
+
+/* specials tabs */
+(function () {
+  const today = flNow().getDay();
+  const box = $("#days");
+  DAYS.forEach((name, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "tab"); b.dataset.i = i;
+    b.innerHTML = esc(name.slice(0, 3)) + (i === today ? '<span class="today">today</span>' : "");
+    b.setAttribute("aria-label", name);
+    box.appendChild(b);
+  });
+  function show(i) {
+    box.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", String(+b.dataset.i === i)));
+    $("#specialList").innerHTML = SPECIALS[i].map(([n, p]) => `<li><b>${esc(n)}</b><span>${esc(p)}</span></li>`).join("");
+    $("#specialImg").src = SPECIAL_IMG[i];
+  }
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+  show(today);
+})();
+
+/* menu tabs */
+(function () {
+  const tabs = $("#menuTabs"), names = Object.keys(MENU);
+  names.forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = n; b.dataset.n = n; tabs.appendChild(b); });
+  function show(n) {
+    tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.n === n)));
+    $("#menuGrid").innerHTML = MENU[n].map(([t, p, d]) =>
+      `<div class="item"><div class="row"><b>${esc(t)}</b><i></i><span>${esc(p)}</span></div>${d ? `<p>${esc(d)}</p>` : ""}</div>`).join("");
+  }
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.n); });
+  show(names[0]);
+})();
+
+/* phone number = Resev.it AI Voice Agent, takeout = Resev.it Takeout Orders */
+(function () {
+  if (RESEVIT.phone) document.querySelectorAll('a[href^="tel:"]').forEach(a => {
+    a.href = "tel:" + RESEVIT.phone;
+    if (/\d{3}-\d{3}-\d{4}/.test(a.textContent)) a.textContent = RESEVIT.phoneLabel || RESEVIT.phone;
+  });
+  const om = document.getElementById("orderModal");
+  document.querySelectorAll("[data-order]").forEach(b => b.addEventListener("click", () => {
+    if (RESEVIT.takeoutUrl) { window.open(RESEVIT.takeoutUrl, "_blank", "noopener"); return; }
+    om.hidden = false;
+  }));
+  om.addEventListener("click", e => { if (e.target === om || e.target.closest("[data-close]")) om.hidden = true; });
+})();
+
+/* booking modal (preview – stores and sends nothing; real link: Resev.it public booking page) */
+(function () {
+  const modal = $("#modal"), form = $("#bookForm"), done = $("#done");
+  const party = $("#bParty");
+  for (let i = 1; i <= 12; i++) party.add(new Option(i + (i === 1 ? " guest" : " guests"), i, i === 2, i === 2));
+  const date = $("#bDate"); const t = flNow(); date.value = t.toISOString().slice(0, 10); date.min = date.value;
+  let slot = null;
+  function slots() {
+    const d = new Date(date.value + "T12:00").getDay(), last = (d === 5 || d === 6) ? 21 : 20;
+    const out = [];
+    for (let h = 11.5; h <= last; h += 0.5) { const hh = Math.floor(h), mm = h % 1 ? "30" : "00"; out.push(`${hh > 12 ? hh - 12 : hh}:${mm} ${hh >= 12 ? "PM" : "AM"}`); }
+    $("#slots").innerHTML = out.map(s => `<button type="button" aria-pressed="${s === slot}">${s}</button>`).join("");
+  }
+  $("#slots").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; slot = b.textContent; slots(); });
+  date.addEventListener("change", slots);
+  function openPreview() { form.hidden = false; done.hidden = true; slot = slot || "7:00 PM"; slots(); modal.hidden = false; setTimeout(() => $("#bName").focus(), 50); }
+  function close() { modal.hidden = true; }
+  function open() {
+    if (RESEVIT.bookingUrl) { window.open(RESEVIT.bookingUrl, "_blank", "noopener"); return; }   // live: Resev.it-Buchungsseite
+    openPreview();
+  }
+  document.querySelectorAll("[data-reserve]").forEach(b => b.addEventListener("click", open));
+  modal.addEventListener("click", e => { if (e.target === modal || e.target.closest("[data-close]")) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) close(); });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!$("#bName").value.trim() || !$("#bPhone").value.trim()) { (!$("#bName").value.trim() ? $("#bName") : $("#bPhone")).focus(); return; }
+    const d = new Date(date.value + "T12:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+    $("#doneText").textContent = `${party.value} ${party.value === "1" ? "guest" : "guests"} · ${d} · ${slot}. A confirmation is on its way.`;
+    form.hidden = true; done.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
